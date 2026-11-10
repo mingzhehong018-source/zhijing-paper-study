@@ -1,3 +1,4 @@
+import {hasDeepLesson} from "./lesson-index";
 import {curriculum} from "./curriculum";
 import {knowledge as samples} from "./sample-content";
 export type Knowledge={id:string;title:string;zh:string;kind:"course"|"chapter"|"group"|"concept"|"theorem"|"method";parent:string;chapter:string;essence:string;description:string;pages:[number,number];prerequisites:string[];definition?:string;proof?:string;sample:boolean};
@@ -39,4 +40,4 @@ export const relations:Relation[]=[
 ];
 export const relatedTo=(id:string)=>relations.filter(r=>r.from===id||r.to===id).map(r=>({...r,node:findKnowledge(r.from===id?r.to:r.from)}));
 export const relationNames={equivalent:"条件下等价",contrast:"概念辨析",connects:"知识联系"};
-export function readingStatus(n:Knowledge){return n.sample?"讲解示例 · 深度详解待补":n.kind==="chapter"||n.kind==="group"||n.kind==="course"?"框架已整理":"概览可读 · 深度详解待补";}
+export function readingStatus(n:Knowledge){return hasDeepLesson(n.id)?"深度讲解已补全":n.sample?"讲解示例 · 深度详解待补":n.kind==="chapter"||n.kind==="group"||n.kind==="course"?"框架已整理":"概览可读 · 深度详解待补";}

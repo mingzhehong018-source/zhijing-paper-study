@@ -1,0 +1,10 @@
+export type ProofStep={title:string;body:string;why:string};
+export type LessonBlock={type:"p";text:string}|{type:"math";tex:string;label?:string}|{type:"callout";title:string;text:string;tone:"insight"|"caution"}|{type:"table";headers:string[];rows:string[][]}|{type:"proof";title:string;given:string;goal:string;steps:ProofStep[];conclusion:string}|{type:"visual";kind:"bounds"|"supremum"|"nested"|"rational-gap"};
+export type LessonSection={id:string;title:string;zh:string;summary:string;blocks:LessonBlock[]};
+export type DeepLesson={id:string;lead:string;minutes:number;sourcePages:[number,number];sourceRefs:string[];sections:LessonSection[];takeaways:string[];connections:{id:string;reason:string}[]};
+export const p=(text:string):LessonBlock=>({type:"p",text});
+export const m=(tex:string,label?:string):LessonBlock=>({type:"math",tex,label});
+export const callout=(title:string,text:string,tone:"insight"|"caution"="insight"):LessonBlock=>({type:"callout",title,text,tone});
+export const table=(headers:string[],rows:string[][]):LessonBlock=>({type:"table",headers,rows});
+export const proof=(title:string,given:string,goal:string,steps:ProofStep[],conclusion:string):LessonBlock=>({type:"proof",title,given,goal,steps,conclusion});
+export const visual=(kind:"bounds"|"supremum"|"nested"|"rational-gap"):LessonBlock=>({type:"visual",kind});

@@ -1,10 +1,13 @@
 "use client";
-import {useEffect,useState} from "react";
+import {lazy,Suspense,useEffect,useState} from "react";
+import {hasDeepLesson} from "@/lib/ink/lesson-index";
+const DeepReader=lazy(()=>import("./deep-reader"));
 import {chapterFor,findKnowledge,childrenOf,sourceLabel,readingStatus,prerequisitesOf,nextUsesOf,relatedTo,relationNames,materialLabel} from "@/lib/ink/content";
 import {questions} from "@/lib/ink/questions";
 import Glyph from "./glyph";
 export function IntervalSketch(){return <svg className="interval-sketch" viewBox="0 0 300 110" role="img" aria-label="开区间 A=(0,1) 的上确界为1"><path d="M10 56 H285 m-6-4 6 4-6 4" fill="none" stroke="#7a8072" strokeWidth=".8"/><path d="M63 56 H204" stroke="#a1ad96" strokeWidth="9" opacity=".5"/><circle cx="63" cy="56" r="4" fill="#f6efe1" stroke="#7e8d71"/><circle cx="204" cy="56" r="4" fill="#f6efe1" stroke="#52634c" strokeWidth="1.5"/><text x="221" y="25" className="sketch-label">sup A = 1</text><path d="M225 29 Q214 35 207 47 m-1-4 1 4 4-1" fill="none" stroke="#8b7155" strokeWidth=".8"/><text x="124" y="89" className="sketch-label">A = (0, 1)</text></svg>}
 export function StudyPage({selected}:{selected:string}){
+ if(hasDeepLesson(selected))return <Suspense fallback={<main className="paper-page"><p>正在展开讲解…</p></main>}><DeepReader key={selected} selected={selected}/></Suspense>;
  const n=findKnowledge(selected),parent=findKnowledge(n.parent),children=childrenOf(selected),siblings=childrenOf(n.parent),index=siblings.findIndex(c=>c.id===selected),previous=siblings[index-1],next=siblings[index+1];
  const before=prerequisitesOf(selected),after=nextUsesOf(selected),related=relatedTo(selected);
  return <main className="paper-page study-page"><div className="paper-topline"><a href={`/?concept=${selected}`} className="back-link"><Glyph name="back" size={16}/>返回图谱</a><span>MTH117{parent.id!=="course"?` / ${parent.zh}`:""}</span><span className="quiet-edition">{readingStatus(n)}</span></div>
@@ -13,7 +16,7 @@ export function StudyPage({selected}:{selected:string}){
  {n.definition&&<section className="study-section"><h2>Definition<span>定义示例</span></h2><div><p className="formal-definition">{n.definition}</p>{selected==="supremum"&&<div className="formula-block"><p>∀a ∈ A, a ≤ s</p><span>and</span><p>∀ε &gt; 0, ∃a ∈ A : s − ε &lt; a ≤ s</p></div>}</div></section>}
  {n.proof&&<section className="study-section"><h2>Reasoning<span>理解与推导</span></h2><div><p>{n.proof}</p><p className="reading-aside">当前为简要讲解示例，完整动机、证明与边界分析将在后续阶段补充。</p></div></section>}
  {(before.length>0||after.length>0||related.length>0)&&<section className="study-section"><h2>Connections<span>知识联系</span></h2><div>{before.length>0&&<><p className="connection-heading">建议先理解</p><div className="concept-links">{before.map(c=><a key={c.id} href={`/study?concept=${c.id}`}>{c.zh}<span>{c.title}</span></a>)}</div></>}{after.length>0&&<><p className="connection-heading">后续会用到</p><div className="concept-links">{after.map(c=><a key={c.id} href={`/study?concept=${c.id}`}>{c.zh}<span>{c.title}</span></a>)}</div></>}{related.map(r=><div className="article-relation" key={r.node.id}><a href={`/study?concept=${r.node.id}`}>{relationNames[r.type]} / {r.node.zh}</a><p>{r.reason}</p></div>)}</div></section>}
- <section className="study-section"><h2>Source<span>讲义与进度</span></h2><div><p>{materialLabel(n)}。MTH117 module notes 2026，{sourceLabel(n)}。</p><p className="reading-aside">第一阶段已整理课程框架、知识概览与前置关系。深度讲解将参考“为什么需要、本质、直觉、构造、联系、边界、更高视角”，按知识点特点逐批补全。</p></div></section>
+ <section className="study-section"><h2>Source<span>讲义与进度</span></h2><div><p>{materialLabel(n)}。MTH117 module notes 2026，{sourceLabel(n)}。</p><p className="reading-aside">这个知识点已有概览，深度讲解会按课程顺序补全。讲解会参考“为什么需要、本质、直觉、构造、联系、边界、更高视角”，按知识点特点逐批补全。</p></div></section>
  <footer className="study-footer"><a className="primary-button" href={`/?concept=${selected}`}>在图谱中查看<Glyph name="arrow" size={19}/></a>{n.parent&&<a className="text-link" href={`/study?concept=${n.parent}`}>回到{parent.zh}</a>}</footer>
  </article><nav className="page-neighbours" aria-label="相邻知识点">{previous?<a href={`/study?concept=${previous.id}`}><span>上一个知识点</span><strong>{previous.title}</strong></a>:<span/>}{next?<a href={`/study?concept=${next.id}`}><span>下一个知识点</span><strong>{next.title}</strong></a>:<a href="/"><span>继续探索</span><strong>Real Analysis</strong></a>}</nav>
  </main>
