@@ -16,6 +16,10 @@ const loaders:Record<LessonGroup,()=>Promise<DeepLesson[]>>={
  realDensity:()=>import('./lessons-real-density').then(m=>m.realDensityLessons),
  topologyPoints:()=>import('./lessons-topology-points').then(m=>m.topologyPointLessons),
  topologySets:()=>import('./lessons-topology-sets').then(m=>m.topologySetLessons),
+ topologyResults:()=>import('./lessons-topology-results').then(m=>m.topologyResultLessons),
+ limitFoundations:()=>import('./lessons-limit-foundations').then(m=>m.limitFoundationLessons),
+ limitCalculus:()=>import('./lessons-limit-calculus').then(m=>m.limitCalculusLessons),
+ continuity:()=>import('./lessons-continuity').then(m=>m.continuityLessons),
 };
 const cache=new Map<LessonGroup,Promise<DeepLesson[]>>();
 export async function loadDeepLesson(id:string):Promise<DeepLesson|undefined>{

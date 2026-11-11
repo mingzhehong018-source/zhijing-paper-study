@@ -1,0 +1,217 @@
+import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-types';
+export const limitFoundationLessons:DeepLesson[]=[
+{
+ id:'function-limit',minutes:28,sourcePages:[45,46],sourceRefs:['Definition 5.1 and Example 5.2 · printed pp.45–46','Teaching expansion: punctured domains, germ dependence and nonvacuity'],
+ lead:'函数极限描述输入靠近一个位置时，所有足够近的合法输入能否把输出一起送到同一个目标附近。它不要求那个位置已经有函数值，也不依赖一个孤立点上的补值。',
+ sections:[
+ s('definition','A limit controls every nearby domain point','不是挑一条走近路线看趋势','接近位置必须是定义域的聚点。',
+ callout('Finite function limit',String.raw`Let $f:A\to\mathbb R$ and $a\in A'$. We write $\lim_{x\to a}f(x)=L$ if $\forall\varepsilon>0\ \exists\delta>0\ \forall x\in A:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$.`),
+ p(String.raw`输出误差先由外部指定；你给出输入窗口后，其中所有定义域点都必须合格。只展示某些方便的输入接近目标，不能证明完整极限。定义域也许不是区间，量词仍只检查 $x\in A$。`)),
+ s('puncture','The value at a is not part of the test','去心条件把中心单点排除','中心可以不存在，也可以给任意值。',
+ p(String.raw`若 $f(x)=x^2$ 对 $x\ne 1$ 成立，给 $f(1)$ 写成 1、100 或完全不定义，都不改变 $x\to 1$ 的极限为 1。因为定义只检查 $0<|x-1|$，中心从未进入误差检验。`),
+ p(String.raw`若两个函数在 a 的某个去心邻域内、同一局部定义域上完全相等，则它们在 a 的极限存在性和值相同：把已有 δ 再缩小到这段相等范围即可。这说明极限是局部性质，而非远处行为的总评价。`)),
+ s('nonvacuity','A domain limit point makes the test meaningful','窗口必须一直有合法异点','否则同一函数会虚假地拥有任意极限。',
+ p(String.raw`若 a 不是 A 的聚点，就有正半径去心球不遇到 A；在那个窗口里，任意 L 都能真空地满足蕴含式。例如 A=$\{0\}$ 时，去心后没有任何输入。这正是课程要求 $a\in A'$ 的原因。`),
+ p(String.raw`a 可以在 A 外，如 $f(x)=1/x$ 在 $x\to 0$ 时仍有明确研究意义；也可以是内部成员。聚点条件关乎附近是否持续有输入，不是关乎中心的成员身份。`)),
+ s('first-proof','The identity function carries its input error unchanged','从最简单例子读出量词操作','δ 是一个保证，不必最优。',
+ proof('Limit of the identity',String.raw`Let $f(x)=x$ on R and fix a∈R.`,String.raw`Show $\lim_{x\to a}x=a$.`,[
+ {title:'Respond to an arbitrary error',body:String.raw`Given $\varepsilon >0$, set $\delta =\varepsilon $>0.`,why:'先给误差再选窗口，依赖顺序与定义一致。'},
+ {title:'Check every legal input',body:String.raw`For $0<|x-a|<\delta $, one has |f(x)−a|=$|x-a|<\delta $=ε.`,why:'不是展示某个点，而是对窗口中任意 x 完成同一个估计。'}
+ ],String.raw`The finite limit is a.`)),
+ s('distinctions','Limit, function value and continuity are separate','三个对象先分别检查','连续性将在中心值与极限之间建立联系。',
+ table(['Question','Needed information','Possible outcome'],[['Is f(a) defined?','a∈A','A value at one point'],['Does lim f exist?','a∈A′ and nearby control','A local target L'],['Is f continuous at a?','a∈A and full-neighbourhood control','Nearby values agree with f(a)']]),
+ p(String.raw`有限极限也不意味着全域有界：$f(x)=x$ 在每个有限 a 处都有极限，却在 R 上无界。它能保证的是一个足够小去心邻域内的有界性，后面会独立证明。`)),
+ s('negation','Failure has a fixed error that defeats every radius','坏点可以随窗口变化','不能每次随意更换所要打破的精度。',
+ m(String.raw`\neg(\lim_{x\to a}f(x)=L)\iff\exists\varepsilon_0>0\ \forall\delta>0\ \exists x\in A:\ 0<|x-a|<\delta,\ |f(x)-L|\ge\varepsilon_0.`),
+ p(String.raw`这是“L 不是极限”的精确否定。要说根本没有有限极限，还须对每个候选 L 排除，或找两种任意近且互不兼容的输出行为，再用唯一性与三角不等式统一反驳。`))
+ ],takeaways:['极限控制所有充分近的合法异点，而非部分路线。','中心值不参与去心极限。','a∈A′ 排除真空成立，支撑唯一性。','否定某个候选须固定正误差，再击败每个 δ。'],connections:[{id:'epsilon-delta',reason:'量词与误差构造需要进一步拆解。'},{id:'limit-point',reason:'聚点保证任何尺度有合法异点。'},{id:'continuity',reason:'连续性将附近行为与中心值关联。'}]
+},
+{
+ id:'epsilon-delta',minutes:31,sourcePages:[45,47],sourceRefs:['Definition 5.1; Example 5.2; Remark 5.4 · printed pp.45–47','Teaching expansion: a square-function estimate valid at every real centre'],
+ lead:'ε–δ 不是一道要猜答案的暗号。先从目标误差出发，找出需要控制的因子，再安排输入窗口同时满足这些要求，最后正向验证整个保证。',
+ sections:[
+ s('order','The order of choices is the definition','ε先给，δ随后，x最后任意','δ 不得根据已经看到的 x 临时修改。',
+ m(String.raw`\forall\varepsilon>0\quad\exists\delta=\delta(\varepsilon,a,f,L)>0\quad\forall x\in A:\quad0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon.`),
+ p(String.raw`a、f、L 是当前任务已固定资料，δ 可以依赖它们与 ε。若 δ 还依赖窗口里正在检查的 x，就无法保证同一窗口服务所有输入。$\delta =\varepsilon $、ε/2 或更小值均可能有效，定义不要求最大可用半径。`)),
+ s('backward','Factor the output error before choosing the window','先探索，再整理成正向证明','探索可以倒着推，最终不能倒用结论。',
+ p(String.raw`对 x² 在 a 处的目标 a²，分解 $|x^2-a^2|=|x-a||x+a|$。第一个因子可由 δ 控制，第二个仍含 x；若先限制 $|x-a|<1$，则 $|x+a|$≤$|x-a|$+2|a|<1+2|a|，变成固定常数。`),
+ p(String.raw`现在只需再令 $\delta \le \varepsilon /(2|a|+1)$。限制半径和精度半径用最小值合并。这种先限制在一个粗窗口、再精调误差的做法，比把含 x 的分母直接塞进 δ 更可靠。`)),
+ s('square','A single construction covers a=0 as well','避免除以可能为零的 |a|','粗界可以换来统一合法性。',
+ proof('The square limit with a uniform construction',String.raw`Let a∈R and $f(x)=x^2$.`,String.raw`Prove $\lim_{x\to a}x^2=a^2$.`,[
+ {title:'Choose the radius from fixed data',body:String.raw`Given $\varepsilon >0$, take $\delta=\min\{1,\varepsilon/(2|a|+1)\}>0$. The denominator is positive for every a.`,why:'同时保证局部因子有界和最终精度，且 a=0 不会导致非法除法。'},
+ {title:'Bound the uncontrolled factor',body:String.raw`If $0<|x-a|<\delta $, then $|x+a|\le|x-a|+2|a|<1+2|a|$.`,why:'先使用 δ≤1 得到独立于 x 的乘数控制。'},
+ {title:'Finish the error estimate',body:String.raw`Thus $|x^2-a^2|<|x-a|(2|a|+1)<\delta(2|a|+1)\le\varepsilon$.`,why:'严格小于来自输入距离，最后允许 δ 的定义给非严格比较。'}
+ ],String.raw`This proves the square limit for every real centre.`)),
+ s('constants','A fixed error multiple can be rescaled','证明小于 Cε 还需说明怎样回到指定精度','C 必须与 ε 无关。',
+ p(String.raw`若对每个 η>0 都能构造窗口使误差小于 Cη，其中 C>0 固定，给真正目标 ε 时就把 η 选为 ε/C，得到 Cη=ε。不能只写“小于两倍 ε 也一样”而省略这一重新命名。`),
+ p(String.raw`若 C=C(η) 可以无限增长，例如 C(η)=1/η，则误差小于 Cη=1 根本无法保证任意精度。这解释了 Remark 5.4 中固定正常数条件的作用。`)),
+ s('failure','A single persistent error blocks convergence','否定时由你选择固定精度','反驳任意候选与反驳特定候选要分开。',
+ p(String.raw`要反驳 $f(x)=1/x$ 在 0 处趋于零，可固定 $\varepsilon_0 =1$。对任意 $\delta >0$，取 $x=\min \{\delta /2,1/2\}>0$，就有 $0<x<\delta $ 且 $|1/x|\ge 2$，击败该精度。`),
+ p(String.raw`这一步只说明零不是极限。要排除任意 L，可在任意小正 x 上令 $1/x>|L|+1$，再用 $|1/x-L|\ge 1/x-|L|>1$。负方向的行为还会给出更完整的无穷与单侧辨析。`)),
+ s('meaning','Think in guarantees rather than chasing points','窗口内全体合格，才叫误差控制','图像是帮助选择，不是最后证明。',
+ p(String.raw`可以把 ε 看成目标带宽，把 δ 看成输入许可范围。目标带越窄，许可范围通常需要缩小；但定义并不要求所选 δ 关于 ε 单调，只要求每次选的保证成立。`),
+ p(String.raw`写证明时保留三项：$\delta >0$ 为什么合法；所有合法 x 为什么进入使用的估计；最终误差为什么严格小于给定 ε。把这三项补齐，许多所谓“看着对”的极限论证才会成为完整证明。`))
+ ],takeaways:['δ 可以依赖固定参数与 ε，不能依赖待检查的 x。','先粗限范围，再把含 x 的因子变成固定界。','多个要求用有限个正半径的最小值合并。','固定 Cε 可重设误差，变动 C(ε) 不能照搬。'],connections:[{id:'quantifiers',reason:'选择顺序决定保证强度。'},{id:'absolute-value',reason:'因子估计与误差拆分来自绝对值不等式。'},{id:'local-boundedness',reason:'粗窗口先提供后续代数所需的固定界。'}]
+},
+{
+ id:'limit-uniqueness',minutes:24,sourcePages:[47,49],sourceRefs:['Proposition 5.5(i) and its two proofs · printed pp.47–49','Teaching expansion: nonempty common window and local restriction'],
+ lead:'极限唯一性不是因为图像看起来只会指向一个点，而是两个不同目标之间有正距离；只要精度选得比这段距离小，任何附近输出都不可能同时接近两边。',
+ sections:[
+ s('statement','Two finite targets must coincide','先保留定义域聚点前提','共同小窗口必须能选到真正输入。',
+ callout('Uniqueness',String.raw`Let $f:A\to\mathbb R$ and $a\in A'$. If $\lim_{x\to a}f(x)=L$ and $\lim_{x\to a}f(x)=K$, then $L=K$.`),
+ p(String.raw`两个极限可分别给不同半径；只要取较小者即可同时生效。但如果该窗口没有任何定义域异点，就无法拿一个 f(x) 做比较。因此 $a\in A'$ 不是可删的装饰。`)),
+ s('proof','Make the output bands too narrow to overlap','选目标间距的三分之一','三角不等式把两段小误差连起来。',
+ proof('Uniqueness by a positive gap',String.raw`Assume two finite limits L,K at the same domain limit point a.`,String.raw`Show $L=K$.`,[
+ {title:'Suppose a positive separation exists',body:String.raw`If $L\ne K$, put $d=|L-K|>0$ and $\varepsilon =d/3$. The two limit assumptions give radii δ₁,δ₂>0 with their respective errors less than ε.`,why:'误差从要反驳的固定正间隔中构造。'},
+ {title:'Choose a shared legal input',body:String.raw`Since $a\in A'$, choose $x\in A$ with $0<|x-a|<\min \{\delta_1 ,\delta_2 \}$. Both error bounds hold for this same x.`,why:'同一个输入的输出才可以连接两个候选目标。'},
+ {title:'Contradict the gap',body:String.raw`Then $d\le|L-f(x)|+|f(x)-K|<2d/3<d$, impossible.`,why:'正间隔被迫严格小于自己。'}
+ ],String.raw`Hence $L=K$.`)),
+ s('direct','An arbitrary-small bound also forces equality','距离与误差是不同角色','不能从某一次很小就宣布距离为零。',
+ p(String.raw`另一条论证对每个 $\varepsilon >0$ 用共同窗口得到 $|L-K|<2\varepsilon $。若距离 d>0，再代入 $\varepsilon =d/3$ 即矛盾，所以距离为零。关键是这条界对任意 ε 成立，而非仅对某个选定精度成立。`),
+ p(String.raw`给定 ε 后选 x 并不妨碍结论，因为左侧 $|L-K|$ 不含 x；不同 ε 可用不同见证。量词依赖在右侧构造中变化，最终固定距离仍被所有正尺度压住。`)),
+ s('nonexample','At an isolated domain point the punctured formula is vacuous','唯一性失败说明为什么要加聚点条件','连续性则有另一种合法定义。',
+ p(String.raw`若 A={a}，选任何 $\delta >0$ 都没有 $x\in A$ 满足 $0<|x-a|<\delta $，因此每个 L 都能形式上通过空条件。课程不把这种情况称为函数极限。`),
+ p(String.raw`同一个孤立点上的函数仍连续，因为连续性包括 $x=a$，并比较 $f(a)$ 与自己。不能因为去心极限不讨论它，就把孤立点错判为间断点。`)),
+ s('restriction','Restriction preserves a limit when the new domain still approaches','合法路线上的不同目标能否定整体极限','只有足够接近且仍有聚点的限制才有意义。',
+ p(String.raw`若 $B\subseteq A$ 且 $a\in B'$，则 f 在 A 上趋于 L 时，限制到 B 也趋于 L，因为要检查的输入变少。同理，两个接近 a 的子域若给出不同有限极限，整体极限不可能存在。`),
+ p(String.raw`反方向一般不成立：一个子域上的极限不能控制被丢掉的输入。左右两侧都可接近时，必须把两侧结论合起来，才足以恢复完整极限。`)),
+ s('scope','Uniqueness does not establish existence','一个对象最多一个，不等于至少有一个','先证明存在，再安全使用极限记号运算。',
+ p(String.raw`例如 $f(x)=1$（$x>0$）、$f(x)=-1$（$x<0$）在零附近有两个单侧行为。唯一性不能替它选一边，也不能让它们平均成零；它反而帮助证明完整极限不存在。`),
+ p(String.raw`极限代数中的写法“设 lim f=L”已承担存在性假设。若尚未确认极限存在，直接把 lim 当作一个可随意移入表达式的数，就会把唯一性误用成存在性。`))
+ ],takeaways:['两个目标的正距离与三角不等式给出唯一性。','聚点保证共同去心窗口有合法输入。','子域限制可继承极限，反向需要额外覆盖条件。','唯一性只说明至多一个，不保证存在。'],connections:[{id:'function-limit',reason:'唯一性依赖完整定义及其聚点前提。'},{id:'absolute-value',reason:'三角不等式连接两个目标。'},{id:'one-sided',reason:'不同单侧目标可否定完整极限。'}]
+},
+{
+ id:'one-sided',minutes:26,sourcePages:[46,46],sourceRefs:['Definition 5.1(vi) · printed p.46','Teaching expansion: side-specific accumulation hypotheses and the two-sided theorem'],
+ lead:'单侧极限把输入来源限制在一边，而不是修改输出目标。它既能识别跳跃，也能在定义域端点处给出唯一合法的接近方式；但不存在输入的一侧不能被当作已经有极限。',
+ sections:[
+ s('definitions','Only the permitted side enters the test','接近方向属于输入条件','每一侧都要有自己的聚点前提。',
+ callout('One-sided limits',String.raw`For $a\in(A\cap(a,\infty))'$, the right limit is L when $\forall\varepsilon>0\ \exists\delta>0:\ x\in A,\ 0<x-a<\delta\Rightarrow|f(x)-L|<\varepsilon$. The left definition uses $0<a-x<\delta$ and left-side accumulation.`),
+ p(String.raw`右极限不是 x 必须为正，而是 $x>a$；当 a=−3 时，−2.9 也是来自右侧。方向相对于中心决定，输出可以正、负或零。`)),
+ s('agreement','Two available sides recover the full limit','左右目标相同，而且两侧都确实能接近','存在性条件不能真空略去。',
+ proof('Two-sided and matching one-sided limits',String.raw`Assume a is a limit point from both sides of A.`,String.raw`Show the full finite limit is L iff both one-sided limits are L.`,[
+ {title:'Restrict a full limit',body:String.raw`A full limit controls every $x\in A$ with $0<|x-a|<\delta $, so it controls the left and right subsets separately with the same radius.`,why:'从全体到部分，原保证自动保留。'},
+ {title:'Combine matching side limits',body:String.raw`For $\varepsilon >0$, choose side radii δ₋,δ₊ and set δ=min{δ₋,δ₊}. Any $x\in A$ with $0<|x-a|<\delta $ lies on exactly one side and satisfies that side's error bound.`,why:'两边的并覆盖全部去心输入，有限最小值让保证同时有效。'}
+ ],String.raw`The equivalence holds whenever both sides accumulate at a.`)),
+ s('jump','Unequal side limits block the full limit','改变中心值也无法调和两边','用唯一性得到结构性的否定。',
+ p(String.raw`对 $f(x)=-1$（$x<0$）、1（$x\ge 0$），零处左极限 −1、右极限 1。若完整极限存在，它限制到两侧必须等于两个不同数，与唯一性矛盾。无论 $f(0)$ 如何改，去心两边都不变。`),
+ p(String.raw`这个例子展示跳跃间断；并不是所有不存在的极限都属于跳跃。无穷增长与持续振荡需要另行区分。`)),
+ s('endpoints','At an endpoint there may be only one available side','相对定义域解释完整极限','不要拿不存在的方向强求左右相等。',
+ p(String.raw`若 A=$[0,\infty )$，$x\to 0$ 的完整域内极限只检查正侧输入，等价于右极限；左侧没有聚点，课程不为这条空路径指定一个左极限。sqrt(x) 在零处的连续性也只需检查 $x\ge 0$。`),
+ p(String.raw`因此“左右极限不都存在就不能连续”只适用于两侧都有输入聚集的内点环境。定义域端点必须直接用合法域内条件判断。`)),
+ s('signed-infinity','Direction can decide the sign of divergence','输出无穷与输入方向一起标记','无符号无穷不能代替正负号。',
+ p(String.raw`1/x 在 0 的右侧趋于 +∞，左侧趋于 −∞。所以没有双侧有限极限，也没有双侧 +∞ 或 −∞ 极限；但 |1/x| 在双侧都超过任意正阈值，符合讲义的无符号无穷记号。`),
+ p(String.raw`1/x² 则在两侧均趋于 +∞。这说明分母趋零本身不决定商的符号；符号取决于输入方向以及分子、分母的实际符号结构。`)),
+ s('examples','The absolute-value quotient detects direction','原点附近的比值不等于处处约掉符号','先确定所在侧，再展开绝对值。',
+ m(String.raw`\frac{|x|}{x}=\begin{cases}1,&x>0,\\-1,&x<0.\end{cases}`),
+ p(String.raw`右侧因为 |x|=x，商为一；左侧因为 |x|=−x，商为负一。若先把 |x| 无条件替换成 x，就会错误制造双侧极限。这类例子帮助把方向、绝对值与合法代数联系起来。`))
+ ],takeaways:['单侧极限限制输入方向，并要求该侧可聚近。','两侧均可接近时，完整极限等价于两侧极限相同。','端点的域内极限可能只需要一侧。','1/x 的正负单侧无穷与双侧无符号无穷不同。'],connections:[{id:'function-limit',reason:'单侧是限制局部输入范围后的同一误差结构。'},{id:'jump',reason:'不同有限单侧值形成跳跃。'},{id:'endpoint-behaviour',reason:'端点只能使用定义域提供的接近方向。'}]
+},
+{
+ id:'infinite-limits',minutes:27,sourcePages:[45,46],sourceRefs:['Definition 5.1(ii)–(iii) · printed pp.45–46','Teaching expansion: threshold constructions, unsigned infinity and corrected sign conditions'],
+ lead:'趋于无穷不是输出最后到达了一个叫无穷的数，而是任意指定的有限高度都会被所有足够近的合法输入超过。它比无界更强，还必须区分正向、负向和绝对值增长。',
+ sections:[
+ s('definitions','Use arbitrary finite thresholds instead of error bands','阈值先给，窗口后选','无穷不是 R 中可以代入运算的数。',
+ m(String.raw`f(x)\to+\infty\iff\forall M>0\ \exists\delta>0:\ x\in A,\ 0<|x-a|<\delta\Rightarrow f(x)>M.`),
+ m(String.raw`f(x)\to-\infty\iff\forall M>0\ \exists\delta>0:\ x\in A,\ 0<|x-a|<\delta\Rightarrow f(x)<-M.`),
+ p(String.raw`仍要求 $a\in A'$。写负阈值 m<0 或写 −M、$M>0$ 是等价表述。窗口中所有输入都须超过要求，仅找到某些很大的输出并不够。`)),
+ s('example','A reciprocal square exceeds every height','给出阈值对应的明确窗口','正性与二次增长一并核对。',
+ proof('The reciprocal square tends to positive infinity',String.raw`Let $f(x)=1/x^2$ on $\mathbb R\setminus \{0\}$.`,String.raw`Prove $\lim_{x\to0}1/x^2=+\infty$.`,[
+ {title:'Choose a small radius without solving a quadratic',body:String.raw`Given $M>0$, set $\delta =\min \{1,1/(M+1)\}$.`,why:'用一个容易核查的充分半径，避免不必要的最优解。'},
+ {title:'Check every allowed input',body:String.raw`If 0<$|x|<\delta $, then $1/|x|>M+1$ and $1/|x|>1$. Hence $1/x^2=(1/|x|)^2>M$.`,why:'非零输入允许取倒数，所有比较因子均为正。'}
+ ],String.raw`The threshold condition holds for every M.`)),
+ s('unsigned','The lecture also uses an unsigned infinity','绝对值增长不承诺固定符号','读记号时必须看定义。',
+ callout('Unsigned convention',String.raw`The lecture writes $f(x)\to\infty$ for $|f(x)|\to+\infty$. This does not by itself mean $f(x)\to+\infty$ or $f(x)\to-\infty$.`),
+ p(String.raw`例如 1/x 在 $x\to 0$ 时绝对值超过任意阈值，却左右符号相反。很多教材不把这个无符号 ∞ 当作单独极限值，本课程沿用讲义但明确标记，避免把它读成 +∞。`)),
+ s('boundedness','Unboundedness alone does not give an infinite limit','偶尔很大与全部近点很大不同','反例要保留同一局部环境。',
+ p(String.raw`令 $f(x)=1/x^2$ 当 $x\ne 0$ 且有理，$f(x)=0$ 当 x 无理。它在零的每个去心邻域里都无界，但每个窗口也有无理输入使输出为零，所以不趋于 +∞，绝对值也不趋于无穷。`),
+ p(String.raw`有限极限则排除无穷极限：先由误差一得到局部界 $M_0$，再让无穷条件的阈值超过 $M_0$；聚点提供共同窗口中的输入，两个要求冲突。`)),
+ s('quotients','A denominator tending to zero requires sign information','商有定义与商的方向是两项检查','不能把“非零分母”默默删掉。',
+ p(String.raw`若 |f(x)|≥c>0、g(x)→0，且在研究的去心域内 $g(x)\ne 0$，且商的实际定义域仍以 a 为聚点，则 |f(x)/g(x)|→+∞：给 $H>0$，令 $|g(x)|<c/H$ 即可。商的正负还取决于 f 与 g 的符号。`),
+ p(String.raw`若 $f\to +\infty $ 而 g 仅局部有界，当 g≠0 的商域仍在 a 聚近时，能在该域上推出商绝对值趋无穷（取界 $M>0$，用 $|f/g|\ge |f|/M$）；却不能仅由此断言商趋于 +∞。例如 g=−1 会翻号，变号 g 会使符号不稳定。讲义简表中的带符号读法须补上这些条件。`)),
+ s('neighbourhoods','Infinite growth is another kind of local guarantee','不是有限目标附近，也不是单次超过阈值','阈值控制与误差控制共享量词骨架。',
+ p(String.raw`有限极限使用目标带 (L−ε,L+ε)，正无穷使用上尾 (M,∞)，负无穷使用下尾 (−∞,−M)。输入端都由一个窗口保证输出落入指定区域，但输出目标区域的形态不同。`),
+ p(String.raw`因此不应把 +∞ 写入有限极限的绝对值差 $|f-L|$。无穷型运算必须回到阈值与符号判断，遇到 $\infty -\infty $、$0·\infty $ 等结构时还需比较具体速率。`))
+ ],takeaways:['无穷极限要求所有充分近输入超过任意有限阈值。','无界性只提供大输出，不保证无穷极限。','讲义无符号 ∞ 指绝对值趋于正无穷。','商的定义域、绝对值增长与正负方向分别核对。'],connections:[{id:'one-sided',reason:'接近方向可改变无穷增长的符号。'},{id:'limits-at-infinity',reason:'输入走向无穷与输出走向无穷是不同轴。'},{id:'indeterminate',reason:'无穷记号不能当作普通数直接计算。'}]
+},
+{
+ id:'limits-at-infinity',minutes:27,sourcePages:[45,46],sourceRefs:['Definition 5.1(iv)–(v) · printed pp.45–46','Teaching expansion: unbounded-domain hypotheses, signed tails and two-tail limits'],
+ lead:'无穷远极限改变的是输入接近的方式：不再围绕一个有限点，而是考察所有足够靠右、靠左或绝对值足够大的输入。输出仍可趋于有限数，也可无限增长。',
+ sections:[
+ s('definitions','Replace a small radius by a large input threshold','输入位置与输出目标分开命名','定义域必须向相应方向无界。',
+ callout('Finite limits on tails',String.raw`If A is unbounded above, $\lim_{x\to+\infty}f(x)=L$ means $\forall\varepsilon>0\ \exists R>0:\ x\in A,\ x>R\Rightarrow|f(x)-L|<\varepsilon$. For $x\to-\infty$, assume A unbounded below and require $x<-R$.`),
+ p(String.raw`若 A 有上界，选更大的 R 会使右尾没有输入，导致任意 L 真空成立。因此与有限点处的聚点条件一样，这里需要定义域相应方向无界，保证真正有输入可检查。`)),
+ s('reciprocal','The reciprocal tends to zero on both tails','远离原点控制倒数','正负输入用绝对值统一估计。',
+ proof('The reciprocal has zero limit at infinity',String.raw`Let $f(x)=1/x$ on $\mathbb R\setminus \{0\}$.`,String.raw`Show $\lim_{x\to+\infty}1/x=\lim_{x\to-\infty}1/x=0$.`,[
+ {title:'Choose the input threshold',body:String.raw`Given $\varepsilon >0$, set $R=1/\varepsilon >0$.`,why:'输出误差的倒数直接给输入尺度。'},
+ {title:'Check either tail',body:String.raw`If $|x|>R$, then $|1/x-0|=1/|x|<1/R=\varepsilon $. In particular this holds for $x>R$ and for $x<-R$.`,why:'同一个绝对值估计同时覆盖两个方向。'}
+ ],String.raw`Both signed input-tail limits equal zero.`)),
+ s('two-tails','A two-tail limit asks both available tails to agree','|x|→∞ 与 x→+∞ 不同','若仅一侧无界，只检查实际存在的尾部。',
+ p(String.raw`讲义还定义 $x\to \infty $ 为 |x| 超过大阈值的输入方式。若定义域左右都无界，这种有限极限存在当且仅当正负两尾极限相同，证明用两个阈值的最大值合并。`),
+ p(String.raw`例如 x/|x| 在正尾为一、负尾为负一，因此两个有符号尾部极限各自存在，却没有同一个两尾有限极限。若定义域只有 [1,∞)，两尾记号在该域中实际只剩正尾，不应凭空添加负输入。`)),
+ s('both-axes','Input infinity and output infinity are independent','两个阈值承担不同任务','不能把它们都写作同一个 M 后忘记先后。',
+ m(String.raw`\lim_{x\to+\infty}f(x)=+\infty\iff\forall H>0\ \exists R>0:\ x\in A,\ x>R\Rightarrow f(x)>H.`),
+ p(String.raw`对 $f(x)=x^2$，可给 $H>0$ 取 $R=H+1$，则 $x>R$>1 时 x²>x>H。输出阈值 H 先给，输入阈值 R 随之选择；这与有限输出时先给 ε 的顺序完全对应。`)),
+ s('substitution','Reciprocal substitution changes infinity into a one-sided approach','代换必须保留方向和定义域','不能把 +∞ 偷换成双侧零。',
+ p(String.raw`对正尾，令 t=1/x，则 $x\to +\infty $ 对应 $t\to 0^+$；负尾对应 $t\to 0^-$。例如研究 f(x) 在正无穷的极限可改看 f(1/t) 的右侧零极限，合法 t 还须满足 1/t∈A。`),
+ p(String.raw`这不是把 ∞ 当成一个数代入函数，而是用互为倒数的不等式在输入尺度间传递保证。方向丢失时，1/x 这类符号敏感行为就会被误判。`)),
+ s('asymptotics','Leading terms describe polynomial tails','除出最高次幂后，其余项变成小量','有限极限代数为这一判断提供依据。',
+ p(String.raw`对非零多项式 p(x)=a_nxⁿ+⋯+a₀，$n\ge 1$，有 p(x)/xⁿ=a_n+Σ_{k<n}a_k/x^{n−k}→a_n。因 a_n≠0，局部保号让括号在足够远处具有固定符号。`),
+ p(String.raw`于是正尾符号由 a_n 决定，负尾还乘 (−1)ⁿ。常数多项式 n=0 不发散到无穷，零多项式也须单独处理。比较有理函数时，同样先比较最高次数，再讨论方向与分母非零区域。`))
+ ],takeaways:['无穷远极限的定义域需向对应方向无界。','输入阈值与输出误差或高度是不同参数。','两尾有限极限在双向无界时要求正负尾一致。','倒数代换保留单侧方向，最高次项分析保留次数例外。'],connections:[{id:'function-limit',reason:'有限点误差结构可转成尾部阈值结构。'},{id:'infinite-limits',reason:'输入与输出走向无穷要分别写出。'},{id:'endpoint-behaviour',reason:'无穷远也是定义域边界行为的一部分。'}]
+},
+{
+ id:'local-boundedness',minutes:23,sourcePages:[47,51],sourceRefs:['Proposition 5.5(v)–(vi) · printed pp.47–51','Teaching expansion: full versus punctured local bounds and converse failures'],
+ lead:'有限极限先给出一个很实用的粗保证：输出在足够小的去心邻域内不会失控。它不要求求出最小界，却为乘积极限等后续证明提供一个与输入无关的固定常数。',
+ sections:[
+ s('statement','Finite convergence supplies a uniform local bound','同一个 M 控制整个小窗口','局部与全域、去心与含心分别区别。',
+ callout('Local boundedness from a finite limit',String.raw`If $f:A\to \mathbb R$ has finite limit L at $a\in A'$, there exist $r>0$ and $M>0$ such that $x\in A$ and $0<|x-a|<r$ imply $|f(x)|\le M$.`),
+ p(String.raw`这条界不能依赖正在变化的 x。写 $|f(x)|\le |f(x)|+1$ 对每个点都成立，却没有提供共同常数。定理只控制靠近 a 的一段局部输入，不涉及远处。`)),
+ s('proof','Use one fixed accuracy rather than every accuracy','把 ε 固定成一就足够','不用重新证明任意误差来得到粗界。',
+ proof('Finite limit implies punctured local boundedness',String.raw`Assume $\lim_{x\to a}f(x)=L\in\mathbb R$.`,String.raw`Find a fixed positive local bound.`,[
+ {title:'Request a unit error band',body:String.raw`The limit definition for $\varepsilon =1$ gives $r>0$ such that $0<|x-a|<r$, $x\in A$, implies $|f(x)-L|<1$.`,why:'一条固定误差带已经能限制输出整体大小。'},
+ {title:'Move the bound to the origin',body:String.raw`By triangle inequality, |f(x)|≤$|f(x)-L|$+|L|<1+|L|. Set $M=|L|+1>0$.`,why:'界只含固定极限值，不含当前输入 x。'}
+ ],String.raw`The same M bounds all allowed nearby inputs.`)),
+ s('centre','A defined centre can be included with a larger bound','单个有限值不会破坏局部有界','但它可能破坏连续性。',
+ p(String.raw`若 $a\in A$ 且 $f(a)$ 是实数，可把界放大为 max{M,|$f(a)$|}+1，从而连中心也控制。若中心没有定义，不能硬把它写进域内量词。`),
+ p(String.raw`例如 $f(x)=0$ 对 $x\ne 0$、$f(0)=100$，零处极限为零，完整局部有界也成立，却不连续。局部有界与连续是不同强度的条件。`)),
+ s('converse','A bounded oscillation may still have no limit','固定幅度不意味着目标唯一','反向需要反例而非更多估计。',
+ p(String.raw`符号函数在零附近满足 |f(x)|=1，却左右趋于不同值。$\cos (1/x)$ 也局部有界，但任意小正输入中都能取到输出 1 与 −1，所以没有有限极限。`),
+ p(String.raw`有界只把输出放进一个固定带；极限则要求对每个越来越窄的目标带都能找到保证窗口。将一个固定 M 误当成任意 ε，就会错误推出收敛。`)),
+ s('products','The bound controls an otherwise moving factor','先固定粗界，再分配精度','乘积误差的一个因子可提前稳定下来。',
+ p(String.raw`若 $f\to L$、$g\to K$，可把 fg−LK 写成 f(g−K)+K(f−L)。局部有界给 $|f|\le M$，于是误差≤M|g−K|+|K|$|f-L|$。现在两个小误差前的系数都是固定数，才能按 ε 分配窗口。`),
+ p(String.raw`若直接要求 $|g-K|$<ε/(2|f(x)|)，δ 会暗中依赖 x，还可能在 $f(x)=0$ 时非法。先局部有界，就是消除这种输入依赖的关键步骤。`)),
+ s('scope','Punctured local control is enough for limits','远处无界与中心补值都可共存','不要将全局结论反投到局部。',
+ p(String.raw`$f(x)=x$ 在每个有限中心附近都有界，但在整条 R 上无界。$f(x)=1/x$ 在零附近则无界，所以不可能有有限零处极限；它在中心一附近仍局部有界。`),
+ p(String.raw`判断局部性质时固定中心、定义域与窗口。换了中心，结论也可能改变；不能拿某个位置的爆发行为否定另一个位置的有限极限。`))
+ ],takeaways:['有限极限用 ε=1 即给共同局部界。','定义了中心值后可放大界包含它。','局部有界不保证极限，振荡提供反例。','粗界帮助乘积估计摆脱对当前输入的依赖。'],connections:[{id:'epsilon-delta',reason:'粗窗口与精度窗口先后构造。'},{id:'limit-algebra',reason:'乘积证明需要固定一个因子的局部界。'},{id:'bounded-sets',reason:'局部函数值域由统一常数控制。'}]
+},
+{
+ id:'sign-preservation',minutes:24,sourcePages:[47,50],sourceRefs:['Proposition 5.5(ii)–(iii) · printed pp.47–50','Teaching expansion: reciprocal safety and zero-limit boundary'],
+ lead:'极限严格位于某条水平线一侧时，附近输出最终也会留在那一侧。真正发挥作用的是极限与界线之间的正间隔；间隔为零时，严格符号就不能保留。',
+ sections:[
+ s('statement','A strict limiting margin gives a local strict bound','不只保正负，也能保留任意严格阈值','距离边界还有余量，才可选误差带。',
+ callout('Local threshold preservation',String.raw`If $f\to L$ at a and $L>k$, then for some $r>0$ all legal punctured inputs with $|x-a|$<r satisfy $f(x)>k$. If $L<k$, the analogous conclusion is $f(x)<k$.`),
+ p(String.raw`令 k=0 就得到正负保号。更有用的形式是 L≠0 时 |f(x)|>|L|/2，在分母极限证明里提供远离零的固定距离。`)),
+ s('proof','Spend only half of the available margin','ε 由 L−k 的正间隔构造','误差带不能碰到要避开的水平线。',
+ proof('Local lower-bound preservation',String.raw`Let $\lim_{x\to a}f(x)=L$ with $L>k$.`,String.raw`Show $f(x)>k$ sufficiently near a on the punctured domain.`,[
+ {title:'Choose a positive output tolerance',body:String.raw`Set $\varepsilon =(L-k)/2>0$. Obtain $r>0$ from the limit definition.`,why:'间隔为正才有合法精度，不能在 L=k 时照用。'},
+ {title:'Read the lower side of the error band',body:String.raw`For every legal nearby input, f(x)>$L-\varepsilon =(L+k)/2>k$.`,why:'绝对值误差蕴含双侧比较，当前只需下侧。'}
+ ],String.raw`Thus the local strict lower bound holds. Applying the same argument to −f gives the upper-bound version.`)),
+ s('denominator','A nonzero limit makes division locally safe','固定下界控制分母倒数','保证的不只是分母某次不为零。',
+ p(String.raw`若 $g\to K$≠0，用误差 |K|/2 得 $|g-K|<|K|/2$。反三角不等式给 |g|≥|K|−$|g-K|$>|K|/2>0，所以整个小去心窗口内分母都不为零。`),
+ m(String.raw`\left|\frac1{g(x)}-\frac1K\right|=\frac{|g(x)-K|}{|g(x)||K|}<\frac{2}{|K|^2}|g(x)-K|.`),
+ p(String.raw`这既建立倒数定义域合法性，也把倒数误差变成固定倍数的原误差。只有“g 不等于零”而没有统一正下界，不足以得到这样的固定误差控制。`)),
+ s('zero','A zero limit gives no eventual sign','任意小幅度仍可保持正、负或反复变号','不能把非严格目标当成严格间隔。',
+ p(String.raw`x² 在 $x\to 0$ 时趋零且去心后为正；−x² 趋零且为负；x 趋零却左右异号。三种情况共同说明零极限不能决定附近符号。`),
+ p(String.raw`因此 f(x)>0 在附近成立，也只可推出有限极限 L≥0，不能推出 L>0。严格性在取极限时可能丢失，正间隔才是可传递回局部的资源。`)),
+ s('reverse','An eventual bound becomes a nonstrict limiting bound','从局部回到目标时可能贴住界线','用反向保号构造矛盾。',
+ proof('A local lower bound passes to the limit',String.raw`Assume $f\to L$ and $f(x)\ge k$ for all sufficiently near punctured domain points.`,String.raw`Show $L\ge k$.`,[
+ {title:'Assume the target lies below the bound',body:String.raw`If $L<k$, upper-threshold preservation gives a small window where $f(x)<k$.`,why:'假定极限严格偏到另一边，就得到相反的局部严格要求。'},
+ {title:'Use a shared input',body:String.raw`Intersect this window with the original lower-bound window. Since $a\in A'$, a legal input exists there and would satisfy $f(x)\ge k$ and $f(x)<k$, impossible.`,why:'共同窗口非空仍需聚点，不能只列两个互相冲突的空条件。'}
+ ],String.raw`Thus $L\ge k$.`)),
+ s('interpretation','Preservation is local and relative to the domain','全域可变号，不妨碍某点附近保号','半径只负责当前中心。',
+ p(String.raw`$f(x)=1$−x² 在 $x\to 0$ 时趋一，所以零附近为正；在远处它变成负数并不冲突。对定义域有限制的函数，保号只检查窗口内合法输入，不替它补充定义域外的值。`),
+ p(String.raw`后面讨论多项式远处符号、有理函数分母以及连续函数零点时，都会重复同一想法：先确认一个固定正余量，再让误差小于这份余量。`))
+ ],takeaways:['严格极限间隔给出附近严格阈值保证。','非零分母极限给出统一远离零的界。','零极限不能决定符号。','附近不等式传到有限极限时通常只保留非严格方向。'],connections:[{id:'order-limits',reason:'局部比较与极限比较互相连接。'},{id:'limit-algebra',reason:'倒数与商证明依赖分母统一远离零。'},{id:'epsilon-delta',reason:'用固定正间隔选择精度是典型构造。'}]
+}
+];

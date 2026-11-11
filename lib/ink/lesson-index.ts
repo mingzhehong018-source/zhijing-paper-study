@@ -110,6 +110,40 @@ export const deepLessonGroups={
     "closed-complement",
     "dense-sets",
     "compact"
+  ],
+  "topologyResults": [
+    "connected",
+    "bw-sets",
+    "compact-characterisation",
+    "completeness-equivalences"
+  ],
+  "limitFoundations": [
+    "function-limit",
+    "epsilon-delta",
+    "limit-uniqueness",
+    "one-sided",
+    "infinite-limits",
+    "limits-at-infinity",
+    "local-boundedness",
+    "sign-preservation"
+  ],
+  "limitCalculus": [
+    "limit-algebra",
+    "composition-limits",
+    "order-limits",
+    "squeeze",
+    "indeterminate",
+    "standard-limits",
+    "sine-limit"
+  ],
+  "continuity": [
+    "continuity",
+    "continuity-algebra",
+    "elementary-continuity",
+    "removable",
+    "jump",
+    "essential-discontinuity",
+    "endpoint-behaviour"
   ]
 } as const;
 export type LessonGroup=keyof typeof deepLessonGroups;

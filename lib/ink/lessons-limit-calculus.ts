@@ -1,0 +1,196 @@
+import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-types';
+export const limitCalculusLessons:DeepLesson[]=[
+{
+ id:'limit-algebra',minutes:35,sourcePages:[53,55],sourceRefs:['§5.1 Algebra of Limits · printed pp.53–55','Teaching expansion: complete finite sum, product and reciprocal estimates','Correction: signed infinite quotient rules require nonzero domains and sign hypotheses'],
+ lead:'极限代数让复杂函数可由已知局部行为组合起来，但每一条规则都带着存在性与定义域条件。真正支撑乘除法的是固定局部界，以及分母与零之间的正距离。',
+ sections:[
+ s('rules','Finite limits support arithmetic under precise hypotheses','先确认各个极限，再组合','共同局部定义域要仍然接近中心。',
+ callout('Finite algebra',String.raw`Let $f,g:A\to \mathbb R$, $a\in A'$, $f\to L$ and $g\to K$. Then $f+g\to L+K$, $cf\to cL$ and $fg\to LK$. If $K\ne 0$, $f/g\to L/K$ on its natural domain, which includes a punctured neighbourhood of a in A.`),
+ p(String.raw`若原函数定义域不同，先限制到共同定义域 D，并检查 a∈D′。各自定义域都聚近 a，不保证交集仍聚近，例如左半轴与右半轴相交为空；不能在空输入上宣称一个唯一极限。`)),
+ s('addition','Split the target error into two fixed parts','ε/2 来自三角不等式','两个 δ 取最小值来统一窗口。',
+ proof('Sum and scalar multiple laws',String.raw`Assume $f\to L$ and $g\to K$ on A at a.`,String.raw`Prove $f+g\to L+K$ and $cf\to cL$.`,[
+ {title:'Control the two sum errors',body:String.raw`Given $\varepsilon >0$, choose radii giving $|f-L|<\varepsilon /2$ and $|g-K|<\varepsilon /2$. On their common window, $|(f+g)-(L+K)|\le |f-L|+|g-K|<\varepsilon $.`,why:'误差拆成两段，每段各花一半精度。'},
+ {title:'Handle scalar multiplication with its zero case',body:String.raw`If $c=0$ the error is zero. If $c\ne 0$, require $|f-L|<\varepsilon /|c|$; then $|cf-cL|<\varepsilon $.`,why:'零系数必须单独处理，不能直接除以 |c|。'}
+ ],String.raw`Both laws follow from the definition; subtraction uses c=−1.`)),
+ s('product','Freeze one factor before distributing precision','乘积不是两误差的简单乘积','需要同时处理主项与移动系数。',
+ proof('Product law',String.raw`Assume $f\to L$ and $g\to K$.`,String.raw`Show $fg\to LK$.`,[
+ {title:'Get a fixed bound',body:String.raw`On some punctured window, $|f|\le M$ for a fixed $M>0$, by local boundedness.`,why:'把仍随输入变化的 f 换成固定常数。'},
+ {title:'Choose two accuracy requirements',body:String.raw`For $\varepsilon >0$ also require $|g-K|<\varepsilon /(2M)$ and $|f-L|<\varepsilon /[2(|K|+1)]$. Intersect all three windows.`,why:'分母全部严格正，K=0 也合法。'},
+ {title:'Estimate the actual product difference',body:String.raw`Since $fg-LK=f(g-K)+K(f-L)$, its absolute value is at most $M|g-K|+|K||f-L|<\varepsilon /2+\varepsilon /2=\varepsilon $.`,why:'正确加减一个交叉项，避免漏掉误差。'}
+ ],String.raw`Thus the product tends to LK.`)),
+ s('quotient','Division needs a denominator separated from zero','非零极限比逐点非零更有力','先倒数，再乘积，依赖清楚。',
+ proof('Reciprocal and quotient laws',String.raw`Assume $g\to K$≠0 and $f\to L$.`,String.raw`Show $1/g\to 1/K$ and hence $f/g\to L/K$.`,[
+ {title:'Protect the domain',body:String.raw`First require $|g-K|<|K|/2$. Then $|g|>|K|/2$, so the reciprocal is defined throughout this punctured window.`,why:'必须在写倒数误差之前证明分母非零。'},
+ {title:'Control reciprocal error',body:String.raw`For $\varepsilon >0$, further require $|g-K|<\varepsilon |K|^2/2$. Then $|1/g-1/K|=|g-K|/(|g||K|)<2|g-K|/|K|^2<\varepsilon $.`,why:'固定下界把倒数误差压成原误差的固定倍数。'},
+ {title:'Use the product already proved',body:String.raw`Since f/g=f·(1/g), the product law gives the quotient limit L/K.`,why:'不是循环用商法则证明倒数，而是先独立建立倒数再使用乘积。'}
+ ],String.raw`The quotient rule holds when the denominator limit is nonzero.`)),
+ s('bounded-small','A bounded factor times a vanishing factor vanishes','另一个因子不必有极限','用固定幅度代替完整收敛。',
+ p(String.raw`若 $u\to 0$ 且 |v|≤M 在附近成立，给 $\varepsilon >0$ 令 $|u|<\varepsilon /(M+1)$，即得 $|uv|<\varepsilon $。这解释 $x·\sin (1/x)\to 0$，即使 $\sin (1/x)$ 本身没有极限。`),
+ p(String.raw`这与普通乘积法则不同：后者要求两个有限极限存在。这里是更适合振荡因子的直接估计，不应虚构 $\sin (1/x)$ 的极限再相乘。`)),
+ s('infinity','Infinity tables need domain and sign checks','无穷记号不能绕过定义','速率未定时不要强行套有限法则。',
+ p(String.raw`若 $f\to +\infty $、$g\to K$∈R，则局部有界的 g 不会抵消无限正增长，f+g→+∞。但 f−g 在两者都趋正无穷时可能有不同结果；$0·\infty $、$0/0$、$\infty /\infty $ 等同样需要具体估计。`),
+ p(String.raw`商 f/g 的无穷规则还必须限制 g≠0。若 $f\to +\infty $ 而 g 只知有界，在商的域仍以 a 为聚点时，可于该域推出绝对值无穷，但不能不加符号条件就写 +∞；g=−1 会反转符号。原讲义表格应按这些条件理解，而非当作实数四则表。`))
+ ],takeaways:['有限代数先确认共同域与极限存在。','乘积证明用局部界固定移动因子。','商法则必须有非零分母极限，先证明倒数合法。','有界乘小量可处理无极限振荡因子。'],connections:[{id:'local-boundedness',reason:'乘积误差需要统一局部界。'},{id:'sign-preservation',reason:'倒数误差需要分母远离零。'},{id:'indeterminate',reason:'不满足法则前提时需比较具体结构。'}]
+},
+{
+ id:'composition-limits',minutes:29,sourcePages:[55,55],sourceRefs:['Limits and composition with proof · printed p.55','Teaching expansion: inner hits of the target and the punctured-avoidance alternative'],
+ lead:'复合极限连接两层误差控制，但内层可能刚好取到中间目标，而外层的去心极限根本不检查那个点。这个小区别，正是“两层各有极限”仍可能复合失败的原因。',
+ sections:[
+ s('theorem','Continuity of the outer function safely transfers limits','像落在外层定义域中，复合才合法','外层必须能处理内层恰好达到目标的情形。',
+ callout('Safe composition law',String.raw`Let $f:A\to B$⊆R, $a\in A'$, f(x)→$b\in B$, and let g:B→R be continuous at b. Then $\lim_{x\to a}g(f(x))=g(b)$. Continuity is relative to B and allows b isolated in B.`),
+ p(String.raw`讲义在 b 也是 B 聚点时写 lim g=g(b)，这正是外层连续性。用直接连续定义能统一处理孤立 b，也能直接覆盖 $f(x)=b$ 的输入。`)),
+ s('proof','Choose the outer tolerance before the inner radius','ε→ρ→δ 是依赖链','不能反过来先给内层一个与目标无关的窗口。',
+ proof('Composition through outer continuity',String.raw`Use the hypotheses above.`,String.raw`Prove g∘f→g(b).`,[
+ {title:'Ask the outer function for an input tolerance',body:String.raw`Given $\varepsilon >0$, continuity of g at b gives $\rho >0$ such that $y\in B$ and $|y-b|<\rho $ imply $|g(y)-g(b)|<\varepsilon $.`,why:'外层误差先决定中间变量允许的范围，而且包含 y=b。'},
+ {title:'Make the inner output satisfy that tolerance',body:String.raw`Since $f\to b$, choose $\delta >0$ such that $x\in A$ and $0<|x-a|<\delta $ imply $|f(x)-b|<\rho $.`,why:'把刚得到的 ρ 当作内层输出误差，而不是复用名字造成混淆。'},
+ {title:'Verify domain and substitute',body:String.raw`For every such x, $f(x)\in B$ and the outer estimate applies with y=f(x), giving $|g(f(x))-g(b)|<\varepsilon $.`,why:'先核对像包含，再代入外层保证。'}
+ ],String.raw`The composed limit is g(b).`)),
+ s('counterexample','Two punctured limits alone can fail','内层一直命中外层遗漏的点','反例要同时满足两个原假设。',
+ p(String.raw`取 $f(x)=0$ 对全部实数成立。令 g(y)=1 当 y≠0，g(0)=0。则 $x\to 0$ 时 f→0，y→0 时 g→1，但 g(f(x)) 恒为零，复合极限不是一。`),
+ p(String.raw`外层去心极限只观察 y≠0；内层却只给它 y=0。这精确击中了遗漏前提，而不是说明复合函数没有定义。两个函数域都是 R，合法性完全满足。`)),
+ s('alternative','Avoiding the intermediate point is another sufficient condition','外层不连续时仍可能传递','需要整个局部域内避免命中，而非偶尔避免。',
+ callout('Punctured-avoidance version',String.raw`If $f\to b$, g(y)→K as y→b, the composition is locally defined, and $f(x)\ne b$ for every sufficiently near punctured $x\in A$, then g(f(x))→K.`),
+ p(String.raw`证明仍先让外层给 ρ，再让内层进入 |f−b|<ρ；额外条件补上 0<|f−b|，于是去心外层定义可用。也可由 g(b)=K 修复命中情形，这就是前面连续性路线。`)),
+ s('domains','Actual image inclusion is the essential legality check','名字相同不等于复合有定义','局部合法通常已足够研究极限。',
+ p(String.raw`若外层 g(y)=1/y，仅定义在 $\mathbb R\setminus \{0\}$，而内层 $f(x)=x^2$，则 $x\ne 0$ 时复合 1/x² 合法，中心是否定义不影响去心极限。研究时可以把复合域明确写成 {$x\in A$:f(x)∈Dom g}，并检查它在 a 聚近。`),
+ p(String.raw`若复合域只剩离散远点甚至为空，不能直接沿用原内层域的聚点假设。所有定理都应对最终实际检查的输入集合解释。`)),
+ s('intuition','The middle target links two different input spaces','内层输出是外层输入','误差嵌套比形式代入更可靠。',
+ p(String.raw`可以先想：要让外层误差小于 ε，需要中间值距 b 小于多少？再问：要让内层输出满足这个中间精度，原输入该靠近 a 到什么程度？这两问给出完整依赖，不需要把 lim 当成可以无条件穿过括号的运算。`),
+ p(String.raw`在连续函数代数中，复合稳定性会成为常用规则。它的力量来自已经证明的误差传递与域检查，而不是因为复杂表达式看起来由熟悉函数拼成。`))
+ ],takeaways:['外层在中间目标连续是安全复合条件。','证明按 ε→ρ→δ 选择。','内层可能恰好命中目标，使两个去心极限不足以复合。','外层不连续时，局部避免命中可作为另一条充分条件。'],connections:[{id:'continuity',reason:'含中心的误差控制修复命中目标的漏洞。'},{id:'composition',reason:'实际像包含决定复合是否合法。'},{id:'limit-algebra',reason:'误差与定义域条件比形式代入优先。'}]
+},
+{
+ id:'order-limits',minutes:26,sourcePages:[47,50],sourceRefs:['Proposition 5.5(ii)–(iii) · printed pp.47–50','Teaching expansion: two-function comparison and strictness loss'],
+ lead:'局部不等式能传到有限极限，但通常会失去严格性。反过来，若两个极限之间真有正间隔，附近两个函数也会保留顺序；这两条方向的前提并不相同。',
+ sections:[
+ s('statement','Local order passes to finite limits nonstrictly','只需在足够近处比较','两个函数必须在共同聚近域上研究。',
+ callout('Order theorem',String.raw`Let $f,g:A\to \mathbb R$ with $a\in A'$, $f\to L$ and $g\to K$. If $f(x)\le g(x)$ for every sufficiently near punctured $x\in A$, then $L\le K$. The same nonstrict conclusion follows from $f(x)<g(x)$.`),
+ p(String.raw`远处偶尔 f>g 不影响结论；极限只看一个局部窗口。但两个有限极限的存在必须先有依据，局部比较本身不保证它们存在。`)),
+ s('proof','A reversed target gap contradicts the local comparison','误差各花三分之一间隔','同时取最小半径确保三项条件共存。',
+ proof('Passing an inequality to finite limits',String.raw`Assume the order theorem's hypotheses.`,String.raw`Show $L\le K$.`,[
+ {title:'Assume the limit order is reversed',body:String.raw`If $L>K$, set $d=L-K>0$ and $\varepsilon =d/3$. Choose limit windows with $|f-L|$<ε and $|g-K|$<ε.`,why:'反向严格间隔为误差构造提供正量。'},
+ {title:'Intersect with the order window',body:String.raw`Within the minimum of all radii, $f>L-d/3=K+2d/3$ while $g<K+d/3$, so f>g.`,why:'目标带之间留下正空隙，强制相反局部顺序。'},
+ {title:'Use a legal common input',body:String.raw`Because $a\in A'$, such an input exists and violates $f\le g$.`,why:'若没有聚点，两个互相冲突的条件可能都在空窗口成立。'}
+ ],String.raw`Thus $L\le K$.`)),
+ s('strictness','Strict inequalities can collapse to equality','小正间隔可能随输入消失','不能直接把小于号穿过极限。',
+ p(String.raw`在 $x\ne 0$ 时 0<x²，但 $x\to 0$ 的两边极限都是零。因此 $f<g$ 不能保证 lim f<lim g。常数间隔若有固定 η>0、f+η≤g，则取极限给 L+η≤K，才保留严格性。`),
+ p(String.raw`这与保号性一致：严格正极限推出附近正；附近正函数只能给非负极限。两个方向交换时，严格与非严格的差异不能省略。`)),
+ s('reverse','Separated limits force separated local values','从 L<K 可以推出局部 f<g','需要极限之间严格有间隔。',
+ p(String.raw`若 $L<K$，取 ε=(K−L)/3。足够近时 f<L+ε<K−ε<g，因此 $f<g$。这是前面证明结构的正向使用。若 $L=K$，则没有可用正间隔，函数可以在目标两侧交错。`),
+ p(String.raw`例如 f=x、g=−x 在零处极限同为零，但左右顺序相反。相同极限只说明差趋零，不说明差的符号。`)),
+ s('bounds','Constant comparisons recover upper and lower bounds','常函数是特殊但非常常用的比较对象','区间约束可以传成闭区间约束。',
+ p(String.raw`若 m≤f(x)≤M 在附近成立且 f 有有限极限 L，则 m≤L≤M。即使原约束是开区间 m<f<M，极限仍可能到达端点，例如 f=x² 在零附近可落在 $(0,1)$ 而极限为零。`),
+ p(String.raw`若已知函数值都在闭集 F 中，闭性还可更一般地保证有限极限属于 F；区间不等式是这种“保留极限位置”的特别具体形式。`)),
+ s('failure','Comparison without converging bounds does not force a target','两道固定围栏只是有界','夹逼还需要围栏本身合向同一目标。',
+ p(String.raw`−1≤$\sin (1/x)$≤1 只给有界性，不能推出极限。夹逼定理要求上下函数都趋于同一个 L；若上下极限不同，仍留下容纳振荡的空间。`),
+ p(String.raw`理解次序传递后，可以把误差目标写成 $L-\varepsilon <f<L+\varepsilon $。极限定义本身就像一组对每个 ε 都能收紧的局部夹逼；这会自然引向下一篇完整夹逼证明。`))
+ ],takeaways:['局部比较传到有限极限时保证非严格顺序。','严格不等式可在极限处变成等号。','严格分离的极限反过来保证局部严格分离。','固定上下界不足以收敛，夹逼需同一目标。'],connections:[{id:'sign-preservation',reason:'常数比较是保号与界线保持的特例。'},{id:'squeeze',reason:'同目标上下界能进一步强制中间函数收敛。'},{id:'closed-sets',reason:'闭区间约束在极限中被保留。'}]
+},
+{
+ id:'squeeze',minutes:25,sourcePages:[47,51],sourceRefs:['Proposition 5.5(iv) · printed pp.47–51','Teaching expansion: local hypotheses and vanishing-amplitude oscillation'],
+ lead:'夹逼不是“夹在两个数之间所以收敛”，而是上下围栏都朝同一个目标收缩。中间函数不需要单调，甚至可以频繁振荡，只要剩余振幅也被压到零。',
+ sections:[
+ s('statement','Matching limiting bounds determine the middle','不必先知道中间极限存在','局部比较已经足够。',
+ callout('Squeeze theorem',String.raw`Let $u,f,v:A\to \mathbb R$ with $a\in A'$. If $u(x)\le f(x)\le v(x)$ for all sufficiently near punctured inputs and $u\to L$, $v\to L$, then $f\to L$.`),
+ p(String.raw`定理的结论包含存在性，不能先假设 lim f 存在，再把它放进两端极限之间来当作完整证明。上下函数必须同目标，否则不能排除中间持续摆动。`)),
+ s('proof','Both bounds enter the same prescribed band','一侧各使用有用的半条不等式','共同窗口由三个局部条件组成。',
+ proof('The squeeze theorem from ε–δ',String.raw`Use the hypotheses above.`,String.raw`Show the defining error condition for $f\to L$.`,[
+ {title:'Choose the bounding windows',body:String.raw`For $\varepsilon >0$, $u\to L$ gives a window where u>L−ε; $v\to L$ gives one where $v<L+\varepsilon $. Include the window where the comparison holds.`,why:'下函数只需下侧精度，上函数只需上侧精度。'},
+ {title:'Use the minimum radius',body:String.raw`On the common punctured window, $L-\varepsilon <u\le f\le v<L+\varepsilon $. Hence $|f-L|$<ε.`,why:'直接得到中间函数定义要求的双侧误差，没有预设它已有极限。'}
+ ],String.raw`Therefore $f\to L$.`)),
+ s('absolute','A vanishing absolute bound is a useful corollary','把上下围栏压缩成一个幅度','目标不一定为零。',
+ callout('Error-envelope version',String.raw`If $|f(x)-L|$≤h(x) near a and h(x)→0, then f(x)→L.`),
+ p(String.raw`给 $\varepsilon >0$，$h\to 0$ 使附近 h<ε，误差便直接小于 ε。也可以改写 L−h≤f≤L+h，再用两端极限代数与夹逼。这种写法强调“允许振荡但幅度必须消失”。`)),
+ s('oscillation','A shrinking amplitude can tame a wild factor','内部振荡不必有极限','先控制绝对值，再让幅度趋零。',
+ p(String.raw`对 $x\ne 0$，有 $|x·\sin (1/x)|\le |x|$。因为 |x|→0，故 $x·\sin (1/x)\to 0$。这里不能把 lim $\sin (1/x)$ 写出来相乘，它不存在；夹逼避开了这个不合法步骤。`),
+ p(String.raw`同理 $x^2·\cos (1/x)\to 0$。一般只要 $h\to 0$ 且 |v|≤M 固定，就有 |hv|≤M|h|→0。振荡频率高低不是关键，剩余幅度才是这条估计的核心。`)),
+ s('failures','Distinct bounds leave room for nonconvergence','固定围栏不能代替收缩','检查目标一致与局部有效。',
+ p(String.raw`−1≤$\cos (1/x)$≤1 的两端极限不同，不能推出中间极限。若某个比较只对少量选出的 x 成立，也不能推出全域极限，除非另行限制实际输入域。`),
+ p(String.raw`一条错误使用是令下界为某些输入上的表达式、上界为另一些输入上的表达式，却没有同一个窗口让二者同时对所有 x 成立。夹逼仍然是全称保证。`)),
+ s('sine','The sine quotient will use geometric bounds','先有正确不等式，才有可用夹逼','初等函数连续性与几何单位都需标记。',
+ p(String.raw`在弧度制且 $0<x<\pi /2$ 时，几何面积比较给 $\sin  x<x<\tan  x$，从而 $\cos  x<\sin  x/x<1$。只要另行建立 $\cos  x\to 1$，就能夹出右侧目标一；再用对称性处理左侧。`),
+ p(String.raw`这一顺序避免使用正弦商极限来证明余弦连续，再反过来用余弦连续证明同一个正弦商极限。每条前置估计都需能独立站住。`))
+ ],takeaways:['夹逼结论建立中间极限的存在，不可预先假定。','两端必须同目标，比较只需在共同局部窗口成立。','消失的振幅能控制没有极限的振荡因子。','应用前先确认不等式与前置极限独立成立。'],connections:[{id:'order-limits',reason:'夹逼比单纯有限极限间的次序传递更强。'},{id:'sine-limit',reason:'几何不等式与同目标围栏建立正弦商极限。'},{id:'local-boundedness',reason:'有界因子与消失幅度给出常见夹逼形式。'}]
+},
+{
+ id:'indeterminate',minutes:27,sourcePages:[53,55],sourceRefs:['Indeterminate forms in §5.1 · printed pp.53–55','Teaching expansion: explicit contrasting examples and valid punctured cancellation'],
+ lead:'不定式不是某个神秘答案，而是现有粗信息不足以决定结果。同为零除零或无穷除无穷，具体函数之间的相对速度仍可产生零、有限非零数、无穷甚至振荡。',
+ sections:[
+ s('meaning','A form records incomplete limiting information','0/0 不等于一个数','它说明哪条直接法则暂时不能用。',
+ callout('Indeterminate form',String.raw`A label such as $0/0$ describes the separate limiting behaviour of numerator and denominator. It is not arithmetic performed on their limits, and it does not determine the quotient limit.`),
+ p(String.raw`商法则要求分母极限非零。分母极限为零时，法则不适用，不代表原商必无极限；这时要检查具体结构、定义域与相对速率。`)),
+ s('zero-over-zero','Identical form, incompatible outcomes','逐个比较合法去心函数','只在分母非零处计算。',
+ table(['As x→0','Separate limits','Actual quotient behaviour'],[['x²/x','0/0','x→0'],['2x/x','0/0','Constant 2'],['x/x²','0/0','1/x: opposite signed sides'],['x·sin(1/x)/x','0/0','sin(1/x): no finite limit']]),
+ p(String.raw`最后一行分子由夹逼趋零，分母趋零，商却保留全部振荡。这些例子已经反驳任何仅由“$0/0$”就固定断言结果的规则。`)),
+ s('infinity-over-infinity','Relative growth matters at infinity','共同变大不等于同速','输入方向固定后再比较幂次。',
+ table(['As x→+∞','Form','Result'],[['x/x²','∞/∞','0'],['3x/x','∞/∞','3'],['x²/x','∞/∞','+∞']]),
+ p(String.raw`可先除出共同最高次幂，把原式变成常数与倒数幂的组合。不是把两个无穷直接约掉，而是在每个合法有限输入上做精确代数，再对得到的函数取极限。`)),
+ s('difference-product','Cancellation and vanishing compete with growth','∞−∞ 与 0·∞ 也不决定结局','明确是哪两个函数产生这个标签。',
+ p(String.raw`$x\to +\infty $ 时，(x+1)−$x=1$，2x−x=$x\to +\infty $，x−(x+1)=−1，三者都是两个正无穷项的差。$x\to 0^+$ 时，x·(1/x)=1、x²·(1/x)=$x\to 0$、x·(1/x²)=1/$x\to +\infty $，都是 $0·\infty $ 型。`),
+ p(String.raw`若想判断更细结果，需要进一步等式或估计；仅凭两个分开极限给出的粗标签不够。不存在一个通用的“无穷比零更强”口诀可替代具体函数关系。`)),
+ s('cancellation','Punctured equality preserves the relevant limit','中心处不能约分，不影响附近等式','极限使用局部函数关系而非未定义点的运算。',
+ proof('A removable quotient limit by valid cancellation',String.raw`Let h(x)=(x²−1)/(x−1) for $x\ne 1$.`,String.raw`Show $\lim_{x\to1}h(x)=2$.`,[
+ {title:'Factor on the legal domain',body:String.raw`For every $x\ne 1$, x−1≠0 and h(x)=[(x−1)(x+1)]/(x−1)=x+1.`,why:'约分只在去心域内进行，没有在 x=1 除以零。'},
+ {title:'Transfer the nearby equality',body:String.raw`Since x+1→2, the equal punctured function h has the same limit. Directly, |h(x)−2|=$|x-1|$, so $\delta =\varepsilon $ works.`,why:'原函数中心未定义，仍可由附近相等建立完整极限。'}
+ ],String.raw`The $0/0$ form is resolved by the exact punctured identity.`)),
+ s('scope','Do not import later tools without their hypotheses','化简、夹逼与速率控制已足够解决许多情况','不是见到不定式就自动求导。',
+ p(String.raw`此阶段优先使用已建立的因式分解、共轭变形、固定界、夹逼与基本极限。L’Hôpital 法则涉及可导性及额外前提，不能在当前证明链里未经说明就调用。`),
+ p(String.raw`如果变形改变了定义域，先检查新旧函数是否在目标去心邻域的合法输入上相等；若只在一个子集相等，结论也只能先用于那个限制域。`))
+ ],takeaways:['不定式说明信息不足，不是一个运算结果。','同一种形式可有多种极限甚至无极限。','有限输入上的合法代数可在去心域内消除不定结构。','变形要保留局部定义域，不可无前提调用后续法则。'],connections:[{id:'limit-algebra',reason:'分母非零极限条件说明 0/0 为何不能直接套商法则。'},{id:'squeeze',reason:'无法直接化简时可用误差与幅度控制。'},{id:'removable',reason:'去心约分可揭示应补的中心值。'}]
+},
+{
+ id:'standard-limits',minutes:30,sourcePages:[57,61],sourceRefs:['§5.4; Example 5.14; §5.6 · printed pp.57–61','Teaching expansion: provenance of elementary limits and dependency boundaries'],
+ lead:'基本极限不是互不相关的背诵表。有限点的许多结论来自连续性，原点附近的特殊商需要单独估计，无穷远的行为则由增长与方向决定。知道来源，才知道什么时候可以直接调用。',
+ sections:[
+ s('finite','Continuity turns evaluation into a valid limit rule','先确认点在允许定义域内','代入法的依据是连续性。',
+ callout('Continuous evaluation',String.raw`If f is continuous at $a\in \operatorname{Dom} f$ and a is a domain limit point, then $\lim_{x\to a}f(x)=f(a)$. Polynomials are continuous on R; rational functions are continuous where their denominator is nonzero.`),
+ p(String.raw`多项式逐项代入合法，因为常数与恒等函数连续，有限和积保持连续。有理函数还需分母在 a 非零，才能由商法则继承；若为零，就先停下检查具体结构。`)),
+ s('powers','Powers and roots retain their domains','整数次幂与根式是不同构造','偶次根只能从非负域内接近。',
+ p(String.raw`正整数 n 下，$x\to a$ 时 xⁿ→aⁿ，由有限乘积法则归纳得到。倒数幂在 a≠0 时再用商法则。平方根在 a>0 时可用共轭差估计，在 a=0 时用 $x\ge 0$、$\delta =\varepsilon $² 直接证明。`),
+ m(String.raw`a>0,\ x\ge0:\quad|\sqrt x-\sqrt a|=\frac{|x-a|}{\sqrt x+\sqrt a}\le\frac{|x-a|}{\sqrt a}.`),
+ p(String.raw`一般根式连续性可由连续严格单调函数的逆函数定理建立，后续有专门节点；当前不把尚未证明的逆函数结论隐藏成一个代入口诀。`)),
+ s('trigonometric','Separate ordinary trig limits from the special quotient','sin 与 cos 连续，商仍需额外论证','弧度制是关键单位。',
+ m(String.raw`\lim_{x\to0}\sin x=0,\quad\lim_{x\to0}\cos x=1,\quad\lim_{x\to0}\frac{\sin x}{x}=1\quad\text{(radians)}.`),
+ p(String.raw`前两项可由独立三角差估计证明。第三项不能直接套商法则，因为分母极限为零；它要用几何夹逼。得到第三项后，(1−cos x)/x 这类结果再通过恒等式与极限代数推出。`)),
+ s('derived','Derive a second-order cosine limit from a known first-order one','转化为已经有依据的有限乘积','没有对零作数值除法。',
+ proof('A derived cosine quotient limit',String.raw`Use $\sin  t/t\to 1$ as t→0 and the identity $1-\cos  x=2sin^2(x/2)$.`,String.raw`Show $\lim_{x\to0}(1-\cos x)/x^2=1/2$.`,[
+ {title:'Rewrite on the punctured domain',body:String.raw`For $x\ne 0$, $(1-\cos x)/x^2=\tfrac12[\sin(x/2)/(x/2)]^2$.`,why:'恒等式把二阶小量变成已知标准商的平方。'},
+ {title:'Transfer and combine',body:String.raw`As $x\to 0$, $t=x/2\to 0$ with t≠0 on the punctured domain. The bracket tends to 1, so finite product algebra gives 1/2.`,why:'中间变量避免命中零，故合法使用其去心基本极限。'}
+ ],String.raw`The result follows without differentiating trigonometric functions.`)),
+ s('growth','Exponential and logarithmic limits need an established construction','记录来源，避免互相证明的循环','后续专章才补齐全部构造细节。',
+ p(String.raw`在标准实指数与对数结构建立后，有 eˣ→1（$x\to 0$）、eˣ→+∞（$x\to +\infty $）、eˣ→0（$x\to -\infty $）；log $x\to -\infty $（$x\to 0^+$），log $x\to +\infty $（$x\to +\infty $）。log 的零附近接近必须在 $x>0$ 内。`),
+ p(String.raw`讲义以 log(1±ε) 选择 eˣ 的窗口；这使用了指数已具有相应值域与逆数值。若 log 的存在和值域还依赖正在证明的指数连续性，就不能把它当作独立的基础证明。本站指数与对数专章将负责构造依据，此处明确这些是已建立标准结构下的调用。`)),
+ s('organisation','Group limits by their proof source','来源比长表更方便迁移','每次调用顺带检查方向与域。',
+ table(['Family','Source','Check'],[['Finite polynomial/rational limits','Continuity algebra','Denominator at a nonzero'],['Trig quotient at zero','Geometric squeeze','Radians and punctured input'],['Root limits','Direct estimate or inverse theorem','Nonnegative domain for even roots'],['Infinite tails','Growth and sign estimates','Input direction and degree']]),
+ p(String.raw`遇到新表达式时，先找它属于哪条已经证明的链，再检查能否合法组合。基本极限的价值不是省略所有前提，而是让你不用重复已完成、前提恰好满足的局部估计。`))
+ ],takeaways:['有限点代入来自连续性，不是普遍计算规则。','正弦商需单独夹逼且使用弧度。','根式、对数必须保留定义域与接近方向。','指数对数构造前提需明确，避免用逆函数互相循环证明。'],connections:[{id:'elementary-continuity',reason:'初等函数的连续性说明哪些有限点可以直接代入。'},{id:'sine-limit',reason:'正弦商的独立证明支撑后续三角极限。'},{id:'endpoint-behaviour',reason:'原点与无穷远行为需要域和方向。'}]
+},
+{
+ id:'sine-limit',minutes:31,sourcePages:[59,60],sourceRefs:['Example 5.14 · printed pp.59–60','Teaching expansion: independent cosine estimate, radian units and punctured substitutions'],
+ lead:'sin x/x 在零处的极限为一，表达小角度时弧长与正弦投影的比例趋同。它不是把 sin x 写成 x 的精确等式，也不是在 x=0 时进行一次除法。',
+ sections:[
+ s('statement','The limit uses radians and excludes x=0','比例趋近，不是函数处处相等','单位改变会改变常数。',
+ callout('Sine quotient limit',String.raw`With angles measured in radians, $\lim_{x\to0}\sin x/x=1$. The quotient is defined only for $x\ne 0$ before extension.`),
+ p(String.raw`若变量用角度数 t 表示，sin(t°)=sin(πt/180)，对应商极限为 π/180。弧度把单位圆弧长直接与角度变量一致，几何面积估计因此给出常数一。`)),
+ s('geometry','Compare triangle, sector and tangent triangle','面积包含导出函数不等式','先只看第一象限正小角。',
+ p(String.raw`当 $0<x<\pi /2$，单位圆内三角形面积为 sin x/2，扇形面积为 x/2，外切三角形面积为 tan x/2。几何包含给 $0<\sin  x<x<\tan  x$。`),
+ m(String.raw`0<x<\pi/2\quad\Longrightarrow\quad\cos x<\frac{\sin x}{x}<1.`),
+ p(String.raw`第二个下界来自 x<sin x/cos x，乘正 cos x 并除正 x；每一步的符号由第一象限保证。这个比较没有用导数，也没有预先假设目标极限。`)),
+ s('cosine','Prove cosine tends to one independently','不能用目标极限反过来当自己的前提','基础几何估计已经足够。',
+ p(String.raw`几何投影不超过弧长给 $|\sin  t|\le |t|$，借助奇偶与周期可用于实数 t。结合 $1-\cos  x=2sin^2(x/2)$，得到 $0\le 1-\cos  x\le x^2/2$。给 $\varepsilon >0$，取 $|x|<\min \{1,\varepsilon \}$，则 $x^2/2<\varepsilon $，故 $\cos  x\to 1$。`),
+ p(String.raw`这里的逻辑是几何弧长界→余弦在零连续→夹逼正弦商，而不是先假设正弦商极限来证明同一个余弦极限。`)),
+ s('proof','Squeeze the right side and use evenness for the left','先有一侧，再证明另一侧共享目标','最后才能合并成双侧。',
+ proof('The two-sided sine quotient limit',String.raw`Use $\cos  x<\sin  x/x<1$ for $0<x<\pi /2$ and $\cos  x\to 1$.`,String.raw`Show $\sin  x/x\to 1$ as $x\to 0$.`,[
+ {title:'Establish the right limit',body:String.raw`As $x\to 0^+$, both lower bound cos x and upper bound 1 tend to 1. The squeeze theorem gives $\sin  x/x\to 1$ from the right.`,why:'上下函数同目标，才强制中间商收敛。'},
+ {title:'Transfer to negative inputs',body:String.raw`For $x<0$ put $t=-x>0$. Oddness gives $\sin  x/x=\sin  t/t$. Hence the left limit is also 1.`,why:'分子与分母同时变号，商是偶函数。'},
+ {title:'Combine both sides',body:String.raw`Zero is a domain limit point from both sides; the equal one-sided limits imply the full limit 1.`,why:'双侧结论不是从单侧直接省略出来。'}
+ ],String.raw`The radian sine quotient has finite limit 1 at zero.`)),
+ s('extension','The missing value can be filled uniquely','去心商与连续延拓分开','函数值一来自极限，而非零除零。',
+ m(String.raw`F(x)=\begin{cases}\sin x/x,&x\ne0,\\1,&x=0.\end{cases}`),
+ p(String.raw`F 在零处连续，因为它的去心极限为一且中心值也为一。若填成其他值，去心极限仍是一，但连续性失败。这是最典型的可去间断修复。`)),
+ s('scaled','Scaled arguments require an explicit zero-parameter case','不要在参数零时机械约分','合法代换可把许多比例归到同一结论。',
+ p(String.raw`若 $c\ne 0$，则 $\sin (cx)/x$=$c·\sin (cx)/(cx)$→c，因为 cx 在 $x\ne 0$ 时不为零并趋零。若 $c=0$，原函数在 $x\ne 0$ 时恒零，极限也为零，但不能写 0·sin(0)/0 当作证明。`),
+ p(String.raw`进而 $b\ne 0$ 时 $\sin (ax)/\sin (bx)\to a/b$：先确认分母在足够小去心邻域不为零，再用两个标准商与商法则。参数与域的检查是迁移基本极限时不可省的一步。`))
+ ],takeaways:['正弦商极限使用弧度且先在 x≠0 定义。','几何面积给第一象限夹逼。','独立余弦估计避免证明循环。','左右合并与参数零情况都要明确处理。'],connections:[{id:'squeeze',reason:'同目标上下界建立商的极限。'},{id:'one-sided',reason:'先右侧、再偶性转左侧，最终合并。'},{id:'removable',reason:'中心补一给唯一连续延拓。'}]
+}
+];
