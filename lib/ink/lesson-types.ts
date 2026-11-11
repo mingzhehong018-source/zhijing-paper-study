@@ -8,3 +8,4 @@ export const callout=(title:string,text:string,tone:"insight"|"caution"="insight
 export const table=(headers:string[],rows:string[][]):LessonBlock=>({type:"table",headers,rows});
 export const proof=(title:string,given:string,goal:string,steps:ProofStep[],conclusion:string):LessonBlock=>({type:"proof",title,given,goal,steps,conclusion});
 export const visual=(kind:"bounds"|"supremum"|"nested"|"rational-gap"):LessonBlock=>({type:"visual",kind});
+export const section=(id:string,title:string,zh:string,summary:string,...blocks:LessonBlock[]):LessonSection=>({id,title,zh,summary,blocks});

@@ -73,7 +73,7 @@ export const curriculum:Unit[]=[
 ["well-ordering","Well-ordering of ℕ","自然数的良序性",20,"每个非空自然数子集有最小元；它与归纳原理紧密联系。",["naturals"]],
 ["integers-rationals","Integers & rationals","整数与有理数",21,"有理数是整数之比，分母非零；它们构成有序域但存在缺口。",["ordered-field"]],
 ["absolute-value","Absolute value & distance","绝对值与距离",30,"|x−y| 衡量实数轴上的距离，三角不等式是误差估计的基础。",["ordered-field"]],
-["irrational-root","Irrationality of √2","根号二的无理性",23,"√2 不能写成两个整数的比；这与证明它作为实数存在是不同的问题。",["integers-rationals","contradiction"],"theorem"]
+["irrational-root","Irrationality of √2","根号二的无理性",23,"二的平方根 √2 不能写成两个整数的比；这与证明它作为实数存在是不同的问题。",["integers-rationals","contradiction"],"theorem"]
 ]},
 {id:"bounds",title:"Bounds & extrema",zh:"界与确界",entries:[
 ["bounded-sets","Bounded sets","有界集",24,"有界要求同时存在统一的上下界，而不是每个元素各有自己的界。",["quantifiers","ordered-field"]],
@@ -87,7 +87,7 @@ export const curriculum:Unit[]=[
 {id:"completeness-group",title:"Completeness & density",zh:"完备性与稠密性",entries:[
 ["completeness","Completeness axiom","实数完备性",26,"每个非空且有上界的实数集合，在 ℝ 中存在上确界；非空、有界和所处数系均不可省略。",["supremum"]],
 ["rational-gap","Gaps in ℚ","有理数的缺口",26,"集合 {q∈ℚ:q>0 且 q²<2} 有有理数上界，却没有有理数上确界。",["supremum","irrational-root"]],
-["root-existence","Existence of √2","根号二的存在性",26,"利用一个适当集合的上确界构造满足 s²=2 的正实数。",["completeness","approximation"],"theorem"],
+["root-existence","Existence of √2","根号二的存在性",26,"利用一个适当集合的上确界构造二的正平方根，即满足 s²=2 的正实数。",["completeness","approximation"],"theorem"],
 ["naturals-unbounded","Unboundedness of ℕ","自然数无上界",27,"若自然数存在上确界，逼近该上确界后再加一便产生矛盾。",["completeness","approximation"],"theorem"],
 ["archimedean","Archimedean property","阿基米德性质",28,"自然数可以超过任意实数；等价地，给定 ε>0 可令 0<1/n<ε。",["naturals-unbounded"],"theorem"],
 ["floor","Integer part","整数部分",28,"任意实数 x 有唯一整数 m 满足 m≤x<m+1，负数时也按向下取整理解。",["archimedean"]],

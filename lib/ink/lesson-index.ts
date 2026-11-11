@@ -70,6 +70,46 @@ export const deepLessonGroups={
     "countable-definition",
     "enumeration",
     "countable-products"
+  ],
+  "countabilityExtra": [
+    "countable-unions",
+    "integer-countable",
+    "rational-countable"
+  ],
+  "realFoundations": [
+    "ordered-field",
+    "naturals",
+    "well-ordering",
+    "integers-rationals",
+    "absolute-value",
+    "irrational-root",
+    "root-existence",
+    "naturals-unbounded"
+  ],
+  "realDensity": [
+    "archimedean",
+    "floor",
+    "rational-density",
+    "irrational-density",
+    "uncountable-reals",
+    "diagonal"
+  ],
+  "topologyPoints": [
+    "neighbourhood",
+    "interior-point",
+    "limit-point",
+    "adherence",
+    "interior",
+    "closure",
+    "isolated"
+  ],
+  "topologySets": [
+    "open-sets",
+    "closed-sets",
+    "finite-closed",
+    "closed-complement",
+    "dense-sets",
+    "compact"
   ]
 } as const;
 export type LessonGroup=keyof typeof deepLessonGroups;
