@@ -240,8 +240,8 @@ export const sequenceFoundationLessons:DeepLesson[]=[
  p(String.raw`$a_n\to 0$、$b_n$→0 的 0^0 型可能给不同结果；log $a_n$ 的有限目标已经消失。若底数为负且指数为一般实数，许多项根本不是实数，连实数列都未定义。`),
  p(String.raw`若指数固定为正整数，负底数没有这种合法性问题，多项式连续可直接处理。这是不同的定理背景，不应把实数指数和整数指数的域条件混成一条规则。`)),
  s('connections','Root limits and exponential construction reuse the same idea','某些根极限可用有限代数独立证明','不要过早调用未来的 e 构造。',
- p(String.raw`固定 $C>0$ 的 $C^{1/n}\to 1$ 可以由 Bernoulli 与倒数单独证明，不必使用 log；下一批均值证明会明确给出这条依据。`),
+ p(String.raw`固定 $C>0$ 的 $C^{1/n}\to 1$ 可以由 Bernoulli 与倒数单独证明，不必使用 log；几何平均篇的完整证明给出了这条依据。`),
  p(String.raw`讲义的 (1+$1/n$)ⁿ→e 则是后续指数构造的核心例子，需要先证明该数列收敛。当前不以这一未完成构造为所有不定幂的黑箱答案，等专章完成后再回收依赖。`))
- ],takeaways:['一般实数幂需正底数与已构造的 exp/log。','有限正底数极限、有限指数极限可通过 log—乘积—exp 证明。','1^∞ 只描述未定结构，可趋零、一或无穷。','整数幂、负底数与零边界需分别审查。'],connections:[{id:'sequence-algebra',reason:'变指数经对数变为有限乘积极限。'},{id:'exp-definition',reason:'e 与实指数函数的构造在后续专章补齐。'},{id:'geometric-mean-limit',reason:'固定常数的 n 次根极限将独立用于均值证明。'}]
+ ],takeaways:['一般实数幂需正底数与已构造的 exp/log。','有限正底数极限、有限指数极限可通过 log—乘积—exp 证明。','1^∞ 只描述未定结构，可趋零、一或无穷。','整数幂、负底数与零边界需分别审查。'],connections:[{id:'sequence-algebra',reason:'变指数经对数变为有限乘积极限。'},{id:'exp-definition',reason:'指数构造专章从正尾部逼近列建立 e 与 exp。'},{id:'geometric-mean-limit',reason:'固定常数的 n 次根极限将独立用于均值证明。'}]
 }
 ];

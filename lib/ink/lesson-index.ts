@@ -216,6 +216,20 @@ export const deepLessonGroups={
     "conditional",
     "leibniz",
     "rearrangements"
+  ],
+  "exponential": [
+    "am-gm",
+    "exp-sequence",
+    "exp-definition",
+    "exp-perturbation",
+    "exp-laws",
+    "exp-bijection"
+  ],
+  "logarithms": [
+    "log-definition",
+    "log-laws",
+    "growth-hierarchy",
+    "real-powers"
   ]
 } as const;
 export type LessonGroup=keyof typeof deepLessonGroups;

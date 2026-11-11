@@ -157,7 +157,7 @@ export const limitCalculusLessons:DeepLesson[]=[
  {title:'Rewrite on the punctured domain',body:String.raw`For $x\ne 0$, $(1-\cos x)/x^2=\tfrac12[\sin(x/2)/(x/2)]^2$.`,why:'恒等式把二阶小量变成已知标准商的平方。'},
  {title:'Transfer and combine',body:String.raw`As $x\to 0$, $t=x/2\to 0$ with t≠0 on the punctured domain. The bracket tends to 1, so finite product algebra gives 1/2.`,why:'中间变量避免命中零，故合法使用其去心基本极限。'}
  ],String.raw`The result follows without differentiating trigonometric functions.`)),
- s('growth','Exponential and logarithmic limits need an established construction','记录来源，避免互相证明的循环','后续专章才补齐全部构造细节。',
+ s('growth','Exponential and logarithmic limits need an established construction','记录来源，避免互相证明的循环','完整构造见指数与对数专章。',
  p(String.raw`在标准实指数与对数结构建立后，有 eˣ→1（$x\to 0$）、eˣ→+∞（$x\to +\infty $）、eˣ→0（$x\to -\infty $）；log $x\to -\infty $（$x\to 0^+$），log $x\to +\infty $（$x\to +\infty $）。log 的零附近接近必须在 $x>0$ 内。`),
  p(String.raw`讲义以 log(1±ε) 选择 eˣ 的窗口；这使用了指数已具有相应值域与逆数值。若 log 的存在和值域还依赖正在证明的指数连续性，就不能把它当作独立的基础证明。本站指数与对数专章将负责构造依据，此处明确这些是已建立标准结构下的调用。`)),
  s('organisation','Group limits by their proof source','来源比长表更方便迁移','每次调用顺带检查方向与域。',

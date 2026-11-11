@@ -29,6 +29,8 @@ const loaders:Record<LessonGroup,()=>Promise<DeepLesson[]>>={
  seriesFoundations:()=>import('./lessons-series-foundations').then(m=>m.seriesFoundationLessons),
  positiveSeries:()=>import('./lessons-positive-series').then(m=>m.positiveSeriesLessons),
  signedSeries:()=>import('./lessons-signed-series').then(m=>m.signedSeriesLessons),
+ exponential:()=>import('./lessons-exponential').then(m=>m.exponentialLessons),
+ logarithms:()=>import('./lessons-logarithms').then(m=>m.logarithmLessons),
 };
 const cache=new Map<LessonGroup,Promise<DeepLesson[]>>();
 export async function loadDeepLesson(id:string):Promise<DeepLesson|undefined>{

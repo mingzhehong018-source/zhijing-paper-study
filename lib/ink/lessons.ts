@@ -25,5 +25,7 @@ import {cauchyLessons} from "./lessons-cauchy";
 import {seriesFoundationLessons} from "./lessons-series-foundations";
 import {positiveSeriesLessons} from "./lessons-positive-series";
 import {signedSeriesLessons} from "./lessons-signed-series";
-export const deepLessons:DeepLesson[]=[...boundsLessons,...completenessLessons,...logicLessons,...proofLessons,...setLessons,...mapLessons,...operationLessons,...cardinalityLessons,...countabilityExtraLessons,...realFoundationLessons,...realDensityLessons,...topologyPointLessons,...topologySetLessons,...topologyResultLessons,...limitFoundationLessons,...limitCalculusLessons,...continuityLessons,...continuousExistenceLessons,...monotoneFunctionLessons,...sequenceFoundationLessons,...sequenceConstructionLessons,...subsequenceLessons,...cauchyLessons,...seriesFoundationLessons,...positiveSeriesLessons,...signedSeriesLessons];
+import {exponentialLessons} from "./lessons-exponential";
+import {logarithmLessons} from "./lessons-logarithms";
+export const deepLessons:DeepLesson[]=[...boundsLessons,...completenessLessons,...logicLessons,...proofLessons,...setLessons,...mapLessons,...operationLessons,...cardinalityLessons,...countabilityExtraLessons,...realFoundationLessons,...realDensityLessons,...topologyPointLessons,...topologySetLessons,...topologyResultLessons,...limitFoundationLessons,...limitCalculusLessons,...continuityLessons,...continuousExistenceLessons,...monotoneFunctionLessons,...sequenceFoundationLessons,...sequenceConstructionLessons,...subsequenceLessons,...cauchyLessons,...seriesFoundationLessons,...positiveSeriesLessons,...signedSeriesLessons,...exponentialLessons,...logarithmLessons];
 export const getDeepLesson=(id:string)=>deepLessons.find(lesson=>lesson.id===id);

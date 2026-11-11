@@ -3,7 +3,7 @@ import {curriculum} from "./curriculum";
 import {knowledge as samples} from "./sample-content";
 export type Knowledge={id:string;title:string;zh:string;kind:"course"|"chapter"|"group"|"concept"|"theorem"|"method";parent:string;chapter:string;essence:string;description:string;pages:[number,number];prerequisites:string[];definition?:string;proof?:string;sample:boolean};
 export type Relation={from:string;to:string;type:"equivalent"|"contrast"|"connects";reason:string};
-export const course:Knowledge={id:"course",title:"Real Analysis",zh:"实分析",kind:"course",parent:"",chapter:"",essence:"从数学语言，走向实数分析。",description:"沿讲义整理全课知识、前置关系与重要定理。先看整体，再展开主题；每个知识点已有概览，深度讲解将分批补齐。",pages:[2,93],prerequisites:[],sample:false};
+export const course:Knowledge={id:"course",title:"Real Analysis",zh:"实分析",kind:"course",parent:"",chapter:"",essence:"从数学语言，走向实数分析。",description:"沿讲义连接全课知识、前置关系与重要定理。从图谱逐层展开，点击知识点阅读定义、推导、辨析与拓展。",pages:[2,93],prerequisites:[],sample:false};
 export const knowledge:Knowledge[]=[course];
 for(const c of curriculum){
  knowledge.push({id:c.id,title:c.title,zh:c.zh,kind:"chapter",parent:"course",chapter:c.id,essence:c.zh,description:c.summary,pages:c.pages,prerequisites:[],sample:false});
@@ -16,6 +16,7 @@ for(const c of curriculum){
 }
 export const chapters=knowledge.filter(n=>n.kind==="chapter");
 export const concepts=knowledge.filter(n=>["concept","theorem","method"].includes(n.kind));
+export const deepCoverageComplete=concepts.every(n=>hasDeepLesson(n.id));
 export const groups=knowledge.filter(n=>n.kind==="group");
 export const aliases:Record<string,string>={"nested-interval-property":"nested-intervals"};
 export function findKnowledge(id:string):Knowledge{return knowledge.find(n=>n.id===(aliases[id]??id))??course;}
