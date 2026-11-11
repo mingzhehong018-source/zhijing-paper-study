@@ -24,6 +24,11 @@ const loaders:Record<LessonGroup,()=>Promise<DeepLesson[]>>={
  monotoneFunctions:()=>import('./lessons-monotone-functions').then(m=>m.monotoneFunctionLessons),
  sequenceFoundations:()=>import('./lessons-sequence-foundations').then(m=>m.sequenceFoundationLessons),
  sequenceConstruction:()=>import('./lessons-sequence-construction').then(m=>m.sequenceConstructionLessons),
+ subsequences:()=>import('./lessons-subsequences').then(m=>m.subsequenceLessons),
+ cauchy:()=>import('./lessons-cauchy').then(m=>m.cauchyLessons),
+ seriesFoundations:()=>import('./lessons-series-foundations').then(m=>m.seriesFoundationLessons),
+ positiveSeries:()=>import('./lessons-positive-series').then(m=>m.positiveSeriesLessons),
+ signedSeries:()=>import('./lessons-signed-series').then(m=>m.signedSeriesLessons),
 };
 const cache=new Map<LessonGroup,Promise<DeepLesson[]>>();
 export async function loadDeepLesson(id:string):Promise<DeepLesson|undefined>{

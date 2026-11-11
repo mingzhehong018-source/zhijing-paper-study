@@ -178,6 +178,44 @@ export const deepLessonGroups={
     "monotone-sequences",
     "monotone-convergence",
     "recurrence"
+  ],
+  "subsequences": [
+    "subsequence-definition",
+    "subsequence-convergence",
+    "monotone-subsequence",
+    "cluster-limits",
+    "bw-sequences",
+    "unique-cluster",
+    "unbounded-subsequence"
+  ],
+  "cauchy": [
+    "cauchy",
+    "cauchy-criterion",
+    "sequence-completeness"
+  ],
+  "seriesFoundations": [
+    "series-definition",
+    "geometric-series",
+    "harmonic-series",
+    "telescoping",
+    "series-cauchy",
+    "term-test",
+    "series-algebra"
+  ],
+  "positiveSeries": [
+    "positive-bounded",
+    "comparison-test",
+    "p-series",
+    "limit-comparison",
+    "ratio-test"
+  ],
+  "signedSeries": [
+    "absolute-convergence",
+    "absolute-implies",
+    "positive-negative-parts",
+    "conditional",
+    "leibniz",
+    "rearrangements"
   ]
 } as const;
 export type LessonGroup=keyof typeof deepLessonGroups;
