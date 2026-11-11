@@ -2,11 +2,11 @@
 
 The goal remains a complete explanation for every curriculum entry. The first batch established the standard with twelve linked articles: bounded sets; upper and lower bounds; supremum; infimum; maximum/minimum; epsilon characterisation; completeness; rational gaps; real intervals; nested sets; and nested interval property.
 
-The current release contains 28 deep articles, 187 explanatory sections and 41 structured proofs. 148 of the 176 knowledge points remain overview-only; the goal is still full coverage.
+The current release contains 36 deep articles, 235 explanatory sections and 53 structured proofs. 140 of the 176 knowledge points remain overview-only; the goal is still full coverage.
 
 Each article uses concept-specific sections guided by motivation, essence, intuition, definition construction, connections, boundaries and higher-level views. The seven questions are editorial guidance, not a fixed seven-tab interface. English definitions and formal proof steps are paired with Chinese reasoning annotations. Learning has no quiz submission or scoring flow.
 
-`lesson-types.ts` defines the article blocks. Authors own data in the four lesson collections; the renderer handles typesetting, readable proofs, optional source details and concept diagrams. `lesson-index.ts` declares available deep articles and is checked against the article registry. Overviews for the rest of the full curriculum remain accessible and explicitly pending detailed treatment.
+`lesson-types.ts` defines the article blocks. Authors own data in the five lesson collections; the renderer handles typesetting, readable proofs, optional source details and concept diagrams. `lesson-index.ts` declares available deep articles and is checked against the article registry. Overviews for the rest of the full curriculum remain accessible and explicitly pending detailed treatment.
 
 Source is the user's full 94-page MTH117 notes. Printed pages 24–32 correspond to PDF pages 25–33; detailed source ranges appear on each article. Additional examples and proofs are identified as pedagogical expansions. Source errors are corrected rather than propagated, particularly the cross-index argument for nested intervals and Archimedean assumptions in the converse completeness theorem.
 
@@ -37,3 +37,15 @@ TypeScript and article/index/link/anchor/strict-KaTeX checks passed (2,209 mathe
 Next batch: set-builder, empty-universe, union, intersection, indexed-sets, complement, de-morgan, logic-sets; Cartesian products follow these. The roadmap is not completed content.
 
 Browser QA: all eight new article pages rendered six sections each, with the expected structured proofs, no KaTeX error elements and no page-level horizontal overflow at the desktop viewport. The induction section anchor scrolled to the complete finite-sum proof. Deep-only search located the new contradiction article and navigated to it. Mobile viewport QA was not repeated because responsive emulation was unavailable in this browser; existing responsive styles were retained. Build is checked by the publication workflow.
+
+## Set operations and logic correspondence · 2026-11-11
+
+Added eight articles in `lessons-sets.ts`: set-builder, empty-universe, union, intersection, indexed-sets, complement, de-morgan and logic-sets. Each has six concept-specific sections. The batch adds 12 complete structured proofs; coverage is now 36/176, with 140 overview-only entries remaining.
+
+Mathematical review checked domain-restricted predicates versus generated images; fixed ambient universes rather than a set of all sets; empty sets versus empty families; least-common-enlargement and greatest-common-subset characterizations; interval endpoint examples; Archimedean index selection; empty versus singleton shrinking intersections; mixed quantifier dependence with an explicit finite counterexample; inclusion reversal and nonassociativity of difference; both binary and indexed De Morgan laws; and the universal quantifier needed to turn implication into inclusion. Supplementary material is identified as teaching expansion.
+
+TypeScript and article/index/link/anchor/strict-KaTeX validation passed (2,668 expressions, including existing visual formulas). Local font coverage was expanded without replacing the established typography or adding animations or exercises. Browser results are recorded below.
+
+Next batch: cartesian, function-definition, dirichlet, domain-image, preimage, elementary-functions, injectivity and surjectivity. This is a roadmap, not completed content.
+
+Browser QA: all eight new article routes rendered six sections each, expected proof counts, no KaTeX error elements and no page-level horizontal overflow at the desktop viewport. Deep-only search found the De Morgan article and navigated into it; the union-complement proof anchor and expanded English/Chinese reasoning rendered correctly. Mobile viewport QA was not repeated because responsive emulation is unavailable in the managed browser. Existing responsive styles remain in place. Build is checked by the publication workflow.
