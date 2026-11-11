@@ -1,0 +1,191 @@
+import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-types';
+export const continuousExistenceLessons:DeepLesson[]=[
+{
+ id:'function-extrema',minutes:25,sourcePages:[62,62],sourceRefs:['Definitions 6.1–6.2 · printed p.62','Teaching expansion: attainment, strict extrema, multiple locations and the lecture interior-point convention'],
+ lead:'函数极值讨论的是某个输入真正产生最大的或最小的输出。先区分输入位置与输出值，再区分局部与全局，才能看清“有界”“有确界”和“取到极值”之间差了什么。',
+ sections:[
+ s('definition','An extremum is attained at an actual domain point','位置在定义域，值在像集','最大值不是一个可以悬在域外的上界。',
+ callout('Absolute extrema',String.raw`For $f:A\to \mathbb R$, an absolute maximum is attained at $a\in A$ if $f(x)\le f(a)$ for every x∈A. An absolute minimum uses $f(x)\ge f(a)$. The location is a; the extremal value is $f(a)$.`),
+ p(String.raw`函数的最大值就是像集 $f(A)$ 的最大元。若 $f(x)=x$ 在 $(0,1)$ 上，则上确界为一，但没有输入能输出一，因而没有最大值。不能把 supremum 自动叫作 maximum。`)),
+ s('local','The lecture requires a full interval for local extrema','当前课程把局部位置限制为内点','与其他教材的相对定义分清。',
+ callout('Lecture convention for relative extrema',String.raw`A relative maximum at $a\in A$ means that some $r>0$ satisfies $(a-r,a+r)\subseteq A$ and $f(x)\le f(a)$ for all x∈(a−r,a+r). A relative minimum reverses the inequality.`),
+ p(String.raw`很多教材只比较 A∩(a−r,a+r)，允许端点成为相对域内局部极值；讲义 Definition 6.2 更强，要求完整开区间在 A 内。本站在正式课程结论中沿用讲义，并明确区分另一约定。`)),
+ s('examples','Global and local comparisons inspect different regions','局部只需一个窗口，全局检查整个域','同一图像可有多个局部位置。',
+ p(String.raw`$f(x)=x^2$ 在 R 的零处取全局最小值零，也取局部最小值；没有全局最大值。$f(x)=\sin  x$ 有多个取到一的全局最大位置，也有多个最小位置，极值点不必唯一。`),
+ p(String.raw`$f(x)=x^3-3x$ 在 x=−1 附近有局部最大值二，却没有 R 上的全局最大值。无需用导数也可验证：令 x=−1+h，则 $f(x)-2=h^2(h-3)\le 0$ 对 $|h|<1$ 成立；远处输出仍可任意大。`)),
+ s('strict','Strict extrema exclude ties with nearby different inputs','是否允许相等，是额外强度','全局极值也可以由多个点共同取得。',
+ p(String.raw`严格局部最大要求窗口内 x≠a 时 $f(x)<f(a)$；非严格版本允许相等。常数函数每个内点都是非严格局部最大和最小，却没有严格局部极值。`),
+ p(String.raw`严格全局最大保证取得它的位置唯一；非严格全局最大只保证最大值作为实数唯一，不保证位置唯一。要区分“一个数值”与“有多少输入映到这个数值”。`)),
+ s('bounds','Bounded image does not by itself provide a maximiser','有限确界与实际见证不同','紧性和连续性会共同填补这一步。',
+ table(['Function and domain','Upper bound?','Maximum?'],[['x on (0,1)','Yes, 1','No'],['x on [0,1]','Yes, 1','Yes, at x=1'],['1/(1+x²) on R','Yes, 1','Yes, at x=0'],['x on R','No','No']]),
+ p(String.raw`最后第二个例子说明取得最大值不一定需要紧定义域；紧性是后续定理的一条充分条件，不能把它误读成每个具体函数取极值的必要条件。`)),
+ s('structure','Transforming values can exchange extrema','增加常数保位置，乘负数换方向','追踪实际比较关系即可证明。',
+ p(String.raw`若 f 在 a 处取最大值，则 f+c 也在 a 处取最大值；−f 在 a 处取最小值。正数缩放保留方向，负数缩放反转方向。严格性在非零缩放下也相应保留。`),
+ p(String.raw`这些规则不需要连续性，它们直接来自对每个输入的不等式。后续存在性定理才回答“某个极值位置是否一定存在”，不能与这里的定义和条件变换混同。`))
+ ],takeaways:['极值必须由定义域实际成员取得。','极值点与极值是输入和输出两个层次。','讲义局部极值要求该点是定义域内点。','有界或存在上确界均不自动保证最大值。'],connections:[{id:'maximum-minimum',reason:'函数极值就是像集的最大最小元。'},{id:'extrema-limits',reason:'全局极值何时可推出讲义的局部极值。'},{id:'weierstrass',reason:'非空紧定义域与连续性保证极值确实取到。'}]
+},
+{
+ id:'extrema-limits',minutes:23,sourcePages:[62,62],sourceRefs:['Proposition 6.3 · printed p.62','Teaching expansion: endpoint counterexample, limit information and local/global distinction'],
+ lead:'全局比较当然能缩到一个小窗口，但讲义的局部极值还要求这个窗口完整位于定义域内。内点条件正是这两句话之间不可省掉的桥梁。',
+ sections:[
+ s('statement','A global extremum becomes local at an interior point','比较更少输入，但仍要有合法窗口','按讲义约定陈述精确条件。',
+ callout('Global to local',String.raw`If $f:A\to \mathbb R$ attains an absolute maximum or minimum at $a\in int A$, then it attains a relative extremum of the same type at a, in the lecture's full-interval sense.`),
+ p(String.raw`全局条件提供全部成员的值比较，内点条件提供一个完整开球包含于 A。两者合起来刚好给局部定义；不能把其中一个默默藏在“显然”里。`)),
+ s('proof','Restrict the inequality to an available neighbourhood','先给半径，再取窗口内任意输入','最大与最小分别只改方向。',
+ proof('From a global maximum to a relative maximum',String.raw`Let $a\in int A$ and assume $f(x)\le f(a)$ for all x∈A.`,String.raw`Verify the lecture definition of a relative maximum.`,[
+ {title:'Use the interior hypothesis',body:String.raw`Choose $r>0$ with $(a-r,a+r)\subseteq A$.`,why:'局部定义要求完整窗口，不只是与定义域的交。'},
+ {title:'Restrict the global comparison',body:String.raw`Every x in this interval belongs to A, so the global hypothesis gives $f(x)\le f(a)$.`,why:'全称比较对一个更小的输入范围仍成立。'},
+ {title:'Identify the result',body:String.raw`The positive radius and all the required inequalities establish a relative maximum. Reversing the inequalities proves the minimum case.`,why:'两个定义条件均已验证，而非仅看到图形像局部峰。'}
+ ],String.raw`The proposition holds for both types of extrema.`)),
+ s('endpoint','A boundary maximiser may not be local in this course','端点最大值不会自动变成内点','换教材约定时答案可能不同。',
+ p(String.raw`$f(x)=x$ 在 A=$[0,1]$ 的一处取全局最大值，但一不是 A 在 R 中的内点，没有以一为中心的完整正半径区间包含于 A。按讲义定义，它不是 relative maximum。`),
+ p(String.raw`若改用相对域内的局部定义，一又会成为局部最大值。这不是数学矛盾，而是两个定义约定不同；作答与网站讲解需先注明采用哪一种。`)),
+ s('converse','A local extremum need not dominate distant values','局部窗口允许隐藏远处更高位置','反例可由精确差式验证。',
+ p(String.raw`对 $f(x)=x^3-3x$，x=−1 是局部最大位置，因为 $f(-1+h)-f(-1)=h^2(h-3)\le 0$ 在 $|h|<1$ 成立；但 $f(x)$ 在正无穷趋正无穷，故它不是全局最大位置。`),
+ p(String.raw`局部与全局的差别就在比较范围。即使局部极值严格，远处仍可能出现更大值；严格性不会自动扩展窗口。`)),
+ s('limits','A local bound constrains a finite limit without forcing continuity','局部最大与附近趋近是不同性质','中心高于附近极限也可能是一个峰。',
+ p(String.raw`若 a 为内点、f 在 a 局部最大，且有限极限 $L=\lim_{x\to a}f(x)$ 存在，则附近 $f(x)\le f(a)$ 给 L≤$f(a)$。要得到相等，还需连续性。`),
+ p(String.raw`例如 $f(0)=1$、$f(x)=0$ 对 x≠0，零是严格全局最大位置，但零处极限为零，函数不连续。极值定义本身不附送连续性。`)),
+ s('scope','Existence, location and regularity are separate tasks','先判断结论在谈哪一层','后续定理才添加整体结构。',
+ p(String.raw`本命题是条件传递：已知极值存在，并且位置是内点，才推出局部性质。它没有证明任何函数一定有极值，也没有证明内点一定能成为极值点。`),
+ p(String.raw`极值定理会用非空紧性和连续性保证全局最大最小；至于这些位置是否在内部，还需分析函数本身。端点取得极值在闭区间上十分常见。`))
+ ],takeaways:['全局到局部需结合讲义要求的内点条件。','端点极值与相对域内局部极值要分清约定。','局部极值不能反推全局极值。','极值不自动意味着连续，有限极限只能继承非严格界。'],connections:[{id:'function-extrema',reason:'命题逐条使用全局与局部定义。'},{id:'interior-point',reason:'内点提供完整局部窗口。'},{id:'order-limits',reason:'局部极值不等式可约束已存在的有限极限。'}]
+},
+{
+ id:'continuous-bounded',minutes:30,sourcePages:[62,62],sourceRefs:['Lemma 6.4 and Remark 6.5 · printed p.62','Correction: recursive selection explicitly forces distinct points and growing magnitudes','Teaching expansion: one argument handles upper and lower unboundedness'],
+ lead:'连续性逐点提供小窗口里的界，紧性阻止这些窗口在整体上失去控制。证明的核心是：若输出真的无限长大，就能在紧定义域中找到一个聚集位置，而那里连续性又要求局部有界。',
+ sections:[
+ s('statement','Continuous real functions on compact sets are bounded','界共同服务整个定义域','有界结论不直接等于取到极值。',
+ callout('Boundedness theorem',String.raw`If $K\subseteq \mathbb R$ is compact and $f:K\to \mathbb R$ is continuous, then there exists $M>0$ with |$f(x)$|≤M for every $x\in K$. If K is empty, the conclusion holds vacuously.`),
+ p(String.raw`这里不要求 K 是区间，也不要求 f 单调。有限或由分离部分组成的紧集都适用。结论只保证像集有界，最大最小值是否实际取得还需下一篇证明。`)),
+ s('local','Continuity already gives a local bound at every member','把输出误差固定为一','局部半径可以随中心变化。',
+ p(String.raw`在 $y\in K$ 处，连续性给 $r_y$>0，使 $x\in K$、|x−y|<$r_y$ 时 |$f(x)$−$f(y)$|<1。于是 |$f(x)$|<|$f(y)$|+1，得到当前窗口的固定界。`),
+ p(String.raw`这还没有全局界：不同 y 的界与半径可能不同。不能直接对无限多个 |$f(y)$|+1 写 max，那个最大值恰是尚未证明的东西。`)),
+ s('proof','Unbounded outputs contradict a compact cluster point','选点时同时保证互异与增长','不能只写每次大于 n 就声称点互异。',
+ proof('Compactness turns local boundedness into a global bound',String.raw`Assume K is nonempty, compact, and f continuous. Suppose |f| is unbounded. Use the course's usual recursive choice background.`,String.raw`Derive a contradiction.`,[
+ {title:'Choose distinct growing outputs',body:String.raw`Choose x₁∈K with |$f(x_1)$|>1. After x₁,…,$x_n$, choose $x_{n+1}$∈K with |$f(x_{n+1})$|>max{n+1,|$f(x_1)$|+1,…,|$f(x_n)$|+1}. Such a point exists by unboundedness and is new.`,why:'超过已有全部输出确保不重复选同一点，并保留随指标增长的下界。'},
+ {title:'Use the compactness criterion',body:String.raw`$C=\{x_n:n\in \mathbb N\}$ is an infinite subset of K, so it has a limit point $y\in K$. Continuity at y gives $r>0$ with $|f(x)|<B$=|$f(y)$|+1 for $x\in K$∩$B_r(y)$.`,why:'聚点必须留在 K 内，才可以使用 f 在该点的连续性。'},
+ {title:'Find a late point in that window',body:String.raw`The ball contains infinitely many distinct members of C. Remove the finitely many $x_n$ with $n\le B$; a remaining member $x_m$ has $m>B$ and $|f(x_m)|>m>B$, contradicting its local bound.`,why:'无限局部成员给出大指标，不只是一个无法保证输出很大的早期点。'}
+ ],String.raw`Thus |f| is bounded on K, controlling both signs at once.`)),
+ s('compactness','Neither mere boundedness nor mere closedness suffices','紧性的两个部分不能随便删去','全域与局部连续也要区分。',
+ table(['Continuous function','Domain defect','Result'],[['1/x on (0,1]','Bounded but not closed','Unbounded near omitted 0'],['x on R','Closed but not bounded','Unbounded on the tails'],['x on (0,1)','Not compact','Still bounded: compactness is sufficient, not necessary']]),
+ p(String.raw`这些例子指出定理为何不能推广到任意域，也提醒“某函数有界”不能反推其定义域紧。结论针对所有连续函数的统一保障，与某个函数碰巧有界不同。`)),
+ s('continuity','A compact domain cannot save an arbitrary function','连续性负责聚集位置的局部控制','去掉它可以直接制造爆发。',
+ p(String.raw`在 K=$[0,1]$ 上令 $f(0)=0$、$f(x)=1/x$ 对 x>0。K 紧，但 f 在零不连续，而且输出无界。补一个有限中心值不会改变靠近零时的增长。`),
+ p(String.raw`证明中唯一使用连续性的地方，是聚点 y 的局部界。如果该位置不连续，矛盾链便断开；不是紧性本身直接限制了任意函数的数值。`)),
+ s('next','An image bound prepares the supremum argument','先得到有限边界，再证明边界被取到','每个定理的职责独立。',
+ p(String.raw`当 K 非空，$f(K)$ 非空且有界，因此实数完备性给它上、下确界。仍可能只是未达到的边界；极值定理会借助辅助连续函数排除这种遗漏。`),
+ p(String.raw`这条证明不需要提前调用数列 BW 或“连续像紧”定理，避免用尚未建立的等价结果循环支撑。集合版紧性刻画与点处连续性已经足够。`))
+ ],takeaways:['紧集上连续函数有一个全域共同界。','证明选点必须强制互异，并把大指标带入聚点窗口。','绝对值统一处理正负无界。','有界只是极值存在证明的第一步。'],connections:[{id:'compact-characterisation',reason:'无限子集在紧域内留下聚点。'},{id:'continuity',reason:'聚点处连续性提供局部固定界。'},{id:'weierstrass',reason:'像集有界之后才能讨论确界及其取得。'}]
+},
+{
+ id:'weierstrass',minutes:30,sourcePages:[62,63],sourceRefs:['Theorem 6.6 · printed pp.62–63','Correction: nonempty domain is required for attained extrema','Teaching expansion: positive reciprocal contradiction and minimum via −f'],
+ lead:'极值定理比有界性多承诺一步：最高和最低输出不只是边界，真的由某个合法输入取得。辅助函数把“无限逼近但从不到达”转化成一个不可能的无界连续函数。',
+ sections:[
+ s('statement','Nonempty compact domains force attained extrema','连续、紧、非空分别检查','极值位置不一定唯一。',
+ callout('Extreme value theorem',String.raw`Let $K\subseteq \mathbb R$ be nonempty and compact, and let $f:K\to \mathbb R$ be continuous. There exist $x_{\mathrm{min}}$,$x_{\mathrm{max}}\in K$ such that $f(x_{\mathrm{min}})\le f(x)\le f(x_{\mathrm{max}})$ for every $x\in K$.`),
+ p(String.raw`空集虽然紧，却没有可充当极值位置的成员，所以非空条件不可省。定理没有说最大点与最小点唯一，也没有保证它们位于 K 的内部。`)),
+ s('boundary','First obtain a finite supremum of the image','有界性与完备性分别承担一步','上确界存在不等于已经取到。',
+ p(String.raw`前篇有界性定理使 $S=f(K)$ 有界；非空 K 使 S 非空。完备性给 $\alpha =\sup  S$∈R，且所有 $f(x)\le \alpha $。目标是找到 $x_{\mathrm{max}}\in K$，使 $f(x_{\mathrm{max}})$=α。`),
+ p(String.raw`若只停在 α 存在，仍会把 $f(x)=x$、K=$(0,1)$ 的未达上界情况混入。接下来的反证专门排除未达情况，必须再次使用紧性与连续性。`)),
+ s('proof','A missing supremum makes a continuous reciprocal blow up','分母正且非零，辅助函数才合法','确界逼近给它任意大的实际值。',
+ proof('The supremum is attained',String.raw`Let $\alpha =\sup  f(K)$, where K is nonempty compact and f continuous.`,String.raw`Show $f(x)$=α for some $x\in K$.`,[
+ {title:'Assume the supremum is always missed',body:String.raw`Suppose $f(x)\ne \alpha $ for all $x\in K$. Since $f(x)\le \alpha $, every denominator α−$f(x)$ is strictly positive. Define $g(x)=1/[\alpha -f(x)]$.`,why:'先由上界与未取到共同推出严格正分母，不能只凭不等号猜合法性。'},
+ {title:'Apply continuous boundedness to the auxiliary function',body:String.raw`By continuity algebra g is continuous on K, so some $M>0$ bounds |$g(x)$| on all of K.`,why:'紧性用于这个新函数，不是未经证明断言它应当有界。'},
+ {title:'Use the supremum approximation',body:String.raw`Choose $x\in K$ with α−1/(M+1)<$f(x)\le \alpha $. The strict-missing assumption gives $0<\alpha -f(x)<1/(M+1)$, so $g(x)>M+1>M$, a contradiction.`,why:'给出明确精度，把接近上确界的成员变成超过共同界的输出。'}
+ ],String.raw`The missing-supremum assumption is false, so a maximum is attained.`)),
+ s('minimum','Apply the established maximum result to −f','不必省略最小值的逻辑','变号交换像集上下方向。',
+ proof('The minimum is attained as well',String.raw`The function −f is continuous on the same nonempty compact K.`,String.raw`Find $x_{\mathrm{min}}$ attaining min $f(K)$.`,[
+ {title:'Use the maximum theorem just proved',body:String.raw`There exists $x_{\mathrm{min}}\in K$ with −$f(x)$≤−$f(x_{\mathrm{min}})$ for every $x\in K$.`,why:'最大值结论可用于任何连续实函数，包括变号函数。'},
+ {title:'Reverse the inequalities',body:String.raw`Multiplying by −1 gives $f(x)$≥$f(x_{\mathrm{min}})$ for every $x\in K$.`,why:'负数乘法反转方向，恰好得到最小值定义。'}
+ ],String.raw`Thus both global extrema are attained.`)),
+ s('hypotheses','Every hypothesis prevents a specific failure','用实际函数说明各处断点','紧性不是取到极值的必要条件。',
+ table(['Removed hypothesis','Example','Failure'],[['Closedness within compactness','x on (0,1)','Neither endpoint value attained'],['Boundedness within compactness','x on R','No finite global bounds'],['Continuity','f(x)=x for x<1, f(1)=0 on [0,1]','Supremum 1 not attained'],['Nonemptiness','Empty domain','No extremising member']]),
+ p(String.raw`反方向不成立：1/(1+$x^2$) 在非紧域 R 上仍取得最大值一。定理提供充分的整体结构，不是对每个具体函数的必要条件清单。`)),
+ s('comparison','Extrema and intermediate values rely on different structures','紧性保留最高最低，区间性防止中间缺失','两者不相互替代。',
+ p(String.raw`在有限紧集 $\{0,1\}$ 上，$f(x)=x$ 连续且有最大最小值，却没有输出 1/2。极值定理没有承诺像集是一段完整区间；要获得中间值，需要定义域的区间或连通结构。`),
+ p(String.raw`连续函数在闭区间上的像因此既有达到的端点，又不漏掉它们之间的值，最终形成闭区间。这是极值与介值两个独立结论结合后的结果。`))
+ ],takeaways:['非空紧域上的连续实函数取得全局最大最小值。','像集有界与确界存在只是证明第一阶段。','未达确界会制造无界连续倒数，违反紧域有界性。','最小值可通过 −f 的最大值完整推出。'],connections:[{id:'continuous-bounded',reason:'原函数与辅助倒数都使用紧域上的有界性。'},{id:'supremum',reason:'逼近性质为倒数制造任意大值。'},{id:'intermediate-value',reason:'区间结构进一步保证像不漏掉中间值。'}]
+},
+{
+ id:'bolzano',minutes:31,sourcePages:[63,64],sourceRefs:['Theorem 6.7 · printed pp.63–64','Teaching expansion: explicit endpoint exclusion and perturbations kept inside [a,b]'],
+ lead:'连续函数从负值走到正值，必须经过零。证明不需要先知道零点在哪，而是取负值输入的上确界，再说明这个分界既不能仍为负，也不能已经为正。',
+ sections:[
+ s('statement','Opposite endpoint signs force an interior zero','结论是至少一个，不是唯一','闭区间上的连续性包括端点。',
+ callout('Bolzano zero theorem',String.raw`Let $a<b$ and f:[a,b]→R be continuous. If $f(a)f(b)<0$, then there exists $c\in (a,b)$ with $f(c)=0$.`),
+ p(String.raw`端点异号保证零点严格在内部，因为端点值都非零。若只有乘积≤0，可能零点正好在端点；若希望唯一，还需严格单调等额外信息。`)),
+ s('construction','Take the boundary of the negative-input set','集合由输入组成，不是负函数值组成','从一侧符号约定开始，避免分支重复。',
+ p(String.raw`先设 $f(a)<0<f(b)$，反向情况对 −f 使用同一论证。令 $S=\{x\in [a,b]:f(x)<0\}$。因 $a\in S$，S 非空；因 $S\subseteq [a,b]$，它有上界。令 $\alpha =\sup  S$。`),
+ p(String.raw`α 是输入位置。不能写 α=sup{$f(x)$:$f(x)$<0} 后又直接求 $f(\alpha )$ 来声称相同构造，那是另一个集合，失去了零点所在区间的控制。`)),
+ s('interior','Continuity keeps the boundary away from both endpoints','左端仍有负成员，右端留出正区域','要具体得到 a<α<b。',
+ p(String.raw`连续与 $f(a)<0$ 给 $r>0$，使 [a,b] 内距 a 小于 r 的点为负。取 $h=\min \{r,b-a\}/2>0$，则 a+h∈S，故 $\alpha \ge a+h>a$。`),
+ p(String.raw`同理右端连续给 $s>0$，使靠近 b 的域内点均为正。取 $k=\min \{s,b-a\}/2>0$，则 [b−k,b] 都为正，S 的每个成员小于 b−k，所以 $\alpha \le b-k<b$。两个边界都有严格余量。`)),
+ s('proof','Both nonzero signs contradict the supremum boundary','向右扰动须留在原定义域','向左矛盾要真正调用确界逼近。',
+ proof('The negative-set boundary has value zero',String.raw`Let $\alpha =\sup  S$ with $a<\alpha <b$, where $S=\{x\in [a,b]:f(x)<0\}$.`,String.raw`Show $f(\alpha )=0$.`,[
+ {title:'Exclude a negative value at α',body:String.raw`If $f(\alpha )<0$, continuity supplies $r>0$ with negative values on the local domain window. Put $h=\min \{r,b-\alpha \}/2>0$. Then $\alpha +h\in S$ but $\alpha +h>\alpha $, contradicting the upper bound.`,why:'扰动半径同时考虑连续窗口与右端边界，避免跑出定义域。'},
+ {title:'Exclude a positive value at α',body:String.raw`If $f(\alpha )>0$, choose $r>0$ with positive values near α. Let $\eta =\min \{r,\alpha -a\}/2$. Supremum approximation gives $x\in S$ with $\alpha -\eta <x\le \alpha $. Then $|x-\alpha |<r$, so $f(x)$>0, contrary to $x\in S$.`,why:'不能只选 α−η 就默认它属于 S；确界性质负责提供真正的负值成员。'},
+ {title:'Use trichotomy',body:String.raw`Neither strict sign is possible, hence $f(\alpha )=0$. For opposite endpoint orientation apply the argument to −f, whose zeros are the same.`,why:'排除两类后才得到等于零，反向符号也已覆盖。'}
+ ],String.raw`An interior zero exists.`)),
+ s('boundaries','The hypotheses cannot be replaced by a drawing','跳跃可以跨过零，开端点可以漏掉零','有零点也不反推端点异号。',
+ p(String.raw`在 $[-1,1]$ 上取 $f(x)$=−1 对 x<0，$f(x)=1$ 对 x≥0，端点异号却没有零点，因为不连续。函数 x 在 $(0,1]$ 内连续却没有零点，说明遗漏边界也可能失去所需位置。`),
+ p(String.raw`$f(x)=x^2$ 在 $[-1,1]$ 有零点零，端点却同为正。定理给充分条件，不是零点存在的必要条件；偶重接触也可产生零点。`)),
+ s('bisection','The theorem justifies a bracket but not a unique root','二分保留异号，区间套保留候选','数值方法与存在证明相互呼应。',
+ p(String.raw`若每次在异号端点间取中点，遇到零即停止，否则保留仍异号的闭半区间；长度趋零，连续性使唯一公共输入的函数值为零。若原函数有多个零点，选择路径只会保留其中一个。`),
+ p(String.raw`若 f 严格单调，则两个不同零点会违反严格次序，因此结合本定理才得到唯一性。存在与唯一性仍是两条不同论证。`))
+ ],takeaways:['闭区间连续与严格异号保证内部至少一个零点。','负值输入集合的上确界是关键构造。','两端排除与扰动合法性都要明确。','异号是充分条件，唯一性需要另加条件。'],connections:[{id:'supremum',reason:'分界位置由最小上界构造。'},{id:'sign-preservation',reason:'非零连续值在邻域保留符号。'},{id:'intermediate-value',reason:'任意目标可平移成零点问题。'}]
+},
+{
+ id:'odd-polynomial',minutes:24,sourcePages:[64,64],sourceRefs:['Corollary 6.8 · printed p.64','Teaching expansion: explicit leading-term bounds and root existence versus formula'],
+ lead:'奇次多项式为什么至少有一个实根，不靠解方程公式，而靠两端必定走向相反符号。把无穷远的符号转成两个实际有限端点，连续性就能让零点存在。',
+ sections:[
+ s('statement','Every odd-degree real polynomial has a real zero','最高次系数必须非零','次数是整理同类项后的实际次数。',
+ callout('Odd-degree root theorem',String.raw`Let $p(x)$=$a_dx$^d+⋯+a₀ with real coefficients, $a_d\ne 0$ and d a positive odd integer. There exists c∈R with $p(c)=0$.`),
+ p(String.raw`不承诺全部根都为实数，也不提供根的闭式。若书面表达的最高项系数为零，应先重新确定实际次数，否则不能用一个虚假的奇数标签套定理。`)),
+ s('leading-term','Factor out the highest power','剩余低阶项在两尾都趋零','符号由固定非零首项控制。',
+ m(String.raw`p(x)=x^d\left(a_d+\sum_{k=0}^{d-1}\frac{a_k}{x^{d-k}}\right)\quad(x\ne0).`),
+ p(String.raw`括号在 |x|→∞ 时趋于 $a_d$。因为 $a_d\ne 0$，足够远时它与 $a_d$ 同号，且绝对值至少 |$a_d$|/2。奇次幂 xᵈ 则在正负两尾有相反符号。`)),
+ s('proof','Turn opposite tails into a finite bracket','极限给阈值，阈值给实际端点','Bolzano 仍应用于有限闭区间。',
+ proof('Existence of a real root for odd degree',String.raw`Let p have positive odd degree d and nonzero leading coefficient $a_d$.`,String.raw`Find c∈R with $p(c)=0$.`,[
+ {title:'Choose a shared tail threshold',body:String.raw`There exists $R>0$ such that for $|x|>R$ the bracket $p(x)/x^d$ has the sign of $a_d$.`,why:'首项的非零间隔使尾部符号稳定。'},
+ {title:'Take two actual inputs',body:String.raw`Set $A=-(R+1)$, $B=R+1$. Since d is odd, $A^d<0<B^d$, so $p(A)p(B)<0$. This works for either sign of $a_d$.`,why:'不把正负无穷当成闭区间端点，而是构造有限异号端点。'},
+ {title:'Apply continuity and Bolzano',body:String.raw`Polynomials are continuous on R, hence on [A,B]. The zero theorem gives c∈(A,B) with $p(c)=0$.`,why:'逐项核对闭区间、连续与严格异号。'}
+ ],String.raw`Every odd-degree real polynomial has at least one real zero.`)),
+ s('parity','Even degree gives no universal existence conclusion','同号远端仍可能有内部零点','不要把不适用误读成一定没有根。',
+ p(String.raw`$x^2+1$ 没有实根，而 $x^2-1$ 有两个实根，$x^2$ 有一个不同实根零。偶次首项让两尾同号，因而这条普遍保证失效；具体是否有根仍需分析。`),
+ p(String.raw`奇次多项式也可能有多个实根：$x^3-x$ 在 −1、0、1 都为零。定理没有把“至少一个”升级成“恰好一个”。`)),
+ s('uniqueness','Strict monotonicity can add a unique-root conclusion','不是奇次本身保证唯一','用两点比较即可排除第二个。',
+ p(String.raw`例如 $x^3+x$ 严格递增：对 $x<y$，y³−x³≥0 且 y−x>0，因此 $p(y)$−$p(x)$>0。结合本定理，它有且只有一个实根，而 $p(0)$=0 给出根的位置。`),
+ p(String.raw`$x^3-x$ 没有全局严格递增性，因此不享有这项唯一保证。需要单独验证单调，不能从图形看似向上就略去中间回转。`)),
+ s('meaning','Existence is useful even without a solution formula','连续性提供结构性的保障','抽象定理不等于数值答案。',
+ p(String.raw`高次方程可能没有方便的闭式表达，本定理仍能保证至少有实解，再配合异号区间进行数值逼近。存在、定位、唯一、显式求值是不同任务。`),
+ p(String.raw`这条论证同时展示极限如何帮助有限问题：先研究远处的稳定结构，取两个可用端点，再让连续性把它们之间必须发生的事落实出来。`))
+ ],takeaways:['实际次数为正奇数、系数实且首项非零时必有实根。','最高次项控制尾部符号，有限端点承接零点定理。','偶次可能有根也可能无根。','奇次不保证唯一，严格单调可另加唯一性。'],connections:[{id:'limits-at-infinity',reason:'尾部首项比较提供相反符号。'},{id:'bolzano',reason:'有限异号端点间存在零点。'},{id:'monotonicity',reason:'额外严格单调性可保证根唯一。'}]
+},
+{
+ id:'intermediate-value',minutes:28,sourcePages:[64,65],sourceRefs:['Corollary 6.9 · printed pp.64–65','Correction: order extremising inputs before applying the zero theorem','Teaching expansion: interval image and non-uniqueness'],
+ lead:'介值定理把零点定理变成任意目标值的存在结论。连续函数可以回头、可以多次达到同一个值，但只要定义域包含连接两点的整段区间，输出就不能跳过它们之间的数。',
+ sections:[
+ s('statement','A continuous interval image has no missing intermediate values','不需要单调，也不要求目标唯一出现','先给两点版本，再推整个闭区间版本。',
+ callout('Intermediate value theorem',String.raw`Let f be continuous on an interval I. If u,v∈I and y lies between $f(u)$ and $f(v)$, then there exists c between u and v with $f(c)=y$. Endpoints are allowed when y equals an endpoint value.`),
+ p(String.raw`若 y 严格位于两个不同函数值之间，则可选 c 严格在两个输入之间。两个输入谁大谁小不由函数值大小决定，尤其函数未必递增。`)),
+ s('proof','Shift the desired value to zero','目标值 y 是常数，不是新的输入','先处理等号，再应用严格异号结论。',
+ proof('Intermediate values from Bolzano',String.raw`Let f be continuous on I and let y lie between $f(u)$,$f(v)$.`,String.raw`Find c∈[min{u,v},max{u,v}] with $f(c)=y$.`,[
+ {title:'Handle attained endpoint targets',body:String.raw`If $y=f(u)$ or $y=f(v)$, choose the corresponding input. If $f(u)=f(v)$, this already covers every allowed target.`,why:'等号不满足严格异号前提，但已有直接见证。'},
+ {title:'Form a legal closed subinterval',body:String.raw`Otherwise define $a=\min \{u,v\}$, $b=\max \{u,v\}$. Then $a<b$ and $[a,b]\subseteq I$ because I is an interval. Set $g(x)=f(x)-y$.`,why:'极值输入或给定输入不必按函数值顺序排列，必须先排序实际位置。'},
+ {title:'Check opposite signs and continuity',body:String.raw`The function g is continuous on [a,b], and $g(a)g(b)<0$ because y is strictly between the endpoint values. Bolzano gives $c\in (a,b)$ with $g(c)$=0.`,why:'平移后的零点就是原函数达到目标 y。'}
+ ],String.raw`Thus $f(c)=y$ for an input between u and v.`)),
+ s('closed-image','On a closed bounded interval, the image is [m,M]','极值定理给端点，介值定理补满中间','两项整体结构共同工作。',
+ p(String.raw`若 f:[a,b]→R 连续且 $a\le b$，极值定理给 m=min $f([a,b])$、M=max $f([a,b])$，并有取得它们的输入 $x_m$、$x_M$。对 y∈[m,M]，前面的两点版本给输出 y，所以像恰为 [m,M]。`),
+ p(String.raw`即使 $x_m$>$x_M$，也只需在 [min{$x_m$,$x_M$},max{$x_m$,$x_M$}] 上应用证明。不能照函数值的大小把输入默认排成 $x_m$<$x_M$。a=b 的单点情况直接成立。`)),
+ s('nonunique','Intermediate targets may have several preimages','存在不等于函数可逆','单调性是另一项结构。',
+ p(String.raw`$f(x)=x^2$ 在 $[-1,1]$ 的像为 $[0,1]$，每个 y∈$(0,1]$ 有两个输入 ±sqrt(y)。它连续并有介值性质，却不是这个域上的单射。`),
+ p(String.raw`反过来，仅有介值性质也不足以保证连续，连续性是本定理的充分前提而非该性质的等价定义。这里不使用“一笔画”图像替代正式 ε–δ 定义。`)),
+ s('domain','A disconnected domain can omit whole bands of outputs','定义域的区间条件不可隐藏','每个分块连续不足以跨越间隙。',
+ p(String.raw`在 A=$\{0,1\}$ 上 $f(x)=x$ 连续，却没有输出 1/2。每个点在 A 中孤立，连续性成立；失败的是两输入之间的整段区间不在定义域内。`),
+ p(String.raw`更一般，连续函数把连通集映成连通集。在 R 中非空连通集就是区间，因此介值定理是这种结构保持的具体表达。正式证明也可用目标值两侧开集拉回，形成假定的定义域分离。`)),
+ s('application','Existence can be posed as a level-set question','求 f(x)=y 与求 f(x)−y=0 完全相同','前提决定能不能安全迁移。',
+ p(String.raw`根式存在就是 xⁿ 达到任意给定非负值的问题；反函数的像不遗漏值也依赖区间上的介值性质。每次都先确认目标位于实际端点函数值之间，再引入平移函数。`),
+ p(String.raw`定理没有告诉你位置的精确公式，也没有承诺连续函数在开或无界区间取到像的上下边界。闭区间像为闭区间的结论，额外使用了紧性和非空性。`))
+ ],takeaways:['连续区间函数不漏掉两输出之间的值。','平移目标变零点，等号情形先给直接见证。','极值输入需按位置排序，而非按输出大小默认排序。','存在不等于唯一或可逆，定义域区间条件不可删。'],connections:[{id:'bolzano',reason:'任意目标平移后应用零点定理。'},{id:'weierstrass',reason:'闭区间像的端点由极值定理取得。'},{id:'continuous-inverse',reason:'介值性质使严格单调连续函数的像没有遗漏。'}]
+}
+];

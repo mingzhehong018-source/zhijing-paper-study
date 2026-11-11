@@ -144,6 +144,40 @@ export const deepLessonGroups={
     "jump",
     "essential-discontinuity",
     "endpoint-behaviour"
+  ],
+  "continuousExistence": [
+    "function-extrema",
+    "extrema-limits",
+    "continuous-bounded",
+    "weierstrass",
+    "bolzano",
+    "odd-polynomial",
+    "intermediate-value"
+  ],
+  "monotoneFunctions": [
+    "monotonicity",
+    "monotone-jumps",
+    "continuous-inverse",
+    "inverse-elementary"
+  ],
+  "sequenceFoundations": [
+    "sequence-definition",
+    "sequence-limit",
+    "sequence-infinity",
+    "sequence-classification",
+    "convergent-bounded",
+    "sequence-uniqueness",
+    "transference",
+    "sequence-algebra",
+    "sequence-powers"
+  ],
+  "sequenceConstruction": [
+    "arithmetic-mean-limit",
+    "geometric-mean-limit",
+    "ratio-root",
+    "monotone-sequences",
+    "monotone-convergence",
+    "recurrence"
   ]
 } as const;
 export type LessonGroup=keyof typeof deepLessonGroups;

@@ -20,6 +20,10 @@ const loaders:Record<LessonGroup,()=>Promise<DeepLesson[]>>={
  limitFoundations:()=>import('./lessons-limit-foundations').then(m=>m.limitFoundationLessons),
  limitCalculus:()=>import('./lessons-limit-calculus').then(m=>m.limitCalculusLessons),
  continuity:()=>import('./lessons-continuity').then(m=>m.continuityLessons),
+ continuousExistence:()=>import('./lessons-continuous-existence').then(m=>m.continuousExistenceLessons),
+ monotoneFunctions:()=>import('./lessons-monotone-functions').then(m=>m.monotoneFunctionLessons),
+ sequenceFoundations:()=>import('./lessons-sequence-foundations').then(m=>m.sequenceFoundationLessons),
+ sequenceConstruction:()=>import('./lessons-sequence-construction').then(m=>m.sequenceConstructionLessons),
 };
 const cache=new Map<LessonGroup,Promise<DeepLesson[]>>();
 export async function loadDeepLesson(id:string):Promise<DeepLesson|undefined>{
