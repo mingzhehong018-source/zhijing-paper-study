@@ -1,13 +1,18 @@
 "use client";
-import {getDeepLesson} from "@/lib/ink/lessons";
+import {useEffect,useState} from "react";
+import {loadDeepLesson} from "@/lib/ink/lesson-loader";
 import {deepLessonIds,hasDeepLesson} from "@/lib/ink/lesson-index";
 import {findKnowledge,prerequisitesOf,childrenOf} from "@/lib/ink/content";
-import type {LessonBlock} from "@/lib/ink/lesson-types";
+import type {DeepLesson,LessonBlock} from "@/lib/ink/lesson-types";
 import {Formula,MathText} from "./math-text";
 import ConceptVisual from "./concept-visuals";
 import Glyph from "./glyph";
 export default function DeepReader({selected}:{selected:string}){
- const lesson=getDeepLesson(selected),n=findKnowledge(selected),parent=findKnowledge(n.parent),before=prerequisitesOf(selected),siblings=childrenOf(n.parent),index=siblings.findIndex(c=>c.id===selected),previous=siblings[index-1],next=siblings[index+1];
+ const [loaded,setLoaded]=useState<{id:string;lesson?:DeepLesson;error?:boolean}>();
+ useEffect(()=>{let active=true;loadDeepLesson(selected).then(lesson=>{if(active)setLoaded({id:selected,lesson})},()=>{if(active)setLoaded({id:selected,error:true})});return()=>{active=false}},[selected]);
+ const lesson=loaded?.id===selected?loaded.lesson:undefined,n=findKnowledge(selected),parent=findKnowledge(n.parent),before=prerequisitesOf(selected),siblings=childrenOf(n.parent),index=siblings.findIndex(c=>c.id===selected),previous=siblings[index-1],next=siblings[index+1];
+ if(!loaded||loaded.id!==selected)return <main className="paper-page" aria-busy="true"><p role="status">正在展开讲解…</p></main>;
+ if(loaded.error)return <main className="paper-page"><p role="alert">这一页暂时未能展开，请重新加载。</p><button className="primary-button" onClick={()=>window.location.reload()}>重新加载</button><a href={`/?concept=${selected}`}>返回图谱</a></main>;
  if(!lesson)return <main className="paper-page"><p>这篇讲解正在整理。</p><a href={`/?concept=${selected}`}>返回图谱</a></main>;
  const [start,end]=lesson.sourcePages;
  return <main className="paper-page deep-study-page"><div className="paper-topline"><a className="back-link" href={`/?concept=${selected}`}><Glyph name="back" size={16}/>返回图谱</a><a href={`/study?concept=${n.parent}`}>MTH117 / {parent.zh}</a><span className="quiet-edition">深度讲解</span></div>

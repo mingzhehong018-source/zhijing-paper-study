@@ -1,0 +1,22 @@
+import {deepLessonGroups,type LessonGroup} from './lesson-index';
+import type {DeepLesson} from './lesson-types';
+
+// Keep article data out of the reader entry chunk; each collection loads once.
+const loaders:Record<LessonGroup,()=>Promise<DeepLesson[]>>={
+ bounds:()=>import('./lessons-bounds').then(m=>m.boundsLessons),
+ completeness:()=>import('./lessons-completeness').then(m=>m.completenessLessons),
+ logic:()=>import('./lessons-logic').then(m=>m.logicLessons),
+ proofs:()=>import('./lessons-proofs').then(m=>m.proofLessons),
+ sets:()=>import('./lessons-sets').then(m=>m.setLessons),
+ maps:()=>import('./lessons-maps').then(m=>m.mapLessons),
+ operations:()=>import('./lessons-operations').then(m=>m.operationLessons),
+ cardinality:()=>import('./lessons-cardinality').then(m=>m.cardinalityLessons),
+};
+const cache=new Map<LessonGroup,Promise<DeepLesson[]>>();
+export async function loadDeepLesson(id:string):Promise<DeepLesson|undefined>{
+ const group=(Object.keys(deepLessonGroups) as LessonGroup[]).find(key=>deepLessonGroups[key].some(value=>value===id));
+ if(!group)return undefined;
+ let pending=cache.get(group);
+ if(!pending){pending=loaders[group]();cache.set(group,pending);pending.catch(()=>cache.delete(group));}
+ return (await pending).find(lesson=>lesson.id===id);
+}

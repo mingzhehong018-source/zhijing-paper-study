@@ -9,3 +9,8 @@ for(const c of lesson.connections)if(!known.has(c.id))issues.push(id+': broken c
 for(const id of deepLessonIds)if(!seen.has(id))issues.push('Published status without article: '+id);for(const id of seen)if(!deepLessonIds.includes(id))issues.push('Article absent from index: '+id);
 for(const [id,tex] of Object.entries(load('lib/ink/visual-math.ts').visualMath))math(tex,'visual/'+id);
 console.log(JSON.stringify({lessons:deepLessons.length,proofs:proofCount,mathExpressions:mathCount,issues},null,2));if(issues.length)process.exit(1);
+// Every published route must resolve through the lazy path, including old articles.
+const {loadDeepLesson}=load('lib/ink/lesson-loader.ts');
+for(const id of deepLessonIds){const lazy=await loadDeepLesson(id);if(!lazy||lazy.id!==id)throw new Error('Lazy article missing: '+id);}
+if(await loadDeepLesson('not-a-course-concept'))throw new Error('Unknown ID resolved to an article');
+console.log('Lazy article routing: '+deepLessonIds.length+' published IDs verified.');

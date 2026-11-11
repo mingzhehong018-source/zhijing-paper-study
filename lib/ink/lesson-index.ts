@@ -1,2 +1,77 @@
-export const deepLessonIds=["bounded-sets","upper-bound","lower-bound","supremum","infimum","maximum-minimum","approximation","completeness","rational-gap","real-intervals","nested","nested-intervals","statements","negation","quantifiers","quantifier-negation","connectives","truth-tables","implication","equivalence","converse","direct-proof","contrapositive","contradiction","counterexample","induction","membership","inclusion","set-builder","empty-universe","union","intersection","indexed-sets","complement","de-morgan","logic-sets"] as const;
+export const deepLessonGroups={
+  "bounds": [
+    "bounded-sets",
+    "upper-bound",
+    "lower-bound",
+    "supremum",
+    "infimum",
+    "maximum-minimum"
+  ],
+  "completeness": [
+    "approximation",
+    "completeness",
+    "rational-gap",
+    "real-intervals",
+    "nested",
+    "nested-intervals"
+  ],
+  "logic": [
+    "statements",
+    "negation",
+    "quantifiers",
+    "quantifier-negation",
+    "connectives",
+    "truth-tables",
+    "implication",
+    "equivalence"
+  ],
+  "proofs": [
+    "converse",
+    "direct-proof",
+    "contrapositive",
+    "contradiction",
+    "counterexample",
+    "induction",
+    "membership",
+    "inclusion"
+  ],
+  "sets": [
+    "set-builder",
+    "empty-universe",
+    "union",
+    "intersection",
+    "indexed-sets",
+    "complement",
+    "de-morgan",
+    "logic-sets"
+  ],
+  "maps": [
+    "cartesian",
+    "function-definition",
+    "dirichlet",
+    "domain-image",
+    "preimage",
+    "elementary-functions",
+    "injectivity",
+    "surjectivity"
+  ],
+  "operations": [
+    "bijection",
+    "inverse",
+    "restriction",
+    "function-algebra",
+    "composition",
+    "identity",
+    "composition-properties"
+  ],
+  "cardinality": [
+    "cardinality",
+    "cantor-bernstein",
+    "countable-definition",
+    "enumeration",
+    "countable-products"
+  ]
+} as const;
+export type LessonGroup=keyof typeof deepLessonGroups;
+export const deepLessonIds=Object.values(deepLessonGroups).flat();
 export const hasDeepLesson=(id:string)=>deepLessonIds.some(value=>value===id);
