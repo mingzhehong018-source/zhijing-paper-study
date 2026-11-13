@@ -118,3 +118,23 @@
  .knowledge-float footer{padding-top:8px;margin-top:0}
  .knowledge-float .primary-button{padding:9px 13px;font-size:13px;line-height:1.3}
 }
+/* Motion study: keep the chosen ink mark continuous as the next layer opens. */
+.map-stage{animation:none}
+.map-stage.motion-underlay{visibility:hidden;pointer-events:none}
+.scope-motion text{paint-order:stroke;stroke:#f3ecdf;stroke-width:5px;stroke-linejoin:round}
+.scope-motion .connection-base{stroke-linecap:round}
+.knowledge-node .node-mark{transition:opacity .18s ease-out}
+.knowledge-node:hover .node-mark{opacity:1}
+.knowledge-node.selected .node-mark{animation:ink-press .26s ease-out both}
+@keyframes ink-press{0%{transform:scale(.86)}65%{transform:scale(1.05)}100%{transform:scale(1)}}
+.selected-wash{transform-box:fill-box;transform-origin:center;animation:ink-bloom .42s ease-out both}
+@keyframes ink-bloom{from{opacity:0;transform:scale(.4)}to{opacity:.76;transform:scale(1)}}
+.ink-ring{animation-duration:.32s}
+.ink-reveal{animation-duration:.42s}
+.has-selection .knowledge-node:not(.selected):not(.map-root){opacity:.76}
+.knowledge-float{animation:paper-unfold .28s cubic-bezier(.2,.65,.3,1) .07s both}
+@keyframes paper-unfold{from{opacity:0;translate:0 9px;clip-path:inset(0 0 9% 0)}to{opacity:1;translate:0 0;clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){
+ .knowledge-float,.selected-wash,.ink-ring,.ink-reveal,.knowledge-node.selected .node-mark{animation:none}
+ .knowledge-node,.knowledge-node .node-mark{transition:none}
+}
