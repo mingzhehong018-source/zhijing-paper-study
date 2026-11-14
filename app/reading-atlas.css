@@ -138,3 +138,15 @@
  .knowledge-float,.selected-wash,.ink-ring,.ink-reveal,.knowledge-node.selected .node-mark{animation:none}
  .knowledge-node,.knowledge-node .node-mark{transition:none}
 }
+/* Layered ink, with an absorbent edge and sparse dry-paper flecks. */
+.ink-mark{color:#4d5c50;pointer-events:none}
+.knowledge-node .ink-mark{opacity:.94}
+.map-root .ink-mark{color:#445348;opacity:1}
+.knowledge-node.selected .ink-mark{color:#34493e;opacity:1}
+.ink-bloom{color:#566e5d;transform-origin:0 0;animation:ink-soak .62s cubic-bezier(.2,.65,.3,1) both}
+@keyframes ink-soak{0%{opacity:.2;transform:scale(.4)}25%{opacity:1;transform:scale(.85)}100%{opacity:0;transform:scale(1.35)}}
+.connection-base{stroke:#718072;stroke-width:.95;opacity:.44}
+.active-branch .connection-base{stroke:#4b6153;stroke-width:1.6;opacity:.85}
+.ink-reveal{stroke:#3e5547;stroke-width:1.2;opacity:.32}
+.ink-ring{stroke:#5d715f;stroke-width:1.1;opacity:.65}
+@media(prefers-reduced-motion:reduce){.ink-bloom{animation:none;opacity:0}}

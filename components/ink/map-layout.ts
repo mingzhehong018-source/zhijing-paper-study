@@ -4,7 +4,8 @@ export const shortTitles:Record<string,string>={mappings:"Functions & Size",cont
 export type MapView={x:number;y:number;zoom:number};
 export type MapNode=Knowledge&{x:number;y:number};
 export type MapSnapshot={scope:string;mobile:boolean;view:MapView;selected:string};
-export const dotPath=(r:number,seed:number)=>Array.from({length:64},(_,i)=>{const a=i*Math.PI/32,rr=r*(1+Math.sin(a*3+seed)*.045+Math.cos(a*5+seed*.7)*.025);return `${i?"L":"M"}${Math.cos(a)*rr},${Math.sin(a)*rr}`}).join(" ")+" Z";
+// Stable small irregularities suggest ink in paper, without changing the node hierarchy.
+export const dotPath=(r:number,seed:number)=>Array.from({length:64},(_,i)=>{const a=i*Math.PI/32,rr=r*(1+Math.sin(a*3+seed)*.055+Math.cos(a*5+seed*.7)*.035+Math.sin(a*11+seed*.9)*.019+Math.cos(a*17-seed*.4)*.012);return `${i?"L":"M"}${Math.cos(a)*rr},${Math.sin(a)*rr}`}).join(" ")+" Z";
 export const nodeSeed=(id:string)=>Array.from(id).reduce((n,c)=>n+c.charCodeAt(0),0)%97;
 export function labelLines(text:string,mobile:boolean){const out:string[]=[];for(const word of text.split(" ")){if(!out.length||out[out.length-1].length+word.length>(mobile?19:26))out.push(word);else out[out.length-1]+=" "+word;}return out;}
 export function nodeRadius(n:Knowledge,root=false){const count=childrenOf(n.id).length;return root?(n.id==="course"?21:16):n.kind==="chapter"?12+Math.sqrt(count)*1.8:n.kind==="group"?8+Math.sqrt(count)*1.5:6.5;}
