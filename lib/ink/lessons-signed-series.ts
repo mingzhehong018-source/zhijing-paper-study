@@ -287,13 +287,38 @@ export const signedSeriesLessons:DeepLesson[]=[
 },
 {
  id:'leibniz',minutes:34,sourcePages:[85,85],sourceRefs:['Theorem 8.26 · printed p.85','Teaching expansion: full even/odd monotone proof, remainder sign and a null but nonmonotone divergent alternating example'],
- lead:"正负交替本身不保证稳定；每次反向修正的幅度还需逐渐缩小并趋零，才会把目标夹在越来越窄的两侧。",
+ lead:"只算到第100步，为什么有时能保证：后面无穷多步加起来的误差，还没有第101步大？关键不是尾巴没有了，而是它始终在反向纠正。",
  sections:[
- s('statement','Decreasing nonnegative magnitudes tending to zero ensure convergence','三条假设共同工作','最终满足也足够，有限前段可另处理。',
- {"type":"p","text":"设想对一个量反复做正、负修正，幅度为 1、1/2、1/3……。偶数与奇数步累计分别从两侧逼近，下一次修正大小也给出剩余误差的控制。"},
-        {"type":"p","text":"Leibniz test 要求非负幅度最终非递增且趋零。误差不超过下一项幅度，是从这份夹持结构得到的结论；不能只凭交替符号使用它。"},
-        callout('Leibniz alternating-series theorem',String.raw`Let $b_n\ge0$, $b_{n+1}\le b_n$ for every $n$, and $b_n\to0$. Then $\sum_{n=1}^{\infty}(-1)^{n+1}b_n$ converges to some $S\in\mathbb R$. If $S_m$ is its $m$th partial sum, then $|S-S_m|\le b_{m+1}$.`),
- p(String.raw`减小无需严格，允许零项。若只从某个位置开始递减，把有限前段拿走后对尾部使用同一论证；起始符号改变只会给尾和乘负一。`)),
+ {
+  "id": "statement",
+  "title": "An infinite tail controlled by one next term",
+  "zh": "没算出的无穷多项，如何被一项管住？",
+  "summary": "看相邻部分和怎样从两侧夹住同一个目标。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "对1−1/2+1/3−1/4+⋯，前两步合计1/2，前三步5/6，前四步7/12，前五步47/60。你会发现：偶数步从下方往上走，奇数步从上方往下走，后一步总在纠正上一步的偏离，而且修正幅度越来越小。"
+    },
+    {
+      "type": "math",
+      "tex": "S_2\\le S_4\\le\\cdots\\le S_{2k}\\le S_{2k+1}\\le\\cdots\\le S_3\\le S_1,\\qquad S_{2k+1}-S_{2k}=\\frac1{2k+1}\\to0."
+    },
+    {
+      "type": "p",
+      "text": "两侧间隙趋零，才把一个共同的和S夹出来。更实用的是，S总落在相邻的Sₘ与Sₘ₊₁之间，所以截断误差不超过两者的距离，也就是下一项幅度。算前100项，误差便不超过1/101；这项保证控制的是整个无限尾部。"
+    },
+    {
+      "type": "callout",
+      "title": "Leibniz alternating-series theorem",
+      "text": "Let $b_n\\ge0$, $b_{n+1}\\le b_n$ for every $n$, and $b_n\\to0$. Then $\\sum_{n=1}^{\\infty}(-1)^{n+1}b_n$ converges to some $S\\in\\mathbb R$. If $S_m$ is its $m$th partial sum, then $|S-S_m|\\le b_{m+1}$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "这个结论依赖三件事：幅度非负、非递增，并且趋零。交替符号本身不能保证夹持；若只从某一项以后满足条件，就先分离有限前段，再对那段尾部使用定理。下面会分别证明收敛和下一项误差界。"
+    }
+  ]
+},
  s('proof','Even and odd partial sums squeeze one common limit','先给各自单调性，再给交叉界','不能从相邻夹住直接省掉全局有界性。',
  proof('The alternating partial sums converge',String.raw`Assume the hypotheses above. Write $E_k=S_{2k}$ and $O_k=S_{2k-1}$ for $k\ge1$.`,String.raw`Show that the full sequence $(S_m)$ has a finite limit.`,[
  {title:'Establish monotonicity and local order',body:String.raw`$E_{k+1}-E_k=b_{2k+1}-b_{2k+2}\ge0$, while $O_{k+1}-O_k=-b_{2k}+b_{2k+1}\le0$. Also $O_k-E_k=b_{2k}\ge0$, and $E_k\ge0$.`,why:'递减大小让每个完整正负配对非负，同时让相邻奇数上界下降。'},
@@ -301,12 +326,41 @@ export const signedSeriesLessons:DeepLesson[]=[
  {title:'Identify their limits',body:String.raw`Monotone convergence gives $E_k\to A$ and $O_k\to B$. Since $O_k-E_k=b_{2k}\to0$, finite-limit algebra gives $B-A=0$. Put $S=A=B$.`,why:'通项趋零负责让两条边界合拢；没有它可停在不同高度。'},
  {title:'Recover every partial sum',body:String.raw`Given $\varepsilon>0$, choose $K$ so both $|E_k-S|<\varepsilon$ and $|O_k-S|<\varepsilon$ for $k\ge K$. Every $m\ge2K$ has one of these forms with index at least $K$, hence $|S_m-S|<\varepsilon$.`,why:'不能仅证明两条子列存在；必须说明奇偶已覆盖所有充分晚的原指标。'}
  ],String.raw`Therefore $\sum(-1)^{n+1}b_n=S$.`)),
- s('remainder','Adjacent partial sums bracket the exact sum','下一项大小控制误差','还可读出误差方向。',
- proof('The first omitted magnitude bounds the remainder',String.raw`Keep the hypotheses and notation of the theorem.`,String.raw`Prove $|S-S_m|\le b_{m+1}$.`,[
- {title:'Locate S between the two parity bounds',body:String.raw`All $E_k\le S\le O_l$. If $m$ is even, $S_m\le S\le S_{m+1}$; if $m$ is odd, $S_{m+1}\le S\le S_m$.`,why:'完整单调极限证明给出每一对相邻截断对真值的夹持。'},
- {title:'Measure the bracket width',body:String.raw`In either case $|S-S_m|\le|S_{m+1}-S_m|=b_{m+1}$. For even $m$ the remainder is nonnegative; for odd $m$ it is nonpositive.`,why:'下一项决定区间宽度与误差方向，无需知道精确和。'}
- ],String.raw`The error is at most the magnitude of the first omitted term.`),
- p(String.raw`对交错调和级数，误差至多 $1/(m+1)$。想保证误差小于某个给定精度，可以选 $m$ 使这个界严格小于精度；不能把上界“至多”擅自改成总是严格。`)),
+ {
+  "id": "remainder",
+  "title": "Adjacent partial sums bracket the exact sum",
+  "zh": "下一项大小控制误差",
+  "summary": "还可读出误差方向。",
+  "blocks": [
+    {
+      "type": "proof",
+      "title": "The first omitted magnitude bounds the remainder",
+      "given": "Keep the hypotheses and notation of the theorem.",
+      "goal": "Prove $|S-S_m|\\le b_{m+1}$.",
+      "steps": [
+        {
+          "title": "Locate S between the two parity bounds",
+          "body": "All $E_k\\le S\\le O_l$. If $m$ is even, $S_m\\le S\\le S_{m+1}$; if $m$ is odd, $S_{m+1}\\le S\\le S_m$.",
+          "why": "完整单调极限证明给出每一对相邻截断对真值的夹持。"
+        },
+        {
+          "title": "Measure the bracket width",
+          "body": "In either case $|S-S_m|\\le|S_{m+1}-S_m|=b_{m+1}$. For even $m$ the remainder is nonnegative; for odd $m$ it is nonpositive.",
+          "why": "下一项决定区间宽度与误差方向，无需知道精确和。"
+        }
+      ],
+      "conclusion": "The error is at most the magnitude of the first omitted term."
+    },
+    {
+      "type": "p",
+      "text": "对交错调和级数，误差至多 $1/(m+1)$。想保证误差小于某个给定精度，可以选 $m$ 使这个界严格小于精度；不能把上界“至多”擅自改成总是严格。"
+    },
+    {
+      "type": "p",
+      "text": "因此，想把开头例子的误差压到给定ε以内，不必知道精确的和：只需让下一项1/(m+1)≤ε。这是有条件的可靠估计，不是“下一项小，任何级数尾巴就都小”。"
+    }
+  ]
+},
  s('null-not-enough','Alternation and a null magnitude alone can still diverge','打破递减会累积固定方向的配对差','反例要保留其余假设。',
  m(String.raw`b_{2k-1}=\frac1k,\qquad b_{2k}=\frac1{2k},\qquad S_{2m}=\sum_{k=1}^{m}\left(\frac1k-\frac1{2k}\right)=\frac12H_m\longrightarrow+\infty.`),
  p(String.raw`这条大小列每项非负且趋零，原符号严格交替，却不是非增列：例如 $b_4=1/4<b_5=1/3$。偶数部分和发散已足以排除原级数有限收敛，证明趋零加交替仍不够。`)),

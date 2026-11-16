@@ -551,17 +551,62 @@ export const sequenceConstructionLessons:DeepLesson[]=[
 },
 {
  id:'recurrence',minutes:34,sourcePages:[74,75],sourceRefs:['§7.4; Example 7.18 · printed pp.74–75','Corrections: the below-fixed-point induction proves x_n≤α, not x_n≥α; all starting regimes x₁>1 are handled','Teaching expansion: convergence before fixed-point passage and a false-candidate counterexample'],
- lead:"知道下一步怎样从当前状态生成，还要确认每一步都合法。递推关系不是自动收敛的保证。",
+ lead:"每一步都严格按规则纠正，为什么仍可能永远到不了答案？“下一步怎么算”与“最后会去哪儿”，是两份不同的保证。",
  sections:[
- s('setup','An iteration needs an initial value and a legal invariant range','公式存在不保证能永远迭代','所有调用都发生在实际轨道内。',
- {"type":"p","text":"设想反复将当前正数 x 更新为 √(1+x)。先找一个更新后仍留在其中的区间，才有理由继续无限迭代；只求固定点方程并没有证明过程一定走到那里。"},
-        {"type":"p","text":"initial value 负责启动，invariant range 负责合法性，单调或其他估计负责收敛。只有先建立极限存在并允许传递极限，才能用 L=F(L) 识别候选。"},
-        callout('First-order recurrence',String.raw`Given x₁ and an update map F, define $x_{n+1}=F(x_n)$. To obtain a real sequence, every $x_n$ must lie in Dom F. An invariant set D satisfies $x_1\in D$ and $F(D)\subseteq D$, ensuring all iterates are defined.`),
- p(String.raw`例如 $F(x)=\sqrt{1+x}$ 的实域为 $[-1,\infty )$，而 $x_1>1$ 时后项仍大于一，合法性可归纳传递。若初值低于 −1，第二项已无实数意义，不能先谈它的收敛。`)),
- s('candidate','A convergent trajectory has a fixed-point limit only under continuity','先以假设方式寻找候选','解出的数还要筛掉符号与域不合法者。',
- p(String.raw`若 $x_n\to L$ 且 F 在 L 连续，则平移指标不改变极限，$x_{n+1}\to L$；同时 $F(x_n)\to F(L)$，唯一性给 $L=F(L)$。这是一条条件命题，不是先证明轨道收敛。`),
- m(String.raw`L=\sqrt{1+L}\ \Longrightarrow\ L\ge0,\quad L^2-L-1=0,\quad L=\alpha:=\frac{1+\sqrt5}{2}.`),
- p(String.raw`二次方程还有 $\beta =(1-\sqrt{5})/2<0$，但原根式输出非负，β 不满足未平方前的方程，必须排除。`)),
+ {
+  "id": "setup",
+  "title": "A perfectly followed rule can oscillate forever",
+  "zh": "有固定点，不等于会走到固定点",
+  "summary": "先观察轨道，再讨论极限方程。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "规则很简单：把当前数x更新成2−x。从0出发，得到0、2、0、2……，每一步都合法，却永远在两端来回。如果直接写“设极限为L，则L=2−L”，会算出1；但数列从来没有靠近这个答案。"
+    },
+    {
+      "type": "math",
+      "tex": "F(x)=2-x:\\quad0\\mapsto2\\mapsto0\\mapsto2\\mapsto\\cdots,\\qquad L=F(L)\\ \\Longrightarrow\\ L=1."
+    },
+    {
+      "type": "p",
+      "text": "方程只告诉我们：如果存在极限且允许把极限传过F，它必须是哪个候选。对比规则G(x)=(x+1)/2，它同样把1保持不动，却还满足|G(x)−1|=|x−1|/2；这一次，误差真的每步减半。两条规则的区别不在答案，而在通往答案的过程。"
+    },
+    {
+      "type": "callout",
+      "title": "First-order recurrence",
+      "text": "Given x₁ and an update map F, define $x_{n+1}=F(x_n)$. To obtain a real sequence, every $x_n$ must lie in Dom F. An invariant set D satisfies $x_1\\in D$ and $F(D)\\subseteq D$, ensuring all iterates are defined.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "所以递推至少要交代：初值能否启动、后续是否一直有定义、轨道为什么收敛，最后才用连续性与固定点方程识别目标。下面的√(1+x)模型会分别检查这些环节，而不把“解出一个根”当成过程已经成功。"
+    }
+  ]
+},
+ {
+  "id": "candidate",
+  "title": "A convergent trajectory has a fixed-point limit only under continuity",
+  "zh": "先以假设方式寻找候选",
+  "summary": "解出的数还要筛掉符号与域不合法者。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "开头F与G拥有同一个固定点，轨道结局却不同。这说明本节写下的极限方程始终带着“若已证明收敛”的条件；真正需要补的工作，是后面关于区间、单调与界的证明。"
+    },
+    {
+      "type": "p",
+      "text": "若 $x_n\\to L$ 且 F 在 L 连续，则平移指标不改变极限，$x_{n+1}\\to L$；同时 $F(x_n)\\to F(L)$，唯一性给 $L=F(L)$。这是一条条件命题，不是先证明轨道收敛。"
+    },
+    {
+      "type": "math",
+      "tex": "L=\\sqrt{1+L}\\ \\Longrightarrow\\ L\\ge0,\\quad L^2-L-1=0,\\quad L=\\alpha:=\\frac{1+\\sqrt5}{2}."
+    },
+    {
+      "type": "p",
+      "text": "二次方程还有 $\\beta =(1-\\sqrt{5})/2<0$，但原根式输出非负，β 不满足未平方前的方程，必须排除。"
+    }
+  ]
+},
  s('below-proof','Starting below α gives increasing bounded iterates','上界归纳不能写反方向','同一个不变区间同时支持单调性。',
  proof('Convergence from 1<x₁<α',String.raw`Let $F(x)=\sqrt{1+x}$, $\alpha =(1+\sqrt{5})/2$, and $1<x_1<\alpha $.`,String.raw`Show $x_n$ increases to α.`,[
  {title:'Preserve the interval',body:String.raw`Since F is strictly increasing and $F(\alpha )=\alpha $, if $1<x_n<\alpha $ then $1<F(x_n)<\alpha $. Thus all terms lie in (1,α).`,why:'这一步证明的是上界 x_n<α，不能误写成 x_n≥α。'},

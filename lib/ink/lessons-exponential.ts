@@ -3,16 +3,58 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const exponentialLessons:DeepLesson[]=[
 {
  id:'am-gm',minutes:30,sourcePages:[87,87],sourceRefs:['Theorem 9.1 · printed p.87','Teaching expansion: fixed-mean induction, zero cases and preservation of positivity in smoothing'],
- lead:"固定总量分给几个正因子时，越均衡通常越有利于乘积。算术—几何平均不等式把这种均衡效应精确化。",
+ lead:"同一根12米的绳子围成长方形，为什么越接近正方形，围出的面积反而越大？总量没有增加，改变的是两边怎样配合。",
  sections:[
- s('statement','The arithmetic mean bounds the geometric mean','同一组非负数，两种平均','零、单项与等号条件一起说明。',
- {"type":"p","text":"同样周长的长方形，边长 1 与 3 的面积为 3，边长 2 与 2 的面积为 4。这是两因子情形的具体入口，不直接代替一般 n 项证明。"},
-        {"type":"p","text":"arithmetic mean 控制非负数的 geometric mean，等号由所有项相等刻画。先处理零项和定义范围，再用严格推理推广到任意有限项。"},
-        callout('Arithmetic–geometric mean inequality',String.raw`For $n\in\mathbb N$ and $a_1,\ldots,a_n\ge0$, let $A=(a_1+\cdots+a_n)/n$ and $G=(a_1\cdots a_n)^{1/n}$, using the nonnegative nth root. Then $G\le A$, with equality if and only if $a_1=\cdots=a_n$.`),
- p(String.raw`$n=1$ 时恒为等号。若全部为零，两个平均也都为零；若有零项但不是全零，则乘积为零、算术平均严格正，已经得到严格不等式。这里的整数次根由前面的连续函数存在性定理建立，不依赖尚未构造的实数幂。`)),
- s('intuition','Balancing two unequal entries increases their product at fixed sum','总和不变，乘积向均衡靠近','先看二元机制，再把它嵌入多元证明。',
- m(String.raw`\left(\frac{u+v}{2}\right)^2-uv=\frac{(u-v)^2}{4}\ge0.`),
- p(String.raw`两数总和固定时，越均衡乘积越大。不过多元情形不能仅说“不断平均直到相等”，因为那会引入一个未证明收敛的无限过程。下面每次直接把一个位置变成固定平均值，用有限整数参数的归纳结束。`)),
+ {
+  "id": "statement",
+  "title": "The same perimeter can enclose more area",
+  "zh": "从最长的一边拿一点给最短的一边",
+  "summary": "固定的是和，变化的是乘积。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "忽略绳子厚度，把12米全部用作长方形边界。长宽1米与5米，面积5平方米；3米与3米，面积9平方米。两组长宽的和都是6，乘积却差很多。面积奖励的不是一边特别长，而是两边共同提供的伸展。"
+    },
+    {
+      "type": "math",
+      "tex": "a,b\\ge0,\\quad a+b=6:\\qquad ab=\\left(\\frac{a+b}{2}\\right)^2-\\left(\\frac{a-b}{2}\\right)^2=9-\\frac{(a-b)^2}{4}\\le9."
+    },
+    {
+      "type": "p",
+      "text": "这不是凭图猜“均衡更好”：公式把失去的面积精确写成两边差距的平方。只有a=b时，损失才为零。把6换成任意固定总量，就得到两项的算术平均不小于几何平均；一般n项版本则需要进一步证明。"
+    },
+    {
+      "type": "callout",
+      "title": "Arithmetic–geometric mean inequality",
+      "text": "For $n\\in\\mathbb N$ and $a_1,\\ldots,a_n\\ge0$, let $A=(a_1+\\cdots+a_n)/n$ and $G=(a_1\\cdots a_n)^{1/n}$, using the nonnegative nth root. Then $G\\le A$, with equality if and only if $a_1=\\cdots=a_n$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "这里讨论的是非负因子与固定和下的乘积，不是所有资源分配都应平均的普遍建议。n=1时恒等；全零时两种平均均为零；有零项但不全零时，不等式严格成立。下面从两项的平衡机制出发，保留一般n项的完整证明。"
+    }
+  ]
+},
+ {
+  "id": "intuition",
+  "title": "Balancing two unequal entries increases their product at fixed sum",
+  "zh": "总和不变，乘积向均衡靠近",
+  "summary": "先看二元机制，再把它嵌入多元证明。",
+  "blocks": [
+    {
+      "type": "math",
+      "tex": "\\left(\\frac{u+v}{2}\\right)^2-uv=\\frac{(u-v)^2}{4}\\ge0."
+    },
+    {
+      "type": "p",
+      "text": "两数总和固定时，越均衡乘积越大。不过多元情形不能仅说“不断平均直到相等”，因为那会引入一个未证明收敛的无限过程。下面每次直接把一个位置变成固定平均值，用有限整数参数的归纳结束。"
+    },
+    {
+      "type": "p",
+      "text": "开头长方形的面积损失，就是这条恒等式的两项版本。推广时要保留“总和不变、乘积增大”的操作，而不能只凭两个数字的例子断言任意多项都成立。"
+    }
+  ]
+},
  s('proof','Fix the mean and reduce the number of unequal entries','归纳的是偏离平均的位置数','每次替换后都核对总和、正性与乘积。',
  proof('AM–GM by finite smoothing',String.raw`Fix $n$ and a nonnegative list with mean $A$. Let $k$ count indices for which $a_i\ne A$.`,String.raw`Prove $G\le A$ and the equality characterisation.`,[
  {title:'Handle the base and zero cases',body:String.raw`If $k=0$, every entry equals $A$ and $G=A$. If any entry is zero while $A>0$, then $G=0<A$. It remains to consider positive entries with $k>0$.`,why:'先移除零乘积，后面乘其他项时才能保留严格不等式。'},

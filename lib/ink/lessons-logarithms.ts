@@ -34,18 +34,69 @@ export const logarithmLessons:DeepLesson[]=[
 },
 {
  id:'log-laws',minutes:31,sourcePages:[91,91],sourceRefs:['Corollary 9.9 · printed p.91','Correction: log(x^q)=q log x requires x>0, not arbitrary real x','Teaching expansion: product/quotient identities, rational-root proof and change-of-base conditions'],
- lead:"乘法可以通过合适的尺度变成加法。对数法则来自指数函数的结构，而不是对符号随意拆分。",
+ lead:"从1涨到2，与从1000涨到2000，为什么在某种尺度上是同样长的一步？对数保留的是倍率，不是表面上的增量。",
  sections:[
- s('statement','Products become sums and quotients become differences','正输入保证所有式子合法','不能把定义域条件放到证明之后。',
- {"type":"p","text":"连续两阶段倍率为 a、b，总倍率是 ab；反查总增长参数时，log(ab) 对应两段参数之和。若原量是 a+b，却没有同样的阶段乘法结构。"},
-        {"type":"p","text":"由 exp 的乘法法则与单射性证明 $\\log(ab)=\\log a+\\log b$，并保留 a、b>0。对数不把加法变成两项对数之和。"},
-        callout('Logarithm laws',String.raw`For $x,y>0$, $\log(xy)=\log x+\log y$ and $\log(x/y)=\log x-\log y$. In particular $\log(1/x)=-\log x$. For $x>0$ and $q\in\mathbb Q$, the elementary rational power satisfies $\log(x^q)=q\log x$.`),
- p(String.raw`讲义推论把 x 写成任意实数，但负底数、零底数会让 log x 非法，因此这里明确修正为 x>0。等式两边都需有意义，不能仅检查幂的数值是否碰巧为正。`)),
- s('product-proof','Apply exp to the proposed sum and use uniqueness','逆函数给出唯一原像','不用先假定目标等式。',
- proof('Product and quotient laws',String.raw`Let $x,y>0$, and put $u=\log x$, $v=\log y$.`,String.raw`Prove the product and quotient formulas.`,[
- {title:'Check the product candidate',body:String.raw`The exponential law gives $\exp(u+v)=\exp(u)\exp(v)=xy$. Since $xy>0$, its unique exponential preimage is $\log(xy)$, so $\log(xy)=u+v$.`,why:'候选输入产生正确输出，逆函数唯一性才把候选确认为目标。'},
- {title:'Check the quotient candidate',body:String.raw`By the reciprocal law, $\exp(u-v)=\exp(u)/\exp(v)=x/y>0$. Thus $\log(x/y)=u-v$. Taking $x=1$ gives $\log(1/y)=-\log y$.`,why:'除法合法来自正的 y，负号对应的是正输入的倒数。'}
- ],String.raw`The laws hold for every pair of positive inputs.`)),
+ {
+  "id": "statement",
+  "title": "Two doublings, the same logarithmic distance",
+  "zh": "绝对差距不同，相对变化却相同",
+  "summary": "先认清乘法结构，再理解为什么对数把它写成加法。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "只把这些数当作两个正量的理想记录：1到2增加1，1000到2000增加1000，绝对增量相差很大；但两者都变成原来的2倍。若我们希望“相同倍率”对应“相同距离”，普通相减就不合适，对数差却恰好做到："
+    },
+    {
+      "type": "math",
+      "tex": "\\log2-\\log1=\\log2,\\qquad\\log2000-\\log1000=\\log2."
+    },
+    {
+      "type": "p",
+      "text": "连续翻倍两次，总倍率是2×2=4；在对数尺度上，两段变化便相加成log2+log2=log4。对数不是把数字装饰得更复杂，而是换一种坐标，让原本相乘的变化能按距离相加。"
+    },
+    {
+      "type": "callout",
+      "title": "Logarithm laws",
+      "text": "For $x,y>0$, $\\log(xy)=\\log x+\\log y$ and $\\log(x/y)=\\log x-\\log y$. In particular $\\log(1/x)=-\\log x$. For $x>0$ and $q\\in\\mathbb Q$, the elementary rational power satisfies $\\log(x^q)=q\\log x$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "这份结构来自exp(u+v)=exp(u)exp(v)以及指数函数的单射性。所有对数输入须为正。它处理的是乘积，绝不能顺手把log(x+y)拆成log x+log y：取x=y=1，前者为log2>0，后者却为0。下面从指数函数出发，证明这份尺度转换确实成立。"
+    }
+  ]
+},
+ {
+  "id": "product-proof",
+  "title": "Apply exp to the proposed sum and use uniqueness",
+  "zh": "逆函数给出唯一原像",
+  "summary": "不用先假定目标等式。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "开头两次翻倍的例子，先提出了我们想要的性质。证明不能只靠这个例子：把任意正数x、y写成各自指数参数，再验证参数相加后的输出正好是xy，才能获得一般法则。"
+    },
+    {
+      "type": "proof",
+      "title": "Product and quotient laws",
+      "given": "Let $x,y>0$, and put $u=\\log x$, $v=\\log y$.",
+      "goal": "Prove the product and quotient formulas.",
+      "steps": [
+        {
+          "title": "Check the product candidate",
+          "body": "The exponential law gives $\\exp(u+v)=\\exp(u)\\exp(v)=xy$. Since $xy>0$, its unique exponential preimage is $\\log(xy)$, so $\\log(xy)=u+v$.",
+          "why": "候选输入产生正确输出，逆函数唯一性才把候选确认为目标。"
+        },
+        {
+          "title": "Check the quotient candidate",
+          "body": "By the reciprocal law, $\\exp(u-v)=\\exp(u)/\\exp(v)=x/y>0$. Thus $\\log(x/y)=u-v$. Taking $x=1$ gives $\\log(1/y)=-\\log y$.",
+          "why": "除法合法来自正的 y，负号对应的是正输入的倒数。"
+        }
+      ],
+      "conclusion": "The laws hold for every pair of positive inputs."
+    }
+  ]
+},
  s('rational-powers','Rational powers agree through positive-root uniqueness','整数规则先建立，根式再进入','避免先用尚未定义的一般实幂。',
  proof('The rational-power logarithm law',String.raw`Let $x>0$ and $q=p/r$, where $p\in\mathbb Z$ and $r\in\mathbb N$. Let $v=x^{p/r}>0$ denote the positive rth root of $x^p$.`,String.raw`Show $\log v=(p/r)\log x$.`,[
  {title:'Establish the integer rule',body:String.raw`Repeated application of the product law gives $\log(x^p)=p\log x$ for positive integers p. The case zero uses $\log1=0$, and negative integers use the reciprocal law.`,why:'先有有限乘法，再有整数指数；不依赖任意实指数。'},
@@ -66,13 +117,54 @@ export const logarithmLessons:DeepLesson[]=[
 },
 {
  id:'growth-hierarchy',minutes:33,sourcePages:[91,92],sourceRefs:['Theorem 9.10 and Remark 9.11 · printed pp.91–92','Teaching expansion: full binomial lower-bound argument, order of the two limits and a derivative-free logarithm comparison'],
- lead:"都在增长，并不意味着最终速度相近。比较比例的极限，才能看出谁在足够远处真正压过谁。",
+ lead:"一个模型起初领先近百倍，后来却被远远甩开。比较增长时，“现在谁大”为什么可能完全掩盖“最终谁更快”？",
  sections:[
- s('statement','Growth is compared through ratios at positive infinity','次数固定，变量走向无穷','不是比较每个位置的绝对数值。',
- {"type":"p","text":"一个模型按 n² 增长，另一个按 2^n 增长，早期大小可能受初始系数影响。长期比较要看二者之比，而不能只把前几行数据外推。"},
-        {"type":"p","text":"本节在明确正参数范围下比较 log、正幂与 exp 的渐近关系。结论是理想函数的数学趋势，不自动提供有限样本、现实收益或实际交叉时间的预测。"},
-        callout('Growth hierarchy in the lecture',String.raw`For each fixed positive integer $n$, $\lim_{x\to+\infty}\exp(x)/x^n=+\infty$ and $\lim_{x\to+\infty}\log x/x^n=0$.`),
- p(String.raw`第一式表示指数最终超过任意固定倍数的 xⁿ；第二式表示 log 相对于 xⁿ 可忽略。n 是预先固定的参数，不能让它随 x 任意增长后还声称同一结论成立。`)),
+ {
+  "id": "statement",
+  "title": "A huge head start can disappear",
+  "zh": "起点优势，与最终增长阶数是两回事",
+  "summary": "先让数据制造疑问，再用比值极限回答。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "只比较两个给定的数学模型A(t)=1000t²与B(t)=2ᵗ，不把它们当成现实预测。在t=10时，A=100000，B=1024；到t=30时，A=900000，B=1073741824。千倍系数曾让平方模型大幅领先，却没能保住优势。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "t",
+        "1000t²",
+        "2ᵗ"
+      ],
+      "rows": [
+        [
+          "10",
+          "100000",
+          "1024"
+        ],
+        [
+          "30",
+          "900000",
+          "1073741824"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "但两个时间点只说明发生过反超，还没有证明以后始终领先，更没有证明优势会无限拉大。要回答长期关系，应追问比值A(t)/B(t)是否趋零：它衡量的是前者占后者多少，而非两者都在增加这个表面事实。"
+    },
+    {
+      "type": "callout",
+      "title": "Growth hierarchy in the lecture",
+      "text": "For each fixed positive integer $n$, $\\lim_{x\\to+\\infty}\\exp(x)/x^n=+\\infty$ and $\\lim_{x\\to+\\infty}\\log x/x^n=0$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "定理先比较exp(x)与固定整数次幂。因为2ᵗ=exp(t log2)，换元x=t log2后，就能得到1000t²/2ᵗ→0。固定系数可追踪，固定幂次可选择；若让幂次也随变量改变，就已不是定理原来的保证。接下来用一个有限二项式项建立这种长期支配关系。"
+    }
+  ]
+},
  s('binomial','A single finite binomial term gives a polynomial lower bound','先固定 x 与整数 k，再令逼近长度趋无穷','不能把两个极限顺序交换掉。',
  proof('A polynomial lower bound for exp',String.raw`Fix $x>0$ and an integer $k\ge1$. Let $m\ge k$.`,String.raw`Show $\exp(x)\ge x^k/k!$.`,[
  {title:'Retain one nonnegative term',body:String.raw`The finite binomial expansion gives $(1+x/m)^m=\sum_{j=0}^{m}\binom mj(x/m)^j\ge\binom mk x^k/m^k$.`,why:'x 为正使所有展开项非负，丢掉其他项得到下界。'},
@@ -92,9 +184,26 @@ export const logarithmLessons:DeepLesson[]=[
  s('direction','Changing the endpoint changes the claim','零附近与无穷远不是同一个问题','粗略快慢口号不能替代定义。',
  p(String.raw`$\log x$ 虽然相对 xⁿ 趋零，它本身仍趋正无穷，不能把比值零读成分子趋零。类似地，两个函数都无界也不妨碍其中一个相对另一个可忽略。`),
  p(String.raw`当 $x\to0^+$，$\exp(x)\to1$，所以 $\exp(x)/x^n\to+\infty$；而 $\log x/x^n\to-\infty$，例如最终 $\log x<-1$，比值不超过 $-1/x^n$。同一个比值表达式在不同方向有不同信息。`)),
- s('scale','Fixed constants can be tracked without changing the main order','明确参数固定与正性','更广的实幂版本需要对应定义。',
- p(String.raw`若 c>0 固定，令 t=cx，则 $\exp(cx)/x^n=c^n\exp(t)/t^n\to+\infty$。若分母改为固定正倍数 Cxⁿ，仍只差一个固定系数。`),
- p(String.raw`但若 c=0，分子恒一；若 c<0，分子趋零。方向不应被“指数都最快”掩盖。讲义这里证明的是固定正整数次幂；需要实次数时，可在实幂定义后选更高整数幂并补上比较，而不是直接把参数条件擦掉。`))
+ {
+  "id": "scale",
+  "title": "Fixed constants can be tracked without changing the main order",
+  "zh": "明确参数固定与正性",
+  "summary": "更广的实幂版本需要对应定义。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "因此，开头那1000不是被“忽略”了，而是作为固定常数乘在一个趋零比值前，仍然趋零。渐近结论给出足够远处的保证，却不直接告诉你具体从哪一步起反超；后一个问题还需要单独估计。"
+    },
+    {
+      "type": "p",
+      "text": "若 c>0 固定，令 t=cx，则 $\\exp(cx)/x^n=c^n\\exp(t)/t^n\\to+\\infty$。若分母改为固定正倍数 Cxⁿ，仍只差一个固定系数。"
+    },
+    {
+      "type": "p",
+      "text": "但若 c=0，分子恒一；若 c<0，分子趋零。方向不应被“指数都最快”掩盖。讲义这里证明的是固定正整数次幂；需要实次数时，可在实幂定义后选更高整数幂并补上比较，而不是直接把参数条件擦掉。"
+    }
+  ]
+}
  ],takeaways:['增长比较是固定参数下的比值极限。','有限二项式保留一项，先建立 exp(x)≥xᵏ/k!。','多选一阶使指数与多项式之比无界。','log 替换成逆变量后，用二次指数下界夹逼即可。'],connections:[{id:'exp-definition',reason:'二项式有限下界通过逼近列定义传给 exp。'},{id:'log-definition',reason:'t=log x 的逆恒等式与远端行为使换元合法。'},{id:'order-limits',reason:'精确下界、正分母与夹逼建立两种不同的比值极限。'}]
 },
 {

@@ -240,21 +240,72 @@ export const continuityLessons:DeepLesson[]=[
 },
 {
  id:'removable',minutes:25,sourcePages:[60,60],sourceRefs:['§5.5(I), Example 5.15 · printed p.60','Correction: rational examples exclude every zero denominator, including −1 in (x−1)/(x²−1)','Teaching expansion: unique extension and nearby-value invariance'],
- lead:"周围已经一致指向某个值，只有中心缺失或填错，这种故障可以只修一个点。可去性强调修补的局部程度。",
+ lead:"公式在1处算不出来，附近的值却像在共同指认一个答案。这个洞能不能补，不靠随便指定一个数，而靠周围是否只指向同一个数。",
  sections:[
- s('definition','The punctured limit exists but the centre is missing or wrong','正式间断与延拓问题要区分','缺值点严格说不在原函数域内。',
- {"type":"p","text":"设想一张精确数据规则在基准附近稳定趋向 2，基准这一格却空着或误填为 7。若该有限极限确实存在，把这一格设为 2 就能接上周围趋势。"},
-        {"type":"p","text":"先证明去心极限 L 存在，再定义或修改 f(a)=L。原函数未定义的点与域内不连续点要分清；若左右趋势本就不同，单点修补就无能为力。"},
-        callout('Removable defect',String.raw`Let a be a domain limit point and let $\lim_{x\to a}f(x)=L\in\mathbb R$. If $f(a)$ is defined but $f(a)\ne L$, f is discontinuous there and the discontinuity is removable. If a∉Dom f, the same finite limit permits a continuous extension at a.`),
- p(String.raw`二者在修复操作上相同，却在正式定义上有区别：原函数没有定义的点，不能先说它作为域内点已不连续。学习材料常把两者统称“可去间断”，这里同时给出精确含义。`)),
+ {
+  "id": "definition",
+  "title": "A missing value with only one possible repair",
+  "zh": "0除以0不是答案，但附近可能留下唯一线索",
+  "summary": "先在合法输入处化简，再判断中心能否补上。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "把x=1代入(x²−1)/(x−1)，会遇到0/0。可在x≠1时，因式分解立刻给出另一种看法：这个函数与直线x+1完全相同，只缺少直线上的一个点。"
+    },
+    {
+      "type": "math",
+      "tex": "\\frac{x^2-1}{x-1}=x+1\\quad(x\\ne1),\\qquad\\lim_{x\\to1}\\frac{x^2-1}{x-1}=2."
+    },
+    {
+      "type": "p",
+      "text": "因此，填2能把附近的趋势接住；填7虽然让公式在这里“有了值”，却没有让它连续。可去缺陷不是没有数据就任意补数据，而是去心极限已经确定了唯一可连续填入的值。"
+    },
+    {
+      "type": "callout",
+      "title": "Removable defect",
+      "text": "Let a be a domain limit point and let $\\lim_{x\\to a}f(x)=L\\in\\mathbb R$. If $f(a)$ is defined but $f(a)\\ne L$, f is discontinuous there and the discontinuity is removable. If a∉Dom f, the same finite limit permits a continuous extension at a.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "原函数在1处尚未定义，严格说是在做连续延拓；若原先已经写了一个错误中心值，则是在修复域内的不连续。两者的操作相似，身份要分清。如果左右各自指向不同目标，修改一个点也无法让两边达成一致。"
+    }
+  ]
+},
  s('example','A wrong centre value leaves the nearby limit unchanged','讲义例子先修正完整定义域','另一处分母零点不能被忽略。',
  p(String.raw`令 A=$\mathbb R\setminus \{-1\}$，$f(1)=3/2$，而对 $x\in A$、$x\ne 1$，令 f(x)=(x−1)/(x²−1)。在这个去心域上它等于 1/(x+1)，所以 $x\to 1$ 的极限是 1/2，与中心值 3/2 不同。`),
  p(String.raw`原分式在 −1 也未定义，因此不能写成“所有 $x\ne 1$ 都用该分式”却仍宣称域为 R。修复一处中心不会自动修复另一处分母零点。`)),
- s('extension','The limit determines exactly one continuous filling','存在性由定义检验，唯一性由极限唯一','不能把修复值平均或任意选。',
- proof('Unique continuous extension at a removable defect',String.raw`Assume f has finite punctured limit L at a, and use the local domain including a after extension. Define F(x)=f(x) for $x\ne a$ and F(a)=L.`,String.raw`Show F is continuous at a and no other centre value works.`,[
- {title:'Verify the full neighbourhood condition',body:String.raw`For $\varepsilon >0$, the limit gives a punctured radius with $|f(x)-L|<\varepsilon $. For $x\ne a$ this is |F(x)−F(a)|<ε, while at $x=a$ the error is zero.`,why:'去心输入与中心输入分别检查，合成连续性。'},
- {title:'Check uniqueness',body:String.raw`Any continuous filling G agreeing off a must have punctured limit G(a). The unchanged nearby function has limit L, so uniqueness forces G(a)=L.`,why:'单点修改不改变极限，连续性又必须让中心等于它。'}
- ],String.raw`The only continuous filling is the finite limit L.`)),
+ {
+  "id": "extension",
+  "title": "The limit determines exactly one continuous filling",
+  "zh": "存在性由定义检验，唯一性由极限唯一",
+  "summary": "不能把修复值平均或任意选。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "为什么不能有两种连续补法？任意连续补法的中心值，都必须等于那个已经由周围确定的有限极限。下面把“周围唯一指认2”的想法写成一般的存在性与唯一性证明。"
+    },
+    {
+      "type": "proof",
+      "title": "Unique continuous extension at a removable defect",
+      "given": "Assume f has finite punctured limit L at a, and use the local domain including a after extension. Define F(x)=f(x) for $x\\ne a$ and F(a)=L.",
+      "goal": "Show F is continuous at a and no other centre value works.",
+      "steps": [
+        {
+          "title": "Verify the full neighbourhood condition",
+          "body": "For $\\varepsilon >0$, the limit gives a punctured radius with $|f(x)-L|<\\varepsilon $. For $x\\ne a$ this is |F(x)−F(a)|<ε, while at $x=a$ the error is zero.",
+          "why": "去心输入与中心输入分别检查，合成连续性。"
+        },
+        {
+          "title": "Check uniqueness",
+          "body": "Any continuous filling G agreeing off a must have punctured limit G(a). The unchanged nearby function has limit L, so uniqueness forces G(a)=L.",
+          "why": "单点修改不改变极限，连续性又必须让中心等于它。"
+        }
+      ],
+      "conclusion": "The only continuous filling is the finite limit L."
+    }
+  ]
+},
  s('boundaries','An infinite limit cannot be fixed by a finite value','中心修改不影响去心增长','没有有限目标就没有这种修复。',
  p(String.raw`对 1/x² 在零附近，任何有限补值 c 都无法让所有近点输出接近 c，因为输出超过任意有限阈值。对符号函数的跳跃，单点补值也无法让左右两个目标变成同一个。`),
  p(String.raw`因此不是所有“图上缺一个点”都可去。先证明存在有限域内极限，才有资格讨论单点连续修复。`)),

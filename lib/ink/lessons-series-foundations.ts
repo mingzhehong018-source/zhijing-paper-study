@@ -271,21 +271,61 @@ export const seriesFoundationLessons:DeepLesson[]=[
 },
 {
  id:'telescoping',minutes:24,sourcePages:[80,80],sourceRefs:['Example 8.3 finite cancellation · printed p.80','Teaching expansion: general telescoping identity, exact remainders and grouping boundaries'],
- lead:"看似很多次的变化，可能只是中间状态不断交接。把每项写成相邻状态之差，累计就只剩起点和终点。",
+ lead:"一串看起来越来越复杂的分数，为什么加得越长，反而只剩一个很简单的尾巴？有时难点不在求和，而在认出每一项其实是两次相邻状态的差。",
  sections:[
- s('identity','A finite difference sum leaves only two endpoints','先有有限等式，再谈无穷记号','端点指标必须与起点匹配。',
- {"type":"p","text":"账户余额从 b_0 变到 b_1，再变到 b_2，各次净变化相加等于最终余额减初始余额，中间余额一正一负抵消。这是有限次变化的精确恒等式。"},
-        {"type":"p","text":"先把级数截成有限和，明确抵消后留下的两个端点，再对剩余端点取极限。不能在无限和中未经论证就任意划掉和移动项。"},
-        m(String.raw`\sum_{n=1}^{m}(u_n-u_{n+1})=u_1-u_{m+1}.`),
- p(String.raw`左边每个中间 $u_j$ 同时以正负出现，只有 $u_{1}$ 和 $-u_{m+1}$ 保留。若起点改成 N，公式应为 $u_N-u_{m+1}$，不能继续保留原来的 $u_{1}$。`)),
+ {
+  "id": "identity",
+  "title": "A long sum with only two surviving endpoints",
+  "zh": "分母里相邻的两个数，藏着怎样的抵消？",
+  "summary": "先精确算有限段，再问尾巴最终去了哪里。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "先不要猜无限和。观察1/[n(n+1)]：分母里相邻的n与n+1，恰好让两个倒数相减时的分子变成1。于是一个乘积分母，变成了相邻两项的交接。"
+    },
+    {
+      "type": "math",
+      "tex": "\\frac1{n(n+1)}=\\frac1n-\\frac1{n+1},\\qquad\\sum_{n=1}^{N}\\frac1{n(n+1)}=1-\\frac1{N+1}."
+    },
+    {
+      "type": "p",
+      "text": "中间的1/2、1/3等都各出现一次正号与负号，最后只剩开头的1和尾端的−1/(N+1)。例如加前100项不是“约等于很多小数”，而是精确等于100/101。让N趋于无穷，尾巴趋零，和才得到1。"
+    },
+    {
+      "type": "math",
+      "tex": "\\sum_{n=1}^{m}(u_n-u_{n+1})=u_1-u_{m+1}."
+    },
+    {
+      "type": "p",
+      "text": "这条一般公式与累计净变化相同：中间状态只负责交接，最终由两端决定。注意抵消发生在每个有限和里；无限级数是否收敛，仍需检查剩下的尾端是否有有限极限。下面保留这一步，避免“全划掉就算完”的错觉。"
+    }
+  ]
+},
  s('proof','Convergence is exactly the finite limit of the trailing endpoint','不需要先知道每个差的总和','也不能丢掉不趋零的尾项。',
  proof('General telescoping convergence',String.raw`Let $u_n$ be a real sequence and $a_n=u_n-u_{n+1}$.`,String.raw`Show $\sum a_n$ converges iff $u_n$ has a finite limit U, and then the sum is $u_{1}-U$.`,[
  {title:'If the endpoint converges',body:String.raw`If $u_n\to U$, the finite identity gives $s_m=u_{1}-u_{m+1}\to u_{1}-U$.`,why:'指标平移与有限线性极限法则合法。'},
  {title:'If the partial sums converge',body:String.raw`If $s_m\to S$, rearrange the finite identity as $u_{m+1}=u_{1}-s_m\to u_{1}-S$. A finite first term does not change convergence of $u_n$.`,why:'反向也由有限等式得到，没有假设无穷和先存在。'}
  ],String.raw`The telescoping criterion and value follow.`)),
- s('example','The reciprocal product has sum one','部分分式的合法分母要确认','还可直接读出精确尾误差。',
- m(String.raw`\frac1{n(n+1)}=\frac1n-\frac1{n+1},\qquad s_m=1-\frac1{m+1}\longrightarrow1.`),
- p(String.raw`$n\ge 1$ 时两个分母均非零，裂项合法。取前 m 项后的剩余和为 1/(m+1)，不是随意说“后面很小”。要误差小于 ε，选 $m+1>1/ε$ 即可。`)),
+ {
+  "id": "example",
+  "title": "The reciprocal product has sum one",
+  "zh": "部分分式的合法分母要确认",
+  "summary": "还可直接读出精确尾误差。",
+  "blocks": [
+    {
+      "type": "math",
+      "tex": "\\frac1{n(n+1)}=\\frac1n-\\frac1{n+1},\\qquad s_m=1-\\frac1{m+1}\\longrightarrow1."
+    },
+    {
+      "type": "p",
+      "text": "$n\\ge 1$ 时两个分母均非零，裂项合法。取前 m 项后的剩余和为 1/(m+1)，不是随意说“后面很小”。要误差小于 ε，选 $m+1>1/ε$ 即可。"
+    },
+    {
+      "type": "p",
+      "text": "所以开头的技巧有两层：先从相邻分母发现差分写法，再把尾端1/(m+1)趋零的事实接进一般定理。只有第一层，尚不能保证任何望远镜形式都会收敛。"
+    }
+  ]
+},
  s('useful-bound','A telescoping majorant can prove convergence without exact summation','比较对象可比原式稍大','不必把原通项精确裂开。',
  p(String.raw`对 $n\ge 2$，$1/n^{2}\le 1/[n(n-1)]=1/(n-1)-1/n$。故 $\sum _{n=1}^m1/n^{2}\le 2-1/m$，正部分和有界而收敛。`),
  p(String.raw`这里求出的是方便上界，原级数和不等于二。找到一个足够好的有限界，已经完成收敛证明，不必强行追求最紧界。`)),

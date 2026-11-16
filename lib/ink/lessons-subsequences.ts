@@ -284,13 +284,38 @@ export const subsequenceLessons:DeepLesson[]=[
 },
 {
  id:'bw-sequences',minutes:28,sourcePages:[77,77],sourceRefs:['Theorems 7.27 and 7.30 · printed p.77','Teaching expansion: monotone-subsequence route, finite range and explicit distinct-value extraction'],
- lead:"被困在有限范围里的无限实数记录，即使整体混乱，也总有一条抽样路径能稳定下来。保证的是子列，不是整列。",
+ lead:"一段永远不停止的记录，即使整体毫无稳定趋势，只要始终被关在有限区间里，就一定能从中选出一条趋于稳定的子列。为什么混乱里藏不住所有秩序？",
  sections:[
- s('statement','Bounded real sequences always have a convergent subsequence','存在一条，不是全部','聚值可以有很多。',
- {"type":"p","text":"设想读数始终在 [−1,1] 中跳动。每次二分区间，总能保留含无限多项的一半，再从中取越来越晚的记录，就逐步锁定一个目标。"},
-        {"type":"p","text":"Bolzano–Weierstrass 用有界性防止逃逸，用实数完备性保住极限位置。交替的 1 与 −1 展示：存在收敛子列，与原列收敛并不等价。"},
-        callout('Sequential Bolzano–Weierstrass',String.raw`Every bounded real sequence $(a_n)$ has a subsequence $a_{n_k}$ converging to some $L\in R$.`),
- p(String.raw`交替单位列有恒定奇偶子列，满足结论却不整列收敛。没有有界性则可能完全没有有限聚值，例如 $a_n=n$；所以两条结论不能互换。`)),
+ {
+  "id": "statement",
+  "title": "Can every infinite bounded record hide a stable subsequence?",
+  "zh": "不要求整列安静，也能找到越来越靠近的记录",
+  "summary": "有限空间与无限多项，共同制造可抽取的目标。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "先看最不安定的简单记录：−1、1、−1、1……。整列不收敛，隔一次取一项却能得到恒定子列。这还容易；定理更大胆：不管记录多杂乱，只要它是有界的无限实数列，总存在某种选法让子列收敛。"
+    },
+    {
+      "type": "p",
+      "text": "一种寻找思路是不断二分容纳它的闭区间。若左右两半都只含有限多个指标对应的项，整段也只会剩有限多个指标；所以至少一半保留无限多项。继续选择，每轮仍能取到更晚的一项，区间长度却不断缩小。这里数的是项的指标，重复出现同一个值也算不同记录。"
+    },
+    {
+      "type": "callout",
+      "title": "Sequential Bolzano–Weierstrass",
+      "text": "Every bounded real sequence $(a_n)$ has a subsequence $a_{n_k}$ converging to some $L\\in R$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "有界性给出最初的有限空间；实数完备性让不断收缩的闭区间留住一个位置。图上看到几次聚集还不是证明，关键是这个选择可以持续到任意轮。下面采用另一条完整证明路线：先抽出单调子列，再用有界单调收敛把目标落实。"
+    },
+    {
+      "type": "p",
+      "text": "不要把结论倒读：选出一条稳定记录，不能证明其余记录也稳定。BW保证的是“存在一条可收敛的子列”，这份较弱但普遍的保证，正是它后来能被反复使用的原因。"
+    }
+  ]
+},
  s('order-proof','Select monotone order and then use completeness','子列定理与 MCT 分工清楚','无需先假设任何聚值存在。',
  proof('Sequential BW from monotone subsequences',String.raw`Let $|a_n|\le M$ for every n.`,String.raw`Find a finite convergent subsequence.`,[
  {title:'Choose a monotone subsequence',body:String.raw`The independent monotone subsequence theorem gives a nondecreasing or nonincreasing selection $a_{n_k}$.`,why:'这一步只组织指标次序，不使用 BW 自己。'},
@@ -316,13 +341,38 @@ export const subsequenceLessons:DeepLesson[]=[
 },
 {
  id:'unique-cluster',minutes:26,sourcePages:[75,77],sourceRefs:['Subsequence property (iii) · printed p.75; Remarks 7.22–7.24 and sequential BW · pp.76–77','Correction: unique finite cluster limit implies convergence only with boundedness','Teaching expansion: bad-subsequence proof and explicit unbounded counterexample'],
- lead:"只有一个能反复逼近的目标，仍要防止其余项向远处逃走。有界性补上这个缺口，唯一聚值才足以统领整列。",
+ lead:"一段记录只有一个能被子列反复逼近的有限目标，为什么仍可能不收敛？因为没去第二个地方，不代表其余项没有一路逃走。",
  sections:[
- s('theorem','Boundedness makes a unique cluster limit decisive','唯一是恰好一个，不是至多一个','存在性与排他性一起使用。',
- {"type":"p","text":"数列 0、1、0、2、0、3……只有有限聚值 0，却不收敛到 0，因为另一半记录不断外逃。这指出为什么不能删去有界前提。"},
-        {"type":"p","text":"若有界列没有趋向唯一聚值，可抽出始终远离它的子列，再用 BW 从中找到另一个聚值，产生矛盾。每个前提都有明确用途。"},
-        callout('Unique-cluster criterion',String.raw`For a bounded real sequence, $a_n\to L$ iff L is its unique finite cluster limit. Equivalently, a bounded sequence converges iff it has exactly one cluster limit.`),
- p(String.raw`有界列由 BW 至少有一个聚值，所以在这个背景中“没有第二个”也包含了实际存在的目标。无界列可能连一个都没有，不能把“至多一个”读成收敛。`)),
+ {
+  "id": "theorem",
+  "title": "One finite destination, but no full convergence",
+  "zh": "唯一聚值，为什么还管不住整列？",
+  "summary": "先找漏掉的去向，再理解有界性补上了什么。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "把数列写成0、1、0、2、0、3……。它无数次回到零，零当然是聚值；偶数位置却一路走向无穷。任何收敛到有限值的子列最终不能保留这些越来越大的偶数项，所以唯一有限聚值就是零，但整列并不趋于零。"
+    },
+    {
+      "type": "math",
+      "tex": "a_{2k-1}=0,\\qquad a_{2k}=k\\qquad(k\\ge1)."
+    },
+    {
+      "type": "p",
+      "text": "聚值只需一部分越来越晚的项接近它；整列收敛却要求全部足够晚的项都接近它。中间漏掉的那一半，足以让结论失败。若额外给整列加上有界条件，这种向无穷逃走的出口才被堵住。"
+    },
+    {
+      "type": "callout",
+      "title": "Unique-cluster criterion",
+      "text": "For a bounded real sequence, $a_n\\to L$ iff L is its unique finite cluster limit. Equivalently, a bounded sequence converges iff it has exactly one cluster limit.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "为什么堵住出口就够了？若仍有无穷多项远离唯一聚值L，把它们抽成“坏子列”；它仍有界，BW就迫使它再抽出一个有限收敛目标，而且这个目标不能是L。于是出现第二个聚值，矛盾。下面的证明会逐步落实这个距离保证。"
+    }
+  ]
+},
  s('forward','Convergence already fixes every subsequence target','原列本身也提供一个见证子列','不需要额外有界性完成这一方向。',
  p(String.raw`若 $a_n\to L$，取 $n_k=k$，$L$ 是聚值；任意收敛子列都必须继承原极限，再由唯一性其目标只能 L。前篇还保证收敛列自动有界。`),
  p(String.raw`关键反方向才使用有界性：它保证从任何坏子列继续抽取时，不会只剩下无穷逃逸。`)),
@@ -332,9 +382,22 @@ export const subsequenceLessons:DeepLesson[]=[
  {title:'Apply BW to the bounded bad sequence',body:String.raw`The sequence $b_k=a_{n_k}$ is bounded, so it has a convergent subsequence $b_{k_j}\to K$. By index composition this is also an original subsequence.`,why:'有界性就在这里提供第二次提取的有限目标。'},
  {title:'Use uniqueness and contradict the bad errors',body:String.raw`K is a cluster limit of the original sequence, hence $K=L$. But every selected term has distance at least $ε_{0}$ from L, which forbids convergence to L.`,why:'无需预设 K 的位置；唯一性强迫目标后，固定误差直接矛盾。'}
  ],String.raw`The original sequence must converge to L.`)),
- s('counterexample','An unbounded sequence can have exactly one finite cluster limit','零与增长交错保留一个局部目标','有界前提不能从结论里删掉。',
- p(String.raw`令 $a_{2k-1}=0$、$a_{2k}=k$。奇数子列给聚值零，原列因偶数项无界而不有限收敛。若某收敛子列含无限多个偶数项，这些偶数项的值随其指标走向无穷，不可能有限收敛；因此它最终只能在零项中选取，目标必零。`),
- p(String.raw`于是零确是唯一有限聚值，而非仅展示了一个聚值。缺失的正是约束逃逸的共同界，说明讲义相关简写需要补上条件。`)),
+ {
+  "id": "counterexample",
+  "title": "An unbounded sequence can have exactly one finite cluster limit",
+  "zh": "零与增长交错保留一个局部目标",
+  "summary": "有界前提不能从结论里删掉。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "回看开头的0、1、0、2、0、3……：它已经有且仅有一个有限聚值，缺的只是有界性。这个反例因此精确指出不能删除哪项假设，而不是声称“聚值唯一”毫无作用。"
+    },
+    {
+      "type": "p",
+      "text": "于是零确是唯一有限聚值，而非仅展示了一个聚值。缺失的正是约束逃逸的共同界，说明讲义相关简写需要补上条件。"
+    }
+  ]
+},
  s('all-subsequences','A useful reformulation quantifies over every subsequence','每条坏路径都必须还有好路径','这比只存在一条好子列强。',
  p(String.raw`更一般，$a_n\to L$ 当且仅当每个子列都还能抽出一个趋 L 的子子列。正向由继承成立；反向若失败，用上面的坏子列，其所有项距 L 至少 $ε_{0}$，就不可能再含趋 L 的子子列。`),
  p(String.raw`这个表述本身无需先假设有界，但它把“所有子列”的要求写得更强。当前有界唯一聚值定理借 BW 自动为任意坏子列提供必要提取。`)),

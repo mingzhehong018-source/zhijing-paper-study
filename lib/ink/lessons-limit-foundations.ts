@@ -2,16 +2,58 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const limitFoundationLessons:DeepLesson[]=[
 {
  id:'function-limit',minutes:28,sourcePages:[45,46],sourceRefs:['Definition 5.1 and Example 5.2 · printed pp.45–46','Teaching expansion: punctured domains, germ dependence and nonvacuity'],
- lead:"输入靠近一个位置时，输出是否被迫靠近同一个目标？极限研究的是附近的稳定趋势，不先取决于中心当天报出了什么值。",
+ lead:"把函数在零点的值改成一百万，为什么它在零点的极限仍然可以是零？极限要回答的，原来不是“到达时是多少”。",
  sections:[
- s('definition','A limit controls every nearby domain point','不是挑一条走近路线看趋势','接近位置必须是定义域的聚点。',
- {"type":"p","text":"设想一个理想化传感器，读数在参数接近基准时越来越接近 2；基准位置本身却因单独校准输出 7。单个中心读数可以不同于周围趋势。"},
-        {"type":"p","text":"x 是输入，a 是靠近的位置，f(x) 是输出，L 是候选目标。极限检查去心的合法输入；是否等于 f(a)，会在连续性中另外要求。"},
-        callout('Finite function limit',String.raw`Let $f:A\to\mathbb R$ and $a\in A'$. We write $\lim_{x\to a}f(x)=L$ if $\forall\varepsilon>0\ \exists\delta>0\ \forall x\in A:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$.`),
- p(String.raw`输出误差先由外部指定；你给出输入窗口后，其中所有定义域点都必须合格。只展示某些方便的输入接近目标，不能证明完整极限。定义域也许不是区间，量词仍只检查 $x\in A$。`)),
- s('puncture','The value at a is not part of the test','去心条件把中心单点排除','中心可以不存在，也可以给任意值。',
- p(String.raw`若 $f(x)=x^2$ 对 $x\ne 1$ 成立，给 $f(1)$ 写成 1、100 或完全不定义，都不改变 $x\to 1$ 的极限为 1。因为定义只检查 $0<|x-1|$，中心从未进入误差检验。`),
- p(String.raw`若两个函数在 a 的某个去心邻域内、同一局部定义域上完全相等，则它们在 a 的极限存在性和值相同：把已有 δ 再缩小到这段相等范围即可。这说明极限是局部性质，而非远处行为的总评价。`)),
+ {
+  "id": "definition",
+  "title": "One million at the centre, zero in the limit",
+  "zh": "一个离谱的值，为什么改不了周围的趋势？",
+  "summary": "先把“正在靠近”与“已经到达”分开。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "想象一条抛物线，只把原点那一个实心点搬到一百万的高度，其余所有点都不动。现在沿着横轴靠近零：你会不断遇到越来越低的曲线，却永远不会在“尚未到达零”的过程中遇到那个被搬走的点。"
+    },
+    {
+      "type": "math",
+      "tex": "f(x)=\\begin{cases}x^2,&x\\ne0,\\\\10^6,&x=0.\\end{cases}\\qquad f(0)=10^6,\\qquad\\lim_{x\\to0}f(x)=0."
+    },
+    {
+      "type": "p",
+      "text": "这不是忽略一个不方便的数据，而是把两个问题精确区分：f(0)询问零处的实际值；极限询问所有足够靠近零、又不等于零的输入能否共同满足任意精度。只要0<|x|<√ε，就有|f(x)|=x²<ε，一百万从未进入这项检查。"
+    },
+    {
+      "type": "callout",
+      "title": "Finite function limit",
+      "text": "Let $f:A\\to\\mathbb R$ and $a\\in A'$. We write $\\lim_{x\\to a}f(x)=L$ if $\\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall x\\in A:\\ 0<|x-a|<\\delta\\Rightarrow|f(x)-L|<\\varepsilon$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "在定义中，a是靠近的位置，L是输出的目标，ε是允许的输出误差，δ是保证这份精度的输入半径。“0<”排除中心；“所有x”又禁止只挑好看的点。到连续性时，我们才另外要求周围的目标与中心实际值接得上。"
+    }
+  ]
+},
+ {
+  "id": "puncture",
+  "title": "The value at a is not part of the test",
+  "zh": "去心条件把中心单点排除",
+  "summary": "中心可以不存在，也可以给任意值。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "开头那一百万可以改成任何实数，也可以把零处留空，去心极限都不变。真正会改变判断的，是修改任意小邻域里持续出现的那些点，而不是中心这一格。下面换一个中心，检查同一原则是否仍成立。"
+    },
+    {
+      "type": "p",
+      "text": "若 $f(x)=x^2$ 对 $x\\ne 1$ 成立，给 $f(1)$ 写成 1、100 或完全不定义，都不改变 $x\\to 1$ 的极限为 1。因为定义只检查 $0<|x-1|$，中心从未进入误差检验。"
+    },
+    {
+      "type": "p",
+      "text": "若两个函数在 a 的某个去心邻域内、同一局部定义域上完全相等，则它们在 a 的极限存在性和值相同：把已有 δ 再缩小到这段相等范围即可。这说明极限是局部性质，而非远处行为的总评价。"
+    }
+  ]
+},
  s('nonvacuity','A domain limit point makes the test meaningful','窗口必须一直有合法异点','否则同一函数会虚假地拥有任意极限。',
  p(String.raw`若 a 不是 A 的聚点，就有正半径去心球不遇到 A；在那个窗口里，任意 L 都能真空地满足蕴含式。例如 A=$\{0\}$ 时，去心后没有任何输入。这正是课程要求 $a\in A'$ 的原因。`),
  p(String.raw`a 可以在 A 外，如 $f(x)=1/x$ 在 $x\to 0$ 时仍有明确研究意义；也可以是内部成员。聚点条件关乎附近是否持续有输入，不是关乎中心的成员身份。`)),
@@ -30,16 +72,56 @@ export const limitFoundationLessons:DeepLesson[]=[
 },
 {
  id:'epsilon-delta',minutes:31,sourcePages:[45,47],sourceRefs:['Definition 5.1; Example 5.2; Remark 5.4 · printed pp.45–47','Teaching expansion: a square-function estimate valid at every real centre'],
- lead:"“已经足够接近”只有在对方可以任意提高精度要求时才有力量。ε–δ 定义把这种保证变成一次有规则的回应。",
+ lead:"“已经精确到小数点后六位”听起来很准，却仍没有说出极限真正强在哪里：如果要求再提高一万倍，你还能给出保证吗？",
  sections:[
- s('order','The order of choices is the definition','ε先给，δ随后，x最后任意','δ 不得根据已经看到的 x 临时修改。',
- {"type":"p","text":"设想为理想化仪器制定精度合同：先给出允许的输出误差，再要求找到一个输入容差，让窗口内每个合法输入都合格。不能只展示一个读得很准的样本。"},
-        {"type":"p","text":"ε 是任意正输出误差，δ 是据此选择的正输入半径。δ 可以依赖 ε，却不能在选定某个窗口内的 x 后再悄悄改变；去心条件也必须保留。"},
-        m(String.raw`\forall\varepsilon>0\quad\exists\delta=\delta(\varepsilon,a,f,L)>0\quad\forall x\in A:\quad0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon.`),
- p(String.raw`a、f、L 是当前任务已固定资料，δ 可以依赖它们与 ε。若 δ 还依赖窗口里正在检查的 x，就无法保证同一窗口服务所有输入。$\delta =\varepsilon $、ε/2 或更小值均可能有效，定义不要求最大可用半径。`)),
- s('backward','Factor the output error before choosing the window','先探索，再整理成正向证明','探索可以倒着推，最终不能倒用结论。',
- p(String.raw`对 x² 在 a 处的目标 a²，分解 $|x^2-a^2|=|x-a||x+a|$。第一个因子可由 δ 控制，第二个仍含 x；若先限制 $|x-a|<1$，则 $|x+a|$≤$|x-a|$+2|a|<1+2|a|，变成固定常数。`),
- p(String.raw`现在只需再令 $\delta \le \varepsilon /(2|a|+1)$。限制半径和精度半径用最小值合并。这种先限制在一个粗窗口、再精调误差的做法，比把含 x 的分母直接塞进 δ 更可靠。`)),
+ {
+  "id": "order",
+  "title": "Can you answer every demand for precision?",
+  "zh": "不是一次算得准，而是精度可以继续追问",
+  "summary": "先给目标误差，再交出对整段输入都有效的保证。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "只看一个最简单的规则f(x)=3x，目标是让输出靠近零。若要求输出误差小于10⁻⁶，你可以承诺：把输入限制在|x|<10⁻⁶/3内。若要求改成10⁻¹⁰，同一方法仍能回应，而不必重新试出若干“看起来足够准”的点。"
+    },
+    {
+      "type": "math",
+      "tex": "\\text{For every }\\varepsilon>0,\\quad\\delta=\\varepsilon/3>0:\\qquad0<|x|<\\delta\\ \\Longrightarrow\\ |3x|<\\varepsilon."
+    },
+    {
+      "type": "p",
+      "text": "关键不是六位还是十位，而是对方可以先提出任意正误差ε，你都能随后选出正窗口δ，并让里面每个合法输入都过关。选好窗口以后，不能看到某个难处理的x才临时改口。"
+    },
+    {
+      "type": "math",
+      "tex": "\\forall\\varepsilon>0\\quad\\exists\\delta=\\delta(\\varepsilon,a,f,L)>0\\quad\\forall x\\in A:\\quad0<|x-a|<\\delta\\Rightarrow|f(x)-L|<\\varepsilon."
+    },
+    {
+      "type": "p",
+      "text": "这三个选择的先后次序，就是ε–δ的骨架。a、f、L是任务中固定的信息；δ可以依赖它们和ε，却不能依赖随后才进入检查的x。上面的线性规则直接缩放误差，下面换成平方函数：当误差里还残留一个x，该怎样先把它管住？"
+    }
+  ]
+},
+ {
+  "id": "backward",
+  "title": "Factor the output error before choosing the window",
+  "zh": "先探索，再整理成正向证明",
+  "summary": "探索可以倒着推，最终不能倒用结论。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "3x的误差只有3|x|，所以除以3就够了。平方函数多了一个随输入改变的因子，这正是需要“先粗限范围，再细调精度”的原因。不是换一套定义，而是为同一份精度合同找一个更稳妥的窗口。"
+    },
+    {
+      "type": "p",
+      "text": "对 x² 在 a 处的目标 a²，分解 $|x^2-a^2|=|x-a||x+a|$。第一个因子可由 δ 控制，第二个仍含 x；若先限制 $|x-a|<1$，则 $|x+a|$≤$|x-a|$+2|a|<1+2|a|，变成固定常数。"
+    },
+    {
+      "type": "p",
+      "text": "现在只需再令 $\\delta \\le \\varepsilon /(2|a|+1)$。限制半径和精度半径用最小值合并。这种先限制在一个粗窗口、再精调误差的做法，比把含 x 的分母直接塞进 δ 更可靠。"
+    }
+  ]
+},
  s('square','A single construction covers a=0 as well','避免除以可能为零的 |a|','粗界可以换来统一合法性。',
  proof('The square limit with a uniform construction',String.raw`Let a∈R and $f(x)=x^2$.`,String.raw`Prove $\lim_{x\to a}x^2=a^2$.`,[
  {title:'Choose the radius from fixed data',body:String.raw`Given $\varepsilon >0$, take $\delta=\min\{1,\varepsilon/(2|a|+1)\}>0$. The denominator is positive for every a.`,why:'同时保证局部因子有界和最终精度，且 a=0 不会导致非法除法。'},

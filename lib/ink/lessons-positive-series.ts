@@ -59,21 +59,63 @@ export const positiveSeriesLessons:DeepLesson[]=[
 },
 {
  id:'p-series',minutes:29,sourcePages:[82,82],sourceRefs:['Theorem 8.15 · printed p.82','Teaching expansion: a full dyadic proof for 1<p<2 without integrals','Dependency: standard positive real-power order laws; their construction is treated in the exponential appendix'],
- lead:"下降得更快究竟能否阻止累积，要看长段总贡献如何变化。p 级数用一个指数参数展示临界速度。",
+ lead:"把1/n改成1/n¹·⁰¹，只多一个很小的指数，竟能让无限累积从无界变成有限。这个肉眼几乎看不出的差别，如何在无穷远处改变结局？",
  sections:[
- s('statement','The exact real threshold is p>1','所有 n≥1 的底数均为正','实指数幂的标准次序法则是前提。',
- {"type":"p","text":"成本按 1/n 缩小时，倍长区间仍保留固定贡献；按 1/n² 缩小时，同样分组的贡献会随组号衰减。两者都趋零，累计行为却不同。"},
-        {"type":"p","text":"对正项 1/n^p，结论以 p=1 为临界：p>1 收敛，其余发散。比较或分组负责说明速度门槛，不能只凭“小数越来越小”判断。"},
-        callout('p-series theorem',String.raw`For real p, the series $\sum_{n=1}^{\infty}n^{-p}$ converges if and only if $p>1$, under the standard positive real-power laws.`),
- p(String.raw`讲义只证明 $p\ge 2$ 的收敛方向，将 $1<p<2$ 的证明留到后续课程。本篇标记为教学拓展，用二倍分块补齐全部 $p>1$，并分别处理 $p\le 0$ 与 $0<p\le 1$ 的失败。`)),
+ {
+  "id": "statement",
+  "title": "Why does 1.01 cross the threshold?",
+  "zh": "逐项差一点，整段差多少？",
+  "summary": "不盯单个小数，把越来越长的一段收在一起看。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "1/n与1/n¹·⁰¹的每一项都趋零，前面一段数值也未必显得悬殊。真正的差异要换个尺度才看得见：把第2ᵏ项到第2ᵏ⁺¹−1项收成一块。每块项数翻倍，单项也变小，两股力量谁抵消了谁？"
+    },
+    {
+      "type": "math",
+      "tex": "\\sum_{n=2^k}^{2^{k+1}-1}\\frac1n\\ge\\frac12,\\qquad\\sum_{n=2^k}^{2^{k+1}-1}\\frac1{n^{1.01}}\\le2^{-0.01k}\\qquad(k\\ge0)."
+    },
+    {
+      "type": "p",
+      "text": "对1/n，每一块至少贡献1/2，无穷多块便无法停在有限高度。对1/n¹·⁰¹，整块贡献被一个公比2⁻⁰·⁰¹<1的等比数列控制；它收缩得很慢，但足以给全部累积一个有限上界。这才是那0.01真正发挥作用的地方。"
+    },
+    {
+      "type": "callout",
+      "title": "p-series theorem",
+      "text": "For real p, the series $\\sum_{n=1}^{\\infty}n^{-p}$ converges if and only if $p>1$, under the standard positive real-power laws.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "临界点p=1，并不是“项终于开始趋零”的位置，而是加倍项数能否被单项衰减彻底抵消的分界。讲义先证明p≥2；下面用二倍分块补齐1<p<2，并单独处理其余p。结论给收敛性，不保证p刚超过1时有限截断就已经很准确。"
+    }
+  ]
+},
  s('divergence','The nonconvergent side reduces to terms or the harmonic lower bound','负 p 不能只套递减块估计','分支完整覆盖全部 p≤1。',
  proof('Divergence when p≤1',String.raw`Consider $a_n=n^{-p}>0$.`,String.raw`Show the series diverges for every $p\le 1$.`,[
  {title:'If p≤0',body:String.raw`For $n\ge 1$, $n^{-p}\ge 1$. In particular the terms do not tend to zero, and the partial sums diverge to $+\infty $.`,why:'零或负指数的通项根本不衰减。'},
  {title:'If 0<p≤1',body:String.raw`Then $n^p\le n$, so $n^{-p}\ge 1/n$. Harmonic divergence and comparison force divergence to $+\infty $.`,why:'用已知发散小者，方向与比较判别一致。'}
  ],String.raw`Every $p\le 1$ gives divergence.`)),
- s('block-bound','For p>1 each dyadic block has a geometric upper bound','项数与每项上界都精确写出','从 k=0 的块覆盖首项一。',
- m(String.raw`\sum_{n=2^k}^{2^{k+1}-1}n^{-p}\le 2^k(2^k)^{-p}=2^{k(1-p)}=q^k,\quad q=2^{1-p}\in(0,1).`),
- p(String.raw`因为 $p>0$，$n^{-p}$ 随正 n 递减，每块所有项不超过左端值。每块恰有 $2^k$ 项，这给真正上界，而不只是近似量级。`)),
+ {
+  "id": "block-bound",
+  "title": "For p>1 each dyadic block has a geometric upper bound",
+  "zh": "项数与每项上界都精确写出",
+  "summary": "从 k=0 的块覆盖首项一。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "开头的1.01可以换成任意1+η，其中η>0固定。每块仍有2ᵏ项，上界就变为 $2^{-\\eta k}$；再小的η也让公比严格小于1。把这个计算写成一般p，就得到下面的估计。"
+    },
+    {
+      "type": "math",
+      "tex": "\\sum_{n=2^k}^{2^{k+1}-1}n^{-p}\\le 2^k(2^k)^{-p}=2^{k(1-p)}=q^k,\\quad q=2^{1-p}\\in(0,1)."
+    },
+    {
+      "type": "p",
+      "text": "因为 $p>0$，$n^{-p}$ 随正 n 递减，每块所有项不超过左端值。每块恰有 $2^k$ 项，这给真正上界，而不只是近似量级。"
+    }
+  ]
+},
  s('convergence','Uniform block control bounds every partial sum','非负性把未完成最后块也控制住','不能只证明块边界收敛而忽略中间。',
  proof('Convergence for every p>1',String.raw`Use the dyadic block bound above with $q=2^{1-p}\in (0,1)$.`,String.raw`Show all partial sums are bounded.`,[
  {title:'Bound a completed block collection',body:String.raw`For every $m\ge 0$, $\sum _{n=1}^{2^{m+1}-1}n^{-p}\le \sum _{k=0}^m$ $q^k\le 1/(1-q)$.`,why:'有限块相加后由已知收敛几何级数控制。'},
@@ -119,13 +161,38 @@ export const positiveSeriesLessons:DeepLesson[]=[
 },
 {
  id:'ratio-test',minutes:28,sourcePages:[83,83],sourceRefs:['Theorem 8.17; Remark 8.18; Example 8.19 · printed p.83','Correction: geometric majorant is indexed by tail offset a_{N+k}≤a_Nq^k','Teaching expansion: r=0, r=1, r=∞ and eventual positivity'],
- lead:"相邻项若最终按一个小于 1 的固定倍率衰减，尾部就能被等比级数收住。比值判别寻找这种稳定的收缩余量。",
+ lead:"一项项都在缩小，相邻比值也有同一个极限，两个级数仍可能一个收敛、一个发散。比值判别为什么会有一句看似扫兴、却很关键的“无法判断”？",
  sections:[
- s('statement','A ratio limit strictly below one gives convergence','最终严格正保证比值合法','零项无限出现时不能直接套这个版本。',
- {"type":"p","text":"若后续每笔成本至多为前笔的 0.8 倍，从某笔开始就有一条等比上界。若比值只是趋向 1，却可能衰减得太慢，也可能已经足够快。"},
-        {"type":"p","text":"当正项比值极限 q<1，先选 q<r<1，再取得统一尾部比值界。q=1 时判别失效，调和与平方倒数级数提供相反结果。"},
-        callout('Ratio test for positive terms',String.raw`Let $a_n>0$ eventually and $a_{n+1}/a_n\to r$. If $0\le r<1$, $\sum a_n$ converges. If $r>1$, including $r=+\infty $, it diverges. At $r=1$ the test is inconclusive.`),
- p(String.raw`若分析的是变号级数，可对 $|a_n|$ 使用同一比例思路，结论是绝对收敛。当前定理先在正项背景建立，不隐藏绝对值或零分母问题。`)),
+ {
+  "id": "statement",
+  "title": "The same ratio limit, opposite outcomes",
+  "zh": "等于1不是坏结局，是信息还不够",
+  "summary": "看清方法能识别的速度，以及它分不出的速度。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "比较1/n与1/n²。它们都是正的、递减的、趋零的，相邻项的比值也都趋于1："
+    },
+    {
+      "type": "math",
+      "tex": "\\frac{1/(n+1)}{1/n}=\\frac n{n+1}\\to1,\\qquad\\frac{1/(n+1)^2}{1/n^2}=\\left(\\frac n{n+1}\\right)^2\\to1."
+    },
+    {
+      "type": "p",
+      "text": "可前者的级数发散，后者收敛。不是定理彼此矛盾，而是“比值极限为1”抹掉了区分二者所需的细节。比值法真正擅长识别的，是尾部能否一直按某个固定的小于1的倍率收缩。"
+    },
+    {
+      "type": "callout",
+      "title": "Ratio test for positive terms",
+      "text": "Let $a_n>0$ eventually and $a_{n+1}/a_n\\to r$. If $0\\le r<1$, $\\sum a_n$ converges. If $r>1$, including $r=+\\infty $, it diverges. At $r=1$ the test is inconclusive.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "若比值极限r<1，可以在r与1之间选一个固定q，让足够晚的每一步比值都不超过q，再用等比尾部兜住总和。这里需要一个不随步数消失的余量；仅仅每次比值小于1，1/n早就满足，却仍不够。下面的证明会明确选出这个q。"
+    }
+  ]
+},
  s('proof-small','A strict gap below one produces a geometric majorant','选 q 位于 r 与一之间','尾部位移 k 与原指标 N+k 分开。',
  proof('Convergence when r<1',String.raw`Assume the positive ratio limit r satisfies $r<1$.`,String.raw`Show $\sum a_n$ converges.`,[
  {title:'Choose a fixed contracting ratio',body:String.raw`Choose q with $r<q<1$ and $q>0$. Eventually $a_{n+1}/a_n\le q$, say for $n\ge N$.`,why:'即使 r=0，也选严格正 q，给可用几何级数。'},
@@ -137,9 +204,26 @@ export const positiveSeriesLessons:DeepLesson[]=[
  {title:'Choose an expanding lower ratio',body:String.raw`Choose $q>1$ with $q<r$ in the finite case; use $q=2$ when $r=+\infty $. Eventually a_{n+1}≥qa_n for $n\ge N$.`,why:'阈值定义同样支持无穷比值，不把它当实数代入。'},
  {title:'Iterate and apply the term condition',body:String.raw`Then a_{N+k}≥a_Nq^k≥a_N>0 for all k, so $a_n$ cannot tend to zero. Thus the series cannot have a finite sum; positivity also forces partial sums to $+\infty $.`,why:'严格正的固定下界已经违反必要通项条件。'}
  ],String.raw`The series diverges.`)),
- s('one','A ratio limit of one leaves both outcomes possible','每次稍小不保证几何衰减','缺少固定小于一的统一比例。',
- p(String.raw`对 $a_n=1/n$，$a_{n+1}/a_n=n/(n+1)\to 1$，级数发散；对 $a_n=1/n^{2}$，比值 $[n/(n+1)]^{2}\to 1$，级数收敛。两者比值都最终小于一，却无法用同一个 $q<1$ 永久压住。`),
- p(String.raw`因此 $r=1$ 不是“发散”，也不是“项递减所以收敛”，而是当前判别无结论，需要比较、p 级数或其他结构。`)),
+ {
+  "id": "one",
+  "title": "A ratio limit of one leaves both outcomes possible",
+  "zh": "每次稍小不保证几何衰减",
+  "summary": "缺少固定小于一的统一比例。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "回到开头那对级数：它们不是这个方法的例外，而是r=1必须留白的直接证据。遇到这一格，应换用p级数、比较或其他结构信息；不能把“本方法无法判断”写成“发散”。"
+    },
+    {
+      "type": "p",
+      "text": "对 $a_n=1/n$，$a_{n+1}/a_n=n/(n+1)\\to 1$，级数发散；对 $a_n=1/n^{2}$，比值 $[n/(n+1)]^{2}\\to 1$，级数收敛。两者比值都最终小于一，却无法用同一个 $q<1$ 永久压住。"
+    },
+    {
+      "type": "p",
+      "text": "因此 $r=1$ 不是“发散”，也不是“项递减所以收敛”，而是当前判别无结论，需要比较、p 级数或其他结构。"
+    }
+  ]
+},
  s('examples','Factorials and fixed geometric factors simplify ratios','先算实际相邻项，不凭外形命名','参数零例外不应制造非法比值。',
  p(String.raw`$a_n=1/n$! 的比值为 $1/(n+1)\to 0$，因此收敛。a_n=nqⁿ、0<q<1 时，比值 $q(n+1)/n\to q$，所以收敛。`),
  p(String.raw`$q=0$ 时后项恒零，级数可直接判断，不必计算 0/0 比值；负 q 则先对绝对值讨论。定理不要求把简单边界都硬塞进同一比例公式。`)),

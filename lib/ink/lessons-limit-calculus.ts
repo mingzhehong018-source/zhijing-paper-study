@@ -243,13 +243,38 @@ export const limitCalculusLessons:DeepLesson[]=[
 },
 {
  id:'squeeze',minutes:25,sourcePages:[47,51],sourceRefs:['Proposition 5.5(iv) · printed pp.47–51','Teaching expansion: local hypotheses and vanishing-amplitude oscillation'],
- lead:"看不清一个量自身怎样变化时，可以用两道趋向同一目标的边界，把它的所有可能性压到同一个结果。",
+ lead:"一个量可以越接近目标，摆动得越频繁；方向始终不安定，结果却仍然确定。决定极限的未必是它往哪边走，而是它还被允许偏离多远。",
  sections:[
- s('statement','Matching limiting bounds determine the middle','不必先知道中间极限存在','局部比较已经足够。',
- {"type":"p","text":"设想无法读取每一步的精确误差，只知道它始终介于 −1/n 与 1/n。中间值可以杂乱摆动，但上下界一起缩向零，就不给它留下远离零的空间。"},
-        {"type":"p","text":"squeeze theorem 不预先要求中间量有极限；它从上下控制建立存在性。若两侧目标不同，中间仍有活动余地，结论便不能照搬。"},
-        callout('Squeeze theorem',String.raw`Let $u,f,v:A\to \mathbb R$ with $a\in A'$. If $u(x)\le f(x)\le v(x)$ for all sufficiently near punctured inputs and $u\to L$, $v\to L$, then $f\to L$.`),
- p(String.raw`定理的结论包含存在性，不能先假设 lim f 存在，再把它放进两端极限之间来当作完整证明。上下函数必须同目标，否则不能排除中间持续摆动。`)),
+ {
+  "id": "statement",
+  "title": "Wilder oscillation, a calmer limit",
+  "zh": "不必预测下一次摆向哪边",
+  "summary": "把不可预测的方向，与可以控制的振幅拆开。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "看f(x)=x·sin(1/x)。靠近零时，sin(1/x)不断换方向，本身没有极限。若你试着追踪每一次起伏，事情只会越来越乱；但所有起伏的绝对高度都不超过|x|。"
+    },
+    {
+      "type": "math",
+      "tex": "-|x|\\le x\\sin(1/x)\\le|x|\\qquad(x\\ne0)."
+    },
+    {
+      "type": "p",
+      "text": "不管下一次向上还是向下，只要|x|小于ε，整个输出就被限制在−ε与ε之间。频繁摆动并没有消失，能摆动的空间却消失了。于是我们不需要先找到中间函数的极限，就已经把它的目标锁定为零。"
+    },
+    {
+      "type": "callout",
+      "title": "Squeeze theorem",
+      "text": "Let $u,f,v:A\\to \\mathbb R$ with $a\\in A'$. If $u(x)\\le f(x)\\le v(x)$ for all sufficiently near punctured inputs and $u\\to L$, $v\\to L$, then $f\\to L$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "上下两道围栏必须趋向同一个L，且在同一去心窗口里共同约束所有合法输入。若只知道−1≤sin(1/x)≤1，围栏不收拢，当然仍留得下持续振荡。接下来的证明会把“没地方偏离”翻译成精确的误差保证。"
+    }
+  ]
+},
  s('proof','Both bounds enter the same prescribed band','一侧各使用有用的半条不等式','共同窗口由三个局部条件组成。',
  proof('The squeeze theorem from ε–δ',String.raw`Use the hypotheses above.`,String.raw`Show the defining error condition for $f\to L$.`,[
  {title:'Choose the bounding windows',body:String.raw`For $\varepsilon >0$, $u\to L$ gives a window where u>L−ε; $v\to L$ gives one where $v<L+\varepsilon $. Include the window where the comparison holds.`,why:'下函数只需下侧精度，上函数只需上侧精度。'},
@@ -258,9 +283,26 @@ export const limitCalculusLessons:DeepLesson[]=[
  s('absolute','A vanishing absolute bound is a useful corollary','把上下围栏压缩成一个幅度','目标不一定为零。',
  callout('Error-envelope version',String.raw`If $|f(x)-L|$≤h(x) near a and h(x)→0, then f(x)→L.`),
  p(String.raw`给 $\varepsilon >0$，$h\to 0$ 使附近 h<ε，误差便直接小于 ε。也可以改写 L−h≤f≤L+h，再用两端极限代数与夹逼。这种写法强调“允许振荡但幅度必须消失”。`)),
- s('oscillation','A shrinking amplitude can tame a wild factor','内部振荡不必有极限','先控制绝对值，再让幅度趋零。',
- p(String.raw`对 $x\ne 0$，有 $|x·\sin (1/x)|\le |x|$。因为 |x|→0，故 $x·\sin (1/x)\to 0$。这里不能把 lim $\sin (1/x)$ 写出来相乘，它不存在；夹逼避开了这个不合法步骤。`),
- p(String.raw`同理 $x^2·\cos (1/x)\to 0$。一般只要 $h\to 0$ 且 |v|≤M 固定，就有 |hv|≤M|h|→0。振荡频率高低不是关键，剩余幅度才是这条估计的核心。`)),
+ {
+  "id": "oscillation",
+  "title": "A shrinking amplitude can tame a wild factor",
+  "zh": "内部振荡不必有极限",
+  "summary": "先控制绝对值，再让幅度趋零。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "回到开头：这里不能写成lim x乘lim sin(1/x)，因为后一个极限不存在。夹逼的价值恰在于绕开这一步：只控制无极限因子的大小，让另一个趋零因子把误差压住。"
+    },
+    {
+      "type": "p",
+      "text": "对 $x\\ne 0$，有 $|x·\\sin (1/x)|\\le |x|$。因为 |x|→0，故 $x·\\sin (1/x)\\to 0$。这里不能把 lim $\\sin (1/x)$ 写出来相乘，它不存在；夹逼避开了这个不合法步骤。"
+    },
+    {
+      "type": "p",
+      "text": "同理 $x^2·\\cos (1/x)\\to 0$。一般只要 $h\\to 0$ 且 |v|≤M 固定，就有 |hv|≤M|h|→0。振荡频率高低不是关键，剩余幅度才是这条估计的核心。"
+    }
+  ]
+},
  s('failures','Distinct bounds leave room for nonconvergence','固定围栏不能代替收缩','检查目标一致与局部有效。',
  p(String.raw`−1≤$\cos (1/x)$≤1 的两端极限不同，不能推出中间极限。若某个比较只对少量选出的 x 成立，也不能推出全域极限，除非另行限制实际输入域。`),
  p(String.raw`一条错误使用是令下界为某些输入上的表达式、上界为另一些输入上的表达式，却没有同一个窗口让二者同时对所有 x 成立。夹逼仍然是全称保证。`)),
