@@ -2,13 +2,26 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const realFoundationLessons:DeepLesson[]=[
 {
  id:'ordered-field',minutes:28,sourcePages:[19,20],sourceRefs:['Axioms I–IX · printed pp.19–20','Teaching expansion: cancellation, sign rules and the separation from completeness'],
- lead:"熟悉的加减乘除与大小比较，需要彼此协调。数系的基本规则决定了哪些变形能可靠地保留结论。",
+ lead:"域规定哪些代数运算合法，序规定大小怎样随运算变化。完备性是额外的存在保证，需要与这两层基础规则分开。",
  sections:[
- s('field','A field gives reversible arithmetic','加乘规则与非零除法','存在逆元不等于每个数都可作分母。',
- {"type":"p","text":"若两笔金额满足 a<b，再同时加上同一笔费用，次序保持；同时乘以负数却会反向。错误往往来自只记住运算动作，忘记了它对次序的条件。"},
-        {"type":"p","text":"ordered field 将域运算与兼容的序组织起来。正数乘法保序等性质从公理出发；这些规则尚不保证每个有界集合都有确界。"},
-        callout('Field structure',String.raw`A field has addition and multiplication with associativity, commutativity, identities 0 and 1 with $0\ne1$, additive inverses, multiplicative inverses for nonzero elements, and distributivity.`),
- p(String.raw`加法逆元让减法合法；非零乘法逆元让除法合法。零不能作分母，因为若 0 有乘法逆元，就会要求 $0·u=1$，而分配律已给出 $0·u=0$。这里的“可逆运算”都有范围条件。`)),
+ {
+  "id": "field",
+  "title": "Arithmetic rules and their legal inverses",
+  "zh": "先明确运算结构，再接入大小比较",
+  "summary": "非零元素可取乘法逆元，零必须排除。",
+  "blocks": [
+    {
+      "type": "callout",
+      "title": "Field structure",
+      "text": "A field has addition and multiplication with associativity, commutativity, identities 0 and 1 with $0\\ne1$, additive inverses, multiplicative inverses for nonzero elements, and distributivity.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "加法逆元给出减法，非零乘法逆元给出除法。若给零一个乘法逆元 $u$，就需 $0u=1$，但分配律给出 $0u=0$，与 $0\\ne1$ 冲突。接下来的序公理才说明平移保序、正数缩放保序，以及负数为何反向。"
+    }
+  ]
+},
  s('order','A total order is compatible with arithmetic','次序能与平移和正数缩放一起使用','全序、传递与相容性承担不同职责。',
  callout('Ordered field',String.raw`An ordered field is a field with a total order such that $a<b$ implies $a+c<b+c$, and $0<c$ implies $ac<bc$. The order is transitive and satisfies trichotomy.`),
  p(String.raw`三歧性说两个对象恰有小于、等于、大于一种关系；相容性才允许在不等式两边作同样运算。仅仅给集合任意排序，并不能自动得到一个有序域。`)),

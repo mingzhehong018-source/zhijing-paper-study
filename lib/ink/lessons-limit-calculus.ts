@@ -2,13 +2,26 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const limitCalculusLessons:DeepLesson[]=[
 {
  id:'limit-algebra',minutes:35,sourcePages:[53,55],sourceRefs:['§5.1 Algebra of Limits · printed pp.53–55','Teaching expansion: complete finite sum, product and reciprocal estimates','Correction: signed infinite quotient rules require nonzero domains and sign hypotheses'],
- lead:"两个稳定趋势组合后常仍稳定，但除法会放大接近零的分母。极限运算的条件决定这种组合是否安全。",
+ lead:"有限极限的和、积可以组合；商还要求分母极限非零。每次先检查共同定义域与各个极限，再使用运算法则。",
  sections:[
- s('rules','Finite limits support arithmetic under precise hypotheses','先确认各个极限，再组合','共同局部定义域要仍然接近中心。',
- {"type":"p","text":"若收入与成本模型在同一参数附近各趋向有限值，利润作为差也有相应目标。利润率还要检查分母的极限不为零，不能仅凭两条曲线各自稳定就相除。"},
-        {"type":"p","text":"先限制到共同定义域，并确保基准是它的聚点。加、乘、除分别建立误差控制；非零分母通过局部保号或余量估计提供统一安全范围。"},
-        callout('Finite algebra',String.raw`Let $f,g:A\to \mathbb R$, $a\in A'$, $f\to L$ and $g\to K$. Then $f+g\to L+K$, $cf\to cL$ and $fg\to LK$. If $K\ne 0$, $f/g\to L/K$ on its natural domain, which includes a punctured neighbourhood of a in A.`),
- p(String.raw`若原函数定义域不同，先限制到共同定义域 D，并检查 a∈D′。各自定义域都聚近 a，不保证交集仍聚近，例如左半轴与右半轴相交为空；不能在空输入上宣称一个唯一极限。`)),
+ {
+  "id": "rules",
+  "title": "Check the hypotheses before combining limits",
+  "zh": "组合规则带着明确的适用条件",
+  "summary": "有限目标、共同聚近域与非零分母分别核对。",
+  "blocks": [
+    {
+      "type": "callout",
+      "title": "Finite algebra",
+      "text": "Let $f,g:A\\to \\mathbb R$, $a\\in A'$, $f\\to L$ and $g\\to K$. Then $f+g\\to L+K$, $cf\\to cL$ and $fg\\to LK$. If $K\\ne 0$, $f/g\\to L/K$ on its natural domain, which includes a punctured neighbourhood of a in A.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "若原函数定义域不同，先取共同定义域 $D$ 并检查 $a\\in D'$。两个定义域各自聚近 $a$，并不保证交集仍聚近：左右两侧的开半轴交集为空。商还要确认分母在足够近处真正非零。"
+    }
+  ]
+},
  s('addition','Split the target error into two fixed parts','ε/2 来自三角不等式','两个 δ 取最小值来统一窗口。',
  proof('Sum and scalar multiple laws',String.raw`Assume $f\to L$ and $g\to K$ on A at a.`,String.raw`Prove $f+g\to L+K$ and $cf\to cL$.`,[
  {title:'Control the two sum errors',body:String.raw`Given $\varepsilon >0$, choose radii giving $|f-L|<\varepsilon /2$ and $|g-K|<\varepsilon /2$. On their common window, $|(f+g)-(L+K)|\le |f-L|+|g-K|<\varepsilon $.`,why:'误差拆成两段，每段各花一半精度。'},

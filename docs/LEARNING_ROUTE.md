@@ -24,6 +24,16 @@ For the next pass, begin with a concrete surprise, unresolved question or loss o
 
 The first deeper revision covers 12 articles: geometric-mean-limit, cauchy, subsequence-convergence, supremum, completeness, sequence-limit, continuity, intermediate-value, arithmetic-mean-limit, order-limits, exp-perturbation and absolute-convergence. The previously accepted quantifiers, induction, sign-preservation and series-definition are unchanged. The other 160 articles retain their v22 state and have not received this newer narrative pass. This is editorial verification, not evidence of measured learner engagement or retention.
 
+## Three editorial treatments, chosen by concept
+
+Do not give every article a separate real-world story. Choose the motivation from the mathematical job:
+
+- Reality-led: a precise practical question whose mapping genuinely exposes the distinction. Work through the same case, name the domain and assumptions, then use the formal definition/proof to explain it. An observed habit, logical implication or illustrative model does not establish causation.
+- Mathematics-led: use a counterintuitive mathematical question when it is already more revealing than an analogy. Explicitly construct the missing object, dependent witness, failure or limiting process rather than adding a decorative setting.
+- Tool-led: start with the definition, a minimal disambiguating example and the exact job in later reasoning. Remove redundant prefatory scenes. Concise motivation does not justify omitting the formal object or proof.
+
+The v24 batch applies these treatments to 21 further articles: six reality-led (implication, converse, counterexample, injectivity, inverse, weierstrass), six mathematics-led (countable-definition, rational-density, diagonal, nested-intervals, compact, rearrangements), and nine concise tools (empty-universe, membership, cartesian, identity, restriction, truth-tables, limit-uniqueness, limit-algebra, ordered-field). These are editorial choices, not extra UI tabs or fixed categories imposed on the learner. The 16 previously accepted/revised articles remain unchanged; 139 others retain earlier content status. This selection does not claim measured engagement or an optimal universal learning route.
+
 ## Default route, with repair branches
 
 | Step | Learner's task | Content / interface | Observable check | Repair if it fails |

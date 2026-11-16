@@ -59,13 +59,30 @@ export const limitFoundationLessons:DeepLesson[]=[
 },
 {
  id:'limit-uniqueness',minutes:24,sourcePages:[47,49],sourceRefs:['Proposition 5.5(i) and its two proofs · printed pp.47–49','Teaching expansion: nonempty common window and local restriction'],
- lead:"同一批足够近的输入，不能被迫同时靠近两个相隔正距离的目标。极限的唯一性来自误差窗口无法兼容。",
+ lead:"若一个函数在同一聚近位置存在有限极限，目标只能有一个。唯一性比较两个假定存在的目标，并不替我们建立极限存在。",
  sections:[
- s('statement','Two finite targets must coincide','先保留定义域聚点前提','共同小窗口必须能选到真正输入。',
- {"type":"p","text":"假设两份规格都声称描述同一个局部趋势，一份目标为 2，另一份为 5。若各自误差都能压到 1 以内，并让同一个附近输入同时满足，就会要求读数落入两段不相交窗口。"},
-        {"type":"p","text":"选择小于两目标间距一半的误差，再合并两份输入容差。聚点条件保证去心窗口中确有合法输入，避免在没有测试对象时谈唯一性。"},
-        callout('Uniqueness',String.raw`Let $f:A\to\mathbb R$ and $a\in A'$. If $\lim_{x\to a}f(x)=L$ and $\lim_{x\to a}f(x)=K$, then $L=K$.`),
- p(String.raw`两个极限可分别给不同半径；只要取较小者即可同时生效。但如果该窗口没有任何定义域异点，就无法拿一个 f(x) 做比较。因此 $a\in A'$ 不是可删的装饰。`)),
+ {
+  "id": "statement",
+  "title": "Two targets cannot share every error window",
+  "zh": "用目标间距构造冲突",
+  "summary": "先保证两份局部条件同时生效，再选合法输入。",
+  "blocks": [
+    {
+      "type": "callout",
+      "title": "Uniqueness",
+      "text": "Let $f:A\\to\\mathbb R$ and $a\\in A'$. If $\\lim_{x\\to a}f(x)=L$ and $\\lim_{x\\to a}f(x)=K$, then $L=K$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "若 $L\\ne K$，目标间距 $d=|L-K|>0$。把两边输出误差都压到 $d/3$，再取两个输入半径的较小者，同一个附近函数值就不可能同时靠近这两个目标。"
+    },
+    {
+      "type": "p",
+      "text": "这里必须能选到实际的去心输入，所以保留 $a\\in A'$。若附近根本没有定义域异点，空窗口上的条件可能对任何目标都成立，不能从中推得唯一性。"
+    }
+  ]
+},
  s('proof','Make the output bands too narrow to overlap','选目标间距的三分之一','三角不等式把两段小误差连起来。',
  proof('Uniqueness by a positive gap',String.raw`Assume two finite limits L,K at the same domain limit point a.`,String.raw`Show $L=K$.`,[
  {title:'Suppose a positive separation exists',body:String.raw`If $L\ne K$, put $d=|L-K|>0$ and $\varepsilon =d/3$. The two limit assumptions give radii δ₁,δ₂>0 with their respective errors less than ε.`,why:'误差从要反驳的固定正间隔中构造。'},

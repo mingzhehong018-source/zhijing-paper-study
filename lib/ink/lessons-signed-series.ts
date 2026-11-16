@@ -320,26 +320,93 @@ export const signedSeriesLessons:DeepLesson[]=[
 },
 {
  id:'rearrangements',minutes:38,sourcePages:[84,86],sourceRefs:['Theorem 8.22 and Example 8.27 · printed pp.84–86','Boundary check: the source bound S≥1/2>0 is sufficient to distinguish S from S/2','Teaching expansion: explicit finite-prefix proof for absolute rearrangements and arbitrary-target construction'],
- lead:"有限加法换顺序不变，不能未经检查推广到无限次抵消。无限求和的过程也包含项到来的次序。",
+ lead:"没有加项，没有删项，只调整出现顺序，和竟能变成原来的一半。有限加法的交换律，到无限求和时究竟少了什么保证？",
  sections:[
- s('definition','A rearrangement uses every index exactly once','双射排除漏项和重复','相同数值的不同项仍有不同索引。',
- {"type":"p","text":"若正贡献与负贡献各自都无界，而原顺序靠抵消收敛，改变何时加入哪一边，会改变部分和的路径。每个原项仍只用一次，也可能得到不同结果。"},
-        {"type":"p","text":"rearrangement 必须是指标的双射，不能漏项或重复。绝对收敛提供顺序无关的保障；条件收敛则需用明确构造证明顺序能怎样影响总和。"},
-        callout('Rearrangement',String.raw`Let $\pi:\mathbb N\to\mathbb N$ be a bijection. The series $\sum_{k=1}^{\infty}a_{\pi(k)}$ is a rearrangement of $\sum_{n=1}^{\infty}a_n$. Its partial sums are $T_m=\sum_{k=1}^{m}a_{\pi(k)}$.`),
- p(String.raw`只拿正项、重复用某个大项，都不是重排。把连续项分组也与重排不同：分组保持原序并跳过部分和指标，重排改变索引到来的次序。`)),
+ {
+  "id": "definition",
+  "title": "Same terms, a different infinite sum",
+  "zh": "每一项都还在，结果为什么会改变？",
+  "summary": "把无限和视为有限部分和的极限，再检验顺序的影响。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "从交错调和级数开始：正项与负项交替出现。现在改成“取一个尚未用过的正项，再取两个尚未用过的负项”，同时保留各自内部顺序："
+    },
+    {
+      "type": "math",
+      "tex": "S=1-\\frac12+\\frac13-\\frac14+\\cdots,"
+    },
+    {
+      "type": "math",
+      "tex": "T=1-\\frac12-\\frac14+\\frac13-\\frac16-\\frac18+\\cdots."
+    },
+    {
+      "type": "p",
+      "text": "所有正的奇数倒数都恰好出现一次，所有负的偶数倒数也恰好出现一次。这确实只改了顺序。下面的完整计算却会得到T=S/2，而S>0，所以两种和不同。"
+    },
+    {
+      "type": "callout",
+      "title": "Rearrangement",
+      "text": "Let $\\pi:\\mathbb N\\to\\mathbb N$ be a bijection. The series $\\sum_{k=1}^{\\infty}a_{\\pi(k)}$ is a rearrangement of $\\sum_{n=1}^{\\infty}a_n$. Its partial sums are $T_m=\\sum_{k=1}^{m}a_{\\pi(k)}$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "有限交换律没有失效：它保证同一有限批项相加不因顺序改变。无限求和还要取极限，不同顺序在第m步纳入的是不同一批项。对靠正负抵消才收敛的级数，这个逼近过程本身可能改变目标。"
+    },
+    {
+      "type": "p",
+      "text": "绝对收敛提供额外保障：不依赖抵消的尾部总量也受控制，因此重排保持同一和。接下来先证明这种顺序无关，再逐项验证上面的反例。"
+    }
+  ]
+},
  s('absolute','Every rearrangement of an absolutely convergent series has the same sum','先收齐一个有限核心','剩余原尾部的总大小统一控制新顺序。',
  proof('Absolute convergence makes all bijective rearrangements preserve the sum',String.raw`Assume $\sum|a_n|$ converges and $\sum a_n=S$. Let $\pi$ be any bijection.`,String.raw`Prove $T_m\to S$.`,[
  {title:'Choose a small original magnitude tail',body:String.raw`Given $\varepsilon>0$, choose $N$ such that $R_N=\sum_{n>N}|a_n|<\varepsilon$. Let $K=\max\{\pi^{-1}(1),\ldots,\pi^{-1}(N)\}$.`,why:'双射保证有限核心中的每个索引都会在某个有限新位置出现。'},
  {title:'Compare finite sums after the core is present',body:String.raw`Fix $m\ge K$ and choose any $q\ge\max(\{N\}\cup\{\pi(1),\ldots,\pi(m)\})$. In $S_q-T_m$, every selected index cancels and all unselected indices exceed $N$. Thus $|S_q-T_m|\le R_N$.`,why:'只做有限和相消；未选项属于原序绝对值尾部，不假设某个重排已收敛。'},
  {title:'Let the original far endpoint tend to infinity',body:String.raw`For this fixed $m$, let $q\to\infty$. Since $S_q\to S$, we get $|S-T_m|\le R_N<\varepsilon$. This holds for every $m\ge K$.`,why:'统一尾预算与 m 无关，所以提供整条重排部分和的极限。'}
  ],String.raw`Every rearrangement converges to the original sum S.`)),
- s('changed-sum','One positive and two negatives change the alternating harmonic sum','按完整三项块核对有限恒等式','再补齐块内两种剩余位置。',
- proof('A bijective rearrangement of the alternating harmonic series sums to S/2',String.raw`Let $S_m=\sum_{n=1}^{m}(-1)^{n+1}/n\to S$, where $S\ge1/2>0$. Order the terms in blocks $1/(2j-1),-1/(4j-2),-1/(4j)$ for $j\ge1$.`,String.raw`Show this rearrangement has sum $S/2\ne S$.`,[
- {title:'Verify that the order is a permutation',body:String.raw`Every odd denominator occurs once as $2j-1$. Every even denominator occurs once as either $4j-2$ or $4j$. These three index lists are disjoint and exhaust $\mathbb N$.`,why:'先保证确实仅改变顺序，没有改变项或遗漏指标。'},
- {title:'Compute complete block sums finitely',body:String.raw`For every $m$, $T_{3m}=\sum_{j=1}^{m}[1/(2j-1)-1/(4j-2)-1/(4j)]=\frac12\sum_{j=1}^{m}[1/(2j-1)-1/(2j)]=S_{2m}/2\to S/2$.`,why:'等式每次都只有有限项，代数化简合法，不在无限和内任意移项。'},
- {title:'Control the two positions inside each block',body:String.raw`$T_{3m+1}-T_{3m}=1/(2m+1)\to0$ and $T_{3m+2}-T_{3m}=1/(2m+1)-1/(4m+2)\to0$. Therefore all three residue classes of partial sums tend to $S/2$, so $T_k\to S/2$.`,why:'仅完整块收敛还不够，必须检查块内偏移消失。'},
- {title:'Separate the two targets',body:String.raw`Since $S\ge1/2>0$, we have $S/2\ne S$.`,why:'无需预知精确和，也无需把已得非严格下界加强为严格大于二分之一。'}
- ],String.raw`This conditional series has two different finite sums under two bijective orders.`)),
+ {
+  "id": "changed-sum",
+  "title": "One positive and two negatives change the alternating harmonic sum",
+  "zh": "按完整三项块核对有限恒等式",
+  "summary": "再补齐块内两种剩余位置。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "为了看清“半个原和”从哪里来，先只算前m个完整三项块。每块中，1/(2j−1)与−1/(4j−2)合成原正项的一半，剩下−1/(4j)也恰是原负项的一半。这个等式每次只有有限项，随后才让m增长。"
+    },
+    {
+      "type": "proof",
+      "title": "A bijective rearrangement of the alternating harmonic series sums to S/2",
+      "given": "Let $S_m=\\sum_{n=1}^{m}(-1)^{n+1}/n\\to S$, where $S\\ge1/2>0$. Order the terms in blocks $1/(2j-1),-1/(4j-2),-1/(4j)$ for $j\\ge1$.",
+      "goal": "Show this rearrangement has sum $S/2\\ne S$.",
+      "steps": [
+        {
+          "title": "Verify that the order is a permutation",
+          "body": "Every odd denominator occurs once as $2j-1$. Every even denominator occurs once as either $4j-2$ or $4j$. These three index lists are disjoint and exhaust $\\mathbb N$.",
+          "why": "先保证确实仅改变顺序，没有改变项或遗漏指标。"
+        },
+        {
+          "title": "Compute complete block sums finitely",
+          "body": "For every $m$, $T_{3m}=\\sum_{j=1}^{m}[1/(2j-1)-1/(4j-2)-1/(4j)]=\\frac12\\sum_{j=1}^{m}[1/(2j-1)-1/(2j)]=S_{2m}/2\\to S/2$.",
+          "why": "等式每次都只有有限项，代数化简合法，不在无限和内任意移项。"
+        },
+        {
+          "title": "Control the two positions inside each block",
+          "body": "$T_{3m+1}-T_{3m}=1/(2m+1)\\to0$ and $T_{3m+2}-T_{3m}=1/(2m+1)-1/(4m+2)\\to0$. Therefore all three residue classes of partial sums tend to $S/2$, so $T_k\\to S/2$.",
+          "why": "仅完整块收敛还不够，必须检查块内偏移消失。"
+        },
+        {
+          "title": "Separate the two targets",
+          "body": "Since $S\\ge1/2>0$, we have $S/2\\ne S$.",
+          "why": "无需预知精确和，也无需把已得非严格下界加强为严格大于二分之一。"
+        }
+      ],
+      "conclusion": "This conditional series has two different finite sums under two bijective orders."
+    }
+  ]
+},
  s('target','Conditional convergence permits any prescribed real target','教学拓展：轮流越过目标','既需无限供应，也需最后一步越来越小。',
  proof('A conditional real series can be rearranged to any real target',String.raw`Let $\sum a_n$ be conditionally convergent and fix $x\in\mathbb R$. Its positive and negative magnitude totals are both infinite, and $a_n\to0$.`,String.raw`Construct a bijective rearrangement whose partial sums tend to x.`,[
  {title:'Keep the order within each sign list',body:String.raw`List the positive terms and the negative terms in their original index order. Starting from zero, take unused positive terms until the running sum is strictly above $x$, then unused negative terms until it is strictly below $x$, and repeat. If the initial sum is already above $x$, start with a negative block; if it equals $x$, start with a positive block.`,why:'两边总量各自无限，删除有限已用项后仍有足够供应，每次所需越界都在有限步完成。'},
@@ -353,6 +420,11 @@ export const signedSeriesLessons:DeepLesson[]=[
  s('scope','Nonnegative divergence is also stable under permutations','单调性阻止晚来的负项撤销增长','绝对收敛是有符号情形的普遍稳定保证。',
  p(String.raw`若 $a_n\ge0$ 且原和发散到正无穷，给任意高度 $H$，先取原有限前段使其和大于 $H$；任意双射排列最终收齐这个前段，此后非负性保证部分和不再低于它。因此每个重排也趋正无穷。`),
  p(String.raw`有符号级数则必须看结构。绝对收敛保证任意重排同和；条件收敛允许有同和排列，也允许不同目标的排列。所有结论都在明确的索引双射与有限部分和上建立，不能靠无限符号的外观替代。`))
- ],takeaways:['重排由自然数双射定义，不能漏项或重复。','绝对值尾预算使每个重排保持同一和。','交错调和的一正两负排列可由有限块恒等式得到半和。','条件收敛的两边无限供应与通项趋零支持任意实目标构造。'],connections:[{id:'absolute-convergence',reason:'总大小有限提供任意顺序下统一的剩余误差界。'},{id:'positive-negative-parts',reason:'条件收敛的两条无限贡献流支持轮流越界。'},{id:'telescoping',reason:'合法有限抵消与不合法无限相消必须区分。'}]
+ ],takeaways:[
+  "无限和包含部分和趋近的次序；绝对收敛保证重排稳定，条件收敛的抵消过程可能改变极限。",
+  "绝对值尾预算使每个重排保持同一和。",
+  "交错调和的一正两负排列可由有限块恒等式得到半和。",
+  "条件收敛的两边无限供应与通项趋零支持任意实目标构造。"
+],connections:[{id:'absolute-convergence',reason:'总大小有限提供任意顺序下统一的剩余误差界。'},{id:'positive-negative-parts',reason:'条件收敛的两条无限贡献流支持轮流越界。'},{id:'telescoping',reason:'合法有限抵消与不合法无限相消必须区分。'}]
 }
 ];

@@ -158,22 +158,77 @@ export const topologySetLessons:DeepLesson[]=[
 },
 {
  id:'compact',minutes:29,sourcePages:[38,39],sourceRefs:['Definition 4.5(iii); Proposition 4.7(iv) · printed pp.38–39','Teaching expansion: attained bounds, closed subsets and operation limits'],
- lead:"一组状态既不能向无穷逃走，也不能漏掉自身可逼近的边界，许多全局保证才有落脚点。实数中的紧性把这两点合在一起。",
+ lead:"一串点始终待在允许集合里，极限却可能被规则排除。紧性在实数中同时堵住两种退路：向无穷逃走，以及在逼近尽头掉出集合。",
  sections:[
- s('definition','Compactness combines boundedness and closedness in R','全局限制与局部保留同时具备','这里限定实数环境。',
- {"type":"p","text":"允许参数为 [0,1] 时，候选不会越跑越远，逼近端点也仍合法。改成 (0,1) 会漏边界，改成整个实轴则失去范围控制，失败方式不同。"},
-        {"type":"p","text":"本课程在 R 中用 closed and bounded 刻画 compact。这个实数结论不能不加条件移到任意空间；后面将看它怎样保证收敛子列与连续函数极值。"},
-        callout('Compact subset of R',String.raw`In this course, $K\subseteq \mathbb R$ is compact if it is closed and bounded: K′⊆K and ∃$M\ge 0$ ∀$x\in K$, $|x|\le M$.`),
- p(String.raw`通常拓扑学以开覆盖的有限子覆盖定义紧性，在 R 中与闭且有界等价，这就是 Heine–Borel 定理。此处遵循讲义的实数定义；不能把“闭且有界”当作任意空间中通用的紧性定义。`)),
+ {
+  "id": "definition",
+  "title": "Can a limit escape a bounded set?",
+  "zh": "一直在范围里，为什么目标却不在？",
+  "summary": "用两种不同的失败，解释闭与有界为什么要同时出现。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "在K=(0,1]中选点1、1/2、1/3……，每个点都合法，数列的极限0却不合法。范围已经有界，缺少的是把逼近位置也接纳进来的闭性。"
+    },
+    {
+      "type": "p",
+      "text": "反过来，在闭集[0,+∞)中选1、2、3……，没有遗漏有限聚点的问题，却仍找不到有限收敛子列，因为这些点不断向远处逃。闭性没有提供共同范围。"
+    },
+    {
+      "type": "callout",
+      "title": "Compact subset of R",
+      "text": "In this course, $K\\subseteq \\mathbb R$ is compact if it is closed and bounded: K′⊆K and ∃$M\\ge 0$ ∀$x\\in K$, $|x|\\le M$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "两项条件合起来后，在实数里每条K内数列都有一个收敛到K内某点的子列。这里强调子列：在紧集[0,1]中交替选0、1，整列仍可不收敛。紧性提供可抽取的内部目标，不是让所有变化自动停止。"
+    },
+    {
+      "type": "p",
+      "text": "通常拓扑学以开覆盖的有限子覆盖定义紧性，在 R 中与闭且有界等价，这就是 Heine–Borel 定理。此处遵循讲义的实数定义；不能把“闭且有界”当作任意空间中通用的紧性定义。"
+    }
+  ]
+},
  s('examples','Check the two requirements separately','不要用闭性替代大小，也不要反过来','空集与单点也包含在定义内。',
  table(['Set in R','Closed','Bounded','Compact'],[['[0,1] or {2}','Yes','Yes','Yes'],['∅','Yes','Yes','Yes'],['[0,1)','No','Yes','No'],['R or N','Yes','No','No'],['Q∩[0,1]','No','Yes','No']]),
  p(String.raw`最后一行在区间内遗漏无理聚点；例如 √2/2 可由附近区间中的有理数逼近，却不属于集合。任何有限集合都闭且有界，因而紧；反过来 $[0,1]$ 显示紧集可以无限乃至不可数。`)),
- s('extrema','A nonempty compact set attains its bounds','上确界与下确界成为真实成员','非空、有界、闭各自承担独立任务。',
- proof('A nonempty compact subset of R has a maximum and a minimum',String.raw`Let $K\subseteq \mathbb R$ be nonempty, closed and bounded.`,String.raw`Show sup K∈K and inf K∈K.`,[
- {title:'Obtain finite bounds from completeness',body:String.raw`Nonemptiness and boundedness give $s=\sup K$ and $t=\inf K$ in R.`,why:'空集不能直接使用本课程非空集合的上、下确界存在性。'},
- {title:'Make the supremum an adherence point',body:String.raw`For every $\varepsilon >0$ the supremum property gives $x\in K$ with $s-\varepsilon <x\le s$. Thus $|x-s|<\varepsilon $ and $s\in \operatorname{cl} K$. Since K is closed, $s\in K$.`,why:'允许取到 s 本身，所以使用附着而非强制去心的聚点。'},
- {title:'Repeat the lower-bound argument',body:String.raw`For every $\varepsilon >0$ the infimum property gives y∈K with $t\le y<t+\varepsilon $. Hence $|y-t|<\varepsilon $, so $t\in \operatorname{cl} K$=K.`,why:'下确界同样由一侧逼近进入闭包。'}
- ],String.raw`The supremum is max K and the infimum is min K.`)),
+ {
+  "id": "extrema",
+  "title": "A nonempty compact set attains its bounds",
+  "zh": "上确界与下确界成为真实成员",
+  "summary": "非空、有界、闭各自承担独立任务。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "这也解释了紧集为什么能真正取得自己的上下边界：有界先给有限确界，逼近确界的点不能只把我们带到一个集合外的位置。下面的证明把这个直觉写成聚点与闭性的条件。"
+    },
+    {
+      "type": "proof",
+      "title": "A nonempty compact subset of R has a maximum and a minimum",
+      "given": "Let $K\\subseteq \\mathbb R$ be nonempty, closed and bounded.",
+      "goal": "Show sup K∈K and inf K∈K.",
+      "steps": [
+        {
+          "title": "Obtain finite bounds from completeness",
+          "body": "Nonemptiness and boundedness give $s=\\sup K$ and $t=\\inf K$ in R.",
+          "why": "空集不能直接使用本课程非空集合的上、下确界存在性。"
+        },
+        {
+          "title": "Make the supremum an adherence point",
+          "body": "For every $\\varepsilon >0$ the supremum property gives $x\\in K$ with $s-\\varepsilon <x\\le s$. Thus $|x-s|<\\varepsilon $ and $s\\in \\operatorname{cl} K$. Since K is closed, $s\\in K$.",
+          "why": "允许取到 s 本身，所以使用附着而非强制去心的聚点。"
+        },
+        {
+          "title": "Repeat the lower-bound argument",
+          "body": "For every $\\varepsilon >0$ the infimum property gives y∈K with $t\\le y<t+\\varepsilon $. Hence $|y-t|<\\varepsilon $, so $t\\in \\operatorname{cl} K$=K.",
+          "why": "下确界同样由一侧逼近进入闭包。"
+        }
+      ],
+      "conclusion": "The supremum is max K and the infimum is min K."
+    }
+  ]
+},
  s('hypotheses','Each hypothesis protects a specific conclusion','删去一条，极值就可能消失','极值存在并不是紧性的等价定义。',
  p(String.raw`$(0,1)$ 非空有界却不闭，上下确界 1、0 都不属于它。R 非空闭却无界，没有有限最大最小值。空集虽然紧，却没有成员可以充当最大最小值，所以定理必须写非空。`),
  p(String.raw`反方向也不成立：K=$\{0,1\}$∪((1/4,3/4)∩Q) 有最大值 1 与最小值 0，却遗漏 (1/4,3/4) 内的无理聚点，因而不闭、不紧。取到两个端点并不能保证内部所有极限位置都保留。`)),
@@ -186,6 +241,11 @@ export const topologySetLessons:DeepLesson[]=[
  s('families','Finite unions and nonempty-family intersections behave differently','闭性与有界性要分别检查','空索引族是容易遗漏的边界情形。',
  p(String.raw`有限多个紧集的并闭，且可取有限个界的最大值，因此紧；空并为空集也紧。任意非空索引族的紧集交闭，并包含于任选一个成员紧集中，所以有界，也紧，交集可以为空。`),
  p(String.raw`空索引族的交在 R 中是 R，不有界，所以不紧。无限并也不保证紧：每个 $\{n\}$ 紧，它们的并 N 却无界。后续 BW 与紧性的聚点刻画将解释为什么闭、有界能保证无限集合不丢失聚集位置。`))
- ],takeaways:['本课 R 中紧集定义为闭且有界。','非空紧集达到上确界和下确界，空集需单独对待。','紧集的闭子集紧，任意子集不一定。','有限并与非空索引族的任意交保持紧性。'],connections:[{id:'closed-sets',reason:'闭性让附着位置留在集合内。'},{id:'bounded-sets',reason:'有界性防止整体逃向无穷。'},{id:'maximum-minimum',reason:'非空紧集的上、下确界成为真实极值。'}]
+ ],takeaways:[
+  "在实数中，闭保留逼近位置，有界防止外逃；紧性保证内部的收敛子列，而非整列必收敛。",
+  "非空紧集达到上确界和下确界，空集需单独对待。",
+  "紧集的闭子集紧，任意子集不一定。",
+  "有限并与非空索引族的任意交保持紧性。"
+],connections:[{id:'closed-sets',reason:'闭性让附着位置留在集合内。'},{id:'bounded-sets',reason:'有界性防止整体逃向无穷。'},{id:'maximum-minimum',reason:'非空紧集的上、下确界成为真实极值。'}]
 }
 ];

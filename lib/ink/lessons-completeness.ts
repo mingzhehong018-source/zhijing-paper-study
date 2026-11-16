@@ -544,28 +544,92 @@ export const completenessLessons: DeepLesson[] = [
   },
   {
     id: "nested-intervals",
-    lead: "每一轮都有可行点，不一定有一个点能坚持到所有轮次。嵌套闭区间定理说明哪些精确条件能保住这个共同候选。",
+    lead: "每一轮都有幸存者，为什么可能没有任何一个候选能坚持到全部轮次？逐轮可行，与同时满足无限约束之间，还隔着一个存在性问题。",
     minutes: 33,
     sourcePages: [31, 32],
     sourceRefs: ["Theorem 3.18, printed p.31", "Exercises 3.19–3.20, printed p.32", "Full cross-index proof, exact intersection, uniqueness, and repaired converse: teaching expansion"],
     sections: [
-      { id: "statement-and-purpose", title: "The nested interval property", zh: "从每层非空到存在共同点", summary: "闭、有界、非空、嵌套与实数环境一起保证存在。", blocks: [
-        {"type":"p","text":"把待定位的位置限制在 [0,1]，再限制在 [0,1/2]、[0,1/3]……，零一直留下。若改成 (0,1/n)，每轮仍有人选，却没有任何正数能永远留在里面。"},
-        {"type":"p","text":"闭端点保留可能成为极限的位置，有界性阻止整个约束向无穷逃走。长度趋零只负责共同点唯一，不是存在性定理本身的必需条件。"},
-        callout("Theorem 3.18 · Nested Interval Property", String.raw`Let $I_n=[a_n,b_n]$ be nonempty bounded closed intervals in $\mathbb R$, with $I_{n+1}\subseteq I_n$ for every $n\in\mathbb N$. Then $\bigcap_{n\in\mathbb N}I_n\ne\varnothing$.`),
-        p(String.raw`每一层有候选点，并不自动提供一个永久有效的候选点。这个定理的力量正是把无限多条兼容约束同时实现。它没有要求区间长度趋于零，也没有断言公共点唯一。若所有区间都是 $[0,1]$，每个区间都符合假设，交集仍是整个 $[0,1]$。`),
-        p(String.raw`“有界闭区间”在此具体写为有限实端点的 $[a_n,b_n]$，并且 $a_n\le b_n$。这份具体信息让我们可以把公共点条件写成 $a_n\le x\le b_n$ 对所有 $n$ 成立。证明会同时处理这些不等式，而不是依靠图上看起来越来越细的区间。`),
-        visual("nested"),
-      ] },
-      { id: "construct-the-point", title: "Build a common point from the left endpoints", zh: "上确界同时回应全部区间", summary: "先证明每个右端点都是全部左端点的上界。", blocks: [
-        proof("Proof · Completeness gives a common point", String.raw`The intervals $I_n=[a_n,b_n]$ are nonempty, bounded, closed, and nested in $\mathbb R$. Assume the completeness axiom.`, String.raw`Construct $\alpha\in\bigcap_{n\in\mathbb N}I_n$.`, [
-          { title: "Construction of the endpoint set", body: String.raw`Let $A=\{a_n:n\in\mathbb N\}$. To compare arbitrary indices $m,n$, set $k=\max\{m,n\}$.`, why: String.raw`要取左端点集合的确界，必须知道整个集合有上界。任意两个指标之间的关系需要一个共同较后的阶段来连接。` },
-          { title: "Establish the cross-index inequality", body: String.raw`Nesting and nonemptiness give $a_m\le a_k\le b_k\le b_n$. Thus $a_m\le b_n$ for every $m,n\in\mathbb N$.`, why: String.raw`这一步明确证明每个 $b_n$ 都能盖住所有左端点；只写 $a_n\le b_n$ 无法得到这个结论。` },
-          { title: "Invoke completeness", body: String.raw`The set $A$ is nonempty and bounded above by $b_1$. Therefore $\alpha=\sup A$ exists in $\mathbb R$.`, why: String.raw`这是证明中调用实数完备性的地方：先核查两个假设，再得到一个真正存在的实数候选点。` },
-          { title: "Verify membership in every interval", body: String.raw`For any fixed $n$, the upper-bound property of $\alpha$ gives $a_n\le\alpha$. Since $b_n$ is an upper bound of all of $A$, leastness gives $\alpha\le b_n$. Thus $\alpha\in[a_n,b_n]$.`, why: String.raw`候选点在每个左端点右侧，同时在每个右端点左侧。闭区间允许等号，所以这两项不等式足以保证成员关系。` },
-        ], String.raw`The same real number $\alpha$ belongs to every $I_n$, so the intersection is nonempty.`),
-        callout("Do not skip the cross-index step", String.raw`从 $\alpha\le b_1$ 不能直接推出 $\alpha\le b_n$ 对所有 $n$ 成立。正确理由是：先对任意 $m,n$ 证明 $a_m\le b_n$，再把每个 $b_n$ 识别成整个左端点集合的上界。`, "caution"),
-      ] },
+      {
+  "id": "statement-and-purpose",
+  "title": "A survivor at every stage, but none forever",
+  "zh": "每轮都有解，为什么最后仍可能无人留下？",
+  "summary": "让每轮的见证明确出现，再检查能否固定同一个见证。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "第n轮只保留满足0<x<1/n的实数。每轮都有幸存者，例如x=1/(2n)；但这个候选随轮数改变。若先固定任意x>0，选n>1/x，它就不再通过该轮，所以没有一个数能永远留下。"
+    },
+    {
+      "type": "math",
+      "tex": "E_n=(0,1/n):\\quad \\forall n\\ \\exists x\\in E_n,\\qquad \\bigcap_{n=1}^{\\infty}E_n=\\varnothing."
+    },
+    {
+      "type": "p",
+      "text": "候选范围一直在收缩，也一直有界，为什么还会失去共同点？因为它们逼近零，却始终排除零。若把候选改为闭区间[0,1/n]，这个被反复逼近的位置便能留下来。闭区间套定理给出更一般的保证："
+    },
+    {
+      "type": "callout",
+      "title": "Theorem 3.18 · Nested Interval Property",
+      "text": "Let $I_n=[a_n,b_n]$ be nonempty bounded closed intervals in $\\mathbb R$, with $I_{n+1}\\subseteq I_n$ for every $n\\in\\mathbb N$. Then $\\bigcap_{n\\in\\mathbb N}I_n\\ne\\varnothing$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "定理只保证至少一个共同点。区间长度若不趋零，候选可能仍有很多：每轮都用[0,1]，共同部分就是整段。长度趋零负责唯一性；闭、有界、嵌套与实数完备性共同支持存在。"
+    },
+    {
+      "type": "visual",
+      "kind": "nested"
+    }
+  ]
+},
+      {
+  "id": "construct-the-point",
+  "title": "Build a common point from the left endpoints",
+  "zh": "上确界同时回应全部区间",
+  "summary": "先证明每个右端点都是全部左端点的上界。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "要找一个能活过全部轮次的点，就需要它同时不低于所有左端点、又不高于任何右端点。先把全部左端点收起来取上确界：这个选择不是猜出的中点，而是对所有左侧约束的统一回应。"
+    },
+    {
+      "type": "proof",
+      "title": "Proof · Completeness gives a common point",
+      "given": "The intervals $I_n=[a_n,b_n]$ are nonempty, bounded, closed, and nested in $\\mathbb R$. Assume the completeness axiom.",
+      "goal": "Construct $\\alpha\\in\\bigcap_{n\\in\\mathbb N}I_n$.",
+      "steps": [
+        {
+          "title": "Construction of the endpoint set",
+          "body": "Let $A=\\{a_n:n\\in\\mathbb N\\}$. To compare arbitrary indices $m,n$, set $k=\\max\\{m,n\\}$.",
+          "why": "要取左端点集合的确界，必须知道整个集合有上界。任意两个指标之间的关系需要一个共同较后的阶段来连接。"
+        },
+        {
+          "title": "Establish the cross-index inequality",
+          "body": "Nesting and nonemptiness give $a_m\\le a_k\\le b_k\\le b_n$. Thus $a_m\\le b_n$ for every $m,n\\in\\mathbb N$.",
+          "why": "这一步明确证明每个 $b_n$ 都能盖住所有左端点；只写 $a_n\\le b_n$ 无法得到这个结论。"
+        },
+        {
+          "title": "Invoke completeness",
+          "body": "The set $A$ is nonempty and bounded above by $b_1$. Therefore $\\alpha=\\sup A$ exists in $\\mathbb R$.",
+          "why": "这是证明中调用实数完备性的地方：先核查两个假设，再得到一个真正存在的实数候选点。"
+        },
+        {
+          "title": "Verify membership in every interval",
+          "body": "For any fixed $n$, the upper-bound property of $\\alpha$ gives $a_n\\le\\alpha$. Since $b_n$ is an upper bound of all of $A$, leastness gives $\\alpha\\le b_n$. Thus $\\alpha\\in[a_n,b_n]$.",
+          "why": "候选点在每个左端点右侧，同时在每个右端点左侧。闭区间允许等号，所以这两项不等式足以保证成员关系。"
+        }
+      ],
+      "conclusion": "The same real number $\\alpha$ belongs to every $I_n$, so the intersection is nonempty."
+    },
+    {
+      "type": "callout",
+      "title": "Do not skip the cross-index step",
+      "text": "从 $\\alpha\\le b_1$ 不能直接推出 $\\alpha\\le b_n$ 对所有 $n$ 成立。正确理由是：先对任意 $m,n$ 证明 $a_m\\le b_n$，再把每个 $b_n$ 识别成整个左端点集合的上界。",
+      "tone": "caution"
+    }
+  ]
+},
       { id: "exact-intersection", title: "Identify the entire intersection", zh: "交集恰好由两个确界确定", summary: "不仅找得到点，还能证明所有公共点组成哪个闭区间。", blocks: [
         callout("Theorem · Exact intersection", String.raw`Under the hypotheses above, let $\alpha=\sup\{a_n:n\in\mathbb N\}$ and $\beta=\inf\{b_n:n\in\mathbb N\}$. Then $\alpha\le\beta$ and $\bigcap_{n\in\mathbb N}[a_n,b_n]=[\alpha,\beta]$.`),
         proof("Teaching expansion · Prove both inclusions", String.raw`A nonempty nested family $[a_n,b_n]$ with real finite endpoints. The cross-index inequality $a_m\le b_n$ has been established.`, String.raw`Show that the intersection equals $[\alpha,\beta]$.`, [
@@ -613,7 +677,11 @@ export const completenessLessons: DeepLesson[] = [
         p(String.raw`从概念上说，闭性保留可能的边界，有界性防止候选逃向无穷，嵌套使各步约束兼容，实数完备性保证无限约束仍可实现。长度趋零则进一步把可行集合压缩为一个点。把这些角色拆开，才不会把所有存在性现象都误归结为“越来越小”。`),
       ] },
     ],
-    takeaways: ["闭区间套的公共点由全部左端点的上确界构造，跨指标比较不可省略。", "交集恰为 [sup aₙ, inf bₙ]；长度趋零只负责把它缩成单点。", "反向从区间套推出确界公理需配合阿基米德性质，并维护左端点属于集合、右端点是上界。"],
+    takeaways: [
+  "每轮各有一个可行点，不等于存在一个点同时满足所有轮次；定理条件负责跨过这道量词差异。",
+  "交集恰为 [sup aₙ, inf bₙ]；长度趋零只负责把它缩成单点。",
+  "反向从区间套推出确界公理需配合阿基米德性质，并维护左端点属于集合、右端点是上界。"
+],
     connections: [{ id: "completeness", reason: "正向由上确界公理构造公共点，反向在阿基米德背景下恢复公理。" }, { id: "archimedean", reason: "把二分产生的几何长度变成任意精度的控制。" }, { id: "uncountable-reals", reason: "用嵌套闭区间构造避开整个可数列表的实数。" }],
   },
 ];

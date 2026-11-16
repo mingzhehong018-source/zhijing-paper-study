@@ -42,14 +42,38 @@ export const operationLessons:DeepLesson[]=[
 },
 {
  id:'inverse',minutes:29,sourcePages:[13,15],sourceRefs:['Definition 2.8 and Remark 2.18 · printed pp.13–15','Teaching expansion: inverse construction, uniqueness, branches and inverse-image distinction'],
- lead:"把过程倒过来，需要每个目标都有唯一来源。写出“反向箭头”不能替代这两个条件。",
+ lead:"一个操作做得出来，未必撤得回去。“撤销”能成立，取决于结果是否还保留着唯一的来路。",
  sections:[
- {id:'definition',title:'Definition: reverse the unique correspondence',zh:'从实际输出找回唯一输入',summary:'声明逆映射的定义域与陪域。',blocks:[
- {"type":"p","text":"若所有社员都被分配唯一且互不重复的编号，并且编号集中的每个号码都被用到，就能建立由号码找人的规则。共号会失去唯一性，空号会失去定义。"},
-        {"type":"p","text":"对 f:A to B，逆函数 B to A 需要 f 是双射。原像可以对任意函数讨论；作为函数的 inverse 则必须逐个输入有唯一输出。"},
-        callout('Inverse on the image',String.raw`If $f:A\to B$ is injective, then $f:A\to f(A)$ is bijective. Define $f^{-1}:f(A)\to A$ by assigning to b its unique source a satisfying $f(a)=b$. If f is onto B, the inverse is defined on all B.`),
- p(String.raw`像保证来源存在，单射保证来源唯一。对于 $B\setminus f(A)$ 的点，反向没有来源，因此原映射不是满射时不能把逆定义域写成整个 B。讲义 Definition 2.8 中来回使用 f、g 的字母，应以同一条原映射及其像为准。`)
- ]},
+ {
+  "id": "definition",
+  "title": "When is an operation really undoable?",
+  "zh": "反着算之前，先问信息还在不在",
+  "summary": "同时检查反向来源的存在性和唯一性。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "把一个实数先乘2、再减3，知道结果y后，可以加3再除2恢复原数。因为每个结果都只来自一个输入，反向步骤有明确答案。"
+    },
+    {
+      "type": "math",
+      "tex": "f(x)=2x-3,\\qquad h(y)=\\frac{y+3}{2},\\qquad h(f(x))=x."
+    },
+    {
+      "type": "p",
+      "text": "若操作改成平方，2与−2都会变成4。只看到4，就不能要求同一个反向函数既输出2又输出−2。写一个“相反操作”的名字，并不能补回已经丢失的正负信息。"
+    },
+    {
+      "type": "callout",
+      "title": "Inverse on the image",
+      "text": "If $f:A\\to B$ is injective, then $f:A\\to f(A)$ is bijective. Define $f^{-1}:f(A)\\to A$ by assigning to b its unique source a satisfying $f(a)=b$. If f is onto B, the inverse is defined on all B.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "像集f(A)保证每个反向输入确有来源，单射保证来源唯一。要把逆定义到整个陪域B上，还需原函数满射。接下来的验证会检查两个往返，而不只检查某一个数成功撤销。"
+    }
+  ]
+},
  {id:'construct',title:'Solve, then check both compositions',zh:'反解公式后，验证两个往返',summary:'代数求解提供候选，往返式验证它确是逆。',blocks:[
  proof('The inverse of an affine bijection',String.raw`Let $f:\mathbb R\to\mathbb R$ be $f(x)=2x-3$. Define $h(y)=(y+3)/2$.`,String.raw`Verify $h=f^{-1}$.`,[
  {title:'Return an input',body:String.raw`For every $x\in\mathbb R$, $h(f(x))=((2x-3)+3)/2=x$.`,why:'先经过原函数再反向，必须恢复每个原输入。'},
@@ -63,11 +87,30 @@ export const operationLessons:DeepLesson[]=[
  {title:'Conclude equality of maps',body:String.raw`The two maps have the same domain and codomain and agree at every b, so $g=h$.`,why:'逐点相同加上同一类型，才能得到映射相等。'}
  ],String.raw`A two-sided inverse is unique.`)
  ]},
- {id:'branches',title:'A branch restriction creates a reversible map',zh:'平方的逆为何只取一支',summary:'先去掉碰撞，再反向。',blocks:[
- p(String.raw`$f:[0,\infty)\to[0,\infty)$，$f(x)=x^2$ 的逆是非负根号。若域改成 $(-\infty,0]$，逆则为 $y\mapsto-\sqrt y$。在整个实数域上，平方没有单值逆，因为正目标有两个来源。`),
- m(String.raw`\sqrt{x^2}=|x|\quad(x\in\mathbb R),\qquad\sqrt{x^2}=x\quad(x\ge0).`),
- p(String.raw`两个往返式必须保留各自范围，不能把只在非负域成立的恢复式推广到负输入。这种分支选择也出现在反三角函数中，并非根号独有的例外。`)
- ]},
+ {
+  "id": "branches",
+  "title": "A branch restriction creates a reversible map",
+  "zh": "平方的逆为何只取一支",
+  "summary": "先去掉碰撞，再反向。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "$f:[0,\\infty)\\to[0,\\infty)$，$f(x)=x^2$ 的逆是非负根号。若域改成 $(-\\infty,0]$，逆则为 $y\\mapsto-\\sqrt y$。在整个实数域上，平方没有单值逆，因为正目标有两个来源。"
+    },
+    {
+      "type": "math",
+      "tex": "\\sqrt{x^2}=|x|\\quad(x\\in\\mathbb R),\\qquad\\sqrt{x^2}=x\\quad(x\\ge0)."
+    },
+    {
+      "type": "p",
+      "text": "两个往返式必须保留各自范围，不能把只在非负域成立的恢复式推广到负输入。这种分支选择也出现在反三角函数中，并非根号独有的例外。"
+    },
+    {
+      "type": "p",
+      "text": "所以平方在非负半轴上能用平方根撤销，平方在整条实轴上却不能。改变的是允许的原输入范围；用一个分支找回非负来源，并不代表恢复了整条实轴上的全部来源。"
+    }
+  ]
+},
  {id:'notation',title:'Three meanings that must not be mixed',zh:'逆函数、原像、倒数',summary:'根据输入对象的类型辨认符号。',blocks:[
  table(['Expression','Meaning','Required condition'],[
  [String.raw`$f^{-1}(b)$ as an inverse value`,'The unique source of b','f is injective and b lies in its image.'],
@@ -79,18 +122,35 @@ export const operationLessons:DeepLesson[]=[
  p(String.raw`若 $g\circ f=\operatorname{id}_A$，则 f 单射：相等输出经 g 作用恢复成相等输入。若 $f\circ g=\operatorname{id}_B$，则 f 满射：每个 b 都由 g(b) 到达。只有这两个式子一起成立，才得到完整双射。`),
  p(String.raw`在一般集合上，从满射“选择每个纤维一个代表”构造右逆涉及选择问题，不能把任意选择当作完全无条件的证明。本节只使用已经给定的左右逆或具体构造；在可数枚举中可用最小指标避免任意选择。`)
  ]}
- ],takeaways:['逆函数定义在原像集上；满射时才覆盖整个陪域。','求出候选公式后应验证两个方向的恢复式。','逆函数唯一，分支限制决定哪条反向规则合法。','逆函数、集合原像与数值倒数是不同对象。'],connections:[{id:'bijection',reason:'来源存在且唯一保证可逆。'},{id:'preimage',reason:'原像是集合操作，不要求单值逆。'},{id:'identity',reason:'两个往返式的目标是对应域上的恒等映射。'},{id:'composition-properties',reason:'复合的逆需要把恢复次序反转。'}]
+ ],takeaways:[
+  "逆函数需要反向来源存在且唯一；先确认范围与信息，再写反解公式并验证两个往返。",
+  "求出候选公式后应验证两个方向的恢复式。",
+  "逆函数唯一，分支限制决定哪条反向规则合法。",
+  "逆函数、集合原像与数值倒数是不同对象。"
+],connections:[{id:'bijection',reason:'来源存在且唯一保证可逆。'},{id:'preimage',reason:'原像是集合操作，不要求单值逆。'},{id:'identity',reason:'两个往返式的目标是对应域上的恒等映射。'},{id:'composition-properties',reason:'复合的逆需要把恢复次序反转。'}]
 },
 {
  id:'restriction',minutes:25,sourcePages:[13,13],sourceRefs:['Definition 2.9 and Example 2.10 · printed p.13','Source correction: the sine grid uses inputs nπ/2, not nπ','Teaching expansion: property preservation, corestriction and relative-domain behavior'],
- lead:"缩小可接受的输入，可能消除原来规则里的歧义；但规则在保留输入处的输出并没有改变。",
+ lead:"函数限制只减少允许输入，不改变保留输入处的输出，也不自动改变陪域。删掉一些输入后，单射与满射需要重新检查。",
  sections:[
- {id:'definition',title:'Definition: the same values on fewer inputs',zh:'减少定义域，保留陪域与法则',summary:'先确认新范围确实包含于旧域。',blocks:[
- {"type":"p","text":"若只根据平方值恢复原数，正负两种输入会撞在一起。事先把输入限制在非负数，就能从平方值唯一确定原数。"},
-        {"type":"p","text":"restriction 保留原来的映射规则，只把 domain 改为其子集。限制后单射性可能出现，满射性则要重新对照原有或重新声明的 codomain 检查。"},
-        callout('Definition 2.9',String.raw`For $f:A\to B$ and $E\subseteq A$, define the restriction $f|_E:E\to B$ by $(f|_E)(x)=f(x)$ for $x\in E$.`),
- p(String.raw`域改变了，因此原映射与限制映射一般不是同一个带类型对象，但它们在 E 中逐点一致。若新范围含旧域之外的点，那不是限制，而需要给这些额外输入规定输出的延拓。延拓是否可能满足某性质，是另一项任务。`)
- ]},
+ {
+  "id": "definition",
+  "title": "Keep the rule, reduce the domain",
+  "zh": "输入范围缩小，原有取值保留",
+  "summary": "先确认新定义域是原定义域的子集。",
+  "blocks": [
+    {
+      "type": "callout",
+      "title": "Definition 2.9",
+      "text": "For $f:A\\to B$ and $E\\subseteq A$, define the restriction $f|_E:E\\to B$ by $(f|_E)(x)=f(x)$ for $x\\in E$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "若E包含旧定义域之外的点，就需要为那些点额外规定输出，这是延拓而非限制。限制也不同于缩小陪域：前者删输入，后者改变声明的输出范围。下面用平方函数分别检查这些变化会影响什么。"
+    }
+  ]
+},
  {id:'squares',title:'Restriction can remove collisions but lose targets',zh:'限制可能恢复单射，也可能破坏满射',summary:'两种性质由不同量词控制。',blocks:[
  p(String.raw`实数平方到非负实数是满射但非单射；限制域为非负半轴后，仍满射且成为单射。若进一步限制到 $[0,1]$ 而陪域仍为非负实数，就只保留单射，因大于一的目标被遗漏。`),
  proof('Injectivity survives restriction',String.raw`Assume $f:A\to B$ is injective and $E\subseteq A$.`,String.raw`Show $f|_E$ is injective.`,[
@@ -196,14 +256,26 @@ export const operationLessons:DeepLesson[]=[
 },
 {
  id:'identity',minutes:24,sourcePages:[14,15],sourceRefs:['Definition 2.17 and Remark 2.18 · printed pp.14–15','Teaching expansion: domain-sensitive units, inclusions and one-sided inverses'],
- lead:"有一种过程什么也不改变，却是检验“已经完全撤销另一个过程”的准确标准。恒等映射给出这个基准。",
+ lead:"恒等映射把每个对象原样送回，是判断一段操作是否完整恢复输入的基准。它必须注明作用在哪个集合上。",
  sections:[
- {id:'definition',title:'Definition: the identity on a specified set',zh:'每个集合有自己的恒等映射',summary:'同一个法则，需要保留输入与输出范围。',blocks:[
- {"type":"p","text":"一条编码规则经过解码后，如果每个允许对象都原样返回，整体过程就等同于没有改变对象。只在几个测试样本上复原，还不足以证明全部输入都如此。"},
-        {"type":"p","text":"identity on A 对每个 $x\\in A$ 输出 x。逆函数通过与原函数复合得到相应集合上的恒等映射；两个方向所用的集合要分别写清。"},
-        callout('Definition 2.17',String.raw`For a set A, define $\operatorname{id}_A:A\to A$ by $\operatorname{id}_A(a)=a$.`),
- p(String.raw`$\operatorname{id}_{\mathbb R}$ 与 $\operatorname{id}_{[0,1]}$ 都写成 x↦x，但不是同一个声明映射，因为域和陪域不同。恒等映射不会把一个集合“变成另一个集合”，而是保留同一对象的身份。`)
- ]},
+ {
+  "id": "definition",
+  "title": "The reference map for full recovery",
+  "zh": "法则是不改变，范围仍要写清",
+  "summary": "用指定集合上的恒等映射表达两个过程的完整往返。",
+  "blocks": [
+    {
+      "type": "callout",
+      "title": "Definition 2.17",
+      "text": "For a set A, define $\\operatorname{id}_A:A\\to A$ by $\\operatorname{id}_A(a)=a$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "$\\operatorname{id}_{\\mathbb R}$ 与 $\\operatorname{id}_{[0,1]}$ 都使用 $x\\mapsto x$，但定义域、陪域不同。对 $f:A\\to B$，前后复合分别用 $\\operatorname{id}_A$ 与 $\\operatorname{id}_B$，不能省掉范围后任意混用。"
+    }
+  ]
+},
  {id:'unit',title:'Identity is a unit for composition',zh:'在正确的一侧，使用正确集合上的单位',summary:'左边对输出范围恒等，右边对输入范围恒等。',blocks:[
  proof('The two unit laws',String.raw`Let $f:A\to B$.`,String.raw`Show $\operatorname{id}_B\circ f=f$ and $f\circ\operatorname{id}_A=f$.`,[
  {title:'Identity after the map',body:String.raw`For $a\in A$, $(\operatorname{id}_B\circ f)(a)=\operatorname{id}_B(f(a))=f(a)$.`,why:'f(a) 属于 B，所以使用 B 上的恒等映射。'},

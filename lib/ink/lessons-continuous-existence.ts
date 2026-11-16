@@ -86,16 +86,58 @@ export const continuousExistenceLessons:DeepLesson[]=[
 },
 {
  id:'weierstrass',minutes:30,sourcePages:[62,63],sourceRefs:['Theorem 6.6 · printed pp.62–63','Correction: nonempty domain is required for attained extrema','Teaching expansion: positive reciprocal contradiction and minimum via −f'],
- lead:"要保证总有一个最优方案，既要防止候选逃走，也要防止它们逼近一个被规则排除的位置。极值定理把这些条件组织起来。",
+ lead:"已经把所有方案限制在一个封闭、有限的范围里，为什么还可能没有最佳方案？极值存在，还需要评分规则把逼近的结果接住。",
  sections:[
- s('statement','Nonempty compact domains force attained extrema','连续、紧、非空分别检查','极值位置不一定唯一。',
- {"type":"p","text":"在闭区间 [0,1] 上连续变化的收益必能取得最大与最小值；若改用 (0,1)，f(x)=x 就展示最佳边界可能不被任何方案实现。"},
-        {"type":"p","text":"非空紧域提供可收回的极限位置，连续性把函数值带到那里。结论保证存在，不保证最优输入唯一，也不直接给出搜索算法。"},
-        callout('Extreme value theorem',String.raw`Let $K\subseteq \mathbb R$ be nonempty and compact, and let $f:K\to \mathbb R$ be continuous. There exist $x_{\mathrm{min}}$,$x_{\mathrm{max}}\in K$ such that $f(x_{\mathrm{min}})\le f(x)\le f(x_{\mathrm{max}})$ for every $x\in K$.`),
- p(String.raw`空集虽然紧，却没有可充当极值位置的成员，所以非空条件不可省。定理没有说最大点与最小点唯一，也没有保证它们位于 K 的内部。`)),
- s('boundary','First obtain a finite supremum of the image','有界性与完备性分别承担一步','上确界存在不等于已经取到。',
- p(String.raw`前篇有界性定理使 $S=f(K)$ 有界；非空 K 使 S 非空。完备性给 $\alpha =\sup  S$∈R，且所有 $f(x)\le \alpha $。目标是找到 $x_{\mathrm{max}}\in K$，使 $f(x_{\mathrm{max}})$=α。`),
- p(String.raw`若只停在 α 存在，仍会把 $f(x)=x$、K=$(0,1)$ 的未达上界情况混入。接下来的反证专门排除未达情况，必须再次使用紧性与连续性。`)),
+ {
+  "id": "statement",
+  "title": "A bounded search can still miss its best result",
+  "zh": "候选范围封好了，最优值就一定能实现吗？",
+  "summary": "沿同一个定价模型，定位连续性缺失造成的失败。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "沿用一个归一化定价模型：价格p可取[0,1]内任何实数，买家只在p<1时买。卖家收入f(p)在p<1时等于p，到p=1却变成0。价格范围非空、闭且有界，可收入仍没有最大值：任意正的可成交价格都能继续提高，边界价反而卖不出去。"
+    },
+    {
+      "type": "math",
+      "tex": "K=[0,1],\\qquad f(p)=\\begin{cases}p,&0\\le p<1,\\\\0,&p=1.\\end{cases}"
+    },
+    {
+      "type": "p",
+      "text": "问题集中在1处：价格趋近1，收入也趋近1；到达1时，规则却突然把收入改成0。紧的候选域留住了输入位置，欠缺的连续性没有把接近最优的输出带到这个位置。"
+    },
+    {
+      "type": "callout",
+      "title": "Extreme value theorem",
+      "text": "Let $K\\subseteq \\mathbb R$ be nonempty and compact, and let $f:K\\to \\mathbb R$ be continuous. There exist $x_{\\mathrm{min}}$,$x_{\\mathrm{max}}\\in K$ such that $f(x_{\\mathrm{min}})\\le f(x)\\le f(x_{\\mathrm{max}})$ for every $x\\in K$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "定理把这两件事连起来：紧性约束候选，连续性保留输出的极限，非空性提供可以选择的对象。因此不只得到一个收益上确界，还得到某个合法方案真正实现它。"
+    }
+  ]
+},
+ {
+  "id": "boundary",
+  "title": "First obtain a finite supremum of the image",
+  "zh": "有界性与完备性分别承担一步",
+  "summary": "上确界存在不等于已经取到。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "先别急着寻找最优输入。连续函数在紧域上有界，先给收益一个有限上确界α。剩下的核心问题是：如果每个方案都还差一点，能否让“差一点”的倒数变得任意大，从而与紧域上的连续有界性冲突？下面的辅助函数正由这个问题产生。"
+    },
+    {
+      "type": "p",
+      "text": "前篇有界性定理使 $S=f(K)$ 有界；非空 K 使 S 非空。完备性给 $\\alpha =\\sup  S$∈R，且所有 $f(x)\\le \\alpha $。目标是找到 $x_{\\mathrm{max}}\\in K$，使 $f(x_{\\mathrm{max}})$=α。"
+    },
+    {
+      "type": "p",
+      "text": "若只停在 α 存在，仍会把 $f(x)=x$、K=$(0,1)$ 的未达上界情况混入。接下来的反证专门排除未达情况，必须再次使用紧性与连续性。"
+    }
+  ]
+},
  s('proof','A missing supremum makes a continuous reciprocal blow up','分母正且非零，辅助函数才合法','确界逼近给它任意大的实际值。',
  proof('The supremum is attained',String.raw`Let $\alpha =\sup  f(K)$, where K is nonempty compact and f continuous.`,String.raw`Show $f(x)$=α for some $x\in K$.`,[
  {title:'Assume the supremum is always missed',body:String.raw`Suppose $f(x)\ne \alpha $ for all $x\in K$. Since $f(x)\le \alpha $, every denominator α−$f(x)$ is strictly positive. Define $g(x)=1/[\alpha -f(x)]$.`,why:'先由上界与未取到共同推出严格正分母，不能只凭不等号猜合法性。'},
@@ -110,10 +152,32 @@ export const continuousExistenceLessons:DeepLesson[]=[
  s('hypotheses','Every hypothesis prevents a specific failure','用实际函数说明各处断点','紧性不是取到极值的必要条件。',
  table(['Removed hypothesis','Example','Failure'],[['Closedness within compactness','x on (0,1)','Neither endpoint value attained'],['Boundedness within compactness','x on R','No finite global bounds'],['Continuity','f(x)=x for x<1, f(1)=0 on [0,1]','Supremum 1 not attained'],['Nonemptiness','Empty domain','No extremising member']]),
  p(String.raw`反方向不成立：1/(1+$x^2$) 在非紧域 R 上仍取得最大值一。定理提供充分的整体结构，不是对每个具体函数的必要条件清单。`)),
- s('comparison','Extrema and intermediate values rely on different structures','紧性保留最高最低，区间性防止中间缺失','两者不相互替代。',
- p(String.raw`在有限紧集 $\{0,1\}$ 上，$f(x)=x$ 连续且有最大最小值，却没有输出 1/2。极值定理没有承诺像集是一段完整区间；要获得中间值，需要定义域的区间或连通结构。`),
- p(String.raw`连续函数在闭区间上的像因此既有达到的端点，又不漏掉它们之间的值，最终形成闭区间。这是极值与介值两个独立结论结合后的结果。`))
- ],takeaways:['非空紧域上的连续实函数取得全局最大最小值。','像集有界与确界存在只是证明第一阶段。','未达确界会制造无界连续倒数，违反紧域有界性。','最小值可通过 −f 的最大值完整推出。'],connections:[{id:'continuous-bounded',reason:'原函数与辅助倒数都使用紧域上的有界性。'},{id:'supremum',reason:'逼近性质为倒数制造任意大值。'},{id:'intermediate-value',reason:'区间结构进一步保证像不漏掉中间值。'}]
+ {
+  "id": "comparison",
+  "title": "Extrema and intermediate values rely on different structures",
+  "zh": "紧性保留最高最低，区间性防止中间缺失",
+  "summary": "两者不相互替代。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "在有限紧集 $\\{0,1\\}$ 上，$f(x)=x$ 连续且有最大最小值，却没有输出 1/2。极值定理没有承诺像集是一段完整区间；要获得中间值，需要定义域的区间或连通结构。"
+    },
+    {
+      "type": "p",
+      "text": "连续函数在闭区间上的像因此既有达到的端点，又不漏掉它们之间的值，最终形成闭区间。这是极值与介值两个独立结论结合后的结果。"
+    },
+    {
+      "type": "p",
+      "text": "再明确改一份连续模型：令销量为1−p，收入为r(p)=p(1−p)，p∈[0,1]。这里销量关系是假设，不是从真实市场推出。由于r(p)=1/4−(p−1/2)²，最大值1/4确在p=1/2取得。这个计算找出具体最优点；极值定理则在不知道公式解时先保证存在。"
+    }
+  ]
+}
+ ],takeaways:[
+  "紧域保住候选位置，连续性把函数值接到那里；非空、紧、连续共同保证极值实际取得。",
+  "像集有界与确界存在只是证明第一阶段。",
+  "未达确界会制造无界连续倒数，违反紧域有界性。",
+  "最小值可通过 −f 的最大值完整推出。"
+],connections:[{id:'continuous-bounded',reason:'原函数与辅助倒数都使用紧域上的有界性。'},{id:'supremum',reason:'逼近性质为倒数制造任意大值。'},{id:'intermediate-value',reason:'区间结构进一步保证像不漏掉中间值。'}]
 },
 {
  id:'bolzano',minutes:31,sourcePages:[63,64],sourceRefs:['Theorem 6.7 · printed pp.63–64','Teaching expansion: explicit endpoint exclusion and perturbations kept inside [a,b]'],

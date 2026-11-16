@@ -63,13 +63,38 @@ export const realDensityLessons:DeepLesson[]=[
 },
 {
  id:'rational-density',minutes:28,sourcePages:[29,29],sourceRefs:['Theorem 3.13 · printed p.29','Teaching expansion: a unified floor construction, negative endpoints and infinite local supply'],
- lead:"分数可以不等于目标，却能进入目标周围任意细的窗口。稠密性保证的是任意精度的靠近，不是成员身份。",
+ lead:"分数可以排进一张自然数名单，却找不到数值上的“下一个分数”。能编号，与相邻位置之间有没有空隙，回答的是两个问题。",
  sections:[
- s('statement','Every open interval contains a rational','稠密是邻近存在，不是集合相等','任意两个不同实数之间都有可选对象。',
- {"type":"p","text":"任何实际显示精度有限的长度窗口，只要对应一个非空实数开区间，就能找到某个有理数落在其中。但这并不让每个精确长度都变成有理数。"},
-        {"type":"p","text":"给定 a<b，先用足够大的分母让网格间距小于 b−a，再找一个整数分子落入对应范围。分母的选择需要阿基米德性质，而非不断试分数。"},
-        callout('Theorem 3.13',String.raw`For all a,b∈R with a<b, there exists $q\in \mathbb Q$ such that a<q<b.`),
- p(String.raw`端点允许有理或无理，也允许为负。结论要求严格落在里面，不允许直接用左端点 a 作为见证，即使它本来就是有理数。区间宽度可以任意小，但必须严格正。`)),
+ {
+  "id": "statement",
+  "title": "Where is the next rational number?",
+  "zh": "为什么从小到大“一个接一个列”，会卡住？",
+  "summary": "先看不存在相邻分数，再把它推广到任意实数窗口。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "取0与1之间的有理数。若你想从最小的正分数开始列，候选q总会被q/2抢先；即使先选一个q，再问它后面最近的分数，任何候选r>q之间又插得进(q+r)/2。数值次序不给你一个“下一个”。"
+    },
+    {
+      "type": "math",
+      "tex": "q,r\\in\\mathbb Q,\\quad q<r\\quad\\Longrightarrow\\quad q<\\frac{q+r}{2}<r,\\qquad \\frac{q+r}{2}\\in\\mathbb Q."
+    },
+    {
+      "type": "p",
+      "text": "但这还只检查了两个有理端点。更强的结论是：端点无论有理还是无理，只要a<b，它们之间也一定存在有理数。任意精细的非空窗口都不能把分数完全排除。"
+    },
+    {
+      "type": "callout",
+      "title": "Theorem 3.13",
+      "text": "For all a,b∈R with a<b, there exists $q\\in \\mathbb Q$ such that a<q<b.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "如何保证找到？先把分母n选得足够大，使网格间距1/n小于窗口宽度b−a，再选一个整数分子m落进去。下一节从这个目标反推选择，不靠逐个尝试分数。"
+    }
+  ]
+},
  s('mesh','Make the grid finer than the interval width','先看宽度，再选择分母','固定网格无法服务所有小区间。',
  m(String.raw`0<1/n<b-a\qquad\Longleftrightarrow\qquad n(b-a)>1.`),
  p(String.raw`AP 保证这样的正整数 n 存在。网格 m/n 的相邻点距离为1/n，所以宽度大于一格的区间无法同时错过所有格点。接下来用 floor 把这个直觉落实为明确整数 m。`)),
@@ -85,10 +110,32 @@ export const realDensityLessons:DeepLesson[]=[
  s('infinitely-many','One rational can be used to obtain more','每个开区间实际有无穷多个有理数','有限次出现与任意小尺度供应不同。',
  p(String.raw`给任意正整数 k，可在 (a,b) 内选 k 个互不相交的非空开子区间，每个子区间由定理提供一个有理数，这些见证必不同。因此区间内不可能只有某个固定有限数量的有理数。`),
  p(String.raw`对任意实数 x 与 $\varepsilon >0$，在 (x−ε,x+ε) 中可找到有理数；若还要避开中心 x，可改用 (x,x+ε)。这一步在聚点和狄利克雷函数的证明中很有用。`)),
- s('size','Density does not decide cardinality','可数集合也可以处处靠近','在每个区间出现不等于包含每个点。',
- p(String.raw`Q 已被证明可数，却在实数每个非空开区间出现。一个具体无理数仍不属于 Q，所以稠密不推出 Q=R。闭包会把“每个邻域都能遇到”组织成集合，准确表达这种局部接近。`),
- p(String.raw`本证明依赖 AP 和 floor，而不需要对每个区间重新调用完备性。不过在本课程中，这些前置原则已由完备性链条建立。标清直接依赖，才能看见哪些结论在 Q 等其他阿基米德有序域中仍有相同结构。`))
- ],takeaways:['稠密要求任意严格非空开区间都有成员，不要求集合相等。','先令网格1/n小于区间宽度，再用 floor+1构造分子。','负端点由整数分子统一处理，不必另分大量情况。','稠密性与可数性相容，它们描述不同性质。'],connections:[{id:'archimedean',reason:'足够细的分母尺度由 AP 提供。'},{id:'floor',reason:'下一整数保证严格越过左端。'},{id:'dense-sets',reason:'闭包与邻域把这种稠密性写成一般集合定义。'},{id:'dirichlet',reason:'每个小区间的有理输入是间断证明的见证。'}]
+ {
+  "id": "size",
+  "title": "Density does not decide cardinality",
+  "zh": "可数集合也可以处处靠近",
+  "summary": "在每个区间出现不等于包含每个点。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Q 已被证明可数，却在实数每个非空开区间出现。一个具体无理数仍不属于 Q，所以稠密不推出 Q=R。闭包会把“每个邻域都能遇到”组织成集合，准确表达这种局部接近。"
+    },
+    {
+      "type": "p",
+      "text": "本证明依赖 AP 和 floor，而不需要对每个区间重新调用完备性。不过在本课程中，这些前置原则已由完备性链条建立。标清直接依赖，才能看见哪些结论在 Q 等其他阿基米德有序域中仍有相同结构。"
+    },
+    {
+      "type": "p",
+      "text": "所以可数列表不必按数值递增：它给的是访问次序，不是数轴上的相邻次序。有理数的可数性与它在实数中的稠密性完全相容；它仍会漏掉无理数这样的精确位置。"
+    }
+  ]
+}
+ ],takeaways:[
+  "稠密排除任意正宽度的空窗口；它不等于覆盖每个点，也不决定基数大小或数值排序方式。",
+  "先令网格1/n小于区间宽度，再用 floor+1构造分子。",
+  "负端点由整数分子统一处理，不必另分大量情况。",
+  "稠密性与可数性相容，它们描述不同性质。"
+],connections:[{id:'archimedean',reason:'足够细的分母尺度由 AP 提供。'},{id:'floor',reason:'下一整数保证严格越过左端。'},{id:'dense-sets',reason:'闭包与邻域把这种稠密性写成一般集合定义。'},{id:'dirichlet',reason:'每个小区间的有理输入是间断证明的见证。'}]
 },
 {
  id:'irrational-density',minutes:26,sourcePages:[29,30],sourceRefs:['Lemma 3.14 and Corollary 3.15 · printed pp.29–30','Correction: rational shifts preserve irrationality even when the rational shift is zero','Teaching expansion: a translated-interval construction and local supply'],
@@ -152,13 +199,83 @@ export const realDensityLessons:DeepLesson[]=[
 },
 {
  id:'diagonal',minutes:30,sourcePages:[33,36],sourceRefs:['Teaching expansion inspired by the avoidance idea in Theorem 3.26 · printed pp.33–36','The lecture uses nested intervals here, not a decimal-expansion proof','Dependencies: binary-sequence obstruction and real nested intervals'],
- lead:"要逃离一张声称完整的名单，不必同时比较每一对对象。只要让新对象在第 n 处区别于第 n 个候选，就能逐一击败全部行。",
+ lead:"别人声称把全部无限记录列进了名单，你为什么仍总能造出一个遗漏？只需让第n个位置，专门避开名单的第n行。",
  sections:[
- s('two-uses','Traversal and diagonal refutation are different','同一个图形直觉，承担两种任务','位置可数不等于所有无限记录可数。',
- {"type":"p","text":"设想每一行都是一串无限位编码。沿对角线看第 n 行第 n 位，再为新编码选一个不同的位，第 n 行就不可能等于新编码。"},
-        {"type":"p","text":"对实数小数展开还要防止 0.4999… 与 0.5000… 这类双重表示。采用受控数字选择，才能把“逐位不同”可靠地转成不同实数。"},
-        p(String.raw`遍历 N×N 的有限对角线，是给每个有限配对一个位置；反驳无限二进制列表，则在第 n 行第 n 列改值，制造与每一行都不同的无限记录。前者收集已有对象，后者从任意列表构造新对象。`),
- p(String.raw`两种论证不矛盾，因为“一个有两个自然数坐标的位置”与“有无穷多个坐标的整条序列”是不同结构。不能用配对可数性直接证明所有序列可数。`)),
+ {
+  "id": "two-uses",
+  "title": "A record that escapes every row",
+  "zh": "无限名单，为什么仍能逐行击败？",
+  "summary": "每一行各找一个不同坐标，不要求一个坐标对付全部行。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "假设名单的每一行都是一条无限0、1记录。我们只沿斜线读：第一行第一位、第二行第二位、第三行第三位……。下面四行示意怎样构造新记录的前四位："
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Record",
+        "Position 1",
+        "Position 2",
+        "Position 3",
+        "Position 4"
+      ],
+      "rows": [
+        [
+          "s₁",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "s₂",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "s₃",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "s₄",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "New t",
+          "1",
+          "1",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "新记录第一位与第一行不同，第二位与第二行不同，依次类推。它不必与每行的每一位都不同：只要一个位置不同，就已经不是那一整条记录。将这个规则继续到任意n，便得到："
+    },
+    {
+      "type": "math",
+      "tex": "t(n)=1-s_n(n),\\qquad t(n)\\ne s_n(n)\\quad\\text{for every }n\\in\\mathbb N."
+    },
+    {
+      "type": "p",
+      "text": "无论别人怎样换名单，新记录都可以针对那份名单重新构造。因此我们排除的是所有可能的自然数列表，不只是一份排得不好的列表。完整证明先检查t仍是合法二进制记录，再逐行证明遗漏。"
+    },
+    {
+      "type": "p",
+      "text": "这与沿有限对角线遍历N×N不同：遍历是在收集已有的坐标对；这里是在构造一整条无限记录。坐标位置可数，不意味着全部无限记录也可数。"
+    }
+  ]
+},
  s('binary','A clean version uses binary sequences','每个坐标改成另一位，不涉及小数歧义','新对象的合法性与全体分歧都需要证明。',
  proof('Diagonal obstruction for binary sequences',String.raw`Suppose s₁,s₂,… lists binary sequences, each $s_n:\mathbb N\to \{0,1\}$.`,String.raw`Construct a binary sequence absent from the list.`,[
  {title:'Define the diagonal change',body:String.raw`Let $t(n)=1-s_n(n)$. Each value is again 0 or 1, so t is a legal binary sequence.`,why:'先检查构造没有离开研究对象的范围。'},
@@ -178,6 +295,11 @@ export const realDensityLessons:DeepLesson[]=[
  s('meaning','An arbitrary-list argument is a universal impossibility proof','构造方式可依赖提出的列表','并不需要预先写出一个击败全部列表的固定对象。',
  p(String.raw`反驳一个任意列表时，新对象 t 可以使用那条列表的信息。若换另一条列表，就构造另一个对象。结论是每个列表都有漏项，而不是存在一个对象从不属于任何可能列表，后者显然会被包含该对象的列表击败。`),
  p(String.raw`这个量词区分与前面的上界、统一常数和集合族并交一脉相承。对角线思想的力量来自把允许依赖关系安排得恰好，而不是来自某种神秘的无穷操作。`))
- ],takeaways:['二维位置遍历与无限对象的对角线反驳处理不同任务。','构造的新对象必须合法，并逐一与每个候选比较。','实数编码可用分离闭区间与区间套，避免小数双表示。','每条列表各有漏项，不是有一个对象永远不在任何列表里。'],connections:[{id:'countable-products',reason:'有限配对可数，而无限二进制流不可数。'},{id:'nested-intervals',reason:'分离区间为无限选择流构造唯一实数。'},{id:'uncountable-reals',reason:'逐项避开与公共点构造提供完整列表反驳。'},{id:'quantifiers',reason:'分歧坐标与新对象都可依赖当前候选信息。'}]
+ ],takeaways:[
+  "对角构造为每一行安排自己的差异坐标，从任意声称完整的名单制造合法遗漏。",
+  "构造的新对象必须合法，并逐一与每个候选比较。",
+  "实数编码可用分离闭区间与区间套，避免小数双表示。",
+  "每条列表各有漏项，不是有一个对象永远不在任何列表里。"
+],connections:[{id:'countable-products',reason:'有限配对可数，而无限二进制流不可数。'},{id:'nested-intervals',reason:'分离区间为无限选择流构造唯一实数。'},{id:'uncountable-reals',reason:'逐项避开与公共点构造提供完整列表反驳。'},{id:'quantifiers',reason:'分歧坐标与新对象都可依赖当前候选信息。'}]
 }
 ];

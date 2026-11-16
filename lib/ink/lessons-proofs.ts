@@ -3,14 +3,62 @@ import {type DeepLesson,p,m,callout,table,proof} from './lesson-types';
 export const proofLessons:DeepLesson[]=[
 {
  id:'converse',minutes:23,sourcePages:[5,5],sourceRefs:['Definition 1.15(i) · printed p.5','Teaching expansion: converse, inverse, sufficient conditions and repairs'],
- lead:"看见结果，未必就找到了原来的原因。把一条规则倒着读，往往是在提出一个需要重新证明的新命题。",
+ lead:"成功的人都做过某件事，为什么仍不足以说明做这件事就会成功？逆命题检查的，是结果能否唯一指回原来的条件。",
  sections:[
- {id:'why-reverse',title:'Can the conclusion recover the hypothesis?',zh:'结果能否找回原来的条件',summary:'逆命题检查原条件是否也是必要的。',blocks:[
- {"type":"p","text":"“下雨会让某块露天路面变湿”即使在给定条件下成立，路面湿也可能来自洒水。结果有不止一种来源，倒读规则就可能失效。"},
-        {"type":"p","text":"以 P、Q 表示条件和结果，原命题是 P implies Q，逆命题是 Q implies P。现实例子只提示检查方向；数学反例要在明确范围内真正满足 Q 且不满足 P。"},
-        p(String.raw`“是四的倍数，就一定是偶数”告诉我们一条可靠的前进方向。现在只知道一个数是偶数，能否断定它是四的倍数？六说明不能：同一个结果可能来自比原前提更大的对象范围。逆命题正是在检查有没有这种额外对象。`),
- p(String.raw`这与倒叙讲故事不同。原推导可能把某些信息丢掉，例如从 $x=2$ 得到 $x^2=4$ 后，正负号已经不再被结果区分。若想回到 $x=2$，必须补回足以排除 $x=-2$ 的条件，而不能把“已知结果”当成“知道结果怎样产生”。`)
- ]},
+ {
+  "id": "why-reverse",
+  "title": "Can a successful habit guarantee success?",
+  "zh": "把“成功者都具备”倒过来，会多出什么？",
+  "summary": "用一份完整的假想记录，区分必要与充分。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "设想只讨论下面四个人，记录是完整的。“是否复盘”与“项目是否成功”都已经给定："
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Person",
+        "Project succeeded P",
+        "Reviewed regularly Q"
+      ],
+      "rows": [
+        [
+          "A",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "B",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "C",
+          "No",
+          "Yes"
+        ],
+        [
+          "D",
+          "No",
+          "No"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "在这份范围内，每位成功者都复盘，P⇒Q成立；但C复盘仍失败，Q⇒P不成立。把成功者共同具有的性质当成必胜方法，悄悄交换了保证的方向。这个表只展示逻辑结构，没有证明复盘的因果效果。"
+    },
+    {
+      "type": "math",
+      "tex": "P\\Rightarrow Q\\quad\\text{does not imply}\\quad Q\\Rightarrow P."
+    },
+    {
+      "type": "p",
+      "text": "前一句把Q作为成功的必要条件，后一句却把Q升级成充分条件。是否能升级，需要新证据或新证明。数学里“4的倍数都是偶数”与“偶数都是4的倍数”有完全相同的方向差异，6就是额外落入Q的对象。"
+    }
+  ]
+},
  {id:'definition',title:'Definition: the converse',zh:'交换假设与结论，保留各自的内容',summary:'逆命题只交换方向，不附带否定。',blocks:[
  callout('Definition 1.15(i)',String.raw`The converse of an implication $P\Rightarrow Q$ is $Q\Rightarrow P$. Its truth must be investigated independently; it does not follow from the original implication alone.`),
  table(['Name','Formula','Relation to the original'],[
@@ -32,16 +80,37 @@ export const proofLessons:DeepLesson[]=[
  ],String.raw`For nonnegative real $x$, $x^2=4$ implies $x=2$.`),
  p(String.raw`原来的“实数范围内 $x^2=4$ 推出 $x=2$”仍然是假命题。上面证明的是加了非负条件的新命题。另一种修补保留原范围，但把结论改成 $x=2$ 或 $x=-2$；这两种改法改变的是不同部分，必须向读者说明。`)
  ]},
- {id:'necessary',title:'Converse questions reveal necessary conditions',zh:'从充分条件走向充要条件',summary:'正向保证与反向保证解决不同的问题。',blocks:[
- p(String.raw`若 $P\Rightarrow Q$，则 $P$ 对 $Q$ 充分，$Q$ 对 $P$ 必要。若逆命题也成立，$P,Q$ 就互为充分必要条件。一个定理先给出容易检验的充分条件，之后研究反向能否成立，是数学中寻找完整刻画的常见路径。`),
- p(String.raw`例如集合非空且有最大值，一定有上界。但有上界不保证有最大值：$(0,1)$ 的上界 $1$ 不属于集合。这里反向失败揭示的是“达到边界”这项额外信息，不能由“存在边界”恢复。反例因此不只是否定答案，也定位了两种性质之间的差距。`)
- ]},
+ {
+  "id": "necessary",
+  "title": "Converse questions reveal necessary conditions",
+  "zh": "从充分条件走向充要条件",
+  "summary": "正向保证与反向保证解决不同的问题。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "若 $P\\Rightarrow Q$，则 $P$ 对 $Q$ 充分，$Q$ 对 $P$ 必要。若逆命题也成立，$P,Q$ 就互为充分必要条件。一个定理先给出容易检验的充分条件，之后研究反向能否成立，是数学中寻找完整刻画的常见路径。"
+    },
+    {
+      "type": "p",
+      "text": "例如集合非空且有最大值，一定有上界。但有上界不保证有最大值：$(0,1)$ 的上界 $1$ 不属于集合。这里反向失败揭示的是“达到边界”这项额外信息，不能由“存在边界”恢复。反例因此不只是否定答案，也定位了两种性质之间的差距。"
+    },
+    {
+      "type": "p",
+      "text": "回到四人记录：C的作用不是说明复盘无用，而是精确否定“复盘足以保证成功”。一个逆命题失败，不能顺手推成某种行为毫无价值；它只排除当前那份过强保证。"
+    }
+  ]
+},
  {id:'proof-audit',title:'Audit backward steps',zh:'检查推导有没有偷偷倒用定理',summary:'出现熟悉结论时，先核对箭头方向。',blocks:[
  p(String.raw`证明中常见错误是：定理说“满足假设就有性质”，但看到性质后直接宣布假设成立。要使用反向结论，必须有独立证明或已知等价定理。仅仅写“by the theorem”并不能弥补方向不对。`),
  callout('A useful distinction',String.raw`An implication and its converse may both be useful, but they are separate proof obligations. A chain of valid forward implications does not become a chain of equivalences unless every reverse step is also justified.`),
  p(String.raw`阅读等价变形时，逐步问“这一步能回去吗？需要什么范围条件？”若答案不能确定，就先把双箭头改成实际已经证明的单箭头。保留较弱而正确的信息，才能看清还缺哪一项论证。`)
  ]}
- ],takeaways:['逆命题交换前提和结论，不额外加否定。','Q 真而 P 假是逆命题失败、原命题仍成立的关键情形。','原命题真不能单独决定逆命题真假。','修补逆命题要明说新增条件或改变的结论。'],connections:[{id:'implication',reason:'先确认原保证的方向与成立范围。'},{id:'contrapositive',reason:'逆否与逆命题是两种不同操作。'},{id:'equivalence',reason:'原命题与逆命题都成立才给出充要条件。'},{id:'maximum-minimum',reason:'有界不自动保证边界被集合元素达到。'}]
+ ],takeaways:[
+  "先标清原命题方向；成功者共有的条件，不能仅凭这一点升级成成功的充分条件。",
+  "Q 真而 P 假是逆命题失败、原命题仍成立的关键情形。",
+  "原命题真不能单独决定逆命题真假。",
+  "修补逆命题要明说新增条件或改变的结论。"
+],connections:[{id:'implication',reason:'先确认原保证的方向与成立范围。'},{id:'contrapositive',reason:'逆否与逆命题是两种不同操作。'},{id:'equivalence',reason:'原命题与逆命题都成立才给出充要条件。'},{id:'maximum-minimum',reason:'有界不自动保证边界被集合元素达到。'}]
 },
 {
  id:'direct-proof',minutes:26,sourcePages:[5,6],sourceRefs:['Proofs and disproofs · printed p.5','Teaching expansion: definitions, witness construction and dependency-aware estimates'],
@@ -184,16 +253,42 @@ export const proofLessons:DeepLesson[]=[
  ],takeaways:['反证从目标的精确否定出发，保持所有原有前提。','终点必须是明确不相容的命题，而非不熟悉或难计算。','矛盾依赖的每一步都必须合法，不能循环引用。','无有理数解与有实数解是不同任务。'],connections:[{id:'negation',reason:'否定必须覆盖目标失败的全部情形。'},{id:'contrapositive',reason:'逆否不必以矛盾结束，两种结构需要区分。'},{id:'irrational-root',reason:'完整无理性论证使用约分与奇偶性的冲突。'},{id:'limit-uniqueness',reason:'两个不同候选极限的假设可以被误差估计排除。'}]
 },
 {
- id:'counterexample',minutes:25,sourcePages:[5,9],sourceRefs:['Proofs and disproofs · printed p.5','Exercise 1.38 and logic–set correspondence · printed p.9','Teaching expansion: witness verification, counterexample design and theorem repair'],
- lead:"“总是如此”只需一个合法例外就会失效。反例的力量来自击中承诺的范围，而不来自案例数量。",
+ id:'counterexample',minutes:25,sourcePages:[5,9],sourceRefs:[
+  "Proofs and disproofs · printed p.5",
+  "Exercise 1.38 and logic–set correspondence · printed p.9",
+  "Teaching expansion: witness verification, counterexample design and theorem repair",
+  "Teaching computation: n²+n+41 verified prime for n=0,...,39 by exact trial division; n=40 gives 41²"
+],
+ lead:"一个公式连续40次给出素数，第41次却失效。再多的成功案例，也没有替“每一次都成立”完成证明。",
  sections:[
- {id:'logic',title:'One admissible failure defeats a universal claim',zh:'一个合法失败者，为什么足够',summary:'全称保证不允许任何范围内的例外。',blocks:[
- {"type":"p","text":"有人声称“每个有界数列都会收敛”。数列 1、−1、1、−1……始终在同一有限区间，却一直在两个位置之间切换，一条数列就足以检验这句话。"},
-        {"type":"p","text":"反例必须同时满足假设、违反结论。只找一个不收敛但无界的数列没有用，因为它根本没有进入原命题承诺覆盖的对象范围。"},
-        m(String.raw`\neg\bigl(\forall x\in A\,[P(x)\Rightarrow Q(x)]\bigr)\Longleftrightarrow\exists x\in A\,[P(x)\land\neg Q(x)].`),
- p(String.raw`原命题的承诺是每个合法对象都不会违约，所以只要一个对象满足假设却不满足结论，就足以否定整体。反例数量无需多，但身份必须完全合法：在原范围内、满足所有前提、违反同一个结论。`),
- p(String.raw`反例与证明的不对称来自量词。若原句是“至少有一个成功者”，展示一个失败者就没有用；要否定存在性，必须排除所有候选。先确定原命题的逻辑形状，才能知道你正在寻找什么证据。`)
- ]},
+ {
+  "id": "logic",
+  "title": "Forty successes, then one decisive failure",
+  "zh": "规律看起来可靠，到哪一步才被推翻？",
+  "summary": "反例要同时进入原范围、满足假设、违反结论。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "考虑F(n)=n²+n+41，规定n是非负整数。代入n=0到39，这40个结果都为素数。若因此猜想“每个非负整数都会产生素数”，下一个位置就会暴露问题："
+    },
+    {
+      "type": "math",
+      "tex": "F(40)=40^2+40+41=1681=41^2."
+    },
+    {
+      "type": "p",
+      "text": "40是合法非负整数，1681却有非平凡因子41，因而不是素数。这个例子完整地满足了“进入范围—符合前提—违反结论”三项要求。前面40次成功没有消失，但它们再也不能支持那句全称结论。"
+    },
+    {
+      "type": "math",
+      "tex": "\\neg\\bigl(\\forall x\\in A\\,[P(x)\\Rightarrow Q(x)]\\bigr)\\Longleftrightarrow\\exists x\\in A\\,[P(x)\\land\\neg Q(x)]."
+    },
+    {
+      "type": "p",
+      "text": "不对称来自命题说的是“所有”。若原句只是“至少有一个位置产生素数”，F(40)失败毫无杀伤力，因为F(0)=41已经给出了成功见证。先读准量词，再决定一个例子究竟能证明什么。"
+    }
+  ]
+},
  {id:'verification',title:'Three checks for a complete counterexample',zh:'反例的三项验证',summary:'给出对象只是开始，还需核对假设和结论。',blocks:[
  proof('A positive real need not have square larger than itself',String.raw`Consider the claim: for every $x\in\mathbb R$, if $x>0$ then $x^2>x$.`,String.raw`Disprove the claim with a counterexample.`,[
  {title:'Choose an admissible object',body:String.raw`Take $x=1/2\in\mathbb R$.`,why:'对象属于原命题规定的实数范围。'},
@@ -224,11 +319,32 @@ export const proofLessons:DeepLesson[]=[
  p(String.raw`同样，反例说明某些假设不足，不代表其他假设无用。一个有界集没有最大值，不能推出“任何有界集都没有最大值”。$[0,1]$ 就有最大值。正确的结论应恰好停在已经证明的范围内。`),
  callout('Finite testing is asymmetric',String.raw`Many successful examples do not prove a universal statement over an infinite domain. A single fully verified failure does disprove it. Computation can suggest a counterexample, but its exact domain and inequalities must still be checked.`)
  ]},
- {id:'repair',title:'Use the failure to improve the statement',zh:'把失败原因转成下一步研究线索',summary:'修补后仍需独立证明，不能靠反例自动完成。',blocks:[
- p(String.raw`对平方不等式，分解 $x^2-x=x(x-1)$ 可以看出：当 $x>1$ 时严格大于；当 $0<x<1$ 时严格小于；当 $x=1$ 时相等。这样反例不只让原句失败，还提示了完整的区间划分。每一段的符号判断仍要单独说明。`),
- p(String.raw`对最大值问题，可继续研究闭性、紧致性及非空条件，得到更准确的存在性定理。修补命题是一项新证明任务：增加的条件必须足够，改变的结论也不能比实际依据更强。反例最有价值的地方，是让缺失的信息变得具体。`)
- ]}
- ],takeaways:['反例必须属于原范围，满足全部假设，并违反原结论。','严格不等式失败也包括等号边界。','一个成功例子不证明全称，一个合法失败者可以推翻全称。','反例否定原句，但不自动证明全称反面或修补后的定理。'],connections:[{id:'quantifier-negation',reason:'反例的证据形状来自否定全称量词。'},{id:'implication',reason:'前提真且结论假，才构成条件保证的失败。'},{id:'maximum-minimum',reason:'有界与达到最大值之间的缺口由开区间揭示。'},{id:'converse',reason:'逆命题的反例必须满足原结论而违反原前提。'}]
+ {
+  "id": "repair",
+  "title": "Use the failure to improve the statement",
+  "zh": "把失败原因转成下一步研究线索",
+  "summary": "修补后仍需独立证明，不能靠反例自动完成。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "对平方不等式，分解 $x^2-x=x(x-1)$ 可以看出：当 $x>1$ 时严格大于；当 $0<x<1$ 时严格小于；当 $x=1$ 时相等。这样反例不只让原句失败，还提示了完整的区间划分。每一段的符号判断仍要单独说明。"
+    },
+    {
+      "type": "p",
+      "text": "对最大值问题，可继续研究闭性、紧致性及非空条件，得到更准确的存在性定理。修补命题是一项新证明任务：增加的条件必须足够，改变的结论也不能比实际依据更强。反例最有价值的地方，是让缺失的信息变得具体。"
+    },
+    {
+      "type": "p",
+      "text": "本例也提醒我们别过度修补：改成“n≤39时产生素数”是可逐项检验的有限陈述；它不是关于更大指标的新保证。一个反例告诉你旧命题失败，却不会自动替你找到最强的正确版本。"
+    }
+  ]
+}
+ ],takeaways:[
+  "成功样本支持猜想，合法反例否定全称保证；判断力量来自量词，而不是样本数量。",
+  "严格不等式失败也包括等号边界。",
+  "一个成功例子不证明全称，一个合法失败者可以推翻全称。",
+  "反例否定原句，但不自动证明全称反面或修补后的定理。"
+],connections:[{id:'quantifier-negation',reason:'反例的证据形状来自否定全称量词。'},{id:'implication',reason:'前提真且结论假，才构成条件保证的失败。'},{id:'maximum-minimum',reason:'有界与达到最大值之间的缺口由开区间揭示。'},{id:'converse',reason:'逆命题的反例必须满足原结论而违反原前提。'}]
 },
 {
   "id": "induction",
@@ -521,15 +637,30 @@ export const proofLessons:DeepLesson[]=[
 },
 {
  id:'membership',minutes:24,sourcePages:[6,7],sourceRefs:['Definitions 1.18, 1.20 and Examples 1.22–1.23 · printed pp.6–7','Teaching expansion: nested sets, empty sets and singleton membership','Capital/lowercase notation is a convention, not a ban on sets as elements'],
- lead:"一个对象属于某个集合，与一个集合的全部成员都属于另一个集合，是两个层次的关系。看清层次，很多符号就不再混乱。",
+ lead:"属于检查一个对象是不是直接成员；包含检查一个集合的所有成员是否都在另一集合里。大括号的层级比字母大小写更重要。",
  sections:[
- {id:'definition',title:'Definition: membership',zh:'属于描述一个对象与一个集合的关系',summary:'先确定正在看的集合，再检查它有哪些直接元素。',blocks:[
- {"type":"p","text":"一位社员可以属于吉他社；“吉他社”这个组织也可以成为社团名录里的一个条目。成员本身还可以是集合，所以不能仅凭对象的名字判断该用哪个符号。"},
-        {"type":"p","text":"$x\\in A$ 检查 x 是否为 A 的一个成员；$A\\subseteq B$ 检查 A 的每个成员是否属于 B。先列清外层集合到底收录什么，再判断成员关系。"},
-        callout('Definition 1.20',String.raw`For an object $x$ and a set $A$, $x\in A$ means that $x$ is an element of $A$. The notation $x\notin A$ means that $x$ is not an element of $A$.`),
- p(String.raw`若 $A=\{1,2,3\}$，则 $2\in A$，$4\notin A$。大括号给出当前集合的直接元素；检查成员资格时，只看对象是否恰好等于其中一个直接元素，而不是看对象的某个部分是否在里面出现。`),
- p(String.raw`教材通常用大写字母命名集合、小写字母命名元素，目的是帮助读者辨认角色。这不是集合不能成为元素的限制。若明确给出 $B=\{A\}$，就可以写 $A\in B$；字母大小写不是决定一个表达式是否合法的最终依据。`)
- ]},
+ {
+  "id": "definition",
+  "title": "Read the direct members first",
+  "zh": "先辨认对象，再使用属于符号",
+  "summary": "当前集合直接装着什么，决定成员关系。",
+  "blocks": [
+    {
+      "type": "callout",
+      "title": "Definition 1.20",
+      "text": "For an object $x$ and a set $A$, $x\\in A$ means that $x$ is an element of $A$. The notation $x\\notin A$ means that $x$ is not an element of $A$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "若 $A=\\{1,\\{2\\}\\}$，则 $1\\in A$、$\\{2\\}\\in A$，但 $2\\notin A$。集合也可以作为成员；出现在某个成员内部，不等于直接属于外层集合。"
+    },
+    {
+      "type": "p",
+      "text": "$\\{2\\}\\subseteq A$ 又是另一项判断：它要求 $2\\in A$，在本例中为假。每次先写清被比较的两个对象，再决定使用 $\\in$ 还是 $\\subseteq$。"
+    }
+  ]
+},
  {id:'braces',title:'An object and its singleton are different',zh:'一个数，与只装着这个数的集合',summary:'加一层大括号，就改变了对象。',blocks:[
  table(['Expression for A = {1,2}','Truth','Reason'],[
  [String.raw`$1\in A$`,'True','1 is a listed element.'],

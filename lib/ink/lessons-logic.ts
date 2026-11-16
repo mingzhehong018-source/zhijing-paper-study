@@ -455,15 +455,28 @@ export const logicLessons:DeepLesson[]=[
 },
 {
  id:'truth-tables',minutes:25,sourcePages:[3,5],sourceRefs:['§1.1.2 Tables of truth · printed pp.3–5','Remark 1.9 · printed p.4','Teaching expansion: exhaustive cases, tautology, validity and semantic limits'],
- lead:"一条规则是否可靠，不能只看它碰巧符合的案例。真值表把所有真假组合摊开，让漏掉的情况无处藏身。",
+ lead:"真值表把有限个命题符号的全部真假组合列全，用穷尽检查验证逻辑形式。它不替这些命题证明现实内容。",
  sections:[
- {id:'purpose',title:'A finite, exhaustive check',zh:'把所有可能情况列全',summary:'不是列几个例子，而是列出全部逻辑输入。',blocks:[
- {"type":"p","text":"设想一个提醒只在“已报名且尚未签到”时亮起。报名与签到各有真假两种状态，四种组合都检查，才能确认提醒没有在某一类人身上出错。"},
-        {"type":"p","text":"用 P、Q 表示两个判断，每一行是一种赋值。真值表证明的是连接词层面的关系；现实中某种组合是否实际出现，是另一个问题。"},
-        p(String.raw`两个命题各有真、假两种可能，组合便有四行；三个命题有八行。真值表先固定所有原子命题的取值，再按复合结构逐层计算结果。因为每个可能输入都在表中，逐行一致就能证明两个形式在所有真值赋值下等价。`),
- m(String.raw`n\text{ atomic propositions}\quad\longrightarrow\quad 2^n\text{ truth assignments}.`),
- p(String.raw`这个有限数量针对的是命题符号，不是它们背后对象的个数。即使一个命题描述无穷多个实数，它作为整句仍只有一个真值；但确定这个真值的工作，可能需要另一个无限范围的数学证明。`)
- ]},
+ {
+  "id": "purpose",
+  "title": "An exhaustive finite check",
+  "zh": "列全输入，再逐层计算输出",
+  "summary": "两个命题有四种赋值，三个命题有八种赋值。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "先固定原子命题的真假，再按括号从内向外计算复合命题。若两个逻辑形式在每一行取值都相同，它们就在所有真值赋值下等价；只列部分合意的行，无法完成这个检查。"
+    },
+    {
+      "type": "math",
+      "tex": "n\\text{ atomic propositions}\\quad\\longrightarrow\\quad 2^n\\text{ truth assignments}."
+    },
+    {
+      "type": "p",
+      "text": "行数由命题符号的数量决定。一个命题即使讨论无穷多个实数，作为整句也只有一个真值；确定这个真值可能需要另一个证明。真值表检查连接方式，不自动解决命题内部的问题。"
+    }
+  ]
+},
  {id:'construction',title:'Read the syntax from the inside out',zh:'按括号逐层生成中间列',summary:'中间列能暴露错误发生在哪一步。',blocks:[
  table([String.raw`$P$`,String.raw`$Q$`,String.raw`$\neg P$`,String.raw`$P\lor Q$`,String.raw`$\neg(P\lor Q)$`,String.raw`$\neg P\land\neg Q$`],[['T','T','F','T','F','F'],['T','F','F','T','F','F'],['F','T','T','T','F','F'],['F','F','T','F','T','T']]),
  p(String.raw`这张表验证一条德摩根律。先计算 $P\lor Q$，再否定整列；右边则分别否定 $P,Q$，再取且。最后两列四行全部一致，才得到等价。若只检查 $P,Q$ 同真和同假，会漏掉两个混合情形；许多错误公式恰好在混合行失败。`),
@@ -497,16 +510,72 @@ export const logicLessons:DeepLesson[]=[
 },
 {
  id:'implication',minutes:29,sourcePages:[4,5],sourceRefs:['Definition 1.10 and Example 1.11 · printed p.4','Examples 1.13–1.14 and proofs/disproofs · printed p.5','Teaching expansion: necessary and sufficient conditions, domains and inference errors'],
- lead:"“只要满足条件，就保证结果”最怕的，是条件满足而结果落空。没有触发条件的案例，无法单独检验这份保证。",
+ lead:"“没抢到票就退押金”：有人抢到了票也拿到退款，算不算违反承诺？一句条件保证，究竟承诺了哪些情况？",
  sections:[
- {id:'promise',title:'A conditional guarantee',zh:'前提成立时，结论不能失败',summary:'蕴含的核心是排除一类组合。',blocks:[
- {"type":"p","text":"假设规则是“按时提交就会收到回执”。按时提交却没收到回执会推翻规则；有人晚交也收到了回执，却不与原规则冲突，因为它没有承诺只有按时提交才能收到。"},
-        {"type":"p","text":"令 P 为按时提交、Q 为收到回执。P implies Q 只排除 P 真而 Q 假的组合；它本身不声称因果关系，也没有自动给出 Q implies P。"},
-        callout('Definition 1.10',String.raw`For statements $P,Q$, the implication $P\Rightarrow Q$ is false exactly when $P$ is true and $Q$ is false; it is true in all other cases. Here $P$ is the hypothesis and $Q$ the conclusion.`),
- m(String.raw`(P\Rightarrow Q)\Longleftrightarrow(\neg P\lor Q),\qquad \neg(P\Rightarrow Q)\Longleftrightarrow(P\land\neg Q).`),
- p(String.raw`用“承诺”理解，比用“导致”更精确。$x>3\Rightarrow x>1$ 表达次序保证，而不是说“超过三”在时间上造成“超过一”。很多数学蕴含都在同一时刻比较性质，不涉及过程和因果。`),
- p(String.raw`在全称定理中，真正的任务是排除任何满足前提却不满足结论的对象。只要一个对象通过前提却违反结论，整条保证就被推翻；只找到一个同时满足两者的例子，则尚未证明所有对象都不会失败。`)
- ]},
+ {
+  "id": "promise",
+  "title": "Which outcome would actually break the promise?",
+  "zh": "先找到真正的违约组合",
+  "summary": "把触发条件与保证结果分开，再检查承诺覆盖的范围。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "假设活动明确承诺“没抢到票就退押金”，没有写“只有没抢到票才退”。现在看四种可能记录："
+    },
+    {
+      "type": "table",
+      "headers": [
+        "No ticket P",
+        "Refund Q",
+        "Does this record violate the promise?"
+      ],
+      "rows": [
+        [
+          "Yes",
+          "Yes",
+          "No"
+        ],
+        [
+          "Yes",
+          "No",
+          "Yes"
+        ],
+        [
+          "No",
+          "Yes",
+          "No"
+        ],
+        [
+          "No",
+          "No",
+          "No"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "真正的违约只有一格：没票，也没退款。抢到票后仍退款，是规则额外允许发生的情况；抢到票而不退款，也没有违反这句条件承诺。这里判断的是是否落入禁区，不是从某条记录推断主办方整体是否守信。"
+    },
+    {
+      "type": "callout",
+      "title": "Definition 1.10",
+      "text": "For statements $P,Q$, the implication $P\\Rightarrow Q$ is false exactly when $P$ is true and $Q$ is false; it is true in all other cases. Here $P$ is the hypothesis and $Q$ the conclusion.",
+      "tone": "insight"
+    },
+    {
+      "type": "math",
+      "tex": "(P\\Rightarrow Q)\\Longleftrightarrow(\\neg P\\lor Q),\\qquad \\neg(P\\Rightarrow Q)\\Longleftrightarrow(P\\land\\neg Q)."
+    },
+    {
+      "type": "p",
+      "text": "P是触发条件，Q是触发后必须满足的结果。当前P为假时，这份保证没有被触发，形式蕴含在该赋值下为真；这并不证明P一定会发生，也不证明Q由P造成。"
+    },
+    {
+      "type": "p",
+      "text": "数学定理也采用同一结构。要反驳“每个满足P的对象都满足Q”，应找满足P却不满足Q的对象；一个不满足P的例子不能独自构成反例。下面分别处理假前提、必要条件和推理方向。"
+    }
+  ]
+},
  {id:'false-premise',title:'Why a false premise does not break a conditional',zh:'前提为假时，为何蕴含仍为真',summary:'条件承诺没有被违约，不表示结论单独成立。',blocks:[
  table([String.raw`$P$`,String.raw`$Q$`,String.raw`$P\Rightarrow Q$`,'Meaning'],[
  ['T','T','T','The premise holds and the guarantee is met.'],
@@ -544,7 +613,12 @@ export const logicLessons:DeepLesson[]=[
  callout('Terminology in the notes',String.raw`The statement in Theorem 1.16 (printed p.5) is the equivalence between an implication and its contrapositive. Its heading uses “Proof by contradiction”, but contraposition and proof by contradiction should be distinguished.`),
  p(String.raw`以后学习证明方法时，再细分直接证明、逆否证明与反证法。此处先抓住共同标准：前提给出的信息是否足以排除结论失败，以及每次使用定理时其前提是否已经满足。`)
  ]}
- ],takeaways:['蕴含只在前提真、结论假时失败；它不表达必然的因果关系。','P 推出 Q 时，P 对 Q 充分，Q 对 P 必要。','假前提下蕴含为真，不允许直接宣布结论为真。','反例必须在范围内满足所有前提，却违反结论。'],connections:[{id:'equivalence',reason:'两个方向都成立才能从充分升级为充要。'},{id:'contrapositive',reason:'否定结论推出否定前提，保留原条件保证。'},{id:'counterexample',reason:'失败行要求前提真且结论假。'},{id:'direct-proof',reason:'直接证明在假设成立的范围内推出结论。'}]
+ ],takeaways:[
+  "条件保证只排除“前提真而结论假”；额外发生的好结果既不违约，也不证明全称承诺。",
+  "P 推出 Q 时，P 对 Q 充分，Q 对 P 必要。",
+  "假前提下蕴含为真，不允许直接宣布结论为真。",
+  "反例必须在范围内满足所有前提，却违反结论。"
+],connections:[{id:'equivalence',reason:'两个方向都成立才能从充分升级为充要。'},{id:'contrapositive',reason:'否定结论推出否定前提，保留原条件保证。'},{id:'counterexample',reason:'失败行要求前提真且结论假。'},{id:'direct-proof',reason:'直接证明在假设成立的范围内推出结论。'}]
 },
 {
  id:'equivalence',minutes:27,sourcePages:[4,5],sourceRefs:['Definition 1.12 · printed p.4','Equivalence truth table · printed p.5','Teaching expansion: solution sets, reversible operations and characterizations'],

@@ -90,14 +90,38 @@ export const cardinalityLessons:DeepLesson[]=[
 },
 {
  id:'countable-definition',minutes:29,sourcePages:[16,17],sourceRefs:['Definition 2.24 and Remark 2.26 · printed p.16','Remark 2.27 boundary case · printed pp.16–17','Teaching expansion: increasing enumeration of infinite natural subsets and convention comparison'],
- lead:"无限不一定意味着无法逐个编号。可数性关心每个成员能否在某个有限位置被安排到。",
+ lead:"删掉自然数里的全部奇数，为什么在基数意义下，剩下的数量竟然没变？无限集合的大小，要用配对重新检查。",
  sections:[
- {id:'definitions',title:'The course convention distinguishes two terms',zh:'可数与至多可数的范围不同',summary:'不要把其他教材的约定直接移过来。',blocks:[
- {"type":"p","text":"一份无限播放列表可以没有最后一首，但若某首歌永远排不到任何具体位置，它就没有被真正列入。重复播放已有歌曲也不能弥补遗漏。"},
-        {"type":"p","text":"本课把 countable 用于与自然数等势的无限集合，把有限或可数无限称为 at most countable。先核对术语，再把“可以列出”翻译成映射条件。"},
-        callout('Definition 2.24',String.raw`In this course, A is countable if $|A|=|\mathbb N|$, and at most countable if $|A|\le|\mathbb N|$. Thus finite sets and the empty set are at most countable, while countable means countably infinite.`),
- p(String.raw`有些教材将 countable 直接用于“有限或可数无限”，所以阅读外部资料时应先核对定义。这里一律保留课程区分。uncountable 表示不是至多可数；不能仅因为集合无限，就判它不可数。`)
- ]},
+ {
+  "id": "definitions",
+  "title": "Delete half the entries, keep the same cardinality",
+  "zh": "偶数更稀疏，为什么仍能与自然数一一配对？",
+  "summary": "把位置的稀疏与成员能否完整编号分开。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "将自然数1、2、3、4……分别配给偶数2、4、6、8……。每个自然数有唯一伙伴，每个正偶数也都由它的一半找到唯一来源，没有漏掉任何一边的成员。"
+    },
+    {
+      "type": "math",
+      "tex": "f:\\mathbb N\\to2\\mathbb N,\\qquad f(n)=2n,\\qquad f^{-1}(2n)=n."
+    },
+    {
+      "type": "p",
+      "text": "有限集合删掉一半成员后基数变小；这里却仍存在完整双射。矛盾只出在把有限计数的直觉直接搬给无限集合。偶数在原数轴位置上更稀疏，与它是否能获得自然数编号，是不同的问题。"
+    },
+    {
+      "type": "callout",
+      "title": "Definition 2.24",
+      "text": "In this course, A is countable if $|A|=|\\mathbb N|$, and at most countable if $|A|\\le|\\mathbb N|$. Thus finite sets and the empty set are at most countable, while countable means countably infinite.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "本课把countable专指可数无限：与自然数有双射。at most countable还容纳有限集与空集。以后遇到“能列出来”，都要继续追问：是否覆盖全部成员，是否重复，以及当前采用哪一种可数术语。"
+    }
+  ]
+},
  {id:'examples',title:'Size is established by a map',zh:'成员的表示不决定可数性',summary:'自然数可以编号一些看起来更稀疏或更大的集合。',blocks:[
  table(['Set','Witness or status'],[
  [String.raw`$\{a_1,\ldots,a_m\}$ with distinct members`,'Inject aᵢ to i, so it is at most countable.'],
@@ -124,11 +148,32 @@ export const cardinalityLessons:DeepLesson[]=[
  p(String.raw`若 A 无限并有单射 j:A→N，其像 M=j(A) 也是无限，否则 A 与一个有限像双射就会有限。前一节给 e:N→M 的双射，而 j 作为 A→M 也双射，于是 $j^{-1}\circ e$ 给 N→A 的双射。`),
  p(String.raw`因此至多可数集合恰分为有限与可数无限两类。这个论证没有把“单射到 N”直接偷换成“已经存在 N 的满射到 A”，而是明确补上无限子集的枚举。`)
  ]},
- {id:'empty-and-density',title:'Existence, density and enumeration have different limits',zh:'空集、稠密与编号不是一回事',summary:'常用等价形式需要保留非空条件。',blocks:[
- p(String.raw`非空集合至多可数，当且仅当它是某个从 N 出发的满射的像；空集虽至多可数，却没有 N→空集的函数。这个非空条件会在枚举文章中详细证明，不能从定义中省掉。`),
- p(String.raw`稠密性只说每个小区间有成员，可数性说成员可被自然数完整编号；两者逻辑上不同。不要用“点填得很满”代替映射证明，也不要把编号速度或重复出现误当成能否覆盖的标准。`)
- ]}
- ],takeaways:['本课程 countable 指可数无限，at most countable 还包含有限与空集。','子集继承至多可数，证明可用限制单射。','无限自然数子集的递增枚举需要证明过程不停且不遗漏。','非空条件是从自然数满射枚举的重要边界。'],connections:[{id:'cardinality',reason:'可数性是与自然数基数的比较。'},{id:'well-ordering',reason:'最小未用指标提供确定枚举。'},{id:'enumeration',reason:'满射列表与一一编号之间需要转换。'}]
+ {
+  "id": "empty-and-density",
+  "title": "Existence, density and enumeration have different limits",
+  "zh": "空集、稠密与编号不是一回事",
+  "summary": "常用等价形式需要保留非空条件。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "非空集合至多可数，当且仅当它是某个从 N 出发的满射的像；空集虽至多可数，却没有 N→空集的函数。这个非空条件会在枚举文章中详细证明，不能从定义中省掉。"
+    },
+    {
+      "type": "p",
+      "text": "稠密性只说每个小区间有成员，可数性说成员可被自然数完整编号；两者逻辑上不同。不要用“点填得很满”代替映射证明，也不要把编号速度或重复出现误当成能否覆盖的标准。"
+    },
+    {
+      "type": "p",
+      "text": "偶数的配对不是按“占自然数的一半”计算大小，而是在检查每个成员的唯一伙伴。同理，一个集合在数轴上排列得密或疏，也不能直接替它完成基数判断。"
+    }
+  ]
+}
+ ],takeaways:[
+  "无限真子集仍可能与原集等势；可数性由完整编号决定，不由图上的稀疏程度决定。",
+  "子集继承至多可数，证明可用限制单射。",
+  "无限自然数子集的递增枚举需要证明过程不停且不遗漏。",
+  "非空条件是从自然数满射枚举的重要边界。"
+],connections:[{id:'cardinality',reason:'可数性是与自然数基数的比较。'},{id:'well-ordering',reason:'最小未用指标提供确定枚举。'},{id:'enumeration',reason:'满射列表与一一编号之间需要转换。'}]
 },
 {
  id:'enumeration',minutes:31,sourcePages:[16,18],sourceRefs:['Remark 2.27 · printed pp.16–17','Diagonal-list discussion · printed pp.17–18','Teaching expansion: first-occurrence indices, duplicate removal and fair traversal'],

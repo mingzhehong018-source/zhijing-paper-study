@@ -49,15 +49,30 @@ export const setLessons:DeepLesson[]=[
 },
 {
  id:'empty-universe',minutes:26,sourcePages:[7,8],sourceRefs:['Definition 1.26 and Remark 1.32 · printed pp.7–8','Scope correction: U is a fixed ambient set, not a set of all sets','Teaching expansion: empty families and vacuous truth'],
- lead:"“一个都没有”也必须相对于一个明确范围而言。空集描述的是没有成员，不是没有讨论价值。",
+ lead:"空集没有成员；装着空集的集合有一个成员。先数清外层直接收录的对象，再讨论补集所依赖的范围。",
  sections:[
- {id:'empty',title:'Definition: no members at all',zh:'空集不是一个装着空对象的集合',summary:'没有元素，是空集唯一决定性的特征。',blocks:[
- {"type":"p","text":"假设某次报名只对社员开放，而没有社员同时满足年龄限制，筛选结果就是空集。换成全校学生，结果可能改变；“没有人”不能脱离被搜索的范围。"},
-        {"type":"p","text":"先固定 universe U，再用条件筛选。空集没有元素，而只装着空集这个对象的集合有一个元素；空容器与装着一个空容器的盒子需要分开。"},
-        callout('Empty set',String.raw`The empty set, denoted $\varnothing$, is the set with no elements. Thus there is no object $x$ such that $x\in\varnothing$.`),
- p(String.raw`$\{x\in\mathbb R:x^2<0\}$ 为空，因为实数平方不小于零。$\{\varnothing\}$ 却不为空，它有一个元素，即空集这个对象。必须看外层是否有成员，不能根据一个成员自身是否有内容来判断外层空不空。`),
- p(String.raw`两个没有元素的集合不可能有成员差别，所以由集合的外延相等原则，它们相等。空集不需要每次根据写法不同而换成一个新对象；不同的无解条件可以描述同一个空集。`)
- ]},
+ {
+  "id": "empty",
+  "title": "No members, or one empty member?",
+  "zh": "先看外层有没有元素",
+  "summary": "空集只由“没有成员”决定，不由写法或用途决定。",
+  "blocks": [
+    {
+      "type": "callout",
+      "title": "Empty set",
+      "text": "The empty set, denoted $\\varnothing$, is the set with no elements. Thus there is no object $x$ such that $x\\in\\varnothing$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "比较 $\\varnothing$ 与 $\\{\\varnothing\\}$：前者没有成员，后者的唯一成员是空集这个对象。$\\{x\\in\\mathbb R:x^2<0\\}$ 没有成员，因此等于空集；描述规则不同，不会制造不同的空集。"
+    },
+    {
+      "type": "p",
+      "text": "判断“不满足某条件”的全部对象时，还需先固定讨论范围U。下面先说明这个范围，再解释空范围下的全称判断，以及空指标族的并交约定。"
+    }
+  ]
+},
  {id:'ambient',title:'The universe is relative to the discussion',zh:'全集是本次讨论的范围',summary:'本课程的 U 不应理解成包含所有集合的绝对全集。',blocks:[
  callout('Ambient set',String.raw`Fix a set $U$ containing all objects under discussion. Sets considered in this context are subsets of $U$, and complements are taken relative to $U$ unless another ambient set is specified.`),
  p(String.raw`讨论实数区间时常取 $U=\mathbb R$；讨论整数奇偶时可取 $U=\mathbb Z$；讨论有限班级中的成员时可取该班全体。不同问题可以有不同范围，但同一次补集恒等式中必须保持范围一致。`),

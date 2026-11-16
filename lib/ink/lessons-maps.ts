@@ -3,15 +3,30 @@ import {type DeepLesson,p,m,callout,table,proof} from './lesson-types';
 export const mapLessons:DeepLesson[]=[
 {
  id:'cartesian',minutes:25,sourcePages:[10,10],sourceRefs:['Definitions 1.40–1.41 · printed p.10','Correction: swapped pairs or products need not always be different','Teaching expansion: projections, empty factors and product inclusion'],
- lead:"两个维度各选一个，就形成一个有顺序的组合。交换位置，通常意味着把问题换了。",
+ lead:"有序对保留分量的位置；笛卡尔积列出两个范围之间的全部允许配对。先分清配对与把成员合在一起的并集。",
  sections:[
- {id:'ordered',title:'An ordered pair preserves positions',zh:'同样的分量，顺序也属于信息',summary:'有序对与无序集合承担不同任务。',blocks:[
- {"type":"p","text":"安排演出时，一个节目与一个时间段组成一项候选安排。所有节目配所有时段构成组合空间；某个组合后来能否采用，还要额外加入场地等限制。"},
-        {"type":"p","text":"A times B 的元素是 ordered pair (a,b)，不是把 A、B 混在一起的名单。第一坐标来自 A，第二坐标来自 B，后续函数图像会从这些组合中挑出特殊的一批。"},
-        callout('Ordered pairs',String.raw`An ordered pair $(a,b)$ has first component $a$ and second component $b$. Its defining equality rule is $(a,b)=(c,d)$ if and only if $a=c$ and $b=d$.`),
- p(String.raw`$\{1,2\}=\{2,1\}$，但 $(1,2)\ne(2,1)$。如果两个分量相同，则 $(1,1)$ 与交换后的自己相等。因此讲义中的“交换就不同”应读成一般不能随意交换，而不是断言任何交换都必然改变对象。`),
- p(String.raw`有序对的相等逐个位置检查。不能只说两边使用了相同元素，也不能把 $(a,b)$ 当成只含 $a,b$ 的集合。本课使用这个相等规则，不需要展开有序对在公理集合论中的编码。`)
- ]},
+ {
+  "id": "ordered",
+  "title": "Coordinates are part of the object",
+  "zh": "交换分量一般会改变有序对",
+  "summary": "有序对相等，要逐个位置比较。",
+  "blocks": [
+    {
+      "type": "callout",
+      "title": "Ordered pairs",
+      "text": "An ordered pair $(a,b)$ has first component $a$ and second component $b$. Its defining equality rule is $(a,b)=(c,d)$ if and only if $a=c$ and $b=d$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "无序集合满足 $\\{1,2\\}=\\{2,1\\}$，有序对却有 $(1,2)\\ne(2,1)$。若两分量相同，$(1,1)$ 交换后仍不变；因此准确说法是不能任意交换，并非每次交换都必然产生新对象。"
+    },
+    {
+      "type": "p",
+      "text": "下面用A×B收集第一坐标来自A、第二坐标来自B的全部有序对。坐标范围各自检查，配对后的对象本身成为乘积集合的成员。"
+    }
+  ]
+},
  {id:'definition',title:'Definition: all admissible pairs',zh:'两个分量各自通过自己的范围条件',summary:'笛卡尔积收集所有合法搭配。',blocks:[
  callout('Definition 1.40',String.raw`For sets $A,B$, define $A\times B=\{(a,b):a\in A,\ b\in B\}$. Thus $(x,y)\in A\times B$ exactly when $x\in A$ and $y\in B$.`),
  p(String.raw`若 $A=\{1,2\}$、$B=\{u,v\}$，积有 $(1,u),(1,v),(2,u),(2,v)$ 四个元素。每个元素是一个整体有序对，两个输入的选择彼此独立。相反，交集要求同一个对象同时在两边，不会创造新的配对对象。`),
@@ -237,14 +252,38 @@ export const mapLessons:DeepLesson[]=[
 },
 {
  id:'injectivity',minutes:27,sourcePages:[12,13],sourceRefs:['Definition 2.5(1), Examples 2.6–2.7 · printed pp.12–13','Teaching expansion: fibers, domain restriction and inverse existence on the image'],
- lead:"如果只看结果就能区分原来的输入，函数才没有把不同对象压成同一个标记。单射衡量这种区分能力。",
+ lead:"只知道两人的平均分是50，你还能还原他们各自的分数吗？一个结果可能合并不同来源，单射正是在检查这种信息损失。",
  sections:[
- {id:'definition',title:'Definition: no collisions',zh:'不同输入不能碰到同一输出',summary:'约束两个输入之间的关系，不是一个输入的单值性。',blocks:[
- {"type":"p","text":"假设系统给每位社员分配编号，若两个人得到同一编号，光凭编号就认不出是谁。一个没有分配给任何人的空号不妨碍这种识别能力。"},
-        {"type":"p","text":"injective 要求 f(x)=f(y) 推出 x=y。它控制碰撞，不控制输出范围是否全部用满；后者是 surjectivity 的问题。"},
-        callout('Definition 2.5(1)',String.raw`A map $f:A\to B$ is injective if for all $x,y\in A$, $f(x)=f(y)$ implies $x=y$. Equivalently, $x\ne y$ implies $f(x)\ne f(y)$.`),
- p(String.raw`任何函数已经要求一个输入只有一个输出；单射额外要求一个输出至多一个来源。常值函数在多元素域上是合法函数，却不是单射。域只有一个元素或为空时，则没有两个不同输入造成冲突，单射条件自然成立。`)
- ]},
+ {
+  "id": "definition",
+  "title": "What was lost in the average?",
+  "zh": "输出很确定，为什么来源仍不确定？",
+  "summary": "从碰撞看清函数与单射承担不同要求。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "两人得40与60，平均50；两人各得50，平均也为50。两组原始记录不同，却被同一条平均规则压成了同一个输出。若只保留这个50，就无法在没有额外信息时唯一恢复原记录。"
+    },
+    {
+      "type": "math",
+      "tex": "f(a,b)=\\frac{a+b}{2},\\qquad f(40,60)=f(50,50)=50,\\quad(40,60)\\ne(50,50)."
+    },
+    {
+      "type": "p",
+      "text": "这个规则仍是合法函数：每一组输入都会给出唯一平均。它欠缺的是反向识别能力——同一个输出50有不止一个输入来源。这种碰撞正是单射不允许的情况。"
+    },
+    {
+      "type": "callout",
+      "title": "Definition 2.5(1)",
+      "text": "A map $f:A\\to B$ is injective if for all $x,y\\in A$, $f(x)=f(y)$ implies $x=y$. Equivalently, $x\\ne y$ implies $f(x)\\ne f(y)$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "这里的一个输入是整对分数(a,b)，不是单独的a或b。若用x、y表示两组输入，检查f(x)=f(y)能否迫使x=y；若找出不同的x、y却输出相同，就已否定单射。"
+    }
+  ]
+},
  {id:'proof',title:'Start with equal outputs',zh:'把待排除的碰撞作为起点',summary:'任意两个输入的相等输出都必须被处理。',blocks:[
  proof('An affine map with nonzero slope is injective',String.raw`Let $c,d\in\mathbb R$ with $c\ne0$, and define $f:\mathbb R\to\mathbb R$ by $f(x)=cx+d$.`,String.raw`Show f is injective.`,[
  {title:'Take arbitrary equal-output inputs',body:String.raw`Let $x,y\in\mathbb R$ and assume $f(x)=f(y)$. Then $cx+d=cy+d$, so $c(x-y)=0$.`,why:'输入任意，唯一附加假设就是定义要求检查的输出相等。'},
@@ -261,16 +300,37 @@ export const mapLessons:DeepLesson[]=[
  p(String.raw`“至多一个”包括零个，所以单射不保证满射。$n\mapsto2n$ 从正整数到正整数是单射，但遗漏所有奇数。将陪域扩大而不改变现有输出，也不会创造输入碰撞，因此单射不受这种合法扩大影响。`),
  p(String.raw`相反，改变域会改变输入对。限制域保留单射，但扩大域可能引入原来不存在的碰撞。函数性质应始终与明确范围一起陈述。`)
  ]},
- {id:'inverse',title:'Injectivity permits reversal on the image',zh:'实际到达的输出可以唯一找回来源',summary:'未到达目标仍然不能反算。',blocks:[
- p(String.raw`对单射 f，若 $b\in f(A)$，像的定义提供至少一个来源，单射再保证这个来源至多一个，所以恰好一个。于是反向对应 $f(A)\to A$ 成为函数。若 $b\in B\setminus f(A)$，则没有来源，因此不能把这个反向规则无条件定义在整个 B 上。`),
- p(String.raw`这解释了为什么单射足以在像集上可逆，却不一定在陪域上可逆。逆函数的存在性由满射补齐，唯一性由单射补齐；两种性质各解决一个不同问题。`)
- ]},
+ {
+  "id": "inverse",
+  "title": "Injectivity permits reversal on the image",
+  "zh": "实际到达的输出可以唯一找回来源",
+  "summary": "未到达目标仍然不能反算。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "对单射 f，若 $b\\in f(A)$，像的定义提供至少一个来源，单射再保证这个来源至多一个，所以恰好一个。于是反向对应 $f(A)\\to A$ 成为函数。若 $b\\in B\\setminus f(A)$，则没有来源，因此不能把这个反向规则无条件定义在整个 B 上。"
+    },
+    {
+      "type": "p",
+      "text": "这解释了为什么单射足以在像集上可逆，却不一定在陪域上可逆。逆函数的存在性由满射补齐，唯一性由单射补齐；两种性质各解决一个不同问题。"
+    },
+    {
+      "type": "p",
+      "text": "在平均分模型里，若额外知道两人的分差，就多了一条可用于恢复的信息；但那已改变保留的输出内容。不能把事后加入的信息，当成原先只记录平均值的规则本来就可逆。"
+    }
+  ]
+},
  {id:'cancel',title:'Injectivity is a valid cancellation rule',zh:'相同输出能约去共同外层函数',summary:'约去函数需要单射，不是普遍代数操作。',blocks:[
  m(String.raw`f(u)=f(v),\quad f\text{ injective}\quad\Longrightarrow\quad u=v.`),
  p(String.raw`如果把平方函数“从等式两边约去”却没有限制输入，就可能从 $(-1)^2=1^2$ 错推负一等于一。单射正是允许这种信息恢复的条件。后续复合映射证明也会反复用到这个取消规则。`),
  p(String.raw`单射并不意味着单调或连续。它首先是集合层面的信息条件；在实区间上结合连续性后才能推出某些次序性质。不要把熟悉的递增函数例子当作定义中的额外要求。`)
  ]}
- ],takeaways:['单射排除不同输入共用输出，不是重复函数单值性的要求。','证明常从任意相等输出出发，反例只需一个碰撞对。','域限制可能恢复单射，陪域合法扩大不改变碰撞情况。','单射使反向规则在像集上单值，并支持约去外层映射。'],connections:[{id:'function-definition',reason:'单射是合法函数之外的额外条件。'},{id:'inverse',reason:'唯一来源保证反向规则单值。'},{id:'restriction',reason:'缩小域可以排除碰撞。'},{id:'composition-properties',reason:'复合证明利用单射取消规则。'}]
+ ],takeaways:[
+  "函数保证每个输入输出唯一；单射额外保证一个输出至多一个来源，防止反向识别时的碰撞。",
+  "证明常从任意相等输出出发，反例只需一个碰撞对。",
+  "域限制可能恢复单射，陪域合法扩大不改变碰撞情况。",
+  "单射使反向规则在像集上单值，并支持约去外层映射。"
+],connections:[{id:'function-definition',reason:'单射是合法函数之外的额外条件。'},{id:'inverse',reason:'唯一来源保证反向规则单值。'},{id:'restriction',reason:'缩小域可以排除碰撞。'},{id:'composition-properties',reason:'复合证明利用单射取消规则。'}]
 },
 {
  id:'surjectivity',minutes:27,sourcePages:[12,13],sourceRefs:['Definition 2.5(2) and Example 2.7 · printed pp.12–13','Teaching expansion: quantified witnesses, target dependence and empty cases'],
