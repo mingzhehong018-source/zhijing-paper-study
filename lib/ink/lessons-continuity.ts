@@ -2,10 +2,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const continuityLessons:DeepLesson[]=[
 {
  id:'continuity',minutes:28,sourcePages:[56,57],sourceRefs:['Definition 5.7; Remarks 5.8–5.10; Example 5.11 · printed pp.56–57','Correction: isolated-point continuity uses the full neighbourhood, not 0<|x−a|'],
- lead:'连续性把附近输出的行为与当前点自己的函数值连接起来。它必须在定义域内的点讨论，但不要求定义域是一条完整区间，也不要求每个点都能从两边接近。',
+ lead:"想让模型在当前点可信，只描述周围趋势还不够：它在当前点真正给出的值也必须与趋势接上。",
  sections:[
  s('definition','Continuity compares with the actual value at the point','中心必须有定义，窗口不去心','只检查定义域里的输入。',
- callout('Continuity at a point',String.raw`Let $f:A\to \mathbb R$ and $a\in A$. The function is continuous at a if $\forall\varepsilon>0\ \exists\delta>0\ \forall x\in A:\ |x-a|<\delta\Rightarrow|f(x)-f(a)|<\varepsilon$. It is continuous on A if this holds at every $a\in A$.`),
+ {"type":"p","text":"设想传感器在基准附近趋近读数 2，却在基准处单独报出 7。修正中心读数为 2 后，这个局部缺口才可能补好；极限存在本身没有完成修正。"},
+        {"type":"p","text":"continuity at a 的目标固定为 f(a)，并按定义域内输入检查。对孤立点也使用直接定义，避免仅靠去心极限改写而遗漏合法情形。"},
+        callout('Continuity at a point',String.raw`Let $f:A\to \mathbb R$ and $a\in A$. The function is continuous at a if $\forall\varepsilon>0\ \exists\delta>0\ \forall x\in A:\ |x-a|<\delta\Rightarrow|f(x)-f(a)|<\varepsilon$. It is continuous on A if this holds at every $a\in A$.`),
  p(String.raw`与极限相比，目标已固定为 $f(a)$，且输入允许 $x=a$。中心处误差自动为零，附近其他输入是否也能一起被控制，才是需要检验的内容。`)),
  s('limit-link','At a domain limit point, continuity means matching the limit','存在、值匹配，两项都要成立','聚点条件说明何时能改写成极限。',
  proof('Continuity and the limit value',String.raw`Let $a\in A\cap A'$.`,String.raw`Show f is continuous at a iff lim f(x)=$f(a)$ as $x\to a$.`,[
@@ -30,10 +32,12 @@ export const continuityLessons:DeepLesson[]=[
 },
 {
  id:'continuity-algebra',minutes:28,sourcePages:[57,57],sourceRefs:['§5.3; Exercise 5.12 · printed p.57','Teaching expansion: direct proofs valid at isolated points and quotient domains'],
- lead:'连续函数可以在合法的代数与复合操作下组合，因而不必为每个复杂表达式重新从头猜 δ。规则的前提仍然重要：分母非零，复合的像落在域内，且外层在实际中间值连续。',
+ lead:"把连续变化的量组合起来，通常仍不会凭空制造跳变；但组合公式必须先有意义。",
  sections:[
  s('statement','Continuity survives legitimate combinations','同一点的连续性，各自指向实际函数值','中心存在是规则的共同基础。',
- callout('Continuity algebra',String.raw`If $f,g:A\to \mathbb R$ are continuous at $a\in A$, then f+g, cf and fg are continuous there. If $g(a)\ne 0$, f/g is continuous at a on {$x\in A$:$g(x)\ne 0$}. If h is continuous at $f(a)$ and $f(A)\subseteq \operatorname{Dom} h$, then h∘f is continuous at a.`),
+ {"type":"p","text":"假设某产品的收入与成本都随参数连续变化，则它们的差也连续。若再除以产量，而基准产量为零，就不能直接套用同一结论。"},
+        {"type":"p","text":"对共同定义域上的函数建立和、积等规则，商要保留分母非零。证明追踪输入到输出的误差；“都是连续函数”不能替公式免除合法性检查。"},
+        callout('Continuity algebra',String.raw`If $f,g:A\to \mathbb R$ are continuous at $a\in A$, then f+g, cf and fg are continuous there. If $g(a)\ne 0$, f/g is continuous at a on {$x\in A$:$g(x)\ne 0$}. If h is continuous at $f(a)$ and $f(A)\subseteq \operatorname{Dom} h$, then h∘f is continuous at a.`),
  p(String.raw`若 a 为聚点，有限极限代数可以快速推出许多规则；若 a 孤立，直接连续定义仍成立。下面给包含中心的证明，因此不把孤立点遗漏在极限改写之外。`)),
  s('sum-product','The same error decompositions work with centre values','把 L、K 换成 f(a)、g(a)','先用连续性得到固定局部界。',
  proof('Sum, scalar and product continuity',String.raw`Let f,g be continuous at $a\in A$.`,String.raw`Verify the continuity of their finite algebraic combinations.`,[
@@ -59,10 +63,12 @@ export const continuityLessons:DeepLesson[]=[
 },
 {
  id:'elementary-continuity',minutes:33,sourcePages:[57,59],sourceRefs:['§5.4 Continuity of elementary functions · printed pp.57–59','Correction: tangent is undefined, rather than a defined discontinuous value, at its poles','Teaching expansion: cosine proof and exponential continuity from ordered exponential laws, without assuming logarithmic continuity'],
- lead:'初等函数的连续性来自不同基础：多项式靠有限代数，三角函数靠差公式与几何估计，指数则依赖其已构造的代数次序结构。把来源分开，才能避免看似直接代入却循环论证。',
+ lead:"多项式看起来平滑，是因为它由有限次可靠的连续运算搭成。熟悉图像背后有可逐层检查的构造。",
  sections:[
  s('polynomials','Finite algebra builds polynomial continuity','常数与恒等函数是起点','不需要每个多项式重新猜 δ。',
- p(String.raw`常数函数误差恒零，恒等函数用 $\delta =\varepsilon $ 连续。乘积归纳给每个非负整数幂连续，再由固定系数与有限求和得到 p(x)=Σa_kxᵏ 在 R 上连续。常数多项式也在范围内。`),
+ {"type":"p","text":"线性成本加上一个二次损耗项，会形成多项式模型；若用两个多项式之比表达效率，分母零点就成为必须单独处理的位置。"},
+        {"type":"p","text":"从常数与恒等函数出发，用有限和与乘积建立多项式连续性。有理函数只在其合法定义域连续，约去因子不自动把原来缺失的输入加回来。"},
+        p(String.raw`常数函数误差恒零，恒等函数用 $\delta =\varepsilon $ 连续。乘积归纳给每个非负整数幂连续，再由固定系数与有限求和得到 p(x)=Σa_kxᵏ 在 R 上连续。常数多项式也在范围内。`),
  p(String.raw`若 q(a)≠0，则 p/q 在 a 连续。它的自然域是 {x:q(x)≠0}；q 的零点不能因为代数约分后看起来能补上，就自动成为原有理函数的定义域成员。`)),
  s('trigonometric','A difference estimate proves sine and cosine continuity','几何弧长界先独立成立','不依赖 sin x/x 的极限。',
  proof('Sine and cosine are continuous on R',String.raw`Use trig difference identities, $|\cos  t|\le 1$ and the geometric estimate $|\sin  t|\le |t|$ in radians.`,String.raw`Give an ε–δ estimate at arbitrary a.`,[
@@ -89,10 +95,12 @@ export const continuityLessons:DeepLesson[]=[
 },
 {
  id:'removable',minutes:25,sourcePages:[60,60],sourceRefs:['§5.5(I), Example 5.15 · printed p.60','Correction: rational examples exclude every zero denominator, including −1 in (x−1)/(x²−1)','Teaching expansion: unique extension and nearby-value invariance'],
- lead:'可去间断意味着附近行为已经稳定到一个有限值，问题只出在中心缺值或补错值。修复只需改一个点，但这个补值不是任选的，它由唯一极限决定。',
+ lead:"周围已经一致指向某个值，只有中心缺失或填错，这种故障可以只修一个点。可去性强调修补的局部程度。",
  sections:[
  s('definition','The punctured limit exists but the centre is missing or wrong','正式间断与延拓问题要区分','缺值点严格说不在原函数域内。',
- callout('Removable defect',String.raw`Let a be a domain limit point and let $\lim_{x\to a}f(x)=L\in\mathbb R$. If $f(a)$ is defined but $f(a)\ne L$, f is discontinuous there and the discontinuity is removable. If a∉Dom f, the same finite limit permits a continuous extension at a.`),
+ {"type":"p","text":"设想一张精确数据规则在基准附近稳定趋向 2，基准这一格却空着或误填为 7。若该有限极限确实存在，把这一格设为 2 就能接上周围趋势。"},
+        {"type":"p","text":"先证明去心极限 L 存在，再定义或修改 f(a)=L。原函数未定义的点与域内不连续点要分清；若左右趋势本就不同，单点修补就无能为力。"},
+        callout('Removable defect',String.raw`Let a be a domain limit point and let $\lim_{x\to a}f(x)=L\in\mathbb R$. If $f(a)$ is defined but $f(a)\ne L$, f is discontinuous there and the discontinuity is removable. If a∉Dom f, the same finite limit permits a continuous extension at a.`),
  p(String.raw`二者在修复操作上相同，却在正式定义上有区别：原函数没有定义的点，不能先说它作为域内点已不连续。学习材料常把两者统称“可去间断”，这里同时给出精确含义。`)),
  s('example','A wrong centre value leaves the nearby limit unchanged','讲义例子先修正完整定义域','另一处分母零点不能被忽略。',
  p(String.raw`令 A=$\mathbb R\setminus \{-1\}$，$f(1)=3/2$，而对 $x\in A$、$x\ne 1$，令 f(x)=(x−1)/(x²−1)。在这个去心域上它等于 1/(x+1)，所以 $x\to 1$ 的极限是 1/2，与中心值 3/2 不同。`),
@@ -115,10 +123,12 @@ export const continuityLessons:DeepLesson[]=[
 },
 {
  id:'jump',minutes:23,sourcePages:[60,60],sourceRefs:['§5.5(II.a), Example 5.16 · printed p.60','Teaching expansion: centre-value independence and relative-domain classification'],
- lead:'跳跃间断是两边各自稳定，却稳定到不同的有限目标。它与振荡不同，也与可去间断不同：不是中心补错了一个值，而是附近两侧本来就互不兼容。',
+ lead:"一条规则跨过门槛就换一档，门槛两侧可能各自稳定，却永远接不成同一个值。跳跃缺的不是一个中心数字。",
  sections:[
  s('definition','Two finite side limits disagree','两侧都能接近且都有有限目标','只知道完整极限不存在还不能叫跳跃。',
- callout('Finite jump',String.raw`At a point approached from both sides of the domain, a finite jump occurs when $L_-=\lim_{x\to a^-}f(x)$ and $L_+=\lim_{x\to a^+}f(x)$ both exist in R and $L_-\ne L_+$. The jump size is $|L_+-L_-|$.`),
+ {"type":"p","text":"设想收费在用量未达门槛时固定 5 元，超过门槛固定 8 元。无论门槛处收 5、8 或别的数，两侧趋近的差距都还在。"},
+        {"type":"p","text":"jump discontinuity 需要两个有限单侧极限都存在且不同。它与可去间断的区别来自左右目标，而不是中心取值的选择。"},
+        callout('Finite jump',String.raw`At a point approached from both sides of the domain, a finite jump occurs when $L_-=\lim_{x\to a^-}f(x)$ and $L_+=\lim_{x\to a^+}f(x)$ both exist in R and $L_-\ne L_+$. The jump size is $|L_+-L_-|$.`),
  p(String.raw`中心是否定义、若定义取何值，都不改变这两个去心目标。若一侧根本没有合法输入，例如定义域端点，则不应把不存在的另一侧当成“跳了一边”。`)),
  s('example','The lecture example joins two continuous pieces','各段连续，不保证拼接点连续','必须比较在交界处的目标值。',
  m(String.raw`f(x)=\begin{cases}x^2,&x<0,\\\cos x,&x\ge0.\end{cases}`),
@@ -141,10 +151,12 @@ export const continuityLessons:DeepLesson[]=[
 },
 {
  id:'essential-discontinuity',minutes:28,sourcePages:[52,60],sourceRefs:['Example 5.6 · printed p.52; §5.5(II.b)–(II.c) · printed p.60','Correction: failure of a candidate limit needs a fixed positive error, not every positive error','Teaching expansion: direct oscillation proof and damped oscillations'],
- lead:'当一侧不能形成有限目标时，失败也有不同原因：可能持续超过任何高度，也可能在固定幅度之间反复切换。把两者分开，才能知道有没有无穷极限、能否通过缩小振幅恢复连续。',
+ lead:"并非所有局部失败都只是缺一个点或跳一个档。读数也可能无限放大，或在任意细尺度上持续摆动。",
  sections:[
  s('classification','Describe the actual failure before naming it','无穷增长与振荡不是同一种行为','essential 一词在教材间范围不同。',
- p(String.raw`讲义把非有限双侧极限的大类称为 essential，包括有限跳跃、单侧无穷以及一侧本身不收敛。本站本节点聚焦后两类；有限跳跃已单列。`),
+ {"type":"p","text":"把输入送进 sin(1/x)，越靠近零，振荡越密；选择不同逼近路径仍会看到不同值。中心填什么，都不能让周围读数统一趋向一个有限目标。"},
+        {"type":"p","text":"先准确描述无穷增长、振荡或单侧失败，再对照本课 essential 的术语范围。名称不能替代证明，尤其不要与已单列的有限跳跃混为一种机制。"},
+        p(String.raw`讲义把非有限双侧极限的大类称为 essential，包括有限跳跃、单侧无穷以及一侧本身不收敛。本站本节点聚焦后两类；有限跳跃已单列。`),
  callout('Precise descriptions',String.raw`A pole-type behaviour has a signed infinite one-sided limit. Persistent oscillation has no single finite target, and may also have no signed or unsigned infinite limit. Always state which side and which domain are involved.`)),
  s('infinite','Poles fail by unbounded output','任意有限补值都挡不住增长','符号仍可因方向不同。',
  p(String.raw`1/x² 在零两侧都趋于 +∞。1/x 则右侧 +∞、左侧 −∞；讲义无符号记号下双侧绝对值趋无穷。这两种函数都不能通过有限中心补值变连续。`),
@@ -167,10 +179,12 @@ export const continuityLessons:DeepLesson[]=[
 },
 {
  id:'endpoint-behaviour',minutes:31,sourcePages:[61,61],sourceRefs:['§5.6 Limits of elementary functions at domain endpoints · printed p.61','Teaching expansion: relative endpoint continuity, extension criterion and order proofs for exp/log tails'],
- lead:'定义域边界并不总是一条有限竖线：它可以是零这样的单侧入口，也可以是正负无穷远。区间内部连续不能决定边界能否补值，边界行为必须另外用合法方向与阈值分析。',
+ lead:"边缘位置只接受来自允许范围的靠近。不能用定义域之外的输入，要求一个函数满足根本未承诺的条件。",
  sections:[
  s('domain','Use only the directions the domain supplies','端点可以属于域，也可以只在域外被接近','有限中心与无穷远都需具体标记。',
- p(String.raw`对 [a,b]，左端 a 的连续性只检查右侧域内输入，右端 b 只检查左侧。对 (a,b)，端点没有原函数值，可讨论单侧极限及能否延拓。对 R，正负无穷不是成员，不在那里讨论普通点处连续。`),
+ {"type":"p","text":"若模型只适用于非负用量，在用量零处应从右侧检查响应；负用量不在模型中，缺少左侧读数不是一次测量故障。"},
+        {"type":"p","text":"对闭区间端点使用域内单侧输入；开区间端点则先没有函数值，只能问极限与延拓。无穷远也不是普通定义域成员，需使用相应极限语言。"},
+        p(String.raw`对 [a,b]，左端 a 的连续性只检查右侧域内输入，右端 b 只检查左侧。对 (a,b)，端点没有原函数值，可讨论单侧极限及能否延拓。对 R，正负无穷不是成员，不在那里讨论普通点处连续。`),
  callout('Relative endpoint continuity',String.raw`If f is defined on [a,b] with $a<b$, continuity at a is equivalent to the right-domain limit equalling $f(a)$; continuity at b is equivalent to the left-domain limit equalling f(b).`)),
  s('extension','An interior-continuous function may have different boundary fates','有限目标、无穷与振荡都可能出现','开区间上连续不能自动补成闭区间连续。',
  table(['On (0,1)','At the missing endpoint 0','Finite continuous extension?'],[['sin x','Limit 0','Yes, fill 0'],['1/x','Right limit +∞','No'],['sin(1/x)','No finite right limit','No']]),

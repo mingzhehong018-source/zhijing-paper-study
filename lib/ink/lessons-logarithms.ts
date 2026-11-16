@@ -3,10 +3,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const logarithmLessons:DeepLesson[]=[
 {
  id:'log-definition',minutes:29,sourcePages:[91,91],sourceRefs:['Definition 9.8 and its following properties · printed p.91','Teaching expansion: inverse identities, order/sign structure and explicit end-limit thresholds'],
- lead:'log 不是为了解方程才临时加入的符号，而是指数双射的逆。它回答“哪个实数输入会产生这个正数输出”，所以定义域、唯一性、连续性与大小方向都从已经建立的指数结构获得。',
+ lead:"已知总倍率，反问需要多少增长参数，就是对数的入口。对数把乘出来的结果拉回可相加的尺度。",
  sections:[
  s('definition','The logarithm is the inverse of exp on the positive reals','每个正数恰有一个指数原像','零与负数不在实对数定义域。',
- callout('Natural logarithm',String.raw`Since $\exp:\mathbb R\to(0,\infty)$ is bijective, define $\log:(0,\infty)\to\mathbb R$ by $\log=\exp^{-1}$. Equivalently, for $x>0$, $\log x$ is the unique real $t$ for which $\exp(t)=x$.`),
+ {"type":"p","text":"若某确定的连续增长模型要把数量变为原来的两倍，就要解 exp(x)=2。答案先由指数函数对正数的双射性保证，不必提前知道一个小数近似。"},
+        {"type":"p","text":"log 是 exp 的逆函数，domain 为正实数。零与负数不在这份实对数定义域；数值求近似是另一层任务，不决定精确对象是否存在。"},
+        callout('Natural logarithm',String.raw`Since $\exp:\mathbb R\to(0,\infty)$ is bijective, define $\log:(0,\infty)\to\mathbb R$ by $\log=\exp^{-1}$. Equivalently, for $x>0$, $\log x$ is the unique real $t$ for which $\exp(t)=x$.`),
  p(String.raw`本课程的 log 指自然对数，也常记作 ln。它的值可以为负、零或正；需要为正的是输入，而不是输出。`)),
  s('identities','Inverse identities have different input domains','两个复合都恢复输入','检查当前输入属于哪边。',
  m(String.raw`\log(\exp t)=t\quad(t\in\mathbb R),\qquad \exp(\log x)=x\quad(x>0).`),
@@ -32,10 +34,12 @@ export const logarithmLessons:DeepLesson[]=[
 },
 {
  id:'log-laws',minutes:31,sourcePages:[91,91],sourceRefs:['Corollary 9.9 · printed p.91','Correction: log(x^q)=q log x requires x>0, not arbitrary real x','Teaching expansion: product/quotient identities, rational-root proof and change-of-base conditions'],
- lead:'对数规则是指数规则通过逆函数搬回来的结果。先确认所有输入为正，再用 exp 的单射性核对等式；这样可以看清每个条件为什么存在，以及为什么 log 不能对加法随意分配。',
+ lead:"乘法可以通过合适的尺度变成加法。对数法则来自指数函数的结构，而不是对符号随意拆分。",
  sections:[
  s('statement','Products become sums and quotients become differences','正输入保证所有式子合法','不能把定义域条件放到证明之后。',
- callout('Logarithm laws',String.raw`For $x,y>0$, $\log(xy)=\log x+\log y$ and $\log(x/y)=\log x-\log y$. In particular $\log(1/x)=-\log x$. For $x>0$ and $q\in\mathbb Q$, the elementary rational power satisfies $\log(x^q)=q\log x$.`),
+ {"type":"p","text":"连续两阶段倍率为 a、b，总倍率是 ab；反查总增长参数时，log(ab) 对应两段参数之和。若原量是 a+b，却没有同样的阶段乘法结构。"},
+        {"type":"p","text":"由 exp 的乘法法则与单射性证明 $\\log(ab)=\\log a+\\log b$，并保留 a、b>0。对数不把加法变成两项对数之和。"},
+        callout('Logarithm laws',String.raw`For $x,y>0$, $\log(xy)=\log x+\log y$ and $\log(x/y)=\log x-\log y$. In particular $\log(1/x)=-\log x$. For $x>0$ and $q\in\mathbb Q$, the elementary rational power satisfies $\log(x^q)=q\log x$.`),
  p(String.raw`讲义推论把 x 写成任意实数，但负底数、零底数会让 log x 非法，因此这里明确修正为 x>0。等式两边都需有意义，不能仅检查幂的数值是否碰巧为正。`)),
  s('product-proof','Apply exp to the proposed sum and use uniqueness','逆函数给出唯一原像','不用先假定目标等式。',
  proof('Product and quotient laws',String.raw`Let $x,y>0$, and put $u=\log x$, $v=\log y$.`,String.raw`Prove the product and quotient formulas.`,[
@@ -62,10 +66,12 @@ export const logarithmLessons:DeepLesson[]=[
 },
 {
  id:'growth-hierarchy',minutes:33,sourcePages:[91,92],sourceRefs:['Theorem 9.10 and Remark 9.11 · printed pp.91–92','Teaching expansion: full binomial lower-bound argument, order of the two limits and a derivative-free logarithm comparison'],
- lead:'“指数比多项式快、对数比多项式慢”是关于比值和趋近方向的精确结论。先固定多项式次数，再从有限二项式展开保留一项，便能得到足够强的下界，不需要求导或 L’Hôpital 法则。',
+ lead:"都在增长，并不意味着最终速度相近。比较比例的极限，才能看出谁在足够远处真正压过谁。",
  sections:[
  s('statement','Growth is compared through ratios at positive infinity','次数固定，变量走向无穷','不是比较每个位置的绝对数值。',
- callout('Growth hierarchy in the lecture',String.raw`For each fixed positive integer $n$, $\lim_{x\to+\infty}\exp(x)/x^n=+\infty$ and $\lim_{x\to+\infty}\log x/x^n=0$.`),
+ {"type":"p","text":"一个模型按 n² 增长，另一个按 2^n 增长，早期大小可能受初始系数影响。长期比较要看二者之比，而不能只把前几行数据外推。"},
+        {"type":"p","text":"本节在明确正参数范围下比较 log、正幂与 exp 的渐近关系。结论是理想函数的数学趋势，不自动提供有限样本、现实收益或实际交叉时间的预测。"},
+        callout('Growth hierarchy in the lecture',String.raw`For each fixed positive integer $n$, $\lim_{x\to+\infty}\exp(x)/x^n=+\infty$ and $\lim_{x\to+\infty}\log x/x^n=0$.`),
  p(String.raw`第一式表示指数最终超过任意固定倍数的 xⁿ；第二式表示 log 相对于 xⁿ 可忽略。n 是预先固定的参数，不能让它随 x 任意增长后还声称同一结论成立。`)),
  s('binomial','A single finite binomial term gives a polynomial lower bound','先固定 x 与整数 k，再令逼近长度趋无穷','不能把两个极限顺序交换掉。',
  proof('A polynomial lower bound for exp',String.raw`Fix $x>0$ and an integer $k\ge1$. Let $m\ge k$.`,String.raw`Show $\exp(x)\ge x^k/k!$.`,[
@@ -93,10 +99,12 @@ export const logarithmLessons:DeepLesson[]=[
 },
 {
  id:'real-powers',minutes:37,sourcePages:[93,93],sourceRefs:['Section 9.0.1 · printed p.93','Teaching expansion: rational consistency, complete positive-base laws, monotonicity and continuity','Boundary clarification: zero-power conventions and odd-denominator negative-base powers do not create a continuous all-real exponent extension'],
- lead:'一般实数指数不能继续靠“乘这么多次”来解释。正底数通过 log 进入加法坐标，乘上任意实数指数，再用 exp 送回正数；这个定义既连续又与原来的整数、有理数幂相容。',
+ lead:"整数次幂来自反复乘法，但“乘自己无理数次”不是操作步骤。实数幂需要一个与已有结构兼容的新定义。",
  sections:[
  s('definition','Use exp and log to define every real exponent for a positive base','底数先限制为正','指数可以为任意实数。',
- callout('Positive-base real powers',String.raw`For $x>0$ and $a\in\mathbb R$, define $x^a:=\exp(a\log x)$. This is a strictly positive real number. In particular $x^0=1$, $x^1=x$, and $1^a=1$.`),
+ {"type":"p","text":"正倍率 a 经过整数个单位时段可以反复相乘；若时长是 √2 这样的实数，仍希望总倍率遵守时段相加、倍率相乘的规则，就要拓展定义。"},
+        {"type":"p","text":"对 a>0 用 $a^x=\\exp(x\\log a)$ 定义实数幂，再验证与整数、有理指数相容。零底数与负底数不能未经额外约定进入这份通用定义。"},
+        callout('Positive-base real powers',String.raw`For $x>0$ and $a\in\mathbb R$, define $x^a:=\exp(a\log x)$. This is a strictly positive real number. In particular $x^0=1$, $x^1=x$, and $1^a=1$.`),
  p(String.raw`底数为正使 log x 有定义，乘积 a log x 又是任意合法实数输入。这一步不需要挑选一个特定有理数逼近列，因此不存在先要证明“不同逼近会不会给不同结果”的定义歧义。`)),
  s('agreement','The definition recovers elementary rational powers','正根唯一性连接旧对象与新对象','一般定义必须证明与已知记号相容。',
  proof('Agreement with integer and rational powers',String.raw`Let $x>0$, $a=p/q$ with $p\in\mathbb Z$ and $q\in\mathbb N$. Put $v=\exp((p/q)\log x)>0$.`,String.raw`Show v equals the elementary positive qth root of $x^p$.`,[

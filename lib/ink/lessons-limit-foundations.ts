@@ -2,10 +2,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const limitFoundationLessons:DeepLesson[]=[
 {
  id:'function-limit',minutes:28,sourcePages:[45,46],sourceRefs:['Definition 5.1 and Example 5.2 · printed pp.45–46','Teaching expansion: punctured domains, germ dependence and nonvacuity'],
- lead:'函数极限描述输入靠近一个位置时，所有足够近的合法输入能否把输出一起送到同一个目标附近。它不要求那个位置已经有函数值，也不依赖一个孤立点上的补值。',
+ lead:"输入靠近一个位置时，输出是否被迫靠近同一个目标？极限研究的是附近的稳定趋势，不先取决于中心当天报出了什么值。",
  sections:[
  s('definition','A limit controls every nearby domain point','不是挑一条走近路线看趋势','接近位置必须是定义域的聚点。',
- callout('Finite function limit',String.raw`Let $f:A\to\mathbb R$ and $a\in A'$. We write $\lim_{x\to a}f(x)=L$ if $\forall\varepsilon>0\ \exists\delta>0\ \forall x\in A:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$.`),
+ {"type":"p","text":"设想一个理想化传感器，读数在参数接近基准时越来越接近 2；基准位置本身却因单独校准输出 7。单个中心读数可以不同于周围趋势。"},
+        {"type":"p","text":"x 是输入，a 是靠近的位置，f(x) 是输出，L 是候选目标。极限检查去心的合法输入；是否等于 f(a)，会在连续性中另外要求。"},
+        callout('Finite function limit',String.raw`Let $f:A\to\mathbb R$ and $a\in A'$. We write $\lim_{x\to a}f(x)=L$ if $\forall\varepsilon>0\ \exists\delta>0\ \forall x\in A:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$.`),
  p(String.raw`输出误差先由外部指定；你给出输入窗口后，其中所有定义域点都必须合格。只展示某些方便的输入接近目标，不能证明完整极限。定义域也许不是区间，量词仍只检查 $x\in A$。`)),
  s('puncture','The value at a is not part of the test','去心条件把中心单点排除','中心可以不存在，也可以给任意值。',
  p(String.raw`若 $f(x)=x^2$ 对 $x\ne 1$ 成立，给 $f(1)$ 写成 1、100 或完全不定义，都不改变 $x\to 1$ 的极限为 1。因为定义只检查 $0<|x-1|$，中心从未进入误差检验。`),
@@ -28,10 +30,12 @@ export const limitFoundationLessons:DeepLesson[]=[
 },
 {
  id:'epsilon-delta',minutes:31,sourcePages:[45,47],sourceRefs:['Definition 5.1; Example 5.2; Remark 5.4 · printed pp.45–47','Teaching expansion: a square-function estimate valid at every real centre'],
- lead:'ε–δ 不是一道要猜答案的暗号。先从目标误差出发，找出需要控制的因子，再安排输入窗口同时满足这些要求，最后正向验证整个保证。',
+ lead:"“已经足够接近”只有在对方可以任意提高精度要求时才有力量。ε–δ 定义把这种保证变成一次有规则的回应。",
  sections:[
  s('order','The order of choices is the definition','ε先给，δ随后，x最后任意','δ 不得根据已经看到的 x 临时修改。',
- m(String.raw`\forall\varepsilon>0\quad\exists\delta=\delta(\varepsilon,a,f,L)>0\quad\forall x\in A:\quad0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon.`),
+ {"type":"p","text":"设想为理想化仪器制定精度合同：先给出允许的输出误差，再要求找到一个输入容差，让窗口内每个合法输入都合格。不能只展示一个读得很准的样本。"},
+        {"type":"p","text":"ε 是任意正输出误差，δ 是据此选择的正输入半径。δ 可以依赖 ε，却不能在选定某个窗口内的 x 后再悄悄改变；去心条件也必须保留。"},
+        m(String.raw`\forall\varepsilon>0\quad\exists\delta=\delta(\varepsilon,a,f,L)>0\quad\forall x\in A:\quad0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon.`),
  p(String.raw`a、f、L 是当前任务已固定资料，δ 可以依赖它们与 ε。若 δ 还依赖窗口里正在检查的 x，就无法保证同一窗口服务所有输入。$\delta =\varepsilon $、ε/2 或更小值均可能有效，定义不要求最大可用半径。`)),
  s('backward','Factor the output error before choosing the window','先探索，再整理成正向证明','探索可以倒着推，最终不能倒用结论。',
  p(String.raw`对 x² 在 a 处的目标 a²，分解 $|x^2-a^2|=|x-a||x+a|$。第一个因子可由 δ 控制，第二个仍含 x；若先限制 $|x-a|<1$，则 $|x+a|$≤$|x-a|$+2|a|<1+2|a|，变成固定常数。`),
@@ -55,10 +59,12 @@ export const limitFoundationLessons:DeepLesson[]=[
 },
 {
  id:'limit-uniqueness',minutes:24,sourcePages:[47,49],sourceRefs:['Proposition 5.5(i) and its two proofs · printed pp.47–49','Teaching expansion: nonempty common window and local restriction'],
- lead:'极限唯一性不是因为图像看起来只会指向一个点，而是两个不同目标之间有正距离；只要精度选得比这段距离小，任何附近输出都不可能同时接近两边。',
+ lead:"同一批足够近的输入，不能被迫同时靠近两个相隔正距离的目标。极限的唯一性来自误差窗口无法兼容。",
  sections:[
  s('statement','Two finite targets must coincide','先保留定义域聚点前提','共同小窗口必须能选到真正输入。',
- callout('Uniqueness',String.raw`Let $f:A\to\mathbb R$ and $a\in A'$. If $\lim_{x\to a}f(x)=L$ and $\lim_{x\to a}f(x)=K$, then $L=K$.`),
+ {"type":"p","text":"假设两份规格都声称描述同一个局部趋势，一份目标为 2，另一份为 5。若各自误差都能压到 1 以内，并让同一个附近输入同时满足，就会要求读数落入两段不相交窗口。"},
+        {"type":"p","text":"选择小于两目标间距一半的误差，再合并两份输入容差。聚点条件保证去心窗口中确有合法输入，避免在没有测试对象时谈唯一性。"},
+        callout('Uniqueness',String.raw`Let $f:A\to\mathbb R$ and $a\in A'$. If $\lim_{x\to a}f(x)=L$ and $\lim_{x\to a}f(x)=K$, then $L=K$.`),
  p(String.raw`两个极限可分别给不同半径；只要取较小者即可同时生效。但如果该窗口没有任何定义域异点，就无法拿一个 f(x) 做比较。因此 $a\in A'$ 不是可删的装饰。`)),
  s('proof','Make the output bands too narrow to overlap','选目标间距的三分之一','三角不等式把两段小误差连起来。',
  proof('Uniqueness by a positive gap',String.raw`Assume two finite limits L,K at the same domain limit point a.`,String.raw`Show $L=K$.`,[
@@ -82,10 +88,12 @@ export const limitFoundationLessons:DeepLesson[]=[
 },
 {
  id:'one-sided',minutes:26,sourcePages:[46,46],sourceRefs:['Definition 5.1(vi) · printed p.46','Teaching expansion: side-specific accumulation hypotheses and the two-sided theorem'],
- lead:'单侧极限把输入来源限制在一边，而不是修改输出目标。它既能识别跳跃，也能在定义域端点处给出唯一合法的接近方式；但不存在输入的一侧不能被当作已经有极限。',
+ lead:"靠近同一个位置，也可能因来自不同方向而看到不同结果。单侧极限保留方向，双侧极限要求两边兼容。",
  sections:[
  s('definitions','Only the permitted side enters the test','接近方向属于输入条件','每一侧都要有自己的聚点前提。',
- callout('One-sided limits',String.raw`For $a\in(A\cap(a,\infty))'$, the right limit is L when $\forall\varepsilon>0\ \exists\delta>0:\ x\in A,\ 0<x-a<\delta\Rightarrow|f(x)-L|<\varepsilon$. The left definition uses $0<a-x<\delta$ and left-side accumulation.`),
+ {"type":"p","text":"设想收费在用量跨过某门槛时从 5 元切换到 8 元。由门槛左侧逼近与由右侧逼近，读数可以趋向不同目标；门槛处具体收多少另有规则。"},
+        {"type":"p","text":"left-hand 与 right-hand limit 分别只检查对应侧的合法输入。讨论双侧存在与两侧相等时，还要确认两侧都有足够近的定义域输入。"},
+        callout('One-sided limits',String.raw`For $a\in(A\cap(a,\infty))'$, the right limit is L when $\forall\varepsilon>0\ \exists\delta>0:\ x\in A,\ 0<x-a<\delta\Rightarrow|f(x)-L|<\varepsilon$. The left definition uses $0<a-x<\delta$ and left-side accumulation.`),
  p(String.raw`右极限不是 x 必须为正，而是 $x>a$；当 a=−3 时，−2.9 也是来自右侧。方向相对于中心决定，输出可以正、负或零。`)),
  s('agreement','Two available sides recover the full limit','左右目标相同，而且两侧都确实能接近','存在性条件不能真空略去。',
  proof('Two-sided and matching one-sided limits',String.raw`Assume a is a limit point from both sides of A.`,String.raw`Show the full finite limit is L iff both one-sided limits are L.`,[
@@ -108,10 +116,12 @@ export const limitFoundationLessons:DeepLesson[]=[
 },
 {
  id:'infinite-limits',minutes:27,sourcePages:[45,46],sourceRefs:['Definition 5.1(ii)–(iii) · printed pp.45–46','Teaching expansion: threshold constructions, unsigned infinity and corrected sign conditions'],
- lead:'趋于无穷不是输出最后到达了一个叫无穷的数，而是任意指定的有限高度都会被所有足够近的合法输入超过。它比无界更强，还必须区分正向、负向和绝对值增长。',
+ lead:"靠近一个有限位置时，输出可能不趋向有限目标，而是最终超过任何给定高度。这是另一种精确的极限行为。",
  sections:[
  s('definitions','Use arbitrary finite thresholds instead of error bands','阈值先给，窗口后选','无穷不是 R 中可以代入运算的数。',
- m(String.raw`f(x)\to+\infty\iff\forall M>0\ \exists\delta>0:\ x\in A,\ 0<|x-a|<\delta\Rightarrow f(x)>M.`),
+ {"type":"p","text":"反平方模型在与源点距离趋零时数值持续增长。数学上让距离任意小，便得到无界趋势；现实装置在极小尺度上是否仍遵守模型，需要另行验证。"},
+        {"type":"p","text":"以 1/x² 在零附近为例，输入中心有限、输出阈值任意大。每一项实际函数值仍是实数，正无穷不是一个可直接代入普通运算的最终读数。"},
+        m(String.raw`f(x)\to+\infty\iff\forall M>0\ \exists\delta>0:\ x\in A,\ 0<|x-a|<\delta\Rightarrow f(x)>M.`),
  m(String.raw`f(x)\to-\infty\iff\forall M>0\ \exists\delta>0:\ x\in A,\ 0<|x-a|<\delta\Rightarrow f(x)<-M.`),
  p(String.raw`仍要求 $a\in A'$。写负阈值 m<0 或写 −M、$M>0$ 是等价表述。窗口中所有输入都须超过要求，仅找到某些很大的输出并不够。`)),
  s('example','A reciprocal square exceeds every height','给出阈值对应的明确窗口','正性与二次增长一并核对。',
@@ -135,10 +145,12 @@ export const limitFoundationLessons:DeepLesson[]=[
 },
 {
  id:'limits-at-infinity',minutes:27,sourcePages:[45,46],sourceRefs:['Definition 5.1(iv)–(v) · printed pp.45–46','Teaching expansion: unbounded-domain hypotheses, signed tails and two-tail limits'],
- lead:'无穷远极限改变的是输入接近的方式：不再围绕一个有限点，而是考察所有足够靠右、靠左或绝对值足够大的输入。输出仍可趋于有限数，也可无限增长。',
+ lead:"不再盯着某个附近位置，而是把输入推得越来越远，极限就变成对所有足够远输入的共同保证。",
  sections:[
  s('definitions','Replace a small radius by a large input threshold','输入位置与输出目标分开命名','定义域必须向相应方向无界。',
- callout('Finite limits on tails',String.raw`If A is unbounded above, $\lim_{x\to+\infty}f(x)=L$ means $\forall\varepsilon>0\ \exists R>0:\ x\in A,\ x>R\Rightarrow|f(x)-L|<\varepsilon$. For $x\to-\infty$, assume A unbounded below and require $x<-R$.`),
+ {"type":"p","text":"在一个固定成本分摊模型中，每单位分摊额是 F/x，F 固定为正、x 为数量。数量持续增长时分摊额趋零；这不包含现实中总固定成本也随规模增长的情况。"},
+        {"type":"p","text":"输入阈值 R 控制“足够远”，输出误差 ε 控制“足够近”。$x\\to+\\infty$ 与 $x\\to-\\infty$ 需要分别处理，不能仅靠画图的一端推断另一端。"},
+        callout('Finite limits on tails',String.raw`If A is unbounded above, $\lim_{x\to+\infty}f(x)=L$ means $\forall\varepsilon>0\ \exists R>0:\ x\in A,\ x>R\Rightarrow|f(x)-L|<\varepsilon$. For $x\to-\infty$, assume A unbounded below and require $x<-R$.`),
  p(String.raw`若 A 有上界，选更大的 R 会使右尾没有输入，导致任意 L 真空成立。因此与有限点处的聚点条件一样，这里需要定义域相应方向无界，保证真正有输入可检查。`)),
  s('reciprocal','The reciprocal tends to zero on both tails','远离原点控制倒数','正负输入用绝对值统一估计。',
  proof('The reciprocal has zero limit at infinity',String.raw`Let $f(x)=1/x$ on $\mathbb R\setminus \{0\}$.`,String.raw`Show $\lim_{x\to+\infty}1/x=\lim_{x\to-\infty}1/x=0$.`,[
@@ -161,10 +173,12 @@ export const limitFoundationLessons:DeepLesson[]=[
 },
 {
  id:'local-boundedness',minutes:23,sourcePages:[47,51],sourceRefs:['Proposition 5.5(v)–(vi) · printed pp.47–51','Teaching expansion: full versus punctured local bounds and converse failures'],
- lead:'有限极限先给出一个很实用的粗保证：输出在足够小的去心邻域内不会失控。它不要求求出最小界，却为乘积极限等后续证明提供一个与输入无关的固定常数。',
+ lead:"若输出真的趋向一个有限目标，就不可能在每个任意小窗口内仍出现无限高的尖峰。有限极限自带局部范围控制。",
  sections:[
  s('statement','Finite convergence supplies a uniform local bound','同一个 M 控制整个小窗口','局部与全域、去心与含心分别区别。',
- callout('Local boundedness from a finite limit',String.raw`If $f:A\to \mathbb R$ has finite limit L at $a\in A'$, there exist $r>0$ and $M>0$ such that $x\in A$ and $0<|x-a|<r$ imply $|f(x)|\le M$.`),
+ {"type":"p","text":"假设基准附近的理想化读数趋近 2，选误差小于 1 就把足够近的去心读数放进 (1,3)。这并没有声称远处读数也受同一范围约束。"},
+        {"type":"p","text":"先用一个固定正误差取得 δ，再把输出与 L 的距离估计改写成绝对值界。结论首先是 punctured local boundedness，中心值与整个定义域需要分别检查。"},
+        callout('Local boundedness from a finite limit',String.raw`If $f:A\to \mathbb R$ has finite limit L at $a\in A'$, there exist $r>0$ and $M>0$ such that $x\in A$ and $0<|x-a|<r$ imply $|f(x)|\le M$.`),
  p(String.raw`这条界不能依赖正在变化的 x。写 $|f(x)|\le |f(x)|+1$ 对每个点都成立，却没有提供共同常数。定理只控制靠近 a 的一段局部输入，不涉及远处。`)),
  s('proof','Use one fixed accuracy rather than every accuracy','把 ε 固定成一就足够','不用重新证明任意误差来得到粗界。',
  proof('Finite limit implies punctured local boundedness',String.raw`Assume $\lim_{x\to a}f(x)=L\in\mathbb R$.`,String.raw`Find a fixed positive local bound.`,[

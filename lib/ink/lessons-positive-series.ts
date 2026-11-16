@@ -2,10 +2,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const positiveSeriesLessons:DeepLesson[]=[
 {
  id:'positive-bounded',minutes:23,sourcePages:[82,82],sourceRefs:['Proposition 8.11 · printed p.82','Teaching expansion: nonnegative extension, eventual signs and the signed counterexample'],
- lead:'非负项把每次增量的方向固定下来，所以部分和不会回头。此时要判断是否有有限和，只需看累计结果能否被一个共同上界包住；这条简化对一般变号级数并不成立。',
+ lead:"只增加、不回退的总账，如果始终有一个共同上限，就一定趋向有限总额。正项让有界性变成收敛判据。",
  sections:[
  s('statement','Nonnegative series converge exactly when partial sums are bounded','上界必须共同服务所有部分和','通项有界不是这里的条件。',
- callout('Bounded-partial-sum criterion',String.raw`If $a_n\ge 0$ for every n, then $\sum a_n$ converges iff its partial sums $s_n$ are bounded above. In that case its sum is $\operatorname{sup}\{s_n:n\in N\}$.`),
+ {"type":"p","text":"设想所有新增成本都非负，并已证明无论做多少次，总成本都不超过某个固定预算。累计额不降且有上界，因此在实数中有有限极限。"},
+        {"type":"p","text":"非负项使 partial sums 单调，再用 monotone convergence。若允许正负抵消，部分和有界仍可能振荡，不能把该判据直接推广。"},
+        callout('Bounded-partial-sum criterion',String.raw`If $a_n\ge 0$ for every n, then $\sum a_n$ converges iff its partial sums $s_n$ are bounded above. In that case its sum is $\operatorname{sup}\{s_n:n\in N\}$.`),
  p(String.raw`讲义用正项表述，零项也不破坏单调性，故可自然推广到非负项。要检查的是累计 $s_n$，不是单个 $a_n$；调和通项被一控制，部分和仍无界。`)),
  s('proof','Monotone convergence applies to the partial-sum sequence','非负增量给顺序，完备性给目标','反方向由收敛蕴含有界。',
  proof('The positive-series criterion',String.raw`Let $a_n\ge 0$ and $s_n=\sum _{k=1}^n$ $a_k$.`,String.raw`Prove the equivalence and identify the sum.`,[
@@ -29,10 +31,12 @@ export const positiveSeriesLessons:DeepLesson[]=[
 },
 {
  id:'comparison-test',minutes:26,sourcePages:[82,82],sourceRefs:['Theorem 8.12; Remark 8.13; Example 8.14 · printed p.82','Teaching expansion: both valid directions, eventual inequalities and signed failure'],
- lead:'比较判别是在部分和之间传递大小控制：较大的非负累计和若有限，较小的也被限制；较小的已经无界，则较大的无法有限。反过来的两个方向一般都没有结论。',
+ lead:"当一个未知总量逐项不超过已知可控总量时，可以借来它的上界。比较法传递的是有方向的控制。",
  sections:[
  s('statement','Use an upper comparison for convergence and a lower one for divergence','前提是最终非负并同指标比较','两条方向不是任意互换。',
- callout('Comparison test',String.raw`If $0\le a_n\le b_n$ for all sufficiently large n, then convergence of $\sum b_n$ implies convergence of $\sum a_n$. Divergence of $\sum a_n$ implies divergence of $\sum b_n$. In the nonnegative tails, divergence means partial sums tending to $+\infty $.`),
+ {"type":"p","text":"假设每期成本 $a_n$ 都不超过一份已证明总额有限的预算分配 $b_n$，那么每个有限累计也不超过对应预算累计，最终总成本便受共同控制。"},
+        {"type":"p","text":"正项比较要求最终 0≤$a_n$≤$b_n$。用大者收敛控制小者，或用小者发散推动大者；把这两条箭头倒过来就会失去结论。"},
+        callout('Comparison test',String.raw`If $0\le a_n\le b_n$ for all sufficiently large n, then convergence of $\sum b_n$ implies convergence of $\sum a_n$. Divergence of $\sum a_n$ implies divergence of $\sum b_n$. In the nonnegative tails, divergence means partial sums tending to $+\infty $.`),
  p(String.raw`有限个早期项不影响收敛性，故只需最终比较。若没有非负下界，$a_n\le b_n$ 不能按同一方式约束小级数的大小。`)),
  s('proof','Transfer a bounded tail partial sum','先删有限前段，所有累计保持非负','再用前篇有界部分和判据。',
  proof('Convergence by an upper majorant',String.raw`Assume $0\le a_n\le b_n$ for $n\ge N$ and $\sum b_n$ converges.`,String.raw`Show $\sum a_n$ converges.`,[
@@ -55,10 +59,12 @@ export const positiveSeriesLessons:DeepLesson[]=[
 },
 {
  id:'p-series',minutes:29,sourcePages:[82,82],sourceRefs:['Theorem 8.15 · printed p.82','Teaching expansion: a full dyadic proof for 1<p<2 without integrals','Dependency: standard positive real-power order laws; their construction is treated in the exponential appendix'],
- lead:'p 级数的阈值一来自每个二倍区间的总贡献：约 2^k 个项，每项约 2^{-kp}，所以块贡献像 2^{k(1−p)}。这个观察可直接变成完整证明，不需要积分判别。',
+ lead:"下降得更快究竟能否阻止累积，要看长段总贡献如何变化。p 级数用一个指数参数展示临界速度。",
  sections:[
  s('statement','The exact real threshold is p>1','所有 n≥1 的底数均为正','实指数幂的标准次序法则是前提。',
- callout('p-series theorem',String.raw`For real p, the series $\sum_{n=1}^{\infty}n^{-p}$ converges if and only if $p>1$, under the standard positive real-power laws.`),
+ {"type":"p","text":"成本按 1/n 缩小时，倍长区间仍保留固定贡献；按 1/n² 缩小时，同样分组的贡献会随组号衰减。两者都趋零，累计行为却不同。"},
+        {"type":"p","text":"对正项 1/n^p，结论以 p=1 为临界：p>1 收敛，其余发散。比较或分组负责说明速度门槛，不能只凭“小数越来越小”判断。"},
+        callout('p-series theorem',String.raw`For real p, the series $\sum_{n=1}^{\infty}n^{-p}$ converges if and only if $p>1$, under the standard positive real-power laws.`),
  p(String.raw`讲义只证明 $p\ge 2$ 的收敛方向，将 $1<p<2$ 的证明留到后续课程。本篇标记为教学拓展，用二倍分块补齐全部 $p>1$，并分别处理 $p\le 0$ 与 $0<p\le 1$ 的失败。`)),
  s('divergence','The nonconvergent side reduces to terms or the harmonic lower bound','负 p 不能只套递减块估计','分支完整覆盖全部 p≤1。',
  proof('Divergence when p≤1',String.raw`Consider $a_n=n^{-p}>0$.`,String.raw`Show the series diverges for every $p\le 1$.`,[
@@ -84,10 +90,12 @@ export const positiveSeriesLessons:DeepLesson[]=[
 },
 {
  id:'limit-comparison',minutes:27,sourcePages:[83,83],sourceRefs:['Theorem 8.16 · printed p.83','Teaching expansion: explicit two-sided constants, zero/infinite-ratio implications and positivity checks'],
- lead:'极限比较把“两个通项长期同一尺度”变成两条带固定常数的不等式。有限严格正的比值目标让上下比较都存在；比值趋零或无穷时，只剩部分单向结论，不能继续宣布同敛散。',
+ lead:"两份支出的逐项比例若最终稳定在一个正有限数，长期尾部就只差有限倍数，收敛行为因此相同。",
  sections:[
  s('statement','A finite positive ratio gives the same convergence character','非零且有限两条件都不可省','逐项最终正保证比值有定义。',
- callout('Limit comparison test',String.raw`Let $a_n,b_n$ be eventually positive and $a_n/b_n\to c$ with $0<c<\infty $. Then $\sum a_n$ converges iff $\sum b_n$ converges.`),
+ {"type":"p","text":"假设某项复杂成本与 1/n² 的比值趋向 3，那么足够晚时它能夹在两个固定正倍的 1/n² 之间。无需知道每期精确成本，就能借用参照级数。"},
+        {"type":"p","text":"positive finite ratio limit 给出双向比较。比例趋零或正无穷时不再自动得到同等结论，要按能够建立的那一侧不等式判断。"},
+        callout('Limit comparison test',String.raw`Let $a_n,b_n$ be eventually positive and $a_n/b_n\to c$ with $0<c<\infty $. Then $\sum a_n$ converges iff $\sum b_n$ converges.`),
  p(String.raw`因比值非负，若它有非零有限目标就必为正。写 $c\ne 0$ 时仍应说明是有限实数极限，不能把 $c=\infty $ 混进该等价结论。`)),
  s('proof','Convert ratio convergence into two fixed comparisons','误差取 c/2 留出正下界','再分别传递两个方向。',
  proof('Two-sided comparison from a positive ratio limit',String.raw`Assume $a_n/b_n\to c\in (0,\infty )$ with positive tails.`,String.raw`Prove the two series are simultaneously convergent or divergent.`,[
@@ -111,10 +119,12 @@ export const positiveSeriesLessons:DeepLesson[]=[
 },
 {
  id:'ratio-test',minutes:28,sourcePages:[83,83],sourceRefs:['Theorem 8.17; Remark 8.18; Example 8.19 · printed p.83','Correction: geometric majorant is indexed by tail offset a_{N+k}≤a_Nq^k','Teaching expansion: r=0, r=1, r=∞ and eventual positivity'],
- lead:'比值判别不只是看某项比前一项小。关键是比例最终被一个固定小于一的数控制，才能连乘成几何衰减；极限恰好一时，这份固定余量消失，判别便不再决定结论。',
+ lead:"相邻项若最终按一个小于 1 的固定倍率衰减，尾部就能被等比级数收住。比值判别寻找这种稳定的收缩余量。",
  sections:[
  s('statement','A ratio limit strictly below one gives convergence','最终严格正保证比值合法','零项无限出现时不能直接套这个版本。',
- callout('Ratio test for positive terms',String.raw`Let $a_n>0$ eventually and $a_{n+1}/a_n\to r$. If $0\le r<1$, $\sum a_n$ converges. If $r>1$, including $r=+\infty $, it diverges. At $r=1$ the test is inconclusive.`),
+ {"type":"p","text":"若后续每笔成本至多为前笔的 0.8 倍，从某笔开始就有一条等比上界。若比值只是趋向 1，却可能衰减得太慢，也可能已经足够快。"},
+        {"type":"p","text":"当正项比值极限 q<1，先选 q<r<1，再取得统一尾部比值界。q=1 时判别失效，调和与平方倒数级数提供相反结果。"},
+        callout('Ratio test for positive terms',String.raw`Let $a_n>0$ eventually and $a_{n+1}/a_n\to r$. If $0\le r<1$, $\sum a_n$ converges. If $r>1$, including $r=+\infty $, it diverges. At $r=1$ the test is inconclusive.`),
  p(String.raw`若分析的是变号级数，可对 $|a_n|$ 使用同一比例思路，结论是绝对收敛。当前定理先在正项背景建立，不隐藏绝对值或零分母问题。`)),
  s('proof-small','A strict gap below one produces a geometric majorant','选 q 位于 r 与一之间','尾部位移 k 与原指标 N+k 分开。',
  proof('Convergence when r<1',String.raw`Assume the positive ratio limit r satisfies $r<1$.`,String.raw`Show $\sum a_n$ converges.`,[

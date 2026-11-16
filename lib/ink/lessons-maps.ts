@@ -3,10 +3,12 @@ import {type DeepLesson,p,m,callout,table,proof} from './lesson-types';
 export const mapLessons:DeepLesson[]=[
 {
  id:'cartesian',minutes:25,sourcePages:[10,10],sourceRefs:['Definitions 1.40–1.41 · printed p.10','Correction: swapped pairs or products need not always be different','Teaching expansion: projections, empty factors and product inclusion'],
- lead:'笛卡尔积把两个来源的对象组合成带位置的整体。它不是找共同元素，而是记录第一分量从哪里来、第二分量从哪里来；这正是函数图像和关系所需的结构。',
+ lead:"两个维度各选一个，就形成一个有顺序的组合。交换位置，通常意味着把问题换了。",
  sections:[
  {id:'ordered',title:'An ordered pair preserves positions',zh:'同样的分量，顺序也属于信息',summary:'有序对与无序集合承担不同任务。',blocks:[
- callout('Ordered pairs',String.raw`An ordered pair $(a,b)$ has first component $a$ and second component $b$. Its defining equality rule is $(a,b)=(c,d)$ if and only if $a=c$ and $b=d$.`),
+ {"type":"p","text":"安排演出时，一个节目与一个时间段组成一项候选安排。所有节目配所有时段构成组合空间；某个组合后来能否采用，还要额外加入场地等限制。"},
+        {"type":"p","text":"A times B 的元素是 ordered pair (a,b)，不是把 A、B 混在一起的名单。第一坐标来自 A，第二坐标来自 B，后续函数图像会从这些组合中挑出特殊的一批。"},
+        callout('Ordered pairs',String.raw`An ordered pair $(a,b)$ has first component $a$ and second component $b$. Its defining equality rule is $(a,b)=(c,d)$ if and only if $a=c$ and $b=d$.`),
  p(String.raw`$\{1,2\}=\{2,1\}$，但 $(1,2)\ne(2,1)$。如果两个分量相同，则 $(1,1)$ 与交换后的自己相等。因此讲义中的“交换就不同”应读成一般不能随意交换，而不是断言任何交换都必然改变对象。`),
  p(String.raw`有序对的相等逐个位置检查。不能只说两边使用了相同元素，也不能把 $(a,b)$ 当成只含 $a,b$ 的集合。本课使用这个相等规则，不需要展开有序对在公理集合论中的编码。`)
  ]},
@@ -40,10 +42,12 @@ export const mapLessons:DeepLesson[]=[
 },
 {
  id:'function-definition',minutes:26,sourcePages:[11,12],sourceRefs:['Definitions 2.1–2.2 and Example 2.6 · printed pp.11–12','Teaching expansion: totality, uniqueness, graphs and empty domains'],
- lead:'函数不只是一个计算公式，而是一份完整的对应说明：哪些输入允许进入、输出被要求落在哪里，以及每个输入恰好得到哪个输出。存在与唯一两项缺一不可。',
+ lead:"函数的承诺是：给定一个允许的输入，就有且只有一个确定输出。它不要求不同输入产生不同结果。",
  sections:[
  {id:'three-data',title:'A map includes its domain and codomain',zh:'公式之外，还需要输入与输出范围',summary:'同一法则配不同范围，会得到性质不同的映射。',blocks:[
- callout('Function as a map',String.raw`A function $f:A\to B$ assigns to each $a\in A$ exactly one element $f(a)\in B$. Its data include the domain A, the codomain B and the assignment rule.`),
+ {"type":"p","text":"假设按一种明确规则把每位学生映到其当前所属班级，每位学生有唯一班级，多位学生却可以同班。若有人同时被规则指定两个不同班级，这就不是同一意义下的函数。"},
+        {"type":"p","text":"学生集合是 domain，预先声明的班级集合是 codomain，规则给出 f(x)。输入是否全部处理、输出是否唯一，是定义的要求；一一对应则是后面的额外性质。"},
+        callout('Function as a map',String.raw`A function $f:A\to B$ assigns to each $a\in A$ exactly one element $f(a)\in B$. Its data include the domain A, the codomain B and the assignment rule.`),
  p(String.raw`$x\mapsto x^2$ 从实数到实数时既非单射也非满射；从实数到非负实数时是满射；从非负实数到非负实数时是双射。法则没有改变，但允许输入与目标范围改变了，因此不能只看到一个平方公式就宣布映射的全部性质。`),
  p(String.raw`日常把公式称为函数很方便，本课程做严谨判断时要把范围补齐。并非必须有一个初等公式才能定义函数：有限查表、分段规则或满足唯一性的抽象对应都可以。`)
  ]},
@@ -78,10 +82,12 @@ export const mapLessons:DeepLesson[]=[
 },
 {
  id:'dirichlet',minutes:27,sourcePages:[11,11],sourceRefs:['Example 2.3 · printed p.11','Teaching expansion: density-based proof of discontinuity at every real point','Dependencies: rational and irrational density are identified, not silently assumed'],
- lead:'狄利克雷函数提醒我们，函数由明确规则决定，不由“能不能画出一条平滑曲线”决定。它在任意小区间里都取零和一，因而把合法函数与连续函数之间的距离展示得非常清楚。',
+ lead:"一个函数可以处处有精确规则，却完全没有平滑的变化。定义得清楚，与变化得连续，是两回事。",
  sections:[
  {id:'definition',title:'A rule based on rationality',zh:'每个实数按有理或无理分类',summary:'两个分支穷尽全部输入，且互不重叠。',blocks:[
- m(String.raw`D:\mathbb R\to\{0,1\},\qquad D(x)=\begin{cases}1,&x\in\mathbb Q,\\0,&x\notin\mathbb Q.\end{cases}`),
+ {"type":"p","text":"设想一盏理想化指示灯：输入有理数时亮，输入无理数时灭。任意细的实数区间内都能找到两类输入，所以不断提高输入精度仍不能固定灯的状态。"},
+        {"type":"p","text":"这只是精确数学规则，不是可据有限位读数实施的仪器。输出取 1 或 0，利用两类数都稠密的性质，可以严格分析 Dirichlet function 的极限与连续性。"},
+        m(String.raw`D:\mathbb R\to\{0,1\},\qquad D(x)=\begin{cases}1,&x\in\mathbb Q,\\0,&x\notin\mathbb Q.\end{cases}`),
  p(String.raw`例如 $D(0)=1$，$D(1/3)=1$，$D(\sqrt2)=0$。每个实数要么有理、要么无理，不会同时两者成立，所以规则对每个输入给出恰好一个合法输出。是否容易通过有限小数计算判断某个表示，不影响这个数学定义的明确性。`),
  p(String.raw`它是有理数集合的 indicator function，也写作 $\mathbf1_{\mathbb Q}$。一般集合的示性函数用一记录成员资格，用零记录不属于；这里的特殊性来自有理数和无理数在实数轴上的分布。`)
  ]},
@@ -114,10 +120,12 @@ export const mapLessons:DeepLesson[]=[
 },
 {
  id:'domain-image',minutes:24,sourcePages:[11,13],sourceRefs:['Definition 2.2 and Example 2.7 · printed pp.11–13','Teaching expansion: images of subsets, fibers and empty images'],
- lead:'定义域告诉我们哪些输入需要服务，陪域规定允许的目标，像集记录真正到达的输出。三者一旦分清，满射、逆映射与函数限制中的许多混淆就会自然消失。',
+ lead:"一条规则允许接收什么、声明输出到哪里、实际上输出了什么，是三个不同的问题。",
  sections:[
  {id:'definitions',title:'Three sets with different roles',zh:'输入、目标与实际到达',summary:'陪域是声明，像集是由规则决定的结果。',blocks:[
- callout('Definition 2.2',String.raw`For $f:A\to B$, the domain is A, the codomain is B, and the image is $f(A)=\{b\in B:\exists a\in A,\ f(a)=b\}$. Always $f(A)\subseteq B$.`),
+ {"type":"p","text":"设想将每位学生映到其选定导师。学校的全部导师是可选输出范围，但这一届学生可能只选到其中一部分；那部分才是实际像集。"},
+        {"type":"p","text":"domain 是输入范围，codomain 是声明的输出范围，image 是真正出现的 f(x)。满射比较 image 与 codomain，不能把两者在定义时就默认相等。"},
+        callout('Definition 2.2',String.raw`For $f:A\to B$, the domain is A, the codomain is B, and the image is $f(A)=\{b\in B:\exists a\in A,\ f(a)=b\}$. Always $f(A)\subseteq B$.`),
  p(String.raw`域内每个输入必须有输出；陪域中某个点却可能没有任何输入到达。这不违反函数定义，只会影响满射判断。像集不能任意指定，需要由法则与整个域共同决定。`)
  ]},
  {id:'squares',title:'The square rule exposes all three roles',zh:'平方映射怎样随范围改变',summary:'改变陪域不会改变已允许输入的计算值。',blocks:[
@@ -150,10 +158,12 @@ export const mapLessons:DeepLesson[]=[
 },
 {
  id:'preimage',minutes:29,sourcePages:[11,11],sourceRefs:['Definition 2.2(4) · printed p.11','Teaching expansion: inverse-image identities, direct-image inclusions and fibers'],
- lead:'原像把输出端的条件拉回输入端。它只是收集满足某个目标条件的所有来源，不要求每个目标有来源，也不要求来源唯一，因此任何函数都可以讨论原像。',
+ lead:"有时我们关心的不是某个输入会产生什么，而是哪些输入能把结果送进指定范围。原像把筛选方向反过来。",
  sections:[
  {id:'definition',title:'Definition: pull a target condition back',zh:'输出在 C 里，输入就被保留',summary:'原像集合位于定义域内，而不是陪域内。',blocks:[
- callout('Definition 2.2(4)',String.raw`For $f:A\to B$ and $C\subseteq B$, define $f^{-1}(C)=\{a\in A:f(a)\in C\}$. This inverse-image notation is defined for every function, whether or not an inverse function exists.`),
+ {"type":"p","text":"设想一个按小时数计算费用的明确函数，想找费用不超过预算的所有时长。可以有多个合格时长，甚至一个都没有；不需要先保证收费规则可逆。"},
+        {"type":"p","text":"对输出集合 B，preimage 收集所有满足 $f(x)\\in B$ 的合法 x。符号 f inverse(B) 在这里表示集合原像，不预设存在一个逆函数。"},
+        callout('Definition 2.2(4)',String.raw`For $f:A\to B$ and $C\subseteq B$, define $f^{-1}(C)=\{a\in A:f(a)\in C\}$. This inverse-image notation is defined for every function, whether or not an inverse function exists.`),
  p(String.raw`先固定输入 a，算出 f(a)，再检查输出是否落在 C。没有额外的“从输出唯一反算输入”的要求。若 C 含未被到达的目标，它们不会贡献成员；若某个目标有多个来源，则全部合法来源都留下。`)
  ]},
  {id:'example',title:'Solve inequalities to compute a preimage',zh:'原像把目标区间翻译成输入条件',summary:'多分支要完整保留，端点按原不等式判断。',blocks:[
@@ -187,10 +197,12 @@ export const mapLessons:DeepLesson[]=[
 },
 {
  id:'elementary-functions',minutes:25,sourcePages:[11,12],sourceRefs:['Elementary-function discussion · printed pp.11–12','Teaching expansion: natural domains, cancellation holes and branch restrictions','Exponential and logarithmic constructions remain in their later course nodes'],
- lead:'熟悉的公式仍然需要合法范围。求定义域是在逐层检查运算何时有意义；约分和化简可以改变写法，却不会自动填补原来缺失的输入。',
+ lead:"熟悉的函数名字并不能代替定义域检查。一条表达式只有在所有运算合法时，才真正给出对应的输出。",
  sections:[
  {id:'families',title:'Familiar expressions are families of maps',zh:'初等公式是起点，不是免检通行证',summary:'先给实数范围，再检查每种运算的要求。',blocks:[
- table(['Expression family','Real-domain requirement'],[
+ {"type":"p","text":"若模型用“面积的平方根”表示正方形边长，负面积不能作为实数输入；若用数量的倒数表示平均分摊，零数量也必须先排除。"},
+        {"type":"p","text":"将表达式逐层拆成基本运算，并追踪各层允许的输入。图像的整体形状帮助理解，domain 和每一步运算的条件则负责保证公式有意义。"},
+        table(['Expression family','Real-domain requirement'],[
  ['Polynomial','Every real input is allowed.'],
  ['Rational expression p(x)/q(x)','The denominator must be nonzero.'],
  ['Even root','The radicand must be nonnegative.'],
@@ -225,10 +237,12 @@ export const mapLessons:DeepLesson[]=[
 },
 {
  id:'injectivity',minutes:27,sourcePages:[12,13],sourceRefs:['Definition 2.5(1), Examples 2.6–2.7 · printed pp.12–13','Teaching expansion: fibers, domain restriction and inverse existence on the image'],
- lead:'单射保留区分输入所需的信息：不同输入不能被压成同一个输出。证明单射通常从两个输出相等开始，追问是否必然来自同一个输入。',
+ lead:"如果只看结果就能区分原来的输入，函数才没有把不同对象压成同一个标记。单射衡量这种区分能力。",
  sections:[
  {id:'definition',title:'Definition: no collisions',zh:'不同输入不能碰到同一输出',summary:'约束两个输入之间的关系，不是一个输入的单值性。',blocks:[
- callout('Definition 2.5(1)',String.raw`A map $f:A\to B$ is injective if for all $x,y\in A$, $f(x)=f(y)$ implies $x=y$. Equivalently, $x\ne y$ implies $f(x)\ne f(y)$.`),
+ {"type":"p","text":"假设系统给每位社员分配编号，若两个人得到同一编号，光凭编号就认不出是谁。一个没有分配给任何人的空号不妨碍这种识别能力。"},
+        {"type":"p","text":"injective 要求 f(x)=f(y) 推出 x=y。它控制碰撞，不控制输出范围是否全部用满；后者是 surjectivity 的问题。"},
+        callout('Definition 2.5(1)',String.raw`A map $f:A\to B$ is injective if for all $x,y\in A$, $f(x)=f(y)$ implies $x=y$. Equivalently, $x\ne y$ implies $f(x)\ne f(y)$.`),
  p(String.raw`任何函数已经要求一个输入只有一个输出；单射额外要求一个输出至多一个来源。常值函数在多元素域上是合法函数，却不是单射。域只有一个元素或为空时，则没有两个不同输入造成冲突，单射条件自然成立。`)
  ]},
  {id:'proof',title:'Start with equal outputs',zh:'把待排除的碰撞作为起点',summary:'任意两个输入的相等输出都必须被处理。',blocks:[
@@ -260,10 +274,12 @@ export const mapLessons:DeepLesson[]=[
 },
 {
  id:'surjectivity',minutes:27,sourcePages:[12,13],sourceRefs:['Definition 2.5(2) and Example 2.7 · printed pp.12–13','Teaching expansion: quantified witnesses, target dependence and empty cases'],
- lead:'满射承诺每个声明的目标都真正能到达。证明时由目标先出场，再构造一个合法输入；这个输入不必唯一，但必须同时满足定义域条件与输出等式。',
+ lead:"一个规则能处理每个输入，不代表它能生成每个预期输出。满射检查的是输出范围有没有被遗漏。",
  sections:[
  {id:'definition',title:'Definition: no target is missed',zh:'陪域中的每个对象都有来源',summary:'定义直接比较声明目标与实际像。',blocks:[
- callout('Definition 2.5(2)',String.raw`A function $f:A\to B$ is surjective if $\forall b\in B\ \exists a\in A:f(a)=b$. Equivalently, $f(A)=B$.`),
+ {"type":"p","text":"假设学生分配到三个研讨班，规则给每位学生一个班级，但第三个班无人被分配。规则仍是函数，却没有覆盖全部预先声明的班级。"},
+        {"type":"p","text":"surjective 要求每个 codomain 中的 y 都能找到至少一个输入 x 使 f(x)=y。可以多个人对应同一个 y；关键是一个输出候选也不遗漏。"},
+        callout('Definition 2.5(2)',String.raw`A function $f:A\to B$ is surjective if $\forall b\in B\ \exists a\in A:f(a)=b$. Equivalently, $f(A)=B$.`),
  p(String.raw`顺序是先给任意目标 b，再选可依赖 b 的来源 a。定义没有要求一个输入同时映到所有目标，也没有要求每个目标只有一个来源。后者是单射负责的条件。`)
  ]},
  {id:'proof',title:'Construct a source from an arbitrary target',zh:'从目标反求，再验证来源合法',summary:'解出公式只是构造候选，还不是完整证明。',blocks:[

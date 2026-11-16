@@ -2,10 +2,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const sequenceConstructionLessons:DeepLesson[]=[
 {
  id:'arithmetic-mean-limit',minutes:28,sourcePages:[73,73],sourceRefs:['Corollary 7.12 · printed p.73 (proof supplied as teaching expansion)','Teaching expansion: finite-head/tail proof, converse failure and general averaging boundary'],
- lead:'算术平均保留一个已经存在的有限极限，因为固定前段的影响被不断增长的分母稀释，而后段本来已逐项接近目标。证明必须同时处理这两部分，不能只说“大多数项差不多”。',
+ lead:"早期的偏差会被越来越多的新数据摊薄。如果原数据最终稳定，累计平均也会走向同一目标。",
  sections:[
  s('statement','Averaging convergent terms preserves the limit','平均是另一条数列，不是原项','有限收敛是当前前提。',
- callout('Arithmetic mean theorem',String.raw`If $a_n\to L$∈R, then $A_n=(a_1+\cdots+a_n)/n\to L$. This is often called the Cesàro mean theorem.`),
+ {"type":"p","text":"设想开头几次测量偏差很大，后来读数稳定趋向 L。前几次误差总量固定，除以越来越大的样本数会变小；后面各次误差则由同一精度控制。"},
+        {"type":"p","text":"arithmetic mean 把前 n 项相加后除以 n。证明分成有限 prefix 与统一受控 tail；平均收敛的逆命题不成立，正负振荡也可能在平均中抵消。"},
+        callout('Arithmetic mean theorem',String.raw`If $a_n\to L$∈R, then $A_n=(a_1+\cdots+a_n)/n\to L$. This is often called the Cesàro mean theorem.`),
  p(String.raw`$A_n$ 的每一项使用前 n 个原项，随着 n 改变，参与平均的数量也改变。不能把固定有限和的极限法则直接搬到“n 项的和”，因为加项数量并非固定。`)),
  s('decomposition','Separate a fixed head from an accurate tail','先固定精度对应的分界，再让分母增长','前段可能很大，但项数固定。',
  m(String.raw`A_n-L=\frac1n\sum_{k=1}^{n}(a_k-L).`),
@@ -29,10 +31,12 @@ export const sequenceConstructionLessons:DeepLesson[]=[
 },
 {
  id:'geometric-mean-limit',minutes:34,sourcePages:[73,73],sourceRefs:['Corollary 7.13 · printed p.73 (proof supplied as teaching expansion)','Teaching expansion: constant-root lemma, logarithm-free proof and separate zero-limit case'],
- lead:'几何平均把前 n 项相乘后取 n 次根。正项条件让它有明确实数意义；有限前段不再通过 1/n 的线性权重消失，而是通过固定正数的 n 次根趋于一而逐渐失去影响。',
+ lead:"连续倍率的平均不能靠相加描述。几何平均寻找的是一个重复 n 次后，产生同样总乘积的统一倍率。",
  sections:[
  s('statement','Positive convergent terms have matching geometric means','极限可为零，但证明必须分开','全项严格正避免乘积根式歧义。',
- callout('Geometric mean theorem',String.raw`If $a_n>0$ for every n and $a_n\to L$∈$[0,\infty )$, then $G_n=(a_1a_2\cdots a_n)^{1/n}\to L$.`),
+ {"type":"p","text":"两期倍率分别为 2 与 1/2，总乘积是 1；统一每期倍率应是 1，而不是算术平均 1.25。这里比较倍率，不把收益率直接当金额相加。"},
+        {"type":"p","text":"正项的 geometric mean 是前 n 项乘积的 n 次根。固定前段的乘积开 n 次根后趋近 1，尾部则用共同的正上、下界控制；目标为零时单独处理。"},
+        callout('Geometric mean theorem',String.raw`If $a_n>0$ for every n and $a_n\to L$∈$[0,\infty )$, then $G_n=(a_1a_2\cdots a_n)^{1/n}\to L$.`),
  p(String.raw`负项会让某些偶次根没有实数意义，不能照搬。$L=0$ 时 log L 不存在，因此只用“取对数再用算术平均”并不是完整证明；本篇给不依赖对数的路线。`)),
  s('constant-root','A fixed positive factor has nth root tending to one','有限前段乘积的影响由此消失','先独立证明这条基础。',
  proof('Constant nth-root lemma',String.raw`Fix $C>0$ and let $r_n=C^{1/n}$, using the already established nonnegative root.`,String.raw`Show $r_n\to 1$.`,[
@@ -61,10 +65,12 @@ export const sequenceConstructionLessons:DeepLesson[]=[
 },
 {
  id:'ratio-root',minutes:26,sourcePages:[73,73],sourceRefs:['Corollary 7.14 · printed p.73 (proof supplied as teaching expansion)','Teaching expansion: exact initial-factor encoding, zero limit and converse counterexample'],
- lead:'相邻项比值描述每一步的乘法变化，n 次根描述从开头积累到第 n 项的平均乘法规模。把每一步比值连乘，正好恢复原项，因此几何平均成为两者之间的桥梁。',
+ lead:"相邻两步的倍率描述局部增长，而 n 次根描述从起点算起的平均增长。适当条件下，局部倍率的极限决定长期平均。",
  sections:[
  s('statement','A convergent positive ratio determines the root scale','根指数与当前项指标相同','允许有限比值极限为零。',
- callout('Ratio-to-root criterion',String.raw`If $a_n>0$ and $a_{n+1}/a_n\to L$∈$[0,\infty )$, then $a_n^{1/n}\to L$. This is a statement about a sequence's root scale, not by itself a series-convergence test.`),
+ {"type":"p","text":"若正数量连续乘以越来越接近 2 的倍率，前面少数特殊倍率只构成固定因子；开 n 次根后，这个固定因子的影响逐渐淡去。"},
+        {"type":"p","text":"先明确 $a_n$>0 及相邻比的有限极限，再把比值连乘还原为原项，通过几何平均建立 root limit。反方向不能仅凭相似外形断言，因为平均可能掩盖局部摆动。"},
+        callout('Ratio-to-root criterion',String.raw`If $a_n>0$ and $a_{n+1}/a_n\to L$∈$[0,\infty )$, then $a_n^{1/n}\to L$. This is a statement about a sequence's root scale, not by itself a series-convergence test.`),
  p(String.raw`正项保证比值与根都在合法实域内。若 $L=0$，仍可使用前篇已单独建立的零极限几何平均，不能以 log L 作证明。`)),
  s('encoding','Encode the first term and all later ratios','不要把初始因子无故删掉','用 n 个因子恢复第 n 项。',
  m(String.raw`b_1=a_1,\qquad b_n=\frac{a_n}{a_{n-1}}\ (n\ge2),\qquad\prod_{k=1}^n b_k=a_n.`),
@@ -87,10 +93,12 @@ export const sequenceConstructionLessons:DeepLesson[]=[
 },
 {
  id:'monotone-sequences',minutes:23,sourcePages:[73,73],sourceRefs:['Definition 7.15 · printed p.73','Teaching expansion: adjacent versus all-index order, eventual monotonicity and recursive propagation'],
- lead:'数列单调只需比较相邻项，却能通过有限传递控制所有先后指标。它描述变化方向，不保证变化幅度有限；与共同界结合后，才会产生有限极限。',
+ lead:"每一步都不退后，是一个关于全部相邻位置的规则，不是看起来大致向上的趋势。单调结构能把无限多个项组织成一条次序链。",
  sections:[
  s('definitions','Adjacent inequalities determine a global index direction','默认单调允许相等','严格与非严格版本分清。',
- callout('Monotone sequence',String.raw`A sequence is nondecreasing if $a_n$≤$a_{n+1}$ for every n, and nonincreasing if $a_n$≥$a_{n+1}$ for every n. Either case is called monotone. Strict versions replace the comparison by a strict inequality.`),
+ {"type":"p","text":"设想候选分数从某轮起一直不降，前面却有一次下降。它可能是 eventually nondecreasing，但按要求全程不降的定义，原数列仍不满足同一条件。"},
+        {"type":"p","text":"比较 $a_{n+1}$ 与 $a_n$，并用传递性控制任意较晚项。strict 与 nonstrict、全列与尾部要分开；有限前段可影响单调性，却不影响极限。"},
+        callout('Monotone sequence',String.raw`A sequence is nondecreasing if $a_n$≤$a_{n+1}$ for every n, and nonincreasing if $a_n$≥$a_{n+1}$ for every n. Either case is called monotone. Strict versions replace the comparison by a strict inequality.`),
  p(String.raw`常数数列两个非严格方向都成立。若从某个 N 以后才满足，称最终单调；有限前段不改变收敛性，但会影响整列是否符合定义与值域确界。`)),
  s('all-pairs','Repeated adjacent order controls every later term','有限链传递不需要极限','严格性也按相同逻辑传播。',
  proof('Adjacent and all-index monotonicity agree',String.raw`Assume $a_n$≤$a_{n+1}$ for all n.`,String.raw`Show $a_m$≤$a_n$ whenever $m<n$.`,[
@@ -113,10 +121,12 @@ export const sequenceConstructionLessons:DeepLesson[]=[
 },
 {
  id:'monotone-convergence',minutes:29,sourcePages:[73,74],sourceRefs:['Theorem 7.16; Remark 7.17 and proof · printed pp.73–74','Correction: supremum approximation allows a_N=L, essential for constant or eventually constant sequences','Teaching expansion: decreasing proof and exact signed unbounded conclusions'],
- lead:'单调有界数列的极限就是它在前进方向上的最紧边界。完备性提供这道边界，单调性让一旦靠近就不会退回，因而一个近边界项足以控制所有后项。',
+ lead:"只向一个方向改进，再有一道共同边界拦住，候选就会趋向它们能达到的极限边缘。单调与有界各自缺一不可。",
  sections:[
  s('theorem','Monotone sequences converge finitely exactly when bounded','递增取上确界，递减取下确界','最终恒定也在范围内。',
- callout('Monotone convergence theorem in R',String.raw`A monotone real sequence has a finite limit iff it is bounded. If nondecreasing and bounded above, its limit is sup{$a_n$:$n\in \mathbb N$}; if nonincreasing and bounded below, its limit is inf{$a_n$:$n\in \mathbb N$}.`),
+ {"type":"p","text":"设想优化过程的得分逐步不降，且所有得分都不超过 1。它不必在有限轮达到最高边缘，但在实数中必有有限极限；若允许回落，仅有上限就不够。"},
+        {"type":"p","text":"把非递减数列的值集取 supremum，再用近似性质找一项越过 L−ε。单调性让此后所有项也越过，从一次见证升级为整个尾部的保证。"},
+        callout('Monotone convergence theorem in R',String.raw`A monotone real sequence has a finite limit iff it is bounded. If nondecreasing and bounded above, its limit is sup{$a_n$:$n\in \mathbb N$}; if nonincreasing and bounded below, its limit is inf{$a_n$:$n\in \mathbb N$}.`),
  p(String.raw`“单调”是必要附加结构：有界振荡列 $(-1)^n$ 不收敛。定理的反向“收敛蕴含有界”已独立证明，不需要单调；新内容是单调加有界提供存在性。`)),
  s('increasing-proof','One near-supremum term controls the entire later tail','确界不必是某一项','逼近式右端允许等号。',
  proof('The increasing bounded case',String.raw`Let $a_n$ be nondecreasing and bounded above. Its nonempty value set has L=sup{$a_n$}.`,String.raw`Show $a_n\to L$.`,[
@@ -141,10 +151,12 @@ export const sequenceConstructionLessons:DeepLesson[]=[
 },
 {
  id:'recurrence',minutes:34,sourcePages:[74,75],sourceRefs:['§7.4; Example 7.18 · printed pp.74–75','Corrections: the below-fixed-point induction proves x_n≤α, not x_n≥α; all starting regimes x₁>1 are handled','Teaching expansion: convergence before fixed-point passage and a false-candidate counterexample'],
- lead:'递推式把一个状态送到下一个状态，但一个代数固定点并不自动吸引轨道。完整分析要先保证每一步有定义、轨道留在可控范围、方向和边界足以产生极限，最后才判断那个极限是哪一个固定点。',
+ lead:"知道下一步怎样从当前状态生成，还要确认每一步都合法。递推关系不是自动收敛的保证。",
  sections:[
  s('setup','An iteration needs an initial value and a legal invariant range','公式存在不保证能永远迭代','所有调用都发生在实际轨道内。',
- callout('First-order recurrence',String.raw`Given x₁ and an update map F, define $x_{n+1}=F(x_n)$. To obtain a real sequence, every $x_n$ must lie in Dom F. An invariant set D satisfies $x_1\in D$ and $F(D)\subseteq D$, ensuring all iterates are defined.`),
+ {"type":"p","text":"设想反复将当前正数 x 更新为 √(1+x)。先找一个更新后仍留在其中的区间，才有理由继续无限迭代；只求固定点方程并没有证明过程一定走到那里。"},
+        {"type":"p","text":"initial value 负责启动，invariant range 负责合法性，单调或其他估计负责收敛。只有先建立极限存在并允许传递极限，才能用 L=F(L) 识别候选。"},
+        callout('First-order recurrence',String.raw`Given x₁ and an update map F, define $x_{n+1}=F(x_n)$. To obtain a real sequence, every $x_n$ must lie in Dom F. An invariant set D satisfies $x_1\in D$ and $F(D)\subseteq D$, ensuring all iterates are defined.`),
  p(String.raw`例如 $F(x)=\sqrt{1+x}$ 的实域为 $[-1,\infty )$，而 $x_1>1$ 时后项仍大于一，合法性可归纳传递。若初值低于 −1，第二项已无实数意义，不能先谈它的收敛。`)),
  s('candidate','A convergent trajectory has a fixed-point limit only under continuity','先以假设方式寻找候选','解出的数还要筛掉符号与域不合法者。',
  p(String.raw`若 $x_n\to L$ 且 F 在 L 连续，则平移指标不改变极限，$x_{n+1}\to L$；同时 $F(x_n)\to F(L)$，唯一性给 $L=F(L)$。这是一条条件命题，不是先证明轨道收敛。`),

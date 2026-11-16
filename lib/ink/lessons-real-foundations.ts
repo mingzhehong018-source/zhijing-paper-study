@@ -2,10 +2,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const realFoundationLessons:DeepLesson[]=[
 {
  id:'ordered-field',minutes:28,sourcePages:[19,20],sourceRefs:['Axioms I–IX · printed pp.19–20','Teaching expansion: cancellation, sign rules and the separation from completeness'],
- lead:'有序域把代数运算与大小比较放在同一个系统里。它保证合法计算与不等式变形，却不保证每个有界集合都有最紧边界；后一个问题需要单独的完备性。',
+ lead:"熟悉的加减乘除与大小比较，需要彼此协调。数系的基本规则决定了哪些变形能可靠地保留结论。",
  sections:[
  s('field','A field gives reversible arithmetic','加乘规则与非零除法','存在逆元不等于每个数都可作分母。',
- callout('Field structure',String.raw`A field has addition and multiplication with associativity, commutativity, identities 0 and 1 with $0\ne1$, additive inverses, multiplicative inverses for nonzero elements, and distributivity.`),
+ {"type":"p","text":"若两笔金额满足 a<b，再同时加上同一笔费用，次序保持；同时乘以负数却会反向。错误往往来自只记住运算动作，忘记了它对次序的条件。"},
+        {"type":"p","text":"ordered field 将域运算与兼容的序组织起来。正数乘法保序等性质从公理出发；这些规则尚不保证每个有界集合都有确界。"},
+        callout('Field structure',String.raw`A field has addition and multiplication with associativity, commutativity, identities 0 and 1 with $0\ne1$, additive inverses, multiplicative inverses for nonzero elements, and distributivity.`),
  p(String.raw`加法逆元让减法合法；非零乘法逆元让除法合法。零不能作分母，因为若 0 有乘法逆元，就会要求 $0·u=1$，而分配律已给出 $0·u=0$。这里的“可逆运算”都有范围条件。`)),
  s('order','A total order is compatible with arithmetic','次序能与平移和正数缩放一起使用','全序、传递与相容性承担不同职责。',
  callout('Ordered field',String.raw`An ordered field is a field with a total order such that $a<b$ implies $a+c<b+c$, and $0<c$ implies $ac<bc$. The order is transitive and satisfies trichotomy.`),
@@ -29,10 +31,12 @@ export const realFoundationLessons:DeepLesson[]=[
 },
 {
  id:'naturals',minutes:25,sourcePages:[20,21],sourceRefs:['§3.1.1 and Example 3.1 · printed pp.20–21','Teaching expansion: positive-index convention, induction subsets and discrete order'],
- lead:'自然数提供从起点逐步递进的结构。分析中用它们编号、递归和选择有限阶段；本课程从一开始，辅助零指标可以使用，但必须明确标记。',
+ lead:"“接下来再来一个”构成了计数的递进结构。自然数不只是几个熟悉符号，而是一套从起点不断生成后继的系统。",
  sections:[
  s('convention','The course starts at one','正自然数与零的约定','避免把外部教材的起点直接套进公式。',
- callout('Convention',String.raw`The course uses $\mathbb N=\{1,2,3,\ldots\}$. When zero is needed as an index, write $\mathbb N_0=\mathbb N\cup\{0\}$. Natural numbers are identified with their standard embedded values in R.`),
+ {"type":"p","text":"给排练轮次编号，第一轮之后有第二轮，任何已编号轮次之后还能再安排下一轮。这个结构支持递推与归纳，但没有把某个“最后一轮自然数”列出来。"},
+        {"type":"p","text":"本课先固定自然数是否从 1 开始的约定，再使用后继结构。数字起点影响初项写法，不能在同一个递推或求和公式里随意切换。"},
+        callout('Convention',String.raw`The course uses $\mathbb N=\{1,2,3,\ldots\}$. When zero is needed as an index, write $\mathbb N_0=\mathbb N\cup\{0\}$. Natural numbers are identified with their standard embedded values in R.`),
  p(String.raw`域的单位一与自然数起点相容，$n+1$ 表示后继。这里使用自然数的标准基础结构，而不声称有序域公理本身就完成了自然数的公理构造。`)),
  s('closure','Natural arithmetic stays discrete','加乘封闭，但减除不封闭','自然数不是一个域。',
  table(['Operation','Example','What it shows'],[['Addition','2+3=5','Closed in N'],['Multiplication','2·3=6','Closed in N'],['Subtraction','2−3=−1','Not closed in N'],['Division','1/2','Not generally in N']]),
@@ -56,10 +60,12 @@ export const realFoundationLessons:DeepLesson[]=[
 },
 {
  id:'well-ordering',minutes:27,sourcePages:[20,20],sourceRefs:['Well Ordering Principle · printed p.20','Teaching expansion: deduction from induction, bounded-below integer sets and minimal-counterexample method'],
- lead:'良序性保证任何非空自然数集合都有最早成员。它不是“集合看起来有起点”的直觉，而是最小出现指标、递归枚举和最小反例法可以成立的依据。',
+ lead:"只要一批自然数中确实有成员，就能从中找到最早的一个。这个看似平常的事实，会把“存在失败”转成“第一次失败”。",
  sections:[
  s('definition','A minimum belongs to the set','每个非空自然数子集都有最小元','最小元与下界不能混为一谈。',
- callout('Well-ordering of N',String.raw`If $\varnothing\ne M\subseteq\mathbb N$, then there exists $m\in M$ such that $m\le n$ for every $n\in M$.`),
+ {"type":"p","text":"假设某个按自然数编号的处理流程确实有出错步骤。即使不知道它发生得多晚，所有出错编号组成的非空集合仍有最小编号，因而可以讨论第一次出错。"},
+        {"type":"p","text":"well-ordering 适用于自然数的非空子集；不能原样推广到任意实数集合。实数区间 (0,1) 非空却没有最小成员，正好显示适用范围的重要性。"},
+        callout('Well-ordering of N',String.raw`If $\varnothing\ne M\subseteq\mathbb N$, then there exists $m\in M$ such that $m\le n$ for every $n\in M$.`),
  p(String.raw`最小元必须是集合成员。集合 $(0,1)$ 有下确界零，却没有最小元；这并不违反自然数良序，因为它不是自然数子集。原理并未要求 M 有限。`)),
  s('proof','Why induction rules out a nonempty set with no minimum','假设没有最小元，会逐个排除全部自然数','明确选择归纳作基础，避免循环证明。',
  proof('Well-ordering from the induction principle',String.raw`Use ordinary induction on N. Suppose $M\subseteq\mathbb N$ is nonempty and has no minimum.`,String.raw`Derive a contradiction.`,[
@@ -83,10 +89,12 @@ export const realFoundationLessons:DeepLesson[]=[
 },
 {
  id:'integers-rationals',minutes:27,sourcePages:[21,23],sourceRefs:['§3.1.2–3.1.3 and Remark 3.2 · printed pp.21–22','Teaching expansion: denominator signs, closure and rational/irrational algebra'],
- lead:'整数扩展了自然数的减法，有理数再补上非零除法。每次扩展解决的是某种运算封闭性，并不自动填满实数轴上的所有缺口。',
+ lead:"减法与分配提出了新的需求：只靠计数不够，还要表达欠缺和份额。整数与有理数分别补足这些运算。",
  sections:[
  s('integers','Integers add zero and additive inverses','减法闭合，但非零除法仍可能离开','整数的代数结构比自然数更完整。',
- callout('Integers',String.raw`The integers are $\mathbb Z=\{\ldots,-2,-1,0,1,2,\ldots\}$. They are closed under addition, subtraction and multiplication, but not under division by every nonzero integer.`),
+ {"type":"p","text":"三人平分两块同样大小的饼，每人份额是 2/3；先有三单位再支出五单位，则需要 −2 描述余额。这里区分计数、带符号数量与比例。"},
+        {"type":"p","text":"整数容纳自然数的差，有理数容纳整数之商且分母非零。不同分数写法可能表示同一个数，因此定义和运算必须尊重表示之间的等价关系。"},
+        callout('Integers',String.raw`The integers are $\mathbb Z=\{\ldots,-2,-1,0,1,2,\ldots\}$. They are closed under addition, subtraction and multiplication, but not under division by every nonzero integer.`),
  p(String.raw`例如 2−3=−1 仍在 Z，1/2 则不在。顺序与实数嵌入相容，不表示整数已经是域；字段“每个非零元素都有乘法逆元”在二这里就失败。`)),
  s('rationals','Rationals permit nonzero integer quotients','分母非零，表示可不唯一','同一数可以由不同配对代表。',
  callout('Rational numbers',String.raw`Define $\mathbb Q=\{p/q:p,q\in\mathbb Z,\ q\ne0\}$. Fractions satisfy $p/q=r/s$ iff $ps=rq$ for nonzero denominators.`),
@@ -110,10 +118,12 @@ export const realFoundationLessons:DeepLesson[]=[
 },
 {
  id:'absolute-value',minutes:29,sourcePages:[30,30],sourceRefs:['Consequence (vi), absolute value · printed p.30','Teaching expansion: full triangle and reverse-triangle proofs, distance estimates'],
- lead:'绝对值把左右两个方向的偏差合并为一个非负距离。它最重要的用途不是“把负号去掉”，而是在不知道符号时仍能安全地控制误差与邻近关系。',
+ lead:"方向可以相反，偏离目标的程度却可能相同。绝对值把带符号的变化转成可以比较的距离。",
  sections:[
  s('definition','Absolute value records magnitude, not sign','到原点的距离不保留左右方向','分段定义与最大值定义等价。',
- callout('Absolute value',String.raw`For real x, define $|x|=\max\{x,-x\}$. Equivalently, |x|=x for x≥0 and |x|=−x for $x<0$. Then |x|≥0, and |x|=0 iff $x=0$.`),
+ {"type":"p","text":"两次测量相对基准分别偏高 0.2 与偏低 0.2，方向不同、误差大小相同。若要给容许误差设上限，必须同时约束这两个方向。"},
+        {"type":"p","text":"以 x−a 记录相对基准的有向差，absolute value 记录距离。三角不等式则说明绕经中间点的两段距离足以控制直接距离，是后续误差估计的核心。"},
+        callout('Absolute value',String.raw`For real x, define $|x|=\max\{x,-x\}$. Equivalently, |x|=x for x≥0 and |x|=−x for $x<0$. Then |x|≥0, and |x|=0 iff $x=0$.`),
  p(String.raw`|−3|=3，但不能把 |x−y| 一律写成 x−y，除非已知 x≥y。绝对值内部可以是复杂表达式，先确定整体符号，才有资格按某一分支展开。`)),
  s('inequality','A distance bound is a two-sided interval','绝对值把两侧不等式合并','严格与非严格端点要同时保留。',
  m(String.raw`|x-a|<r\Longleftrightarrow a-r<x<a+r\quad(r>0).`),
@@ -140,10 +150,12 @@ export const realFoundationLessons:DeepLesson[]=[
 },
 {
  id:'irrational-root',minutes:28,sourcePages:[23,26],sourceRefs:['Theorem 3.3 (Pythagoras) · printed p.23','Theorem 3.12 context · printed pp.26–27','Teaching expansion: parity lemma, reduced fractions and separate existence'],
- lead:'“二的平方根不是有理数”与“二的正实数平方根确实存在”是两项不同工作。前者用整数奇偶性排除所有分数候选，后者需要实数完备性构造对象。',
+ lead:"一个长度能画出、能逼近，并不意味着能用整数之比精确表达。无理性的证明是在排除所有分数表示。",
  sections:[
  s('claim','First state the nonexistence claim precisely','先排除有理数解，不提前假定实数存在','同一个方程在不同数系有不同问题。',
- callout('Irrationality statement',String.raw`There is no rational r satisfying $r^2=2$. Once a positive real s with $s^2=2$ has been constructed, this statement implies s is irrational.`),
+ {"type":"p","text":"面积为 2 的正方形边长提供直观目标，但画图无法判断它是不是某个复杂分数。即使测试很多分数都失败，也没有覆盖全部候选。"},
+        {"type":"p","text":"假设平方根可写成最简分数 p/q，再由平方关系推出 p、q 同时含有公因子，才与最简性冲突。证明排除有理表示，存在性需另外建立。"},
+        callout('Irrationality statement',String.raw`There is no rational r satisfying $r^2=2$. Once a positive real s with $s^2=2$ has been constructed, this statement implies s is irrational.`),
  p(String.raw`不能因为 Q 中找不到解就推断 R 中一定有解；也不能从熟悉根号记号直接替代存在性证明。本节先完成分数候选的排除，再指向下一篇的确界构造。`)),
  s('parity','An integer with even square must be even','平方的奇偶性是核心桥梁','先证明这条依据，避免把它当成目标的一部分。',
  proof('Parity of a square',String.raw`Every odd integer has the form 2k+1 for k∈Z.`,String.raw`Show n² even implies n even.`,[
@@ -169,10 +181,12 @@ export const realFoundationLessons:DeepLesson[]=[
 },
 {
  id:'root-existence',minutes:33,sourcePages:[26,27],sourceRefs:['Theorem 3.12 and supremum proof · printed pp.26–27','Teaching expansion: explicit perturbation sizes and uniqueness without prior continuity'],
- lead:'完备性不直接告诉我们根是多少，而是先提供一个候选边界。然后用可计算的小扰动排除边界太小或太大，迫使它的平方恰好等于二。',
+ lead:"写下一个根号，只是给目标起了名字；要保证这个数真的存在，还需要数系的存在性原理。",
  sections:[
  s('setup','Choose a set whose boundary should be the root','用满足平方限制的正方向候选集','定义集合不等于先假设目标已经存在。',
- m(String.raw`S=\{x\in\mathbb R:x\ge0,\ x^2\le2\}.`),
+ {"type":"p","text":"希望边长的 n 次幂等于某个正实数 a，先猜小一点会偏低、大一点会偏高。直觉提示中间有合适值，却没有自行证明实数中不会漏掉目标。"},
+        {"type":"p","text":"本节从正候选集的上确界出发构造根，再用正数幂的严格次序证明唯一；不依赖尚未建立的连续性。不能把待证明的根当作已知量提前代入。"},
+        m(String.raw`S=\{x\in\mathbb R:x\ge0,\ x^2\le2\}.`),
  p(String.raw`一属于 S，所以非空。若 $x\in S$ 且 x>2，则 x²>4>2 矛盾，因此二是上界。由完备性，$s=\sup S$ 存在，且 $1\le s\le 2$。这里没有调用 √2、连续性或介值定理。`)),
  s('plan','There are only three possible square comparisons','分别排除小于和大于，留下等于','每个扰动都须同时保证大小与候选合法。',
  p(String.raw`若 $s^2<2$，希望把 s 向右推一点，仍留在 S，就违反上界；若 $s^2>2$，希望把 s 向左退一点，仍是上界，就违反最小性。关键不只说“足够小”，而是给出具体正 h 并验证估计。`),
@@ -199,10 +213,12 @@ export const realFoundationLessons:DeepLesson[]=[
 },
 {
  id:'naturals-unbounded',minutes:25,sourcePages:[27,27],sourceRefs:['Consequence (ii), unboundedness of N · printed p.27','Teaching expansion: quantifier form and separation from having no maximum'],
- lead:'自然数没有最大元，并不单独说明它能超过任意实数。这里要证明的是更强的全称比较：任何实数上界候选都会被某个自然数击败。',
+ lead:"再大的实数阈值，也挡不住所有自然数。计数虽然每次只前进一步，却没有一个有限天花板。",
  sections:[
  s('statement','Every real ceiling is defeated','没有实数能同时控制全部自然数','结论精确写成任意候选之后的存在见证。',
- callout('Unboundedness of N in R',String.raw`For every $M\in\mathbb R$ there exists $n\in\mathbb N$ with $n>M$. Equivalently, N has no real upper bound.`),
+ {"type":"p","text":"给定任意有限存储容量，持续增加互不重复的编号终会超过它。数学断言更强：对每一个实数阈值，都存在一个自然数在它之上，不是只检验几个常见大数。"},
+        {"type":"p","text":"要证明 unbounded above，就必须击败任意候选上界。这里在实数背景下借助完备性与后继结构，而不把“数下去总会超过”仅作为图像直觉。"},
+        callout('Unboundedness of N in R',String.raw`For every $M\in\mathbb R$ there exists $n\in\mathbb N$ with $n>M$. Equivalently, N has no real upper bound.`),
  p(String.raw`这不是说有一个自然数大于全部实数，也不是说存在某个 n=∞。击败不同候选 M 的 n 可以不同，而且每个 n 都是普通有限自然数。`)),
  s('proof','An assumed supremum conflicts with the successor','向上逼近边界，再加一超过它','完备性把假定有界变成可操作的边界。',
  proof('The natural numbers are unbounded',String.raw`Use completeness of R, nonemptiness of N and $n+1\in \mathbb N$ for every $n\in \mathbb N$.`,String.raw`Show N has no real upper bound.`,[

@@ -2,10 +2,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const realDensityLessons:DeepLesson[]=[
 {
  id:'archimedean',minutes:27,sourcePages:[28,28],sourceRefs:['Consequence (iii), Archimedean property · printed p.28','Teaching expansion: equivalent quantifier forms, small scales and completeness boundary'],
- lead:'阿基米德性质把离散的自然数指标与连续的实数尺度连接起来。再小的固定正步长，有限多步也能超过任意给定距离；等价地，倒数尺度能小于任意正误差。',
+ lead:"任意小的正步长，只要允许足够多次累积，都能跨过任意给定的有限距离。阿基米德性质连接微小尺度与整数计数。",
  sections:[
  s('forms','Large indices and small scales express the same property','大自然数与小倒数是两种视角','每个给定目标可用自己的指标回应。',
- callout('Archimedean property',String.raw`For every M∈R there exists $n\in \mathbb N$ with $n>M$. Equivalent forms are: for $a>0$ and $b>0$ some n satisfies $na>b$; and for every $\varepsilon >0$ some n satisfies $0<1/n<\varepsilon $.`),
+ {"type":"p","text":"设想每一步都走固定的正距离 h，无论 h 多小，要超过有限距离 d，总能找到某个有限步数 n 使 nh>d。若步长每次变化，这就已不是同一条命题。"},
+        {"type":"p","text":"先固定 h>0 与 d，再选依赖它们的自然数 n。这条性质也允许用 1/n 压到任意正误差之下，为密度和极限中的整数选择提供依据。"},
+        callout('Archimedean property',String.raw`For every M∈R there exists $n\in \mathbb N$ with $n>M$. Equivalent forms are: for $a>0$ and $b>0$ some n satisfies $na>b$; and for every $\varepsilon >0$ some n satisfies $0<1/n<\varepsilon $.`),
  p(String.raw`这里没有一个固定 n 适用于全部 M 或全部正 ε。将量词交换成存在 n 对每个 ε 都满足，就会要求一个严格正的 1/n 小于自己一半，不可能。`)),
  s('equivalence','Derive the different forms','用正数除法和倒数联系量词','每个分母与不等号方向都要合法。',
  proof('Equivalent Archimedean formulations',String.raw`Work in an ordered field with its embedded positive integers.`,String.raw`Relate unbounded naturals, positive-step domination and arbitrarily small reciprocals.`,[
@@ -29,10 +31,12 @@ export const realDensityLessons:DeepLesson[]=[
 },
 {
  id:'floor',minutes:28,sourcePages:[28,28],sourceRefs:['Consequence (iv), integer part · printed p.28','Teaching expansion: full negative-input construction and uniqueness'],
- lead:'整数部分找的是实数左侧紧邻的整数，不是把小数截掉。正负输入都要满足同一条 m≤x<m+1；尤其负数时，向下取整与朝零截断并不相同。',
+ lead:"连续的数量与整单位计费之间，需要一条精确分界。取整把实数定位到相邻两个整数围成的一格。",
  sections:[
  s('definition','The half-open unit interval selects a unique integer','左端允许相等，右端必须严格','这个端点约定避免相邻区间重复分配。',
- callout('Integer part',String.raw`For x∈R, its floor is the unique integer m such that $m\le x<m+1$, denoted ⌊x⌋. The lecture writes I(x).`),
+ {"type":"p","text":"若按已完成的整公里记录里程，3.7 公里对应 3；负方向的 −0.2 则落在 −1 与 0 之间，其 floor 是 −1，不是简单删除小数部分。"},
+        {"type":"p","text":"floor(x) 是满足 k≤x<k+1 的唯一整数 k。存在性依赖整数覆盖实轴，唯一性来自相邻整数之间没有第三个整数。"},
+        callout('Integer part',String.raw`For x∈R, its floor is the unique integer m such that $m\le x<m+1$, denoted ⌊x⌋. The lecture writes I(x).`),
  table(['x','⌊x⌋','Check'],[['2.7','2','2≤2.7<3'],['−1.2','−2','−2≤−1.2<−1'],['−3','−3','−3≤−3<−2']]),
  p(String.raw`若将右端也写成≤，整数输入会落入两段；若两端都严格，整数输入又完全被漏掉。端点是唯一性结构的一部分。`)),
  s('existence','Shift every input to a positive range','先平移，再用自然数良序性','避免对无下界的整数集合随意取最小元。',
@@ -59,10 +63,12 @@ export const realDensityLessons:DeepLesson[]=[
 },
 {
  id:'rational-density',minutes:28,sourcePages:[29,29],sourceRefs:['Theorem 3.13 · printed p.29','Teaching expansion: a unified floor construction, negative endpoints and infinite local supply'],
- lead:'有理数稠密不是说每个实数都是有理数，而是任意小的非空开区间都能找到有理成员。先选足够细的整数网格，再取左端点右侧的下一格，就能给出可验证的见证。',
+ lead:"分数可以不等于目标，却能进入目标周围任意细的窗口。稠密性保证的是任意精度的靠近，不是成员身份。",
  sections:[
  s('statement','Every open interval contains a rational','稠密是邻近存在，不是集合相等','任意两个不同实数之间都有可选对象。',
- callout('Theorem 3.13',String.raw`For all a,b∈R with a<b, there exists $q\in \mathbb Q$ such that a<q<b.`),
+ {"type":"p","text":"任何实际显示精度有限的长度窗口，只要对应一个非空实数开区间，就能找到某个有理数落在其中。但这并不让每个精确长度都变成有理数。"},
+        {"type":"p","text":"给定 a<b，先用足够大的分母让网格间距小于 b−a，再找一个整数分子落入对应范围。分母的选择需要阿基米德性质，而非不断试分数。"},
+        callout('Theorem 3.13',String.raw`For all a,b∈R with a<b, there exists $q\in \mathbb Q$ such that a<q<b.`),
  p(String.raw`端点允许有理或无理，也允许为负。结论要求严格落在里面，不允许直接用左端点 a 作为见证，即使它本来就是有理数。区间宽度可以任意小，但必须严格正。`)),
  s('mesh','Make the grid finer than the interval width','先看宽度，再选择分母','固定网格无法服务所有小区间。',
  m(String.raw`0<1/n<b-a\qquad\Longleftrightarrow\qquad n(b-a)>1.`),
@@ -86,10 +92,12 @@ export const realDensityLessons:DeepLesson[]=[
 },
 {
  id:'irrational-density',minutes:26,sourcePages:[29,30],sourceRefs:['Lemma 3.14 and Corollary 3.15 · printed pp.29–30','Correction: rational shifts preserve irrationality even when the rational shift is zero','Teaching expansion: a translated-interval construction and local supply'],
- lead:'无理数并不是零散地躲在有理数之间：任意小的开区间也有无理数。用一个已经存在的固定无理数平移有理数，可以把有理稠密性直接转成这项结论。',
+ lead:"无理数不是数轴上的稀有例外。无论把窗口缩得多细，都不能把它们完全隔在外面。",
  sections:[
  s('statement','Every open interval also meets the irrationals','两种互不相交的集合都能稠密','稠密不代表某点同时属于两边。',
- callout('Corollary 3.15',String.raw`For all real a<b, there is z∈$\mathbb R\setminus \mathbb Q$ with $a<z<b$.`),
+ {"type":"p","text":"仪器的一段有限精度读数，既可能覆盖有理真值，也可能覆盖无理真值。读数的小数位数本身，不能替一个精确量决定属于哪类数。"},
+        {"type":"p","text":"目标仍是任意 a<b 之间存在无理数。用已知无理数与适当有理平移或缩放构造候选，同时证明它在区间内、且仍然无理。"},
+        callout('Corollary 3.15',String.raw`For all real a<b, there is z∈$\mathbb R\setminus \mathbb Q$ with $a<z<b$.`),
  p(String.raw`有理数与无理数互不相交，却都能出现在每个开区间里。这个现象并不矛盾，因为“每个邻域相遇”比“每个点属于”弱得多。后面闭包会精确记录这个区别。`)),
  s('shift-lemma','A rational shift cannot make an irrational rational','允许零平移，缩放则另需非零','先把所需代数事实写准。',
  proof('Rational translation preserves irrationality',String.raw`Let $r\in \mathbb Q$ and $\alpha \in \mathbb R\setminus \mathbb Q$.`,String.raw`Show r+α is irrational.`,[
@@ -115,10 +123,12 @@ export const realDensityLessons:DeepLesson[]=[
 },
 {
  id:'uncountable-reals',minutes:30,sourcePages:[33,36],sourceRefs:['Theorem 3.26 (Cantor), nested-interval proof · printed pp.33–36','Teaching expansion: deterministic separated thirds, complete-list negation and interval scope'],
- lead:'实数不可数要排除每一条声称完整的自然数列表，而不是展示某个常见列表漏项。闭区间套使我们能在第 n 步避开第 n 个候选，并保证这些逐步限制仍有共同实数。',
+ lead:"有些无限集合不只“列不完”，而是任何自然数编号的列表都必然漏掉成员。实数的不可数性揭示了更大的无限。",
  sections:[
  s('goal','An arbitrary proposed list must fail','不能只反驳某一种排列','先假定一条任意的完整列表。',
- callout('Theorem 3.26',String.raw`There is no surjection N→R. In fact, no list N→$[0,1]$ covers $[0,1]$. Thus both R and every nondegenerate real interval are uncountable.`),
+ {"type":"p","text":"设想有人提出一份含所有 0 到 1 之间实数的无限名单，每个数都有一个编号。问题不是阅读耗时太长，而是能否针对这份完整声称构造一个必不在名单中的数。"},
+        {"type":"p","text":"uncountable 排除所有可能的自然数列举，不是只否定某一种笨拙排序。接下来用对角构造或嵌套区间，在假设列表内部制造严格遗漏。"},
+        callout('Theorem 3.26',String.raw`There is no surjection N→R. In fact, no list N→$[0,1]$ covers $[0,1]$. Thus both R and every nondegenerate real interval are uncountable.`),
  p(String.raw`因为这些集合非空，至多可数会提供自然数满射列表，所以排除这种列表就足够。不同于证明某一条公式不满射，这里构造必须针对任意给定的列表都工作。`)),
  s('construction','Reserve two separated subintervals','用不相交的左右三分区避免候选','共用端点的简单二分未必能避开中点。',
  p(String.raw`从 I₀=$[0,1]$ 开始。若 Iₙ₋₁=[a,b]，取 L=[a,a+(b−a)/3] 与 R=[a+2(b−a)/3,b]。它们非空、闭、互不相交，且都在原区间内，因此给定候选 xₙ 不可能同时属于两边。`),
@@ -142,10 +152,12 @@ export const realDensityLessons:DeepLesson[]=[
 },
 {
  id:'diagonal',minutes:30,sourcePages:[33,36],sourceRefs:['Teaching expansion inspired by the avoidance idea in Theorem 3.26 · printed pp.33–36','The lecture uses nested intervals here, not a decimal-expansion proof','Dependencies: binary-sequence obstruction and real nested intervals'],
- lead:'对角线思想不是“沿网格斜着走”的单一技巧，而是针对第 n 个候选，在第 n 个位置制造确定差异。它既能帮助整理可数位置，也能证明某些无限对象根本无法被完整列表覆盖。',
+ lead:"要逃离一张声称完整的名单，不必同时比较每一对对象。只要让新对象在第 n 处区别于第 n 个候选，就能逐一击败全部行。",
  sections:[
  s('two-uses','Traversal and diagonal refutation are different','同一个图形直觉，承担两种任务','位置可数不等于所有无限记录可数。',
- p(String.raw`遍历 N×N 的有限对角线，是给每个有限配对一个位置；反驳无限二进制列表，则在第 n 行第 n 列改值，制造与每一行都不同的无限记录。前者收集已有对象，后者从任意列表构造新对象。`),
+ {"type":"p","text":"设想每一行都是一串无限位编码。沿对角线看第 n 行第 n 位，再为新编码选一个不同的位，第 n 行就不可能等于新编码。"},
+        {"type":"p","text":"对实数小数展开还要防止 0.4999… 与 0.5000… 这类双重表示。采用受控数字选择，才能把“逐位不同”可靠地转成不同实数。"},
+        p(String.raw`遍历 N×N 的有限对角线，是给每个有限配对一个位置；反驳无限二进制列表，则在第 n 行第 n 列改值，制造与每一行都不同的无限记录。前者收集已有对象，后者从任意列表构造新对象。`),
  p(String.raw`两种论证不矛盾，因为“一个有两个自然数坐标的位置”与“有无穷多个坐标的整条序列”是不同结构。不能用配对可数性直接证明所有序列可数。`)),
  s('binary','A clean version uses binary sequences','每个坐标改成另一位，不涉及小数歧义','新对象的合法性与全体分歧都需要证明。',
  proof('Diagonal obstruction for binary sequences',String.raw`Suppose s₁,s₂,… lists binary sequences, each $s_n:\mathbb N\to \{0,1\}$.`,String.raw`Construct a binary sequence absent from the list.`,[

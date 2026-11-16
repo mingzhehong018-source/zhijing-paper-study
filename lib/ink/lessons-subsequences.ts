@@ -2,10 +2,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const subsequenceLessons:DeepLesson[]=[
 {
  id:'subsequence-definition',minutes:22,sourcePages:[75,75],sourceRefs:['Definition 7.19 and properties · printed p.75','Teaching expansion: strict index growth, repeated values and nested selections'],
- lead:'子列是沿原来的时间顺序持续向后取项，不是任意重排，也不是反复停在同一个位置。被取出的数值可以重复，但指标必须严格递增，这让子列始终进入原列越来越晚的尾部。',
+ lead:"抽样可以跳过一些记录，却必须始终向后走。子列保留原来的时间顺序，不能通过重排制造想看的走势。",
  sections:[
  s('definition','Select terms by strictly increasing indices','选择规则作用于位置，而不是数值大小','常数值也可构成合法子列。',
- callout('Subsequence',String.raw`A subsequence of $(a_n)$ is $(a_{n_k})$, where $n_k\in\mathbb N$ and $n_{k+1}>n_k$ for every k. The selected values need not be distinct or monotone.`),
+ {"type":"p","text":"从每日数据中只取偶数天，是合法抽样；反复拿第一天来凑无限份，或把高低读数重新排序，就不是原数列的子列。"},
+        {"type":"p","text":"用严格递增的指标 $n_k$ 选 $a_{n_k}$。索引持续向后保证 $n_k$→∞，为后面把原列的尾部控制传给子列提供关键连接。"},
+        callout('Subsequence',String.raw`A subsequence of $(a_n)$ is $(a_{n_k})$, where $n_k\in\mathbb N$ and $n_{k+1}>n_k$ for every k. The selected values need not be distinct or monotone.`),
  p(String.raw`偶数指标给 $a_{2},a_{4},a_{6},\ldots $；平方指标给 $a_{1},a_{4},a_{9},\ldots $。恒定选择 $n_k=1$ 不合法，因为没有持续向后；即使原列恒一，也仍需选不同指标。`)),
  s('growth','Strictly increasing natural indices satisfy n_k≥k','每一步至少前进一','这就是继承尾部性质的桥。',
  proof('The index-growth lemma',String.raw`Let $n_k$ be strictly increasing positive integers.`,String.raw`Show $n_k\ge k$ for every k.`,[
@@ -30,10 +32,12 @@ export const subsequenceLessons:DeepLesson[]=[
 },
 {
  id:'subsequence-convergence',minutes:22,sourcePages:[75,76],sourceRefs:['Property (i) following Definition 7.19; Remark 7.22 · printed pp.75–76','Teaching expansion: direct finite/infinite proofs and one-subsequence counterexample'],
- lead:'整列收敛意味着每条合法子列都只能朝同一个目标走。子列可能跳过许多项，却无法回到已经排除的有限前段，所以原来的全尾部精度保证仍然生效。',
+ lead:"如果所有足够晚的记录都合格，任何继续向后抽取的样本也会合格。原列收敛因此会约束全部子列。",
  sections:[
  s('statement','Every subsequence of a convergent sequence has the same limit','不是仅存在一条好子列','有限目标与有符号无穷都能继承。',
- callout('Subsequence limit inheritance',String.raw`If $a_n\to L\in\mathbb R$ and $(a_{n_k})$ is any subsequence, then $a_{n_k}\to L$. The same implication holds for $+\infty $, $-\infty $ and magnitude escape.`),
+ {"type":"p","text":"一条误差列真正趋零时，只看周末、偶数日或平方编号的记录，也仍趋零。但某个抽样表现稳定，并不能排除被跳过的记录持续偏离。"},
+        {"type":"p","text":"合法子列的指标终会越过原列的每个固定 N，因而继承同一目标。证明方向从整列到子列，倒用时必须补充覆盖全部后项的条件。"},
+        callout('Subsequence limit inheritance',String.raw`If $a_n\to L\in\mathbb R$ and $(a_{n_k})$ is any subsequence, then $a_{n_k}\to L$. The same implication holds for $+\infty $, $-\infty $ and magnitude escape.`),
  p(String.raw`关键前提是原数列本身已经有相应极限。不能因为一个子列有极限，就把这个定理倒过来宣布全部项都收敛。`)),
  s('proof','Use the original threshold with the index-growth lemma','无需重新估计函数值','同一个 N 就能服务子列尾部。',
  proof('Finite limits pass to every subsequence',String.raw`Assume $a_n\to L$ and $n_k$ is strictly increasing in N.`,String.raw`Show $a_{n_k}\to L$.`,[
@@ -56,10 +60,12 @@ export const subsequenceLessons:DeepLesson[]=[
 },
 {
  id:'monotone-subsequence',minutes:26,sourcePages:[75,76],sourceRefs:['Proposition 7.20 and proof · printed pp.75–76','Teaching expansion: no-floor-index case and deterministic least-index selections'],
- lead:'任意实数列即使看起来毫无方向，也能抽出一条单调子列。证明把指标分成“从这里开始再也看不到更低值”的地板位置与其他位置，再分别构造两种方向。',
+ lead:"整体可以上下杂乱，内部却总能选出一条不再来回的无限次序链。子列选择揭示了隐藏的有序结构。",
  sections:[
  s('statement','Every real sequence contains a monotone subsequence','不要求原列有界','结论单调不等于有限收敛。',
- callout('Monotone subsequence theorem',String.raw`Every real sequence has a nondecreasing or nonincreasing subsequence. No boundedness assumption is required.`),
+ {"type":"p","text":"面对任意无限实数记录，标记那些不低于所有后来项的位置。若这种位置无限多，可依次取出一条不增链；否则就能不断找到更高的后项。"},
+        {"type":"p","text":"这个二分构造建立 monotone subsequence，但并未保证有界或有限收敛。后续 BW 定理还要用范围控制，才能把单调链收住。"},
+        callout('Monotone subsequence theorem',String.raw`Every real sequence has a nondecreasing or nonincreasing subsequence. No boundedness assumption is required.`),
  p(String.raw`例如 $a_n=n$ 的所有子列都向后增大，可有单调子列却无有限收敛子列。后续 BW 还需有界性，把这条有序子列压在有限范围内。`)),
  s('floor','A floor index is no larger than every future term','名称描述相对后段的位置','不是向下取整函数 floor。',
  m(String.raw`F=\{k\in\mathbb N:\ a_k\le a_m\text{ for every }m\ge k\}.`),
@@ -85,10 +91,12 @@ export const subsequenceLessons:DeepLesson[]=[
 },
 {
  id:'cluster-limits',minutes:30,sourcePages:[76,78],sourceRefs:['Definition 7.21; Lemma 7.23; Remarks 7.22–7.24; Example 7.32(1) · printed pp.76–78','Correction: reverse tail characterisation retains k≥N','Teaching expansion: range accumulation versus infinitely repeated values'],
- lead:'聚值是某条子列可以反复靠近的目标。它允许整列继续跑向其他地方；判断的精确条件是：不管误差多小、起点多晚，总还能找到一个合格后项。',
+ lead:"一条记录可能没有统一终点，却有某些值被越来越晚的样本反复逼近。聚值描述的是可以沿子列抵达的目标。",
  sections:[
  s('definition','A cluster limit is a finite subsequence target','不要求整列收敛','讲义也称 oscillation limit。',
- callout('Cluster limit',String.raw`$L\in R$ is a cluster limit of $(a_n)$ if there is a subsequence $a_{n_k}\to L$. The term does not mean that the original sequence must oscillate.`),
+ {"type":"p","text":"读数 1、−1、1、−1……没有整列极限，但只取奇数项可到达 1，只取偶数项可到达 −1。抽样目标不等于整个过程的共同目标。"},
+        {"type":"p","text":"cluster limit 是某个合法子列的有限极限。要证明它存在，需要构造越来越晚且越来越近的索引；有限次靠近同一值并不够。"},
+        callout('Cluster limit',String.raw`$L\in R$ is a cluster limit of $(a_n)$ if there is a subsequence $a_{n_k}\to L$. The term does not mean that the original sequence must oscillate.`),
  p(String.raw`常数列也有唯一聚值。收敛列的全部子列同目标，因此它的唯一聚值正是原极限；不收敛列则可能有多个、无穷多个乃至所有实数作为聚值。`)),
  s('criterion','A cluster limit is revisited arbitrarily late at every precision','∀ε 后还有 ∀N','不能把后项条件 k≥N 删掉。',
  m(String.raw`L\text{ is a cluster limit}\iff\forall\varepsilon>0\ \forall N\in\mathbb N\ \exists k\ge N:\ |a_k-L|<\varepsilon.`),
@@ -112,10 +120,12 @@ export const subsequenceLessons:DeepLesson[]=[
 },
 {
  id:'bw-sequences',minutes:28,sourcePages:[77,77],sourceRefs:['Theorems 7.27 and 7.30 · printed p.77','Teaching expansion: monotone-subsequence route, finite range and explicit distinct-value extraction'],
- lead:'数列版 BW 允许项重复：每个有界实数列至少藏着一条有限收敛子列。不能简单把无限多个指标当作无限多个不同值，再直接套集合版；重复与不同值需要各自说明。',
+ lead:"被困在有限范围里的无限实数记录，即使整体混乱，也总有一条抽样路径能稳定下来。保证的是子列，不是整列。",
  sections:[
  s('statement','Bounded real sequences always have a convergent subsequence','存在一条，不是全部','聚值可以有很多。',
- callout('Sequential Bolzano–Weierstrass',String.raw`Every bounded real sequence $(a_n)$ has a subsequence $a_{n_k}$ converging to some $L\in R$.`),
+ {"type":"p","text":"设想读数始终在 [−1,1] 中跳动。每次二分区间，总能保留含无限多项的一半，再从中取越来越晚的记录，就逐步锁定一个目标。"},
+        {"type":"p","text":"Bolzano–Weierstrass 用有界性防止逃逸，用实数完备性保住极限位置。交替的 1 与 −1 展示：存在收敛子列，与原列收敛并不等价。"},
+        callout('Sequential Bolzano–Weierstrass',String.raw`Every bounded real sequence $(a_n)$ has a subsequence $a_{n_k}$ converging to some $L\in R$.`),
  p(String.raw`交替单位列有恒定奇偶子列，满足结论却不整列收敛。没有有界性则可能完全没有有限聚值，例如 $a_n=n$；所以两条结论不能互换。`)),
  s('order-proof','Select monotone order and then use completeness','子列定理与 MCT 分工清楚','无需先假设任何聚值存在。',
  proof('Sequential BW from monotone subsequences',String.raw`Let $|a_n|\le M$ for every n.`,String.raw`Find a finite convergent subsequence.`,[
@@ -142,10 +152,12 @@ export const subsequenceLessons:DeepLesson[]=[
 },
 {
  id:'unique-cluster',minutes:26,sourcePages:[75,77],sourceRefs:['Subsequence property (iii) · printed p.75; Remarks 7.22–7.24 and sequential BW · pp.76–77','Correction: unique finite cluster limit implies convergence only with boundedness','Teaching expansion: bad-subsequence proof and explicit unbounded counterexample'],
- lead:'只有一个有限聚值，仍可能有另一部分项逃向无穷。加入有界性后，任何持续偏离目标的尾部都不得不留下新的有限聚值，因此唯一聚值才真正约束住整列。',
+ lead:"只有一个能反复逼近的目标，仍要防止其余项向远处逃走。有界性补上这个缺口，唯一聚值才足以统领整列。",
  sections:[
  s('theorem','Boundedness makes a unique cluster limit decisive','唯一是恰好一个，不是至多一个','存在性与排他性一起使用。',
- callout('Unique-cluster criterion',String.raw`For a bounded real sequence, $a_n\to L$ iff L is its unique finite cluster limit. Equivalently, a bounded sequence converges iff it has exactly one cluster limit.`),
+ {"type":"p","text":"数列 0、1、0、2、0、3……只有有限聚值 0，却不收敛到 0，因为另一半记录不断外逃。这指出为什么不能删去有界前提。"},
+        {"type":"p","text":"若有界列没有趋向唯一聚值，可抽出始终远离它的子列，再用 BW 从中找到另一个聚值，产生矛盾。每个前提都有明确用途。"},
+        callout('Unique-cluster criterion',String.raw`For a bounded real sequence, $a_n\to L$ iff L is its unique finite cluster limit. Equivalently, a bounded sequence converges iff it has exactly one cluster limit.`),
  p(String.raw`有界列由 BW 至少有一个聚值，所以在这个背景中“没有第二个”也包含了实际存在的目标。无界列可能连一个都没有，不能把“至多一个”读成收敛。`)),
  s('forward','Convergence already fixes every subsequence target','原列本身也提供一个见证子列','不需要额外有界性完成这一方向。',
  p(String.raw`若 $a_n\to L$，取 $n_k=k$，$L$ 是聚值；任意收敛子列都必须继承原极限，再由唯一性其目标只能 L。前篇还保证收敛列自动有界。`),
@@ -169,10 +181,12 @@ export const subsequenceLessons:DeepLesson[]=[
 },
 {
  id:'unbounded-subsequence',minutes:23,sourcePages:[77,77],sourceRefs:['Proposition 7.31 · printed p.77','Teaching expansion: every tail remains unbounded and uniform magnitude versions'],
- lead:'无界只保证任意大值存在，但它们不会全部挤在有限前段里。因此每次越过旧指标后，仍可找到更高的项，递归组成一条真正在整个尾部逃逸的子列。',
+ lead:"偶尔出现任意高的记录，可以挑成一条真正持续逃向高处的子列；挑选后的保证比原列本身更强。",
  sections:[
  s('statement','One-sided unboundedness yields a signed escaping subsequence','不承诺原列本身逃逸','只有绝对值无界时还需选择方向。',
- callout('Unbounded subsequence principle',String.raw`If $(a_n)$ is unbounded above, it has a subsequence tending to $+\infty $. If unbounded below, it has one tending to $-\infty $.`),
+ {"type":"p","text":"读数 1、0、2、0、3、0……整体不断回零，但取出 1、2、3……就得到趋向正无穷的子列。选择不是宣称被跳过的项也有同样表现。"},
+        {"type":"p","text":"有限前段不能承担整列的无上界性，所以总能在更晚处越过更高阈值。逐步同时提高阈值与索引，才构成合法的逃逸子列。"},
+        callout('Unbounded subsequence principle',String.raw`If $(a_n)$ is unbounded above, it has a subsequence tending to $+\infty $. If unbounded below, it has one tending to $-\infty $.`),
  p(String.raw`原列可以在大值之间不断回零；子列则特意选出越来越晚、越来越高的部分。结论的存在量词不能替代对原列全部后项的全称要求。`)),
  s('tail-lemma','Removing finitely many terms cannot remove unboundedness','有限前段有一个有限最大值','这是递归能持续向后的理由。',
  p(String.raw`若从 N 开始的尾部有上界 B，前 N−1 项也能取有限最大值 C，则 max{B,C} 会成为整列上界（$N=1$ 时直接用 B）。与向上无界矛盾。`),

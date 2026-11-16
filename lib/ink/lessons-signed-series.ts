@@ -3,10 +3,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const signedSeriesLessons:DeepLesson[]=[
 {
  id:'absolute-convergence',minutes:25,sourcePages:[84,84],sourceRefs:['Definition 8.20; Remark 8.21 · printed p.84','Teaching expansion: finite tail budgets, comparison and the distinction between total variation and net displacement'],
- lead:'绝对收敛先把每项的方向拿掉，检查所有贡献的大小是否仍能累积成有限总量。它比有符号抵消更稳：即使不知道正负如何排列，也能用同一份绝对值尾和预算控制误差。',
+ lead:"净变化很小，可能只是大量正负变化互相抵消。绝对收敛进一步要求不依赖方向的总变动也有限。",
  sections:[
  s('definition','Absolute convergence is convergence after taking termwise magnitudes','先逐项取绝对值，再形成部分和','不能把求和外的一次绝对值当成定义。',
- callout('Absolute convergence',String.raw`A real series $\sum_{n=1}^{\infty}a_n$ is absolutely convergent if the nonnegative series $\sum_{n=1}^{\infty}|a_n|$ converges to a finite real number.`),
+ {"type":"p","text":"走路可以不断折返，最终位置很稳定，总路程却仍不断增加。用带符号位移描述净结果，用每步位移绝对值描述路程，两份累计回答不同问题。"},
+        {"type":"p","text":"对级数逐项取绝对值后再求和，不能只给最终和取绝对值。absolute convergence 控制所有项的大小，为尾和与重排提供更强保障。"},
+        callout('Absolute convergence',String.raw`A real series $\sum_{n=1}^{\infty}a_n$ is absolutely convergent if the nonnegative series $\sum_{n=1}^{\infty}|a_n|$ converges to a finite real number.`),
  m(String.raw`S_m=\sum_{n=1}^{m}a_n,\qquad T_m=\sum_{n=1}^{m}|a_n|,\qquad |S_m|\le T_m.`),
  p(String.raw`$|S_m|$ 记录净位移，$T_m$ 记录走过的总路程。来回抵消可能让前者很小，后者仍不断增长。绝对收敛要求后者也存在有限上限。`)),
  s('tests','Positive-series tests apply to the magnitude series','绝对值让比较重新拥有正性','每个判别的边界条件仍需保留。',
@@ -30,10 +32,12 @@ export const signedSeriesLessons:DeepLesson[]=[
 },
 {
  id:'absolute-implies',minutes:27,sourcePages:[84,84],sourceRefs:['Theorem 8.22 · printed p.84','Teaching expansion: explicit Cauchy proof, finite-sum triangle bound and proof dependence on real completeness'],
- lead:'“绝对收敛推出收敛”不是对无限符号直接套一次三角不等式。先在有限尾和上比较，再证明部分和 Cauchy，最后借实数准则取得和；这个顺序同时说明完备性在哪里进入。',
+ lead:"若连不抵消的总变动都能收住，允许抵消的净变化自然也能稳定。三角不等式把这种直觉变成统一尾部估计。",
  sections:[
  s('statement','Absolute convergence implies ordinary convergence in R','结论是存在有限实数和','原和不等于绝对值和。',
- callout('Absolute convergence theorem',String.raw`If $\sum_{n=1}^{\infty}|a_n|$ converges for real terms $a_n$, then $\sum_{n=1}^{\infty}a_n$ converges to a finite real number.`),
+ {"type":"p","text":"任何一段行走的净位移大小都不超过这段总路程。若足够晚的任意一段路程都很小，同一段净位移也必然很小。"},
+        {"type":"p","text":"将绝对值级数的 Cauchy 控制传给原级数，再借实数完备性得到收敛。结论不是说净位移等于路程，而是用后者控制前者。"},
+        callout('Absolute convergence theorem',String.raw`If $\sum_{n=1}^{\infty}|a_n|$ converges for real terms $a_n$, then $\sum_{n=1}^{\infty}a_n$ converges to a finite real number.`),
  p(String.raw`全为非负项时两者相同；一般变号时，绝对值和记录总大小，原和允许抵消。定理给存在性和误差控制，并不声称它们的数值相等。`)),
  s('proof','Finite triangle inequalities create a Cauchy sequence','从已经存在的大小和出发','不预先写出尚未证明存在的原和。',
  proof('Absolutely convergent real series converge',String.raw`Let $T_m=\sum_{k=1}^{m}|a_k|$ converge in $\mathbb R$. Define $S_m=\sum_{k=1}^{m}a_k$.`,String.raw`Prove that $(S_m)$ converges to a finite real limit.`,[
@@ -60,10 +64,12 @@ export const signedSeriesLessons:DeepLesson[]=[
 },
 {
  id:'positive-negative-parts',minutes:29,sourcePages:[84,85],sourceRefs:['Positive and negative parts; equations (8.4)–(8.5) · printed pp.84–85','Corrections: a negative-part magnitude is (|a_n|−a_n)/2; magnitude partial sums require |a_n|','Teaching expansion: the two-divergent-contributions conclusion for conditional convergence'],
- lead:'把实数分成正贡献与负贡献的大小，可以看清“总量有限”与“净和有限”的差别。这里负部分本身仍是非负数；保留这个约定，所有恒等式、比较方向和后续重排论证才能一致。',
+ lead:"把上涨与下跌分开记账，就能看出一个稳定净额究竟来自有限总量，还是来自两边不断抵消。",
  sections:[
  s('definition','Both positive and negative parts are nonnegative','负部分表示负贡献的大小','从定义核对符号，不能凭名称猜。',
- m(String.raw`a_n^+=\max(a_n,0)=\frac{|a_n|+a_n}{2},\qquad a_n^-=\max(-a_n,0)=\frac{|a_n|-a_n}{2}.`),
+ {"type":"p","text":"某期带符号变化为 −3，可记作正贡献 0、负贡献的大小 3，再用 0−3 还原。负部分的大小本身非负，减号由恢复公式承担。"},
+        {"type":"p","text":"定义 $a_n$ 的 positive part 与 negative part，分别满足 $a_n=a_n^+-a_n^-$、$|a_n|=a_n^++a_n^-$。符号约定固定后，再讨论两份非负总账。"},
+        m(String.raw`a_n^+=\max(a_n,0)=\frac{|a_n|+a_n}{2},\qquad a_n^-=\max(-a_n,0)=\frac{|a_n|-a_n}{2}.`),
  m(String.raw`a_n=a_n^+-a_n^-,\qquad |a_n|=a_n^++a_n^-,\qquad a_n^+a_n^-=0.`),
  p(String.raw`当 $a_n=-3$ 时，$a_n^+=0$、$a_n^-=3$，恢复原数要用 $0-3$。讲义这里有符号排印不一致；本篇统一采用非负的负部分大小，避免把减号重复或遗漏。`)),
  s('partial-sums','Four partial sums are linked by finite identities','先逐项分解，再有限相加','不对未知的无限和提前运算。',
@@ -91,10 +97,12 @@ export const signedSeriesLessons:DeepLesson[]=[
 },
 {
  id:'conditional',minutes:25,sourcePages:[85,85],sourceRefs:['Example 8.27 · printed p.85; teaching expansion: conditional-convergence terminology','Teaching expansion: signed Cauchy tails versus magnitude tails; order dependence is a possibility, not a claim about every permutation'],
- lead:'条件收敛仍是严格意义的收敛：部分和确实走向一个有限实数。它的“条件”在于不能丢掉符号抵消或随意改动顺序，再期待所有更强性质自动保留。',
+ lead:"一个无限净额可以存在，却依赖正负抵消维持。条件收敛保留这种稳定，也暴露它比绝对收敛更脆弱的地方。",
  sections:[
  s('definition','Convergence and failure of absolute convergence are both required','两条都必须验证','不是给任何变号级数的名称。',
- callout('Conditional convergence',String.raw`A real series $\sum a_n$ is conditionally convergent if $\sum a_n$ converges to a finite real number while $\sum|a_n|$ does not converge.`),
+ {"type":"p","text":"依次走 +1、−1/2、+1/3、−1/4……，净位移趋向有限目标，总路程却是发散的调和和。模型用来区分两类累计，不代表真实人能完成无限步。"},
+        {"type":"p","text":"conditional convergence 必须同时证明原级数收敛、绝对值级数不收敛。仅看到负号或绝对值判别失败，还没有完成这两项要求。"},
+        callout('Conditional convergence',String.raw`A real series $\sum a_n$ is conditionally convergent if $\sum a_n$ converges to a finite real number while $\sum|a_n|$ does not converge.`),
  p(String.raw`对于非负大小级数，不收敛就意味着部分和趋正无穷。但原有符号级数的有限和仍要单独建立；“含负号”或“绝对值测试失败”都不足以完成定义。`)),
  s('example','The alternating harmonic series meets both conditions','一边用交错结构，一边用调和发散','不需要预知其精确数值。',
  proof('The alternating harmonic series is conditionally convergent',String.raw`Let $a_n=(-1)^{n+1}/n$.`,String.raw`Verify convergence and failure of absolute convergence.`,[
@@ -119,10 +127,12 @@ export const signedSeriesLessons:DeepLesson[]=[
 },
 {
  id:'leibniz',minutes:34,sourcePages:[85,85],sourceRefs:['Theorem 8.26 · printed p.85','Teaching expansion: full even/odd monotone proof, remainder sign and a null but nonmonotone divergent alternating example'],
- lead:'交错判别的核心不是正负号漂亮地轮流出现，而是相邻两项的大小差有固定方向。偶数部分和从下方上升，奇数部分和从上方下降；通项趋零让两条边界最终合到同一点。',
+ lead:"正负交替本身不保证稳定；每次反向修正的幅度还需逐渐缩小并趋零，才会把目标夹在越来越窄的两侧。",
  sections:[
  s('statement','Decreasing nonnegative magnitudes tending to zero ensure convergence','三条假设共同工作','最终满足也足够，有限前段可另处理。',
- callout('Leibniz alternating-series theorem',String.raw`Let $b_n\ge0$, $b_{n+1}\le b_n$ for every $n$, and $b_n\to0$. Then $\sum_{n=1}^{\infty}(-1)^{n+1}b_n$ converges to some $S\in\mathbb R$. If $S_m$ is its $m$th partial sum, then $|S-S_m|\le b_{m+1}$.`),
+ {"type":"p","text":"设想对一个量反复做正、负修正，幅度为 1、1/2、1/3……。偶数与奇数步累计分别从两侧逼近，下一次修正大小也给出剩余误差的控制。"},
+        {"type":"p","text":"Leibniz test 要求非负幅度最终非递增且趋零。误差不超过下一项幅度，是从这份夹持结构得到的结论；不能只凭交替符号使用它。"},
+        callout('Leibniz alternating-series theorem',String.raw`Let $b_n\ge0$, $b_{n+1}\le b_n$ for every $n$, and $b_n\to0$. Then $\sum_{n=1}^{\infty}(-1)^{n+1}b_n$ converges to some $S\in\mathbb R$. If $S_m$ is its $m$th partial sum, then $|S-S_m|\le b_{m+1}$.`),
  p(String.raw`减小无需严格，允许零项。若只从某个位置开始递减，把有限前段拿走后对尾部使用同一论证；起始符号改变只会给尾和乘负一。`)),
  s('proof','Even and odd partial sums squeeze one common limit','先给各自单调性，再给交叉界','不能从相邻夹住直接省掉全局有界性。',
  proof('The alternating partial sums converge',String.raw`Assume the hypotheses above. Write $E_k=S_{2k}$ and $O_k=S_{2k-1}$ for $k\ge1$.`,String.raw`Show that the full sequence $(S_m)$ has a finite limit.`,[
@@ -150,10 +160,12 @@ export const signedSeriesLessons:DeepLesson[]=[
 },
 {
  id:'rearrangements',minutes:38,sourcePages:[84,86],sourceRefs:['Theorem 8.22 and Example 8.27 · printed pp.84–86','Boundary check: the source bound S≥1/2>0 is sufficient to distinguish S from S/2','Teaching expansion: explicit finite-prefix proof for absolute rearrangements and arbitrary-target construction'],
- lead:'级数的定义保留了项的顺序。重排不是把无限符号随手移项，而是由一个自然数双射重新形成有限部分和；绝对收敛能守住任意顺序，条件收敛则可能在新顺序下得到不同目标。',
+ lead:"有限加法换顺序不变，不能未经检查推广到无限次抵消。无限求和的过程也包含项到来的次序。",
  sections:[
  s('definition','A rearrangement uses every index exactly once','双射排除漏项和重复','相同数值的不同项仍有不同索引。',
- callout('Rearrangement',String.raw`Let $\pi:\mathbb N\to\mathbb N$ be a bijection. The series $\sum_{k=1}^{\infty}a_{\pi(k)}$ is a rearrangement of $\sum_{n=1}^{\infty}a_n$. Its partial sums are $T_m=\sum_{k=1}^{m}a_{\pi(k)}$.`),
+ {"type":"p","text":"若正贡献与负贡献各自都无界，而原顺序靠抵消收敛，改变何时加入哪一边，会改变部分和的路径。每个原项仍只用一次，也可能得到不同结果。"},
+        {"type":"p","text":"rearrangement 必须是指标的双射，不能漏项或重复。绝对收敛提供顺序无关的保障；条件收敛则需用明确构造证明顺序能怎样影响总和。"},
+        callout('Rearrangement',String.raw`Let $\pi:\mathbb N\to\mathbb N$ be a bijection. The series $\sum_{k=1}^{\infty}a_{\pi(k)}$ is a rearrangement of $\sum_{n=1}^{\infty}a_n$. Its partial sums are $T_m=\sum_{k=1}^{m}a_{\pi(k)}$.`),
  p(String.raw`只拿正项、重复用某个大项，都不是重排。把连续项分组也与重排不同：分组保持原序并跳过部分和指标，重排改变索引到来的次序。`)),
  s('absolute','Every rearrangement of an absolutely convergent series has the same sum','先收齐一个有限核心','剩余原尾部的总大小统一控制新顺序。',
  proof('Absolute convergence makes all bijective rearrangements preserve the sum',String.raw`Assume $\sum|a_n|$ converges and $\sum a_n=S$. Let $\pi$ be any bijection.`,String.raw`Prove $T_m\to S$.`,[

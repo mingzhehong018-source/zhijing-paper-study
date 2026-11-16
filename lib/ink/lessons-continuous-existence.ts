@@ -2,10 +2,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const continuousExistenceLessons:DeepLesson[]=[
 {
  id:'function-extrema',minutes:25,sourcePages:[62,62],sourceRefs:['Definitions 6.1–6.2 · printed p.62','Teaching expansion: attainment, strict extrema, multiple locations and the lecture interior-point convention'],
- lead:'函数极值讨论的是某个输入真正产生最大的或最小的输出。先区分输入位置与输出值，再区分局部与全局，才能看清“有界”“有确界”和“取到极值”之间差了什么。',
+ lead:"最高输出出现在哪里，与最高输出能逼近多少不同。函数极值还要求一个真正实现它的输入。",
  sections:[
  s('definition','An extremum is attained at an actual domain point','位置在定义域，值在像集','最大值不是一个可以悬在域外的上界。',
- callout('Absolute extrema',String.raw`For $f:A\to \mathbb R$, an absolute maximum is attained at $a\in A$ if $f(x)\le f(a)$ for every x∈A. An absolute minimum uses $f(x)\ge f(a)$. The location is a; the extremal value is $f(a)$.`),
+ {"type":"p","text":"设想允许投入 x 在 (0,1) 内，收益规则为 f(x)=x。收益可以任意接近 1，却没有合法投入产生 1；若把端点加入域，问题才改变。"},
+        {"type":"p","text":"对 image f(A) 找 maximum 或 minimum，同时指出对应的 $x\\in A$。全局极值比较全部合法输入，局部极值只比较某个邻域，不能混用。"},
+        callout('Absolute extrema',String.raw`For $f:A\to \mathbb R$, an absolute maximum is attained at $a\in A$ if $f(x)\le f(a)$ for every x∈A. An absolute minimum uses $f(x)\ge f(a)$. The location is a; the extremal value is $f(a)$.`),
  p(String.raw`函数的最大值就是像集 $f(A)$ 的最大元。若 $f(x)=x$ 在 $(0,1)$ 上，则上确界为一，但没有输入能输出一，因而没有最大值。不能把 supremum 自动叫作 maximum。`)),
  s('local','The lecture requires a full interval for local extrema','当前课程把局部位置限制为内点','与其他教材的相对定义分清。',
  callout('Lecture convention for relative extrema',String.raw`A relative maximum at $a\in A$ means that some $r>0$ satisfies $(a-r,a+r)\subseteq A$ and $f(x)\le f(a)$ for all x∈(a−r,a+r). A relative minimum reverses the inequality.`),
@@ -26,10 +28,12 @@ export const continuousExistenceLessons:DeepLesson[]=[
 },
 {
  id:'extrema-limits',minutes:23,sourcePages:[62,62],sourceRefs:['Proposition 6.3 · printed p.62','Teaching expansion: endpoint counterexample, limit information and local/global distinction'],
- lead:'全局比较当然能缩到一个小窗口，但讲义的局部极值还要求这个窗口完整位于定义域内。内点条件正是这两句话之间不可省掉的桥梁。',
+ lead:"一个方案在全范围内最优，自然压过附近方案；但它是不是拥有双向邻域，还取决于它是否处在域的内部。",
  sections:[
  s('statement','A global extremum becomes local at an interior point','比较更少输入，但仍要有合法窗口','按讲义约定陈述精确条件。',
- callout('Global to local',String.raw`If $f:A\to \mathbb R$ attains an absolute maximum or minimum at $a\in int A$, then it attains a relative extremum of the same type at a, in the lecture's full-interval sense.`),
+ {"type":"p","text":"在允许投入 [0,1] 上，f(x)=x 的最大值在端点 1。这个最优点并不提供域内的双向移动空间，因此不能不检查内点条件就使用内部极值的推理。"},
+        {"type":"p","text":"区分全局值比较、局部范围与 interior point。把定理的邻域假设摊开，才能知道何时可以从整体结论进入局部估计或极限讨论。"},
+        callout('Global to local',String.raw`If $f:A\to \mathbb R$ attains an absolute maximum or minimum at $a\in int A$, then it attains a relative extremum of the same type at a, in the lecture's full-interval sense.`),
  p(String.raw`全局条件提供全部成员的值比较，内点条件提供一个完整开球包含于 A。两者合起来刚好给局部定义；不能把其中一个默默藏在“显然”里。`)),
  s('proof','Restrict the inequality to an available neighbourhood','先给半径，再取窗口内任意输入','最大与最小分别只改方向。',
  proof('From a global maximum to a relative maximum',String.raw`Let $a\in int A$ and assume $f(x)\le f(a)$ for all x∈A.`,String.raw`Verify the lecture definition of a relative maximum.`,[
@@ -53,10 +57,12 @@ export const continuousExistenceLessons:DeepLesson[]=[
 },
 {
  id:'continuous-bounded',minutes:30,sourcePages:[62,62],sourceRefs:['Lemma 6.4 and Remark 6.5 · printed p.62','Correction: recursive selection explicitly forces distinct points and growing magnitudes','Teaching expansion: one argument handles upper and lower unboundedness'],
- lead:'连续性逐点提供小窗口里的界，紧性阻止这些窗口在整体上失去控制。证明的核心是：若输出真的无限长大，就能在紧定义域中找到一个聚集位置，而那里连续性又要求局部有界。',
+ lead:"每个位置都没有跳变，还不保证全局数值有上限。连续性需要与紧的输入范围配合，才能得到统一控制。",
  sections:[
  s('statement','Continuous real functions on compact sets are bounded','界共同服务整个定义域','有界结论不直接等于取到极值。',
- callout('Boundedness theorem',String.raw`If $K\subseteq \mathbb R$ is compact and $f:K\to \mathbb R$ is continuous, then there exists $M>0$ with |$f(x)$|≤M for every $x\in K$. If K is empty, the conclusion holds vacuously.`),
+ {"type":"p","text":"f(x)=1/x 在 (0,1] 连续，靠近被排除的零时却能任意大。换成 [1,2]，输入不再接近这个缺口，才符合紧域上的有界保证。"},
+        {"type":"p","text":"定理以 compact domain K 和 f 在 K 连续为前提。局部各有一个界，还需借助紧性升级成覆盖全部 K 的共同界。"},
+        callout('Boundedness theorem',String.raw`If $K\subseteq \mathbb R$ is compact and $f:K\to \mathbb R$ is continuous, then there exists $M>0$ with |$f(x)$|≤M for every $x\in K$. If K is empty, the conclusion holds vacuously.`),
  p(String.raw`这里不要求 K 是区间，也不要求 f 单调。有限或由分离部分组成的紧集都适用。结论只保证像集有界，最大最小值是否实际取得还需下一篇证明。`)),
  s('local','Continuity already gives a local bound at every member','把输出误差固定为一','局部半径可以随中心变化。',
  p(String.raw`在 $y\in K$ 处，连续性给 $r_y$>0，使 $x\in K$、|x−y|<$r_y$ 时 |$f(x)$−$f(y)$|<1。于是 |$f(x)$|<|$f(y)$|+1，得到当前窗口的固定界。`),
@@ -80,10 +86,12 @@ export const continuousExistenceLessons:DeepLesson[]=[
 },
 {
  id:'weierstrass',minutes:30,sourcePages:[62,63],sourceRefs:['Theorem 6.6 · printed pp.62–63','Correction: nonempty domain is required for attained extrema','Teaching expansion: positive reciprocal contradiction and minimum via −f'],
- lead:'极值定理比有界性多承诺一步：最高和最低输出不只是边界，真的由某个合法输入取得。辅助函数把“无限逼近但从不到达”转化成一个不可能的无界连续函数。',
+ lead:"要保证总有一个最优方案，既要防止候选逃走，也要防止它们逼近一个被规则排除的位置。极值定理把这些条件组织起来。",
  sections:[
  s('statement','Nonempty compact domains force attained extrema','连续、紧、非空分别检查','极值位置不一定唯一。',
- callout('Extreme value theorem',String.raw`Let $K\subseteq \mathbb R$ be nonempty and compact, and let $f:K\to \mathbb R$ be continuous. There exist $x_{\mathrm{min}}$,$x_{\mathrm{max}}\in K$ such that $f(x_{\mathrm{min}})\le f(x)\le f(x_{\mathrm{max}})$ for every $x\in K$.`),
+ {"type":"p","text":"在闭区间 [0,1] 上连续变化的收益必能取得最大与最小值；若改用 (0,1)，f(x)=x 就展示最佳边界可能不被任何方案实现。"},
+        {"type":"p","text":"非空紧域提供可收回的极限位置，连续性把函数值带到那里。结论保证存在，不保证最优输入唯一，也不直接给出搜索算法。"},
+        callout('Extreme value theorem',String.raw`Let $K\subseteq \mathbb R$ be nonempty and compact, and let $f:K\to \mathbb R$ be continuous. There exist $x_{\mathrm{min}}$,$x_{\mathrm{max}}\in K$ such that $f(x_{\mathrm{min}})\le f(x)\le f(x_{\mathrm{max}})$ for every $x\in K$.`),
  p(String.raw`空集虽然紧，却没有可充当极值位置的成员，所以非空条件不可省。定理没有说最大点与最小点唯一，也没有保证它们位于 K 的内部。`)),
  s('boundary','First obtain a finite supremum of the image','有界性与完备性分别承担一步','上确界存在不等于已经取到。',
  p(String.raw`前篇有界性定理使 $S=f(K)$ 有界；非空 K 使 S 非空。完备性给 $\alpha =\sup  S$∈R，且所有 $f(x)\le \alpha $。目标是找到 $x_{\mathrm{max}}\in K$，使 $f(x_{\mathrm{max}})$=α。`),
@@ -109,10 +117,12 @@ export const continuousExistenceLessons:DeepLesson[]=[
 },
 {
  id:'bolzano',minutes:31,sourcePages:[63,64],sourceRefs:['Theorem 6.7 · printed pp.63–64','Teaching expansion: explicit endpoint exclusion and perturbations kept inside [a,b]'],
- lead:'连续函数从负值走到正值，必须经过零。证明不需要先知道零点在哪，而是取负值输入的上确界，再说明这个分界既不能仍为负，也不能已经为正。',
+ lead:"一个连续响应从负值走到正值，中间不能绕开零。异号提供两侧夹持，连续性负责排除跳过去的可能。",
  sections:[
  s('statement','Opposite endpoint signs force an interior zero','结论是至少一个，不是唯一','闭区间上的连续性包括端点。',
- callout('Bolzano zero theorem',String.raw`Let $a<b$ and f:[a,b]→R be continuous. If $f(a)f(b)<0$, then there exists $c\in (a,b)$ with $f(c)=0$.`),
+ {"type":"p","text":"设想某参数区间两端的净收支一负一正，且净收支随参数连续。数学上便存在区间内部的收支平衡点；现实模型是否连续，需要独立验证。"},
+        {"type":"p","text":"将净收支写成 f，要求闭区间连续且端点严格异号。Bolzano theorem 只保证至少一个零点，唯一性还要严格单调等附加条件。"},
+        callout('Bolzano zero theorem',String.raw`Let $a<b$ and f:[a,b]→R be continuous. If $f(a)f(b)<0$, then there exists $c\in (a,b)$ with $f(c)=0$.`),
  p(String.raw`端点异号保证零点严格在内部，因为端点值都非零。若只有乘积≤0，可能零点正好在端点；若希望唯一，还需严格单调等额外信息。`)),
  s('construction','Take the boundary of the negative-input set','集合由输入组成，不是负函数值组成','从一侧符号约定开始，避免分支重复。',
  p(String.raw`先设 $f(a)<0<f(b)$，反向情况对 −f 使用同一论证。令 $S=\{x\in [a,b]:f(x)<0\}$。因 $a\in S$，S 非空；因 $S\subseteq [a,b]$，它有上界。令 $\alpha =\sup  S$。`),
@@ -136,10 +146,12 @@ export const continuousExistenceLessons:DeepLesson[]=[
 },
 {
  id:'odd-polynomial',minutes:24,sourcePages:[64,64],sourceRefs:['Corollary 6.8 · printed p.64','Teaching expansion: explicit leading-term bounds and root existence versus formula'],
- lead:'奇次多项式为什么至少有一个实根，不靠解方程公式，而靠两端必定走向相反符号。把无穷远的符号转成两个实际有限端点，连续性就能让零点存在。',
+ lead:"奇次最高项让多项式在两端走向相反方向，而连续性迫使它途中经过零。这能先保证根存在，再考虑如何求根。",
  sections:[
  s('statement','Every odd-degree real polynomial has a real zero','最高次系数必须非零','次数是整理同类项后的实际次数。',
- callout('Odd-degree root theorem',String.raw`Let $p(x)$=$a_dx$^d+⋯+a₀ with real coefficients, $a_d\ne 0$ and d a positive odd integer. There exists c∈R with $p(c)=0$.`),
+ {"type":"p","text":"三次方程的系数再复杂，也不需要先猜中一个精确解，才知道至少有一个实根。找到足够远的一正一负两个函数值，就有了存在性入口。"},
+        {"type":"p","text":"实际次数必须为奇数、最高项系数非零。先比较最高项与其余项在远处的大小，再对有限区间使用异号定理，不能把“奇数个根”当作结论。"},
+        callout('Odd-degree root theorem',String.raw`Let $p(x)$=$a_dx$^d+⋯+a₀ with real coefficients, $a_d\ne 0$ and d a positive odd integer. There exists c∈R with $p(c)=0$.`),
  p(String.raw`不承诺全部根都为实数，也不提供根的闭式。若书面表达的最高项系数为零，应先重新确定实际次数，否则不能用一个虚假的奇数标签套定理。`)),
  s('leading-term','Factor out the highest power','剩余低阶项在两尾都趋零','符号由固定非零首项控制。',
  m(String.raw`p(x)=x^d\left(a_d+\sum_{k=0}^{d-1}\frac{a_k}{x^{d-k}}\right)\quad(x\ne0).`),
@@ -163,10 +175,12 @@ export const continuousExistenceLessons:DeepLesson[]=[
 },
 {
  id:'intermediate-value',minutes:28,sourcePages:[64,65],sourceRefs:['Corollary 6.9 · printed pp.64–65','Correction: order extremising inputs before applying the zero theorem','Teaching expansion: interval image and non-uniqueness'],
- lead:'介值定理把零点定理变成任意目标值的存在结论。连续函数可以回头、可以多次达到同一个值，但只要定义域包含连接两点的整段区间，输出就不能跳过它们之间的数。',
+ lead:"连续变化若已经取到两个数值，就不能漏掉它们之间的某个目标。介值定理把“没有跳过”变成存在保证。",
  sections:[
  s('statement','A continuous interval image has no missing intermediate values','不需要单调，也不要求目标唯一出现','先给两点版本，再推整个闭区间版本。',
- callout('Intermediate value theorem',String.raw`Let f be continuous on an interval I. If u,v∈I and y lies between $f(u)$ and $f(v)$, then there exists c between u and v with $f(c)=y$. Endpoints are allowed when y equals an endpoint value.`),
+ {"type":"p","text":"在理想连续的升温过程中，若某时为 15 度、后来为 25 度，就曾经过 20 度。它不要求一直升温；来回波动也不改变这个存在结论。"},
+        {"type":"p","text":"固定两个输入及其中间目标 y，连续性保证存在某个中间输入 c 使 f(c)=y。不保证达到次数或位置唯一，也不能据两个端点确定整段走势。"},
+        callout('Intermediate value theorem',String.raw`Let f be continuous on an interval I. If u,v∈I and y lies between $f(u)$ and $f(v)$, then there exists c between u and v with $f(c)=y$. Endpoints are allowed when y equals an endpoint value.`),
  p(String.raw`若 y 严格位于两个不同函数值之间，则可选 c 严格在两个输入之间。两个输入谁大谁小不由函数值大小决定，尤其函数未必递增。`)),
  s('proof','Shift the desired value to zero','目标值 y 是常数，不是新的输入','先处理等号，再应用严格异号结论。',
  proof('Intermediate values from Bolzano',String.raw`Let f be continuous on I and let y lie between $f(u)$,$f(v)$.`,String.raw`Find c∈[min{u,v},max{u,v}] with $f(c)=y$.`,[

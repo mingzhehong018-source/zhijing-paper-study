@@ -2,10 +2,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const limitCalculusLessons:DeepLesson[]=[
 {
  id:'limit-algebra',minutes:35,sourcePages:[53,55],sourceRefs:['§5.1 Algebra of Limits · printed pp.53–55','Teaching expansion: complete finite sum, product and reciprocal estimates','Correction: signed infinite quotient rules require nonzero domains and sign hypotheses'],
- lead:'极限代数让复杂函数可由已知局部行为组合起来，但每一条规则都带着存在性与定义域条件。真正支撑乘除法的是固定局部界，以及分母与零之间的正距离。',
+ lead:"两个稳定趋势组合后常仍稳定，但除法会放大接近零的分母。极限运算的条件决定这种组合是否安全。",
  sections:[
  s('rules','Finite limits support arithmetic under precise hypotheses','先确认各个极限，再组合','共同局部定义域要仍然接近中心。',
- callout('Finite algebra',String.raw`Let $f,g:A\to \mathbb R$, $a\in A'$, $f\to L$ and $g\to K$. Then $f+g\to L+K$, $cf\to cL$ and $fg\to LK$. If $K\ne 0$, $f/g\to L/K$ on its natural domain, which includes a punctured neighbourhood of a in A.`),
+ {"type":"p","text":"若收入与成本模型在同一参数附近各趋向有限值，利润作为差也有相应目标。利润率还要检查分母的极限不为零，不能仅凭两条曲线各自稳定就相除。"},
+        {"type":"p","text":"先限制到共同定义域，并确保基准是它的聚点。加、乘、除分别建立误差控制；非零分母通过局部保号或余量估计提供统一安全范围。"},
+        callout('Finite algebra',String.raw`Let $f,g:A\to \mathbb R$, $a\in A'$, $f\to L$ and $g\to K$. Then $f+g\to L+K$, $cf\to cL$ and $fg\to LK$. If $K\ne 0$, $f/g\to L/K$ on its natural domain, which includes a punctured neighbourhood of a in A.`),
  p(String.raw`若原函数定义域不同，先限制到共同定义域 D，并检查 a∈D′。各自定义域都聚近 a，不保证交集仍聚近，例如左半轴与右半轴相交为空；不能在空输入上宣称一个唯一极限。`)),
  s('addition','Split the target error into two fixed parts','ε/2 来自三角不等式','两个 δ 取最小值来统一窗口。',
  proof('Sum and scalar multiple laws',String.raw`Assume $f\to L$ and $g\to K$ on A at a.`,String.raw`Prove $f+g\to L+K$ and $cf\to cL$.`,[
@@ -34,10 +36,12 @@ export const limitCalculusLessons:DeepLesson[]=[
 },
 {
  id:'composition-limits',minutes:29,sourcePages:[55,55],sourceRefs:['Limits and composition with proof · printed p.55','Teaching expansion: inner hits of the target and the punctured-avoidance alternative'],
- lead:'复合极限连接两层误差控制，但内层可能刚好取到中间目标，而外层的去心极限根本不检查那个点。这个小区别，正是“两层各有极限”仍可能复合失败的原因。',
+ lead:"中间结果稳定，并不自动保证最后结果稳定；下一道处理规则还必须在中间目标附近可靠地响应。",
  sections:[
  s('theorem','Continuity of the outer function safely transfers limits','像落在外层定义域中，复合才合法','外层必须能处理内层恰好达到目标的情形。',
- callout('Safe composition law',String.raw`Let $f:A\to B$⊆R, $a\in A'$, f(x)→$b\in B$, and let g:B→R be continuous at b. Then $\lim_{x\to a}g(f(x))=g(b)$. Continuity is relative to B and allows b isolated in B.`),
+ {"type":"p","text":"先由温度模型输出读数，再交给一个过门槛就跳档的报警规则。读数可趋近门槛，报警输出却可能来回切换，第一步的极限不能独自决定整体极限。"},
+        {"type":"p","text":"若内层 f(x)→b，外层 g 在 b 连续，就能把趋势传给 g(f(x))。外层仅有去心极限时，要额外处理内层恰好等于 b 的情况。"},
+        callout('Safe composition law',String.raw`Let $f:A\to B$⊆R, $a\in A'$, f(x)→$b\in B$, and let g:B→R be continuous at b. Then $\lim_{x\to a}g(f(x))=g(b)$. Continuity is relative to B and allows b isolated in B.`),
  p(String.raw`讲义在 b 也是 B 聚点时写 lim g=g(b)，这正是外层连续性。用直接连续定义能统一处理孤立 b，也能直接覆盖 $f(x)=b$ 的输入。`)),
  s('proof','Choose the outer tolerance before the inner radius','ε→ρ→δ 是依赖链','不能反过来先给内层一个与目标无关的窗口。',
  proof('Composition through outer continuity',String.raw`Use the hypotheses above.`,String.raw`Prove g∘f→g(b).`,[
@@ -61,10 +65,12 @@ export const limitCalculusLessons:DeepLesson[]=[
 },
 {
  id:'order-limits',minutes:26,sourcePages:[47,50],sourceRefs:['Proposition 5.5(ii)–(iii) · printed pp.47–50','Teaching expansion: two-function comparison and strictness loss'],
- lead:'局部不等式能传到有限极限，但通常会失去严格性。反过来，若两个极限之间真有正间隔，附近两个函数也会保留顺序；这两条方向的前提并不相同。',
+ lead:"逐次严格领先，不代表最终目标仍保持严格差距。极限保留的是不越过的次序，差距本身可能消失。",
  sections:[
  s('statement','Local order passes to finite limits nonstrictly','只需在足够近处比较','两个函数必须在共同聚近域上研究。',
- callout('Order theorem',String.raw`Let $f,g:A\to \mathbb R$ with $a\in A'$, $f\to L$ and $g\to K$. If $f(x)\le g(x)$ for every sufficiently near punctured $x\in A$, then $L\le K$. The same nonstrict conclusion follows from $f(x)<g(x)$.`),
+ {"type":"p","text":"两种误差分别为 1/n 与 2/n，每一步前者都更小，但二者都趋近零。逐项比较是真的，两个最终目标严格不等的结论却是额外要求。"},
+        {"type":"p","text":"在共同局部范围内有 f≤g 且两个有限极限存在，可推出对应目标 L≤M。严格不等式通常会退化为非严格不等式，不能直接沿用原符号。"},
+        callout('Order theorem',String.raw`Let $f,g:A\to \mathbb R$ with $a\in A'$, $f\to L$ and $g\to K$. If $f(x)\le g(x)$ for every sufficiently near punctured $x\in A$, then $L\le K$. The same nonstrict conclusion follows from $f(x)<g(x)$.`),
  p(String.raw`远处偶尔 f>g 不影响结论；极限只看一个局部窗口。但两个有限极限的存在必须先有依据，局部比较本身不保证它们存在。`)),
  s('proof','A reversed target gap contradicts the local comparison','误差各花三分之一间隔','同时取最小半径确保三项条件共存。',
  proof('Passing an inequality to finite limits',String.raw`Assume the order theorem's hypotheses.`,String.raw`Show $L\le K$.`,[
@@ -88,10 +94,12 @@ export const limitCalculusLessons:DeepLesson[]=[
 },
 {
  id:'squeeze',minutes:25,sourcePages:[47,51],sourceRefs:['Proposition 5.5(iv) · printed pp.47–51','Teaching expansion: local hypotheses and vanishing-amplitude oscillation'],
- lead:'夹逼不是“夹在两个数之间所以收敛”，而是上下围栏都朝同一个目标收缩。中间函数不需要单调，甚至可以频繁振荡，只要剩余振幅也被压到零。',
+ lead:"看不清一个量自身怎样变化时，可以用两道趋向同一目标的边界，把它的所有可能性压到同一个结果。",
  sections:[
  s('statement','Matching limiting bounds determine the middle','不必先知道中间极限存在','局部比较已经足够。',
- callout('Squeeze theorem',String.raw`Let $u,f,v:A\to \mathbb R$ with $a\in A'$. If $u(x)\le f(x)\le v(x)$ for all sufficiently near punctured inputs and $u\to L$, $v\to L$, then $f\to L$.`),
+ {"type":"p","text":"设想无法读取每一步的精确误差，只知道它始终介于 −1/n 与 1/n。中间值可以杂乱摆动，但上下界一起缩向零，就不给它留下远离零的空间。"},
+        {"type":"p","text":"squeeze theorem 不预先要求中间量有极限；它从上下控制建立存在性。若两侧目标不同，中间仍有活动余地，结论便不能照搬。"},
+        callout('Squeeze theorem',String.raw`Let $u,f,v:A\to \mathbb R$ with $a\in A'$. If $u(x)\le f(x)\le v(x)$ for all sufficiently near punctured inputs and $u\to L$, $v\to L$, then $f\to L$.`),
  p(String.raw`定理的结论包含存在性，不能先假设 lim f 存在，再把它放进两端极限之间来当作完整证明。上下函数必须同目标，否则不能排除中间持续摆动。`)),
  s('proof','Both bounds enter the same prescribed band','一侧各使用有用的半条不等式','共同窗口由三个局部条件组成。',
  proof('The squeeze theorem from ε–δ',String.raw`Use the hypotheses above.`,String.raw`Show the defining error condition for $f\to L$.`,[
@@ -114,10 +122,12 @@ export const limitCalculusLessons:DeepLesson[]=[
 },
 {
  id:'indeterminate',minutes:27,sourcePages:[53,55],sourceRefs:['Indeterminate forms in §5.1 · printed pp.53–55','Teaching expansion: explicit contrasting examples and valid punctured cancellation'],
- lead:'不定式不是某个神秘答案，而是现有粗信息不足以决定结果。同为零除零或无穷除无穷，具体函数之间的相对速度仍可产生零、有限非零数、无穷甚至振荡。',
+ lead:"“一个变大、一个变小”还不足以决定组合结果。未定式提醒我们，真正决定结果的是相对速度。",
  sections:[
  s('meaning','A form records incomplete limiting information','0/0 不等于一个数','它说明哪条直接法则暂时不能用。',
- callout('Indeterminate form',String.raw`A label such as $0/0$ describes the separate limiting behaviour of numerator and denominator. It is not arithmetic performed on their limits, and it does not determine the quotient limit.`),
+ {"type":"p","text":"两项都趋向零时，它们的比值可以趋向 0、1，或不断增大。例如同样用 1/n 作分母，分子选 1/n²、1/n、1/√n，就产生不同结果。"},
+        {"type":"p","text":"这些零与无穷符号描述趋势，不是可以直接代入的实数。先检查哪些极限运算法则失去条件，再通过恒等变形、比较或估计恢复控制。"},
+        callout('Indeterminate form',String.raw`A label such as $0/0$ describes the separate limiting behaviour of numerator and denominator. It is not arithmetic performed on their limits, and it does not determine the quotient limit.`),
  p(String.raw`商法则要求分母极限非零。分母极限为零时，法则不适用，不代表原商必无极限；这时要检查具体结构、定义域与相对速率。`)),
  s('zero-over-zero','Identical form, incompatible outcomes','逐个比较合法去心函数','只在分母非零处计算。',
  table(['As x→0','Separate limits','Actual quotient behaviour'],[['x²/x','0/0','x→0'],['2x/x','0/0','Constant 2'],['x/x²','0/0','1/x: opposite signed sides'],['x·sin(1/x)/x','0/0','sin(1/x): no finite limit']]),
@@ -140,10 +150,12 @@ export const limitCalculusLessons:DeepLesson[]=[
 },
 {
  id:'standard-limits',minutes:30,sourcePages:[57,61],sourceRefs:['§5.4; Example 5.14; §5.6 · printed pp.57–61','Teaching expansion: provenance of elementary limits and dependency boundaries'],
- lead:'基本极限不是互不相关的背诵表。有限点的许多结论来自连续性，原点附近的特殊商需要单独估计，无穷远的行为则由增长与方向决定。知道来源，才知道什么时候可以直接调用。',
+ lead:"熟悉的极限公式之所以有用，是因为每个公式都附带一个可复用的局部机制。记结论时也要认出它怎样适配新表达式。",
  sections:[
  s('finite','Continuity turns evaluation into a valid limit rule','先确认点在允许定义域内','代入法的依据是连续性。',
- callout('Continuous evaluation',String.raw`If f is continuous at $a\in \operatorname{Dom} f$ and a is a domain limit point, then $\lim_{x\to a}f(x)=f(a)$. Polynomials are continuous on R; rational functions are continuous where their denominator is nonzero.`),
+ {"type":"p","text":"同一段小角度转动可以写成 t，也可以写成 3x。若要复用 sin(t)/t 的极限，必须确认新变量确实趋零，并把多出来的比例因子完整保留。"},
+        {"type":"p","text":"本节整理已建立的标准模型及适用条件。识别结构后再换元，不能只凭表达式外形相似忽略定义域、方向或非零条件。"},
+        callout('Continuous evaluation',String.raw`If f is continuous at $a\in \operatorname{Dom} f$ and a is a domain limit point, then $\lim_{x\to a}f(x)=f(a)$. Polynomials are continuous on R; rational functions are continuous where their denominator is nonzero.`),
  p(String.raw`多项式逐项代入合法，因为常数与恒等函数连续，有限和积保持连续。有理函数还需分母在 a 非零，才能由商法则继承；若为零，就先停下检查具体结构。`)),
  s('powers','Powers and roots retain their domains','整数次幂与根式是不同构造','偶次根只能从非负域内接近。',
  p(String.raw`正整数 n 下，$x\to a$ 时 xⁿ→aⁿ，由有限乘积法则归纳得到。倒数幂在 a≠0 时再用商法则。平方根在 a>0 时可用共轭差估计，在 a=0 时用 $x\ge 0$、$\delta =\varepsilon $² 直接证明。`),
@@ -167,10 +179,12 @@ export const limitCalculusLessons:DeepLesson[]=[
 },
 {
  id:'sine-limit',minutes:31,sourcePages:[59,60],sourceRefs:['Example 5.14 · printed pp.59–60','Teaching expansion: independent cosine estimate, radian units and punctured substitutions'],
- lead:'sin x/x 在零处的极限为一，表达小角度时弧长与正弦投影的比例趋同。它不是把 sin x 写成 x 的精确等式，也不是在 x=0 时进行一次除法。',
+ lead:"弧长与投影在极小角度下越来越接近，但“看起来差不多”需要一个能把误差压住的几何理由。",
  sections:[
  s('statement','The limit uses radians and excludes x=0','比例趋近，不是函数处处相等','单位改变会改变常数。',
- callout('Sine quotient limit',String.raw`With angles measured in radians, $\lim_{x\to0}\sin x/x=1$. The quotient is defined only for $x\ne 0$ before extension.`),
+ {"type":"p","text":"单位圆上先取正的小弧度角 t，弧长为 t，竖直投影为 sin t。换成角度制时比例常数会改变；负角的极限再由对称性处理。"},
+        {"type":"p","text":"利用扇形与内外三角形的面积比较，把 sin(t)/t 夹在趋向 1 的两道界之间。几何给不等式，夹逼给极限，不能先用待证极限解释几何。"},
+        callout('Sine quotient limit',String.raw`With angles measured in radians, $\lim_{x\to0}\sin x/x=1$. The quotient is defined only for $x\ne 0$ before extension.`),
  p(String.raw`若变量用角度数 t 表示，sin(t°)=sin(πt/180)，对应商极限为 π/180。弧度把单位圆弧长直接与角度变量一致，几何面积估计因此给出常数一。`)),
  s('geometry','Compare triangle, sector and tangent triangle','面积包含导出函数不等式','先只看第一象限正小角。',
  p(String.raw`当 $0<x<\pi /2$，单位圆内三角形面积为 sin x/2，扇形面积为 x/2，外切三角形面积为 tan x/2。几何包含给 $0<\sin  x<x<\tan  x$。`),

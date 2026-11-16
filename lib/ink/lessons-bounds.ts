@@ -4,9 +4,11 @@ export const boundsLessons: DeepLesson[] = [
   {
     id: "bounded-sets", minutes: 28, sourcePages: [24, 30],
     sourceRefs: ["Definition 3.4 · printed p.24", "Remark 3.16 · printed p.30", "Teaching expansion: uniform bounds and finite unions"],
-    lead: "有界不是说每个数都有限，而是说整个集合可以共同住进同一个有限区间。把这个量词次序读对，后面的确界、收敛与误差估计才有可靠的起点。",
+    lead: "逐个看，每次支出都有限；放在一起，却未必有一个共同上限。有界性问的是能否用同一范围约束所有可能值。",
     sections: [
       {id:"uniform-control",title:"One interval for the whole set",zh:"为什么要控制整个集合",summary:"从单个元素的大小转向一个共同适用的范围。",blocks:[
+        {"type":"p","text":"设想所有允许方案的成本都不超过一万元，这是一份统一保证。只知道每个方案都有某个有限成本，则允许方案成本越来越高，不能推出同样结论。"},
+        {"type":"p","text":"把全部可能成本收成集合 A，再找不随所选方案改变的界。这个模型只展示统一上界；实数集的有界性还需同时控制下方。"},
         p(String.raw`研究一个集合时，逐个知道元素是实数并不能提供整体信息。即使每个元素都有限，元素仍可能不断向右或向左延伸。分析中真正需要的常常是一个统一范围：不论后来选到哪个元素，事先给出的两道边界都能把它夹住。这里的“事先”不是时间要求，而是逻辑上界不能依赖于正在检查的元素。`),
         p(String.raw`例如 $A=\{1/n:n\in\mathbb N\}$ 有无穷多个不同元素，但全部落在 $[0,1]$ 中；无穷多不等于无界。相反，$[0,\infty)$ 中每个元素都是普通实数，却没有共同上界。集合的元素个数、是否包含端点与能否装入有限区间，是三个需要分开的判断。`),visual("bounds")
       ]},
@@ -66,9 +68,11 @@ export const boundsLessons: DeepLesson[] = [
   {
     id:"upper-bound",minutes:27,sourcePages:[24,25],
     sourceRefs:["Definition 3.4(ii) · printed p.24","Definition 3.6 · printed p.25","Remark 3.7 · printed p.25","Teaching expansion: upward closure and inclusion reversal"],
-    lead:"上界是一张对所有元素都有效的保证书。把所有可行上界收集成集合之后，它的向上封闭结构与包含关系的反转，会自然引出上确界。",
+    lead:"预算线不必真的被花到，仍然可以约束全部方案。上界保证不超线，不保证这条线最贴近实际。",
     sections:[
       {id:"why-a-bound",title:"A ceiling is a universal guarantee",zh:"上界为什么比大数更精确",summary:"一个数是否足够大，必须相对于整个集合判断。",blocks:[
+        {"type":"p","text":"假设所有可选方案的成本都小于一万元，一万元与两万元都能作预算上限；后者更宽松，却没有因此变成错误的上界。"},
+        {"type":"p","text":"A 收录允许的成本，u 是候选上界。必须对每个 $a\\in A$ 检查 a≤u；u 不必属于 A，最小的可用上界还要另外研究。"},
         p(String.raw`“这个数很大”不是一个数学上界判断。对于 $A=(0,1)$，数 $2$ 足够大；对于 $B=(0,3)$，同一个 $2$ 就不够。上界不是数自身携带的标签，而是数与集合之间的一种关系。它表达一个可验证的承诺：无论从集合中挑哪个元素，都不会超过它。`),
         p(String.raw`为什么要允许上界不在集合里？因为很多集合没有最右边的元素，却仍有清楚的右侧限制。例如 $(0,1)$ 永远到不了 $1$，但所有元素都在 $1$ 左侧。若定义先要求界属于集合，就会把“限制大小”和“取得最大值”混成同一件事，无法描述这种最常见的情形。`),visual("bounds")
       ]},
@@ -121,9 +125,11 @@ export const boundsLessons: DeepLesson[] = [
   {
     id:"lower-bound",minutes:27,sourcePages:[24,25],
     sourceRefs:["Definition 3.4(iii) · printed p.24","Definition 3.6 · printed p.25","Remark 3.7 · printed p.25","Teaching expansion: reflection and reciprocal control"],
-    lead:"下界提供共同的底线。最值得掌握的不是把上界的不等号机械翻转，而是看清取负号怎样改变次序，以及逐点为正为什么仍不足以控制倒数。",
+    lead:"底线的作用，是保证所有可能值都不会落得更低；它不必是某个方案真正达到的数值。",
     sections:[
       {id:"why-floor",title:"A floor that every element respects",zh:"共同底线的作用",summary:"下界约束所有元素，不只是说明某个元素比较小。",blocks:[
+        {"type":"p","text":"设想一组生产方案的单位成本都大于两元。两元可以作为成本底线，一元也能提供较松的底线；仅凭这些信息不能说有方案恰好花两元。"},
+        {"type":"p","text":"把成本集合记为 A，l 是一个对所有成员都有效的 lower bound。这里先求共同控制，随后再区分最高的底线与实际最小值。"},
         p(String.raw`当一个量可能变化时，我们常常需要保证它不会下降得太远。集合下界把这种要求精确化：同一个实数必须位于所有集合元素的左侧或与它们重合。这个底线可以很宽松，甚至远离实际元素；它的首要任务是统一控制，而不是最优估计。`),
         p(String.raw`例如 $(0,1)$ 的所有元素都大于零，所以零是一个下界；$-10$ 也同样是下界。集合中没有最左边的元素，并不妨碍存在共同底线。另一方面，集合 $(-\infty,1]$ 虽然具有最大值，却没有下界。这说明左右两侧控制彼此独立，取得某一侧的极值不能自动解决另一侧的问题。`)
       ]},
@@ -194,7 +200,7 @@ export const boundsLessons: DeepLesson[] = [
     "Supremum characterisation, Consequences (i) · printed p.27",
     "Teaching expansion: uniqueness and diagnostic counterexamples"
   ],
-  "lead": "上确界盖住集合全部元素，而且任何下降都会让这个保证失败。它可以不属于集合。",
+  "lead": "“再怎么改善也越不过哪里”与“有没有一个最好方案”是两个问题。上确界刻画前者，即使最佳值没有真正出现。",
   "sections": [
     {
       "id": "start-here",
@@ -202,6 +208,8 @@ export const boundsLessons: DeepLesson[] = [
       "zh": "没有最大元素，也能有精确边界",
       "summary": "本篇目标：同时理解“是上界”与“不能再降低”这两个条件。",
       "blocks": [
+        {"type":"p","text":"在一个简化设计中，可实现效率允许取 0 与 1 之间的任意实数，但不包括两端。0.99 仍能改进成 0.995，却没有方案达到 1；边界仍然清楚。"},
+        {"type":"p","text":"将允许效率收成 A=(0,1)。1 既压住全部成员，又不能再向下挪而继续压住它们；第二条才把普通上界收紧为 supremum。"},
         {
           "type": "p",
           "text": "先会读：a∈A 表示 a 是集合允许的元素；上界 u 表示每个 a∈A 都满足 a≤u。对 A=(0,1)，2和1都是上界，但0.9被0.95超过。"
@@ -448,9 +456,11 @@ export const boundsLessons: DeepLesson[] = [
   {
     id:"infimum",minutes:30,sourcePages:[25,27],
     sourceRefs:["Definition 3.5(ii) · printed p.25","Definition 3.6 · printed p.25","Exercise 3.10 · printed p.26","Supremum characterisation, Consequences (i) · printed p.27","Teaching expansion: reflection proof and infimum approximation"],
-    lead:"下确界是所有共同底线中最高的一个。通过反射集合 −A，可以从上确界公理完整构造它，同时看清每一个负号和不等号为什么必须这样出现。",
+    lead:"寻找最低成本时，可能不断接近一条底线，却永远没有哪个方案恰好达到它。下确界保留了这条精确边界。",
     sections:[
       {id:"why-best-floor",title:"Raise the floor until no further rise is possible",zh:"为什么还需要最优的下界",summary:"下界很多，下确界记录集合的精确左侧边缘。",blocks:[
+        {"type":"p","text":"设想所有允许成本恰好组成开区间 (2,5)。可以把成本压到 2.1、2.01 等，却不能选到 2；将底线抬到任何大于 2 的位置，又都会漏掉某些允许方案。"},
+        {"type":"p","text":"A 是允许成本集合，i 是共同下界。infimum 还要求任何更高的候选都不再是下界；是否存在成本等于 i 的方案，要另查 minimum。"},
         p(String.raw`对于 $(2,5)$，数 $0$、$1$ 与 $2$ 都是下界。它们都提供正确的底线，但只有 $2$ 紧贴集合的左侧边缘。若试图把底线抬到任何大于 $2$ 的位置，便会有集合元素落到它下面。下确界正是用精确的次序条件描述这种“已经抬到最高”的状态。`),
         p(String.raw`这个边缘不必是实际元素。$(2,5)$ 的元素可以无限靠近 $2$，却没有任何一个恰好等于 $2$。因此最小值可能不存在，而对非空且有下界的实数集合，下确界仍然存在。它保留的是整个集合的位置结构，而不是强行选出一个最小成员。`)
       ]},
@@ -506,9 +516,11 @@ export const boundsLessons: DeepLesson[] = [
   {
     id:"maximum-minimum",minutes:32,sourcePages:[25,26],
     sourceRefs:["Definition 3.5 · printed p.25","Remark 3.7 · printed p.25","Example 3.8 · printed p.26","Teaching expansion: finite-set extrema and attainment"],
-    lead:"最大值与最小值是实际赢得比较的集合成员。有限集合一定有赢家，但无限集合可以始终有更好的候选；有界和确界存在都不足以保证边缘真的被取得。",
+    lead:"一个最优数值只有真正被允许方案实现，才是最大值或最小值。“任意接近”还没有完成这件事。",
     sections:[
       {id:"why-attainment",title:"A best value must actually occur",zh:"最优边缘与实际赢家是两种信息",summary:"最大值的关键额外条件是属于原集合。",blocks:[
+        {"type":"p","text":"设想允许的完成率是 [0,1)。再接近百分之百也能继续改善，百分之百却始终不被允许。若把它加入允许范围，最大值才在这个例子中出现。"},
+        {"type":"p","text":"极值必须同时满足两件事：属于集合，并且不小于或不大于其他所有成员。确界只刻画边界，成员资格决定最优值是否 attained。"},
         p(String.raw`若允许的数是 $(0,1)$，我们可以选择 $0.9$，再选择 $0.99$，继续改进，却永远不能选到 $1$。上确界告诉我们最优边缘在哪里，但当问题要求“给出一个允许的最好选择”时，这还不够。最大值负责保证边缘本身就是可选择对象；最小值在左侧承担同样职责。`),
         p(String.raw`因此，“数值上可以无限接近”和“某次真正达到”必须分开。即使允许任意精度，仍然可能没有一个选择同时达到精确边缘。优化、函数极值与存在性证明经常都卡在这一步：得到了最优值的界，还需要证明这个界能由原集合中的元素实现。`)
       ]},

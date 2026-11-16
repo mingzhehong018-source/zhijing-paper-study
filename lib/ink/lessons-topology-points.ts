@@ -2,10 +2,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const topologyPointLessons:DeepLesson[]=[
 {
  id:'neighbourhood',minutes:21,sourcePages:[37,37],sourceRefs:['Definition 4.1 · printed p.37','Teaching expansion: moving centres, punctured and relative neighbourhoods'],
- lead:'邻域把“在一个点附近”变成可计算、可缩小的集合。拓扑定义暂时不追踪函数值，而是观察每个尺度内有没有集合的点、是否全是集合的点。',
+ lead:"“附近”只有给出尺度才可检验。邻域把模糊的靠近变成一段能同时检查所有输入的范围。",
  sections:[
  s('definition','A radius makes nearby precise','先固定中心，再给正半径','开球是实线上最基本的局部观察窗口。',
- callout('Open ball',String.raw`For $a\in\mathbb R$ and $r>0$, $B_r(a)=\{x\in\mathbb R:|x-a|<r\}=(a-r,a+r)$. The punctured ball is $B_r(a)\setminus\{a\}=\{x:0<|x-a|<r\}$.`),
+ {"type":"p","text":"测量基准 a 时，允许误差小于 r，对应从 a−r 到 a+r 的开窗口。若误差恰好等于 r，严格小于的规则就不再接纳它。"},
+        {"type":"p","text":"用距离条件“与a的距离小于r”定义开球；再要求 x≠a 就得到 punctured neighbourhood。是否包含中心，会直接改变聚点与函数极限的定义。"},
+        callout('Open ball',String.raw`For $a\in\mathbb R$ and $r>0$, $B_r(a)=\{x\in\mathbb R:|x-a|<r\}=(a-r,a+r)$. The punctured ball is $B_r(a)\setminus\{a\}=\{x:0<|x-a|<r\}$.`),
  p(String.raw`中心 a 总在开球里，但不在去心球里；端点 a−r、a+r 不在开球里。闭球用 $|x-a|\le r$，不能与这里的严格不等式互换。一般“a 的邻域”也可指任何包含某个 B_r(a) 的集合，本课局部定义直接使用这些开球。`)),
  s('scales','Shrinking preserves local containment','只要小半径，不要零半径','缩小观察窗口可以保留已经获得的保证。',
  m(String.raw`0<deltale rquadLongrightarrowquad B_delta(a)subseteq B_r(a)`),
@@ -29,10 +31,12 @@ export const topologyPointLessons:DeepLesson[]=[
 },
 {
  id:'interior-point',minutes:22,sourcePages:[37,38],sourceRefs:['Definitions 4.1–4.2; Example 4.3; Proposition 4.4 · printed pp.37–38','Teaching expansion: quantifier order and dense complements'],
- lead:'内点意味着这个点在集合内，而且四周还留有一段完全属于集合的余地。判断的关键不是点看起来靠不靠中央，而是能否给出一个正半径，让窗口里每个点都被集合接住。',
+ lead:"一个状态即使发生小幅双向扰动仍然可行，说明它周围有余地。内点把这种局部安全余量精确化。",
  sections:[
  s('definition','An interior point has a complete local buffer','存在半径，保证其中每个点','半径可以随中心改变。',
- callout('Interior point',String.raw`A point $a\in \mathbb R$ is interior to $A\subseteq \mathbb R$ if there exists $r>0$ such that $B_r(a)\subseteq A$. Equivalently, $\exists r>0 \forall x\in \mathbb R, |x-a|<r \Rightarrow  x\in A$.`),
+ {"type":"p","text":"若允许温度集合是 [0,1]，温度 0.5 有一段双向容差仍然合法；温度 0 本身合法，却向负方向稍动就离开范围。"},
+        {"type":"p","text":"将可行状态收成 A。a 是 interior point，要求某个正半径的整个开球都包含在 A 中；只看 a 属于 A 远远不够。"},
+        callout('Interior point',String.raw`A point $a\in \mathbb R$ is interior to $A\subseteq \mathbb R$ if there exists $r>0$ such that $B_r(a)\subseteq A$. Equivalently, $\exists r>0 \forall x\in \mathbb R, |x-a|<r \Rightarrow  x\in A$.`),
  p(String.raw`因为 $a\in B_r(a)$，内点必属于 A。只有成员关系还不够：0∈$[0,1)$，但任意以 0 为中心的正半径球都含负数，所以 0 不是这个集合在 R 中的内点。`)),
  s('interval','Use the distance to each endpoint','左右余量都必须为正','同一个半径要同时满足两侧要求。',
  proof('Every point of an open interval is interior',String.raw`Let $u<a<v$.`,String.raw`Find $r>0$ with $B_r(a)\subseteq (u,v)$.`,[
@@ -55,10 +59,12 @@ export const topologyPointLessons:DeepLesson[]=[
 },
 {
  id:'limit-point',minutes:29,sourcePages:[37,40],sourceRefs:['Definition 4.1; Proposition 4.4; Definition 4.12 · printed pp.37–40','Teaching expansion: infinitely many nearby points and finite modifications'],
- lead:'聚点描述的是集合的点能否从任意近处持续靠近一个位置。这个位置可以属于集合，也可以不属于；定义必须排除中心本身，防止一个孤零零的成员冒充聚集现象。',
+ lead:"一个位置周围，总有别的集合成员能靠过来，它才是聚点。中心自己反复充当证人，会掩盖真正的逼近。",
  sections:[
  s('definition','Every punctured neighbourhood must meet the set','任意尺度，都有另一个点','见证点可以依赖半径。',
- callout('Limit point',String.raw`A real a is a limit point of $A\subseteq \mathbb R$ if $\forall r>0 \exists x\in A, 0<|x-a|<r$. Write A′ for all such a. Neither $a\in A$ nor $a\notin A$ is required.`),
+ {"type":"p","text":"设想允许位置是 1、1/2、1/3……。零不在名单里，却在任意小窗口内都有别的位置接近它；单独一个允许位置则没有这样的性质。"},
+        {"type":"p","text":"limit point 要求每个去心邻域都遇到 A。去掉中心，是为了保证见证确实来自其他点；聚点可以属于 A，也可以在 A 外。"},
+        callout('Limit point',String.raw`A real a is a limit point of $A\subseteq \mathbb R$ if $\forall r>0 \exists x\in A, 0<|x-a|<r$. Write A′ for all such a. Neither $a\in A$ nor $a\notin A$ is required.`),
  p(String.raw`否定定义得到：存在 $r>0$，使 $B_r(a)\cap (A\setminus \{a\})=\varnothing $。注意这里是存在一个隔离尺度，而不是要求所有尺度都完全避开。若漏掉 0<$|x-a|$，每个成员都可用自己作见证，聚点就退化成附着点。`)),
  s('examples','Endpoints can be limit points outside the set','集合可以靠近一个没有收进来的位置','不要先检查成员关系再决定能否是聚点。',
  p(String.raw`对 $A=(0,1)$，0 与 1 都是聚点。给 $r>0$，取 x=min{r/2,1/2}，则 0<x<1 且 |x−0|<r；1 处可取 1−x。同一区间内部的点也是聚点。`),
@@ -83,10 +89,12 @@ export const topologyPointLessons:DeepLesson[]=[
 },
 {
  id:'adherence',minutes:22,sourcePages:[37,38],sourceRefs:['Definition 4.1; Proposition 4.4(ii) · printed pp.37–38','Teaching expansion: closure decomposition and distance-zero interpretation'],
- lead:'附着点只问每个附近窗口是否遇到集合，允许用中心自己作为见证。它同时容纳集合已有成员和集合向外逼近的位置，恰好构成闭包。',
+ lead:"一个位置可以因为自己就在集合里而被接触到，也可以由其他成员不断靠近。附着点容纳这两种情况。",
  sections:[
  s('definition','Every full neighbourhood meets the set','允许中心作为见证','这一个允许与否，区别了附着点和聚点。',
- callout('Adherence point',String.raw`A real a is an adherence point of $A\subseteq \mathbb R$ if $\forall r>0, B_r(a)\cap A\ne \varnothing $. The set of adherence points is the closure, denoted $\operatorname{cl} A$ or overline A.`),
+ {"type":"p","text":"对只有一个测量位置 a 的集合，无论窗口缩多小，窗口仍碰到 a 本身。因此 a 是附着点，却没有其他位置来保证它是聚点。"},
+        {"type":"p","text":"adherence 检查完整邻域与集合有交，不排除中心。把它与 limit point 并排看，唯一增加或移除的中心条件就决定了两者的差别。"},
+        callout('Adherence point',String.raw`A real a is an adherence point of $A\subseteq \mathbb R$ if $\forall r>0, B_r(a)\cap A\ne \varnothing $. The set of adherence points is the closure, denoted $\operatorname{cl} A$ or overline A.`),
  p(String.raw`若 $a\in A$，无论半径多小，a 本身都在 $B_r(a)\cap A$ 中，所以 A⊆$\operatorname{cl} A$。附着点不需要另一点逼近。$\{a\}$ 中的 a 就是最简洁的附着但非聚点的例子。`)),
  s('decomposition','A closure adds exactly the missing limit points','成员已自动合格，外部点必须靠近','把两个来源分开，才能看清闭包添加什么。',
  proof('The closure decomposes as A union A′',String.raw`Let $A\subseteq \mathbb R$. Use the full-ball and punctured-ball definitions.`,String.raw`Show $\operatorname{cl} A=A\cup A'$.`,[
@@ -109,10 +117,12 @@ export const topologyPointLessons:DeepLesson[]=[
 },
 {
  id:'interior',minutes:25,sourcePages:[38,38],sourceRefs:['Definition 4.2; Proposition 4.4; Definition 4.5 · printed p.38','Teaching expansion: largest open subset and operation laws'],
- lead:'内部不是随意删掉图形边缘，而是把全部内点收集成一个新集合。它保留 A 中确实拥有完整局部空间的部分，成为包含于 A 的最大开集。',
+ lead:"可行集合里哪些位置真的留有扰动余量？内部把这些局部安全的位置全部收起来。",
  sections:[
  s('definition','Collect all locally protected members','点的性质，变成集合运算','内部与原集合共享环境 R。',
- callout('Interior',String.raw`$\operatorname{int} A=\{a\in \mathbb R:\exists r>0, B_r(a)\subseteq A\}$. Always $\operatorname{int} A\subseteq A$. The lecture also writes A with a small circle.`),
+ {"type":"p","text":"若设备允许状态组成 [0,1]，端点虽然可用，却没有双向容差；剔除端点后，(0,1) 中每个状态都有自己的正安全半径。"},
+        {"type":"p","text":"interior(A) 收录 A 的所有内点。半径可以随位置而变，不要求整个集合共享一个固定容差；内部也可能为空，即使 A 本身非空。"},
+        callout('Interior',String.raw`$\operatorname{int} A=\{a\in \mathbb R:\exists r>0, B_r(a)\subseteq A\}$. Always $\operatorname{int} A\subseteq A$. The lecture also writes A with a small circle.`),
  table(['A','int A','Reason'],[['[0,1)','(0,1)','Endpoints have no full ball'],['Q','∅','Every ball contains irrational points'],['Z','∅','No member contains a real interval'],['R','R','Every ball remains in R'],['∅','∅','No ball can lie in ∅']])),
  s('open','The interior is itself open','附近的内点还带着自己的小邻域','这一事实不是符号的约定，而是需要证明。',
  proof('The interior is open',String.raw`Let $a\in \operatorname{int} A$. Choose $r>0$ with $B_r(a)\subseteq A$.`,String.raw`Find a neighbourhood of a contained in $\operatorname{int} A$.`,[
@@ -137,10 +147,12 @@ export const topologyPointLessons:DeepLesson[]=[
 },
 {
  id:'closure',minutes:28,sourcePages:[38,40],sourceRefs:['Definition 4.2; Proposition 4.4(ii); Definition 4.5; Proposition 4.9 · printed pp.38–40','Teaching expansion: closed hull, operation laws and boundary'],
- lead:'闭包是把集合所有仍可任意接近的位置收进来。它不填满任意两个点之间的空隙，也不保证有界；它添加的恰是尚未属于集合的聚点。',
+ lead:"一个集合可能漏掉能被它任意逼近的位置。闭包只补上这些缺口，不把所有两点之间的空白一概填满。",
  sections:[
  s('definition','Close the set under adherence','任意近处仍能遇到，就收进来','不是把集合强行变成一个区间。',
- callout('Closure',String.raw`$\operatorname{cl} A=\{x\in \mathbb R:\forall r>0, B_r(x)\cap A\ne \varnothing \}=A\cup A'$. In particular, A⊆$\operatorname{cl} A$.`),
+ {"type":"p","text":"允许位置 (0,1) 可以靠近两端，闭包会补入 0 和 1；若允许位置只有 0 与 2，靠近不了中间的 1，闭包就不会因为图上有空白而补上它。"},
+        {"type":"p","text":"closure 收集全部附着点，也可由集合与其聚点合成。决定是否加入某点的是任意小邻域都相遇的条件，而不是绘图时想把形状连接起来。"},
+        callout('Closure',String.raw`$\operatorname{cl} A=\{x\in \mathbb R:\forall r>0, B_r(x)\cap A\ne \varnothing \}=A\cup A'$. In particular, A⊆$\operatorname{cl} A$.`),
  p(String.raw`cl(0,1)=$[0,1]$，cl{0,2}={0,2}，不会补入 1。$\operatorname{cl} \mathbb Q=\mathbb R$，而 $\operatorname{cl} \mathbb Z=\mathbb Z$；对非整数 x，可用 x 所在两个相邻整数之间的正余量给出避开 Z 的球。`)),
  s('closed','The closure contains all of its own limit points','外部点与闭包也能留出正间隔','一次补齐后不会产生需要再补的新外部聚点。',
  proof('The closure is closed',String.raw`Let $x\notin \operatorname{cl} A$. Then some $r>0$ satisfies $B_r(x)\cap A=\varnothing $.`,String.raw`Show x is not a limit point of $\operatorname{cl} A$.`,[
@@ -166,10 +178,12 @@ export const topologyPointLessons:DeepLesson[]=[
 },
 {
  id:'isolated',minutes:24,sourcePages:[40,40],sourceRefs:['Definition 4.12 · printed p.40','Teaching expansion: reciprocal gaps and point-dependent separation'],
- lead:'孤立点属于集合，却能在某个小窗口里独处。半径只需要对当前这个点有效；整个集合不必有统一最小间距，也仍可能在集合外留下聚点。',
+ lead:"一个位置可能确实合法，却在某个足够小的窗口内没有其他合法邻居。孤立点描述这种独处状态。",
  sections:[
  s('definition','An isolated point is a member with a private window','先是成员，再有局部独处','集合外远离的位置不叫孤立点。',
- callout('Isolated point',String.raw`A point a is isolated in A if $a\in A$ and ∃$r>0$, $B_r(a)\cap A=\{a\}$. Equivalently, the isolated points are $A\setminus A'$.`),
+ {"type":"p","text":"在整数温度档位组成的集合中，档位 3 附近半径小于 1 的窗口只遇到 3 自己。温度 3.5 附近也可能没有整数，却不能因此称它为整数集合的孤立点。"},
+        {"type":"p","text":"isolated point 必须先属于 A，再存在一个邻域与 A 的交恰为自身。不是成员的位置，不能仅凭附近空荡就获得这个名称。"},
+        callout('Isolated point',String.raw`A point a is isolated in A if $a\in A$ and ∃$r>0$, $B_r(a)\cap A=\{a\}$. Equivalently, the isolated points are $A\setminus A'$.`),
  p(String.raw`对成员 a，不是聚点等价于存在去心球不遇到 A，再加回中心就得到交集 $\{a\}$。但若 $a\notin A$，即使附近完全没有 A，也不能叫 A 的孤立点。`)),
  s('roles','Every member is isolated or a limit point','两类对成员互斥且穷尽','附着点比这两类成员覆盖得更广。',
  p(String.raw`集合中的点总是附着点。若它还有别的成员可任意靠近，就是聚点；若没有，就存在隔离半径而成为孤立点。中心若不属于集合，还可能是外部聚点，或者完全不附着。`),

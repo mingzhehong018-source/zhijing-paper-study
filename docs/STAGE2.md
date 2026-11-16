@@ -237,3 +237,10 @@ Managed-profile production build passed. The existing Vinext route-classificatio
 - Profit example assumes a known function limit; costs are real-valued additive increments, distinguished from compound returns. Added the dyadic accumulation step completing harmonic divergence.
 - Historical-case opening leads into a new complete odd-sum induction proof. Original five structured proofs across these four articles preserved byte-for-byte at the data level; total course proof blocks 262.
 - No new agent backend or alternative map introduced. Existing demonstration components reused.
+
+### v22 · Course-wide essence and concrete-entry openings
+- Extended the approved opening direction to all 176 lessons. The four v21 articles remain unchanged; the other 172 each receive an individually authored essence lead, a concrete scenario or mathematical example, and an explicit bridge to objects, symbols and assumptions.
+- Motivation varies by concept: membership and performance planning for logical/set relations; feasible costs and efficiency for bounds; measurement windows and admissible states for topology/limits; ordered records and cumulative increments for sequences/series; finite multiplicative updates for exponentials/logarithms. Hypothetical models do not assert empirical laws or financial forecasts. Abstract topics use direct mathematical examples where these make the structure clearer.
+- No new sections, UI panels or dependencies. All 2,293 existing blocks across the course are preserved, including all 262 structured proofs and the existing interactive demonstrations. Only 172 leads and two opening paragraphs in each corresponding first section are changed.
+- Removed new-opening dependencies on later logarithms from geometric-mean/ratio-to-root explanations; root existence explicitly follows the original supremum construction. Inline formulas in the new bridges are rendered through the existing math component.
+- This completes course-wide opening coverage, not a claim that every full chapter has been rewritten or that the proposed route is empirically optimal. The future explanation Agent remains an assumed companion.

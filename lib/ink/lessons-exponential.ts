@@ -3,10 +3,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const exponentialLessons:DeepLesson[]=[
 {
  id:'am-gm',minutes:30,sourcePages:[87,87],sourceRefs:['Theorem 9.1 · printed p.87','Teaching expansion: fixed-mean induction, zero cases and preservation of positivity in smoothing'],
- lead:'AM–GM 将固定总量下的乘积与平均分配联系起来。它在这里不是一道独立的不等式技巧，而是接下来证明指数逼近数列单调、有界的工具；等号条件还会决定单调是否严格。',
+ lead:"固定总量分给几个正因子时，越均衡通常越有利于乘积。算术—几何平均不等式把这种均衡效应精确化。",
  sections:[
  s('statement','The arithmetic mean bounds the geometric mean','同一组非负数，两种平均','零、单项与等号条件一起说明。',
- callout('Arithmetic–geometric mean inequality',String.raw`For $n\in\mathbb N$ and $a_1,\ldots,a_n\ge0$, let $A=(a_1+\cdots+a_n)/n$ and $G=(a_1\cdots a_n)^{1/n}$, using the nonnegative nth root. Then $G\le A$, with equality if and only if $a_1=\cdots=a_n$.`),
+ {"type":"p","text":"同样周长的长方形，边长 1 与 3 的面积为 3，边长 2 与 2 的面积为 4。这是两因子情形的具体入口，不直接代替一般 n 项证明。"},
+        {"type":"p","text":"arithmetic mean 控制非负数的 geometric mean，等号由所有项相等刻画。先处理零项和定义范围，再用严格推理推广到任意有限项。"},
+        callout('Arithmetic–geometric mean inequality',String.raw`For $n\in\mathbb N$ and $a_1,\ldots,a_n\ge0$, let $A=(a_1+\cdots+a_n)/n$ and $G=(a_1\cdots a_n)^{1/n}$, using the nonnegative nth root. Then $G\le A$, with equality if and only if $a_1=\cdots=a_n$.`),
  p(String.raw`$n=1$ 时恒为等号。若全部为零，两个平均也都为零；若有零项但不是全零，则乘积为零、算术平均严格正，已经得到严格不等式。这里的整数次根由前面的连续函数存在性定理建立，不依赖尚未构造的实数幂。`)),
  s('intuition','Balancing two unequal entries increases their product at fixed sum','总和不变，乘积向均衡靠近','先看二元机制，再把它嵌入多元证明。',
  m(String.raw`\left(\frac{u+v}{2}\right)^2-uv=\frac{(u-v)^2}{4}\ge0.`),
@@ -31,10 +33,12 @@ export const exponentialLessons:DeepLesson[]=[
 },
 {
  id:'exp-sequence',minutes:32,sourcePages:[87,88],sourceRefs:['Lemma 9.2 and Definition 9.3 · printed pp.87–88','Corrections: x=0 gives a constant sequence; use the valid fixed upper bound (1−x/M)^(−M), not the unsupported bound in the lemma heading','Teaching expansion: positive tail threshold and explicit lower bound'],
- lead:'固定 x 后，指数逼近列把很多次很小的乘法累积起来。要用它定义函数，必须先证明每个 x 都有一个正的、有限的极限；早期底数是否为正、零参数是否严格递增，都要单独核对。',
+ lead:"把同一份增长拆成更多次细小更新，累计倍率会趋向什么？指数构造从有限次乘法开始回答这个问题。",
  sections:[
  s('setup','Fix x before choosing a positive tail','参数固定，n 才是趋无穷的变量','早期异常不会改变极限。',
- m(String.raw`u_n(x)=\left(1+\frac{x}{n}\right)^n,\qquad n\in\mathbb N.`),
+ {"type":"p","text":"设想总参数 x 被均分到 n 次更新，每次倍率为 1+x/n，总倍率是它的 n 次幂。改变更新次数时，有限模型逐步趋向连续累计的理想极限。"},
+        {"type":"p","text":"固定 x 后再让 n 增长；若 x 为负，需先进入底数为正的尾部。构造要证明单调、上下控制与极限存在，不能从熟悉的指数名字反推结论。"},
+        m(String.raw`u_n(x)=\left(1+\frac{x}{n}\right)^n,\qquad n\in\mathbb N.`),
  p(String.raw`取整数 $N>|x|$，则 $n\ge N$ 时 $1+x/n>0$。早期底数可能为负或零，但指数是正整数，项仍有定义；本构造只需要正尾部的次序。固定 x 的这个阈值不能自动当成同时服务所有实数 x 的统一阈值。`)),
  s('monotonicity','AM–GM compares adjacent approximants','零参数只有等号','其他参数在正尾部严格递增。',
  proof('The positive tail is nondecreasing, strictly so when x is nonzero',String.raw`Fix $x\in\mathbb R$ and $n\ge N>|x|$.`,String.raw`Compare $u_n(x)$ and $u_{n+1}(x)$.`,[
@@ -59,10 +63,12 @@ export const exponentialLessons:DeepLesson[]=[
 },
 {
  id:'exp-definition',minutes:25,sourcePages:[88,88],sourceRefs:['Definition 9.3 · printed p.88','Teaching expansion: positivity, pointwise construction, naming e and avoiding a circular power definition'],
- lead:'指数函数在这一刻才被定义出来。我们不是先假定有一个神秘的 e 再赋予实数指数，而是先为每个实数输入构造一个正有限目标，随后把这一整族目标记为 exp。',
+ lead:"指数函数不必从一个神秘的常数开始。可以先证明细分增长的累计倍率有极限，再把这个极限命名为 exp。",
  sections:[
  s('definition','The exponential is the limit of its positive-tail approximants','存在性是前篇已经证明的条件','先定义函数，再命名记号。',
- callout('Definition of exp',String.raw`For each $x\in\mathbb R$, define $\exp(x)=\lim_{n\to\infty}(1+x/n)^n$. The preceding construction proves this limit exists and belongs to $(0,\infty)$. Thus $\exp:\mathbb R\to(0,\infty)$ is well defined.`),
+ {"type":"p","text":"将一次总参数 x 拆成 n 份，每份按 1+x/n 更新，所得倍率是有限乘积。只有这些倍率在 n 增长时确实趋向正的有限目标，定义才合法。"},
+        {"type":"p","text":"exp(x) 由已证明收敛的逼近序列给出。存在、正性与后续运算法则承担不同任务；“定义一个极限”不能替代“证明该极限存在”。"},
+        callout('Definition of exp',String.raw`For each $x\in\mathbb R$, define $\exp(x)=\lim_{n\to\infty}(1+x/n)^n$. The preceding construction proves this limit exists and belongs to $(0,\infty)$. Thus $\exp:\mathbb R\to(0,\infty)$ is well defined.`),
  p(String.raw`写下一个极限并不自动给定义合法性。前篇的正尾部、共同上界与固定正下界正是这个定义的许可；如果这些步骤还没完成，不能只用“熟悉的指数极限”作存在性说明。`)),
  s('normalisation','Zero and positive inputs give immediate checks','零输入精确为一','正输入的下界来自有限 Bernoulli。',
  proof('Initial values and a positive-input lower bound',String.raw`Use the approximant definition of exp.`,String.raw`Show $\exp(0)=1$ and $\exp(x)\ge1+x>1$ for $x>0$.`,[
@@ -86,10 +92,12 @@ export const exponentialLessons:DeepLesson[]=[
 },
 {
  id:'exp-perturbation',minutes:29,sourcePages:[88,89],sourceRefs:['Lemma 9.4 and its use in Theorem 9.5 · printed pp.88–89','Teaching expansion: a single absolute-error sandwich for both signs, reciprocal legality and the redundancy of a_n→0'],
- lead:'每次乘法中的误差趋零还不够：乘 n 次可能累积出非零影响。扰动引理要求 n 倍误差也趋零，才能证明这整个乘法因子最终趋一；它正好处理指数加法法则多出来的二阶项。',
+ lead:"重复很多次的小误差，是否仍可忽略，要看单次误差与重复次数的乘积。小本身不是充分的尺度判断。",
  sections:[
  s('statement','A perturbation negligible on the 1/n scale has no lasting effect','误差本身小，还需控制重复次数','结论是一，不是零。',
- callout('Perturbation lemma',String.raw`If $(a_n)$ is real and $n a_n\to0$, then $(1+a_n)^n\to1$. In particular, $a_n\to0$ follows and $1+a_n>0$ eventually.`),
+ {"type":"p","text":"每次更新除了 x/n 又多一个 $a_n$，若误差大小约为 1/n，重复 n 次可能留下有限影响；若 $a_n$ 为 1/n²，累计尺度 n $a_n$ 才趋零。"},
+        {"type":"p","text":"扰动定理以 $na_n\\to0$ 等条件控制相对变化，并检查尾部底数为正。它研究确定性数学误差，不假设现实随机误差必然互相抵消。"},
+        callout('Perturbation lemma',String.raw`If $(a_n)$ is real and $n a_n\to0$, then $(1+a_n)^n\to1$. In particular, $a_n\to0$ follows and $1+a_n>0$ eventually.`),
  p(String.raw`讲义同时列 $a_n\to0$ 与 $na_n\to0$。后者已蕴含前者，因为 $|a_n|\le|na_n|$。保留两个条件有助直觉，但证明时应看出真正控制累积的是第二条。`)),
  s('bounds','Bernoulli bounds both signs through the absolute error','先让所有分母严格正','再用一个统一夹逼。',
  m(String.raw`t_n=|a_n|,\qquad 1-nt_n\le(1+a_n)^n\le\frac1{1-nt_n}\quad\text{eventually}.`),
@@ -117,10 +125,12 @@ export const exponentialLessons:DeepLesson[]=[
 },
 {
  id:'exp-laws',minutes:32,sourcePages:[88,89],sourceRefs:['Theorem 9.5 and Corollary 9.6 · printed pp.88–89','Correction: exp takes values in (0,∞), not (0,1)','Teaching expansion: exact relative perturbation, integer multiples and rational agreement for base e'],
- lead:'指数加法法则把输入的加法变成输出的乘法。它不是从函数名字推出来的性质，而是要在两个有限逼近式的乘积里，找出一个累积后仍会消失的误差，再合法地取极限。',
+ lead:"将增长参数相加，为什么对应累计倍率相乘？指数法则将加法结构翻译成乘法结构。",
  sections:[
  s('statement','Input addition becomes output multiplication','任意两个固定实数输入','不需要把它们限制成正数。',
- callout('Exponential addition law',String.raw`For all $x,y\in\mathbb R$, $\exp(x+y)=\exp(x)\exp(y)$. Consequently $\exp(0)=1$ and $\exp(-x)=1/\exp(x)$.`),
+ {"type":"p","text":"先经历参数 x 的连续累计阶段，再经历参数 y 的阶段，总倍率相乘。若要断言它等于参数 x+y 的一次累计，必须证明细分模型中的误差不会留下额外影响。"},
+        {"type":"p","text":"核心等式是 $\\exp(x+y)=\\exp(x)\\exp(y)$。从已构造的整数幂逼近与扰动控制推出它，再解释零、负参数和其他法则，避免用待证法则循环证明。"},
+        callout('Exponential addition law',String.raw`For all $x,y\in\mathbb R$, $\exp(x+y)=\exp(x)\exp(y)$. Consequently $\exp(0)=1$ and $\exp(-x)=1/\exp(x)$.`),
  p(String.raw`这是整个指数结构的核心。实数指数的乘法记号将由它得到合理性，但证明本身仍从构造的整数幂逼近出发。`)),
  s('proof','Compare the product with the approximant at x+y','多出来的 xy/n² 要精确归一化','两侧极限都已有合法来源。',
  proof('The exponential addition law',String.raw`Fix $x,y\in\mathbb R$ and use the positive-tail construction of exp and the perturbation lemma.`,String.raw`Prove $\exp(x)\exp(y)=\exp(x+y)$.`,[
@@ -146,10 +156,12 @@ export const exponentialLessons:DeepLesson[]=[
 },
 {
  id:'exp-bijection',minutes:35,sourcePages:[90,91],sourceRefs:['Theorem 9.7 and its four-step proof · printed pp.90–91','Teaching expansion: derive the near-zero upper bound by reciprocal Bernoulli and distinguish continuity from strict monotonicity'],
- lead:'要定义 log，指数函数不仅要一一对应，还必须真的取到每个正数。严格递增给唯一性，连续性与两端行为给存在性；这三种信息缺一项，都不能仅凭一幅上升曲线宣布可逆。',
+ lead:"指数增长能否反查参数，既取决于不重复输出，也取决于不遗漏正目标。严格增长与连续覆盖分别负责这两件事。",
  sections:[
  s('statement','Exp is a continuous increasing bijection onto the positive reals','定义域为全体实数，值域恰是正数','零只在远端趋近，不在像中。',
- callout('Order, continuity and range',String.raw`The function $\exp:\mathbb R\to(0,\infty)$ is continuous and strictly increasing. Moreover $\lim_{x\to-\infty}\exp(x)=0$ and $\lim_{x\to+\infty}\exp(x)=+\infty$. Its image is exactly $(0,\infty)$, so it is bijective.`),
+ {"type":"p","text":"希望找到产生某个正倍率 y 的总参数，仅凭“参数越大倍率越大”只能保证至多一个答案，不能排除某个倍率被整个函数跳过。"},
+        {"type":"p","text":"exp 的严格单调给唯一性，两端趋势与连续性给每个正 y 的存在。合起来得到 R 到正实数的双射，为定义 log 提供完整许可。"},
+        callout('Order, continuity and range',String.raw`The function $\exp:\mathbb R\to(0,\infty)$ is continuous and strictly increasing. Moreover $\lim_{x\to-\infty}\exp(x)=0$ and $\lim_{x\to+\infty}\exp(x)=+\infty$. Its image is exactly $(0,\infty)$, so it is bijective.`),
  p(String.raw`严格递增负责单射；满射还需要排除正数区间里的空隙。两端极限使每个正目标能被上下夹住，连续性再用介值定理填满中间。`)),
  s('order','A positive input gap gives an output ratio greater than one','先由 Bernoulli 得 exp(h)>1','再用加法法则传递次序。',
  proof('Strict monotonicity of exp',String.raw`Let $a<b$. We already know $\exp(t)\ge1+t>1$ for $t>0$.`,String.raw`Show $\exp(a)<\exp(b)$.`,[

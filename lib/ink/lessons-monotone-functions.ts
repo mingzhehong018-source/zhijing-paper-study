@@ -2,10 +2,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const monotoneFunctionLessons:DeepLesson[]=[
 {
  id:'monotonicity',minutes:25,sourcePages:[65,65],sourceRefs:['Definition 6.10 · printed p.65','Teaching expansion: strictness, arbitrary domains, inversion and composition directions'],
- lead:'单调性比较的是任意两个有序输入对应的输出顺序。它不需要先谈导数，也不等于函数值始终为正；严格与非严格的区别，决定了能否排除重复输出并建立逆函数。',
+ lead:"输入增加时，输出始终沿同一方向比较，才是单调。几段上升的观察不能代替覆盖全部输入对的保证。",
  sections:[
  s('definitions','Compare every ordered pair in the actual domain','函数域可以不是区间','increasing 在讲义中通常允许相等。',
- callout('Monotone functions',String.raw`For $f:A\to \mathbb R$, nondecreasing means x,y∈A and $x<y$ imply $f(x)\le f(y)$; strictly increasing replaces ≤ by <. Nonincreasing and strictly decreasing reverse the output inequalities. Monotone means one of the nonstrict directions.`),
+ {"type":"p","text":"设想收费随着使用时长不减少，允许某些时段收费保持不变，这叫非递减；若时长只要增加收费就严格增加，则是更强的规则。"},
+        {"type":"p","text":"monotone 比较 domain 内任意 x<y 的 f(x)、f(y)。先区分 strict 与 nonstrict，再看这种全局次序如何限制极限与不连续的形态。"},
+        callout('Monotone functions',String.raw`For $f:A\to \mathbb R$, nondecreasing means x,y∈A and $x<y$ imply $f(x)\le f(y)$; strictly increasing replaces ≤ by <. Nonincreasing and strictly decreasing reverse the output inequalities. Monotone means one of the nonstrict directions.`),
  p(String.raw`常数函数既非递减又非递增；当定义域有至少两个点时，它不是严格单调。函数正负属于输出位置，单调属于输出随输入的次序变化，二者不同。`)),
  s('examples','Sign and monotonicity are independent','负值函数也能递增','正值函数也能递减。',
  table(['Function and domain','Behaviour','Why'],[['x−100 on R','Strictly increasing','Output difference equals input difference'],['1/x on (0,∞)','Strictly decreasing','Positive reciprocal reverses order'],['x² on R','Not monotone','Decreases left of zero, increases right'],['x² on [0,∞)','Strictly increasing','(y−x)(y+x)>0 for 0≤x<y']]),
@@ -29,10 +31,12 @@ export const monotoneFunctionLessons:DeepLesson[]=[
 },
 {
  id:'monotone-jumps',minutes:31,sourcePages:[65,66],sourceRefs:['Theorem 6.11 · printed pp.65–66','Corrections: use f(x)≤left supremum in the left-limit proof; compare side limits with f(c), not a free f(x)','Teaching expansion: interior qualification and endpoint one-sided mismatch'],
- lead:'单调性不能禁止跳跃，却能禁止区间内部持续来回振荡。左侧值的上确界与右侧值的下确界给出两个有限侧目标，而中心值被夹在它们之间；不连续时，留下的只能是一个正间隔。',
+ lead:"单调允许跳跃，却不允许任意来回摆动。左右次序把每个不连续点压缩成一道可比较的缺口。",
  sections:[
  s('statement','Interior discontinuities of monotone functions are finite jumps','内点与端点的说法不同','闭区间上的实值性确保有限界。',
- callout('Monotone discontinuity theorem',String.raw`If f:[a,b]→R is monotone and a<c<b, both one-sided finite limits exist at c. For nondecreasing f, $L_-\le f(c)\le L_+$. Hence any discontinuity at an interior point is a finite jump.`),
+ {"type":"p","text":"阶梯收费会在门槛处向上跳，但从不下降。一个门槛两侧各有确定的单侧目标，二者之间的间隔刻画这次跳跃。"},
+        {"type":"p","text":"在区间内部，单调函数的单侧极限由相应值集的确界给出；若不连续则形成跳跃。不同跳跃之间的数值空隙可用于说明这类点至多可数。"},
+        callout('Monotone discontinuity theorem',String.raw`If f:[a,b]→R is monotone and a<c<b, both one-sided finite limits exist at c. For nondecreasing f, $L_-\le f(c)\le L_+$. Hence any discontinuity at an interior point is a finite jump.`),
  p(String.raw`端点只有一个合法接近方向，可能是端点值与单侧极限不匹配，不应硬称双侧跳跃。一般开区间的遗漏端点也可能有无穷侧极限，定理的内点限制很重要。`)),
  s('left-proof','The left limit is a supremum of left-side values','逼近一个见证，单调性控制后面整段','上界应是 L₋，不只是 f(c)。',
  proof('Construct the finite left limit',String.raw`Assume f is nondecreasing on [a,b] and a<c<b. Set $S=\{f(x):a\le x<c\}$.`,String.raw`Show $\lim_{x\to c^-}f(x)=L_-=\sup S$.`,[
@@ -59,10 +63,12 @@ export const monotoneFunctionLessons:DeepLesson[]=[
 },
 {
  id:'continuous-inverse',minutes:34,sourcePages:[66,67],sourceRefs:['Theorem 6.12 and Example 6.13 · printed pp.66–67','Corrections: reversed endpoint order for decreasing maps; inverse order contradiction must be y₁≥y₂','Teaching expansion: direct relative ε–δ inverse proof on any interval, including endpoints and singleton domains'],
- lead:'严格单调让每个输出至多对应一个输入，连续与区间结构让中间输出不会漏掉。逆函数的连续性则来自更精细的夹持：目标输入附近的两点，经原函数变成两道不能跨越的输出门槛。',
+ lead:"要从结果稳定地找回输入，不能只要求来源唯一，还要确保反向过程没有被定义域的缺口打断。",
  sections:[
  s('theorem','A continuous strictly monotone interval map has a continuous inverse','逆的定义域是实际像 J=f(I)','递减时不要把像端点写反。',
- callout('Continuous inverse theorem',String.raw`Let I⊆R be a nonempty interval and $f:I\to \mathbb R$ continuous and strictly monotone. Then $J=f(I)$ is an interval, $f:I\to J$ is bijective, and $f^{-1}$:J→I is continuous and strictly monotone in the same direction.`),
+ {"type":"p","text":"严格递增的连续校准规则把一个参数区间映到输出区间。想把输出调近某个读数时，反查得到的参数也应靠近对应参数；区间结构与连续性共同支撑这份保证。"},
+        {"type":"p","text":"原函数在区间上连续且严格单调，就在其 image 上有连续逆函数。先区分可逆的存在性与逆的连续性，两者由不同条件负责。"},
+        callout('Continuous inverse theorem',String.raw`Let I⊆R be a nonempty interval and $f:I\to \mathbb R$ continuous and strictly monotone. Then $J=f(I)$ is an interval, $f:I\to J$ is bijective, and $f^{-1}$:J→I is continuous and strictly monotone in the same direction.`),
  p(String.raw`若 I=[a,b] 且递增，则 $J=[f(a),f(b)]$；若递减，则 $J=[f(b),f(a)]$。一般开或无界区间的像要按端点行为另行识别，不能一律套闭区间端点公式。`)),
  s('existence','Separate injectivity, image coverage and interval structure','定义逆不靠任意选择多个原像','严格性保证唯一，实际像保证存在。',
  p(String.raw`严格单调给单射；对每个 y∈J，按实际像定义至少存在一个 x∈I 使 $f(x)$=y，且单射让它唯一，于是定义 $f^{-1}(y)=x$。介值定理再说明 J 具有区间性质。`),
@@ -89,10 +95,12 @@ export const monotoneFunctionLessons:DeepLesson[]=[
 },
 {
  id:'inverse-elementary',minutes:30,sourcePages:[67,67],sourceRefs:['Example 6.13 · printed p.67','Corrections: sine principal branch includes both endpoints; open/unbounded examples use the interval extension of the inverse theorem','Teaching expansion: nth-root existence via IVT and branch identities'],
- lead:'根式和反三角函数不是把符号倒过来就得到的。先限制原函数到一个连续严格单调的分支，再证明它的实际像是什么，最后才能定义唯一且连续的逆。',
+ lead:"反三角函数等“反向公式”并不是把原函数名字倒写。先限制到一段不会重复输出的区间，才有唯一反查。",
  sections:[
  s('roots','Positive powers give well-defined nonnegative roots','存在性、唯一性、连续性分别建立','偶次方先限制到非负分支。',
- proof('Existence and continuity of the nonnegative nth root',String.raw`Fix $n\in \mathbb N$. Consider $P(x)=x^n$ on $[0,\infty )$.`,String.raw`Show P maps $[0,\infty )$ bijectively onto $[0,\infty )$ and its inverse is continuous.`,[
+ {"type":"p","text":"同一个正弦值可能对应多个角度。若事先将角度限定在一段正弦严格单调的区间，输出才可唯一恢复为这段中的角度。"},
+        {"type":"p","text":"为 elementary inverse functions 同时声明原函数的限制域、像与逆函数的值域。不同分支选择会改变反查结果，连续性结论应在所选分支上使用。"},
+        proof('Existence and continuity of the nonnegative nth root',String.raw`Fix $n\in \mathbb N$. Consider $P(x)=x^n$ on $[0,\infty )$.`,String.raw`Show P maps $[0,\infty )$ bijectively onto $[0,\infty )$ and its inverse is continuous.`,[
  {title:'Check continuity and strict order',body:String.raw`P is a polynomial. For $0\le u<v$, $v^n-u^n=(v-u)(v^{n-1}+v^{n-2}u+\cdots+u^{n-1})>0$; for $n=1$ the sum is 1.`,why:'严格正因子给单射，不能只因指数是正数就略去全域比较。'},
  {title:'Reach every positive target',body:String.raw`For t>0 choose $B=\max \{1,t+1\}$. Then 0=$P(0)$<t<$P(B)$, since $B^n\ge B>t$. IVT gives $x\in (0,B)$ with $x^n=t$. Target zero is attained only at zero.`,why:'用有限闭区间与介值定理保证根确实存在。'},
  {title:'Apply the interval inverse theorem',body:String.raw`Strict order gives uniqueness and the image is $[0,\infty )$. The inverse t↦$t^{1/n}$ is continuous there, including one-sided continuity at zero.`,why:'先确定像与单射，再建立逆，避免把根式存在当成前提。'}

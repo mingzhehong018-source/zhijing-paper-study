@@ -3,10 +3,12 @@ import {type DeepLesson,p,m,callout,table,proof} from './lesson-types';
 export const operationLessons:DeepLesson[]=[
 {
  id:'bijection',minutes:26,sourcePages:[12,15],sourceRefs:['Definition 2.5(3), Example 2.7 and Remark 2.18 · printed pp.12–15','Teaching expansion: unique fibers, infinite examples and terminology'],
- lead:'双射把存在与唯一合在一起：每个目标都有来源，而且只有一个来源。因此它不只是“箭头画得整齐”，而是一个可以完整来回恢复的对应。',
+ lead:"无遗漏又无碰撞时，结果可以完整地反查来源。一一对应把两个集合的成员精准配成对。",
  sections:[
  {id:'definition',title:'Definition: exactly one source for each target',zh:'所有目标都到达，每个目标都不碰撞',summary:'单射与满射分别承担唯一性和存在性。',blocks:[
- callout('Definition 2.5(3)',String.raw`A map $f:A\to B$ is bijective if it is both injective and surjective. Equivalently, for every $b\in B$ there exists exactly one $a\in A$ with $f(a)=b$.`),
+ {"type":"p","text":"假设把演奏者与编号座位配对，每人一个座位、每个座位一人，没有空座也没有共用座位，就能凭座位找回演奏者，也能凭演奏者找到座位。"},
+        {"type":"p","text":"单射提供唯一性，满射提供存在性，两者合起来才是 bijection。这里是在比较对象配对，不要求编号保持距离、大小或其他结构。"},
+        callout('Definition 2.5(3)',String.raw`A map $f:A\to B$ is bijective if it is both injective and surjective. Equivalently, for every $b\in B$ there exists exactly one $a\in A$ with $f(a)=b$.`),
  p(String.raw`函数定义保证每个输入恰好一个输出；双射再让每个输出也恰好一个输入。两侧的“恰好一个”方向不同，不是重复同一条件。一个没有遗漏但有碰撞的规则，仍不能无损反向恢复。`)
  ]},
  {id:'example',title:'Verify both obligations explicitly',zh:'同一个规则，需要分别证明单射与满射',summary:'代数上容易反解，也要验证范围。',blocks:[
@@ -40,10 +42,12 @@ export const operationLessons:DeepLesson[]=[
 },
 {
  id:'inverse',minutes:29,sourcePages:[13,15],sourceRefs:['Definition 2.8 and Remark 2.18 · printed pp.13–15','Teaching expansion: inverse construction, uniqueness, branches and inverse-image distinction'],
- lead:'逆函数恢复的是原输入。它不是取数值倒数，也不是收集一批来源；要成为单值函数，原映射必须对每个待反向目标提供恰好一个来源。',
+ lead:"把过程倒过来，需要每个目标都有唯一来源。写出“反向箭头”不能替代这两个条件。",
  sections:[
  {id:'definition',title:'Definition: reverse the unique correspondence',zh:'从实际输出找回唯一输入',summary:'声明逆映射的定义域与陪域。',blocks:[
- callout('Inverse on the image',String.raw`If $f:A\to B$ is injective, then $f:A\to f(A)$ is bijective. Define $f^{-1}:f(A)\to A$ by assigning to b its unique source a satisfying $f(a)=b$. If f is onto B, the inverse is defined on all B.`),
+ {"type":"p","text":"若所有社员都被分配唯一且互不重复的编号，并且编号集中的每个号码都被用到，就能建立由号码找人的规则。共号会失去唯一性，空号会失去定义。"},
+        {"type":"p","text":"对 f:A to B，逆函数 B to A 需要 f 是双射。原像可以对任意函数讨论；作为函数的 inverse 则必须逐个输入有唯一输出。"},
+        callout('Inverse on the image',String.raw`If $f:A\to B$ is injective, then $f:A\to f(A)$ is bijective. Define $f^{-1}:f(A)\to A$ by assigning to b its unique source a satisfying $f(a)=b$. If f is onto B, the inverse is defined on all B.`),
  p(String.raw`像保证来源存在，单射保证来源唯一。对于 $B\setminus f(A)$ 的点，反向没有来源，因此原映射不是满射时不能把逆定义域写成整个 B。讲义 Definition 2.8 中来回使用 f、g 的字母，应以同一条原映射及其像为准。`)
  ]},
  {id:'construct',title:'Solve, then check both compositions',zh:'反解公式后，验证两个往返',summary:'代数求解提供候选，往返式验证它确是逆。',blocks:[
@@ -79,10 +83,12 @@ export const operationLessons:DeepLesson[]=[
 },
 {
  id:'restriction',minutes:25,sourcePages:[13,13],sourceRefs:['Definition 2.9 and Example 2.10 · printed p.13','Source correction: the sine grid uses inputs nπ/2, not nπ','Teaching expansion: property preservation, corestriction and relative-domain behavior'],
- lead:'限制函数保留原来的输出规则，只减少允许的输入。它能删除碰撞、缩小像集，也能让原来混杂的局部行为变得简单；这些改变来自范围，而不是重新计算了函数值。',
+ lead:"缩小可接受的输入，可能消除原来规则里的歧义；但规则在保留输入处的输出并没有改变。",
  sections:[
  {id:'definition',title:'Definition: the same values on fewer inputs',zh:'减少定义域，保留陪域与法则',summary:'先确认新范围确实包含于旧域。',blocks:[
- callout('Definition 2.9',String.raw`For $f:A\to B$ and $E\subseteq A$, define the restriction $f|_E:E\to B$ by $(f|_E)(x)=f(x)$ for $x\in E$.`),
+ {"type":"p","text":"若只根据平方值恢复原数，正负两种输入会撞在一起。事先把输入限制在非负数，就能从平方值唯一确定原数。"},
+        {"type":"p","text":"restriction 保留原来的映射规则，只把 domain 改为其子集。限制后单射性可能出现，满射性则要重新对照原有或重新声明的 codomain 检查。"},
+        callout('Definition 2.9',String.raw`For $f:A\to B$ and $E\subseteq A$, define the restriction $f|_E:E\to B$ by $(f|_E)(x)=f(x)$ for $x\in E$.`),
  p(String.raw`域改变了，因此原映射与限制映射一般不是同一个带类型对象，但它们在 E 中逐点一致。若新范围含旧域之外的点，那不是限制，而需要给这些额外输入规定输出的延拓。延拓是否可能满足某性质，是另一项任务。`)
  ]},
  {id:'squares',title:'Restriction can remove collisions but lose targets',zh:'限制可能恢复单射，也可能破坏满射',summary:'两种性质由不同量词控制。',blocks:[
@@ -116,10 +122,12 @@ export const operationLessons:DeepLesson[]=[
 },
 {
  id:'function-algebra',minutes:27,sourcePages:[13,14],sourceRefs:['Definition 2.11, Remark 2.12 and Example 2.13 · printed pp.13–14','Teaching expansion: quotients, empty common domains, zero divisors and distinct operations'],
- lead:'函数的代数运算在同一个输入位置上进行。先找双方都能计算的输入，再对输出做加、乘或除；新表达式的形式简化，不会消除原来各步骤的合法性条件。',
+ lead:"把两个输出相加或相除之前，要确认它们来自同一个合法输入。公式的组合也有范围条件。",
  sections:[
  {id:'pointwise',title:'Definitions are pointwise',zh:'同一个 x，先分别求值再运算',summary:'加法与乘法不是复合。',blocks:[
- callout('Definition 2.11',String.raw`For $f,g:A\to\mathbb R$, define $(f+g)(x)=f(x)+g(x)$ and $(fg)(x)=f(x)g(x)$ for every $x\in A$.`),
+ {"type":"p","text":"设想利润等于收入减成本，两份模型必须都能处理当前销量；再计算利润率时，还需要所选分母不为零。只写一个漂亮公式并没有消除这些条件。"},
+        {"type":"p","text":"和、积通常先定义在两个函数定义域的交集上；商还要剔除分母零点。先找共同合法输入，再使用逐点运算规则。"},
+        callout('Definition 2.11',String.raw`For $f,g:A\to\mathbb R$, define $(f+g)(x)=f(x)+g(x)$ and $(fg)(x)=f(x)g(x)$ for every $x\in A$.`),
  p(String.raw`$fg$ 在这里表示输出乘积，而不是 $f(g(x))$。例如 f(x)=x+1、g(x)=2x，乘积是 $2x(x+1)$，而复合 $f\circ g$ 是 $2x+1$。同样的符号邻接在不同语境可能有其他约定，必须看定义。`)
  ]},
  {id:'domain',title:'The common input domain comes first',zh:'定义域先取交集，商再排除零分母',summary:'双方值同时存在，才有资格运算。',blocks:[
@@ -151,10 +159,12 @@ export const operationLessons:DeepLesson[]=[
 },
 {
  id:'composition',minutes:27,sourcePages:[14,14],sourceRefs:['Definition 2.14 and Examples 2.15–2.16 · printed p.14','Teaching clarification: image containment is the essential evaluation condition','Teaching expansion: typed chains, domains, noncommutativity and associativity'],
- lead:'复合把一个映射的输出交给下一个映射作输入。最先发生的操作写在最右边；只有中间值都能被下一步接受，这条对应链才真正定义好。',
+ lead:"一个过程的输出，可以成为下一个过程的输入；两步能否接起来，取决于中间结果是否被下一步接受。",
  sections:[
  {id:'definition',title:'Definition: apply the rightmost map first',zh:'g∘f 先做 f，再做 g',summary:'公式次序来自输入流向。',blocks:[
- callout('Definition 2.14',String.raw`For maps $f:A\to B$ and $g:B\to C$, define $g\circ f:A\to C$ by $(g\circ f)(a)=g(f(a))$.`),
+ {"type":"p","text":"先把摄氏温度换成华氏，再用华氏读数查某张标定表，第二步处理的是第一步的输出。反过来做通常不是同一个过程，也可能根本无法输入。"},
+        {"type":"p","text":"g composed with f 先算 f(x)，再算 g(f(x))。中间值必须落入 g 的 domain；运算顺序由这条输入输出链决定。"},
+        callout('Definition 2.14',String.raw`For maps $f:A\to B$ and $g:B\to C$, define $g\circ f:A\to C$ by $(g\circ f)(a)=g(f(a))$.`),
  p(String.raw`可以想象输入先被 f 转换，再把 f(a) 交给 g。箭头链是 $A\to B\to C$，复合记号则按外层函数写在左边。这不是随意约定到可以颠倒使用：写 $f\circ g$ 就提出了另一条可能根本不合法的流程。`)
  ]},
  {id:'domain',title:'Every intermediate value must be admissible',zh:'核心条件是实际像能进入下一层定义域',summary:'匹配的陪域是方便的充分条件，不是唯一情形。',blocks:[
@@ -186,10 +196,12 @@ export const operationLessons:DeepLesson[]=[
 },
 {
  id:'identity',minutes:24,sourcePages:[14,15],sourceRefs:['Definition 2.17 and Remark 2.18 · printed pp.14–15','Teaching expansion: domain-sensitive units, inclusions and one-sided inverses'],
- lead:'恒等映射把每个对象原样送回，但“在哪个集合上原样送回”不能省略。它是复合的单位，也让可逆性的两个方向获得可以精确检验的表达。',
+ lead:"有一种过程什么也不改变，却是检验“已经完全撤销另一个过程”的准确标准。恒等映射给出这个基准。",
  sections:[
  {id:'definition',title:'Definition: the identity on a specified set',zh:'每个集合有自己的恒等映射',summary:'同一个法则，需要保留输入与输出范围。',blocks:[
- callout('Definition 2.17',String.raw`For a set A, define $\operatorname{id}_A:A\to A$ by $\operatorname{id}_A(a)=a$.`),
+ {"type":"p","text":"一条编码规则经过解码后，如果每个允许对象都原样返回，整体过程就等同于没有改变对象。只在几个测试样本上复原，还不足以证明全部输入都如此。"},
+        {"type":"p","text":"identity on A 对每个 $x\\in A$ 输出 x。逆函数通过与原函数复合得到相应集合上的恒等映射；两个方向所用的集合要分别写清。"},
+        callout('Definition 2.17',String.raw`For a set A, define $\operatorname{id}_A:A\to A$ by $\operatorname{id}_A(a)=a$.`),
  p(String.raw`$\operatorname{id}_{\mathbb R}$ 与 $\operatorname{id}_{[0,1]}$ 都写成 x↦x，但不是同一个声明映射，因为域和陪域不同。恒等映射不会把一个集合“变成另一个集合”，而是保留同一对象的身份。`)
  ]},
  {id:'unit',title:'Identity is a unit for composition',zh:'在正确的一侧，使用正确集合上的单位',summary:'左边对输出范围恒等，右边对输入范围恒等。',blocks:[
@@ -219,10 +231,12 @@ export const operationLessons:DeepLesson[]=[
 },
 {
  id:'composition-properties',minutes:32,sourcePages:[14,15],sourceRefs:['Remark 2.18 and Exercise 2.19 · printed pp.14–15','Teaching expansion: composition preservation, cancellation, converse limits and inverse order'],
- lead:'复合是否保留一种性质，需要沿输入输出链逐层核对。正向保留、反向恢复和取消规则不是同一回事；把它们分开，才能避免从整体的好性质过度推断每个组成部分。',
+ lead:"多个过程可以重新分组，未必可以调换顺序。结合律只改变括号，不改变信息流经各步的先后。",
  sections:[
  {id:'setup',title:'Keep a matching chain throughout',zh:'固定 A→B→C，再讨论性质',summary:'所有推导都必须使用同一条合法复合链。',blocks:[
- callout('Setup',String.raw`Let $f:A\to B$ and $g:B\to C$. The composite is $g\circ f:A\to C$. We examine injectivity, surjectivity and invertibility with these declared domains and codomains.`),
+ {"type":"p","text":"先给数量加一，再翻倍，与先翻倍再加一通常不同；但按固定次序执行三个步骤时，先把前两步当作一组，或把后两步当作一组，最终逐步输入相同。"},
+        {"type":"p","text":"composition 的结合律依赖两边都合法，并保持 f、g、h 的次序。下面逐点展开同一个输入，区分 associativity 与通常不成立的 commutativity。"},
+        callout('Setup',String.raw`Let $f:A\to B$ and $g:B\to C$. The composite is $g\circ f:A\to C$. We examine injectivity, surjectivity and invertibility with these declared domains and codomains.`),
  p(String.raw`结论中的“f 单射”“g 满射”分别涉及不同范围。复合只访问 g 在 f(A) 上的行为，所以整体可能看不到 B 中其他输入的碰撞；同时复合不必让 f 覆盖整个 B，就可能借 g 抵达全部 C。`)
  ]},
  {id:'injective',title:'Composition preserves injectivity',zh:'两次都不合并输入，整体也不合并',summary:'相等输出先经过外层单射取消，再经过内层取消。',blocks:[

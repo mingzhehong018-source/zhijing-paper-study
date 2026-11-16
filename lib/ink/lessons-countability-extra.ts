@@ -2,10 +2,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const countabilityExtraLessons:DeepLesson[]=[
 {
  id:'countable-unions',minutes:29,sourcePages:[17,18],sourceRefs:['Remark 2.28 and its diagonal listing · printed pp.17–18','Teaching expansion: empty members, repeated elements and explicitly supplied enumerations','Foundational scope: arbitrary families use the usual countable-choice background to select enumerations'],
- lead:'可数并的证明先给每个集合内部编号，再给“集合编号与内部位置”这对坐标编号。不同位置可能保存同一个对象，所以二维遍历得到覆盖列表后，还要说明如何去重或建立单射。',
+ lead:"每一组都能编号，还要安排一个不让任何组永久等待的总顺序。可数并把分组列表拼成一张完整名单。",
  sections:[
  s('statement','A countable family of at most countable sets','先区分集合有多少个与每个集合有多少成员','两个可数层次，通过二维编号合并。',
- callout('Countable-union theorem',String.raw`In the usual set-theoretic setting allowing countable choice, if $(A_n)_{n\in\mathbb N}$ is a family of at most countable sets, then $\bigcup_n A_n$ is at most countable. If enumerations of the nonempty members are already supplied, the proof needs no further choice of enumerations.`),
+ {"type":"p","text":"设想有编号的社团，每个社团各有一份可列出的成员名单。交错读取各组的第几个成员，再去掉重复，就能覆盖联合名单；无限多组也可能反复收录同一批人。"},
+        {"type":"p","text":"组号和组内号形成整数网格，再映到实际成员。结论是并集至多可数，不能仅凭组数无限就断言联合名单必有无限多个不同成员。"},
+        callout('Countable-union theorem',String.raw`In the usual set-theoretic setting allowing countable choice, if $(A_n)_{n\in\mathbb N}$ is a family of at most countable sets, then $\bigcup_n A_n$ is at most countable. If enumerations of the nonempty members are already supplied, the proof needs no further choice of enumerations.`),
  p(String.raw`结论先写 at most countable，允许并集有限或为空。若至少一个成员集合是无限的，则并集无限，结合至多可数才得到本课程意义的 countable。不能因为指标无限就默认并集有无穷多个不同元素。`)),
  s('setup','List the nonempty rows','空行跳过，重复值保留到后面处理','把输入资料写成合法的二维表。',
  p(String.raw`令 $J=\{n\in\mathbb N:A_n\ne\varnothing\}$。对每个 n∈J，取满射列表 $e_n:\mathbb N\to A_n$；有限非空集合可以重复填充。若并集为空，结论立即成立，否则这些非空行覆盖全体。`),
@@ -29,10 +31,12 @@ export const countabilityExtraLessons:DeepLesson[]=[
 },
 {
  id:'integer-countable',minutes:24,sourcePages:[16,18],sourceRefs:['Definition 2.24 · printed p.16','Exercise 2.29(2) · printed p.18','Teaching expansion: explicit bijection and inverse with the course N starting at 1'],
- lead:'整数向正负两个方向无穷延伸，却仍能排进一条自然数列表。关键是交替两侧并验证每个整数都有恰好一个位置，而不是把正整数列完以后才开始负整数。',
+ lead:"向两个方向无限延伸，未必比向一个方向更难编号。关键是让两边都持续得到机会。",
  sections:[
  s('goal','A list must cover both directions','双向无界不等于更大的基数','先给明确的顺序，再证明完整对应。',
- p(String.raw`采用 $0,1,-1,2,-2,\ldots$。正整数的先后位置和负整数的先后位置交错安排，使每个指定整数只需要等待有限步。若先走 $0,1,2,\ldots$ 再说“接着列负数”，负数永远没有有限开始位置。`),
+ {"type":"p","text":"把零放在开头，再依次安排 1、−1、2、−2……，每个指定整数都能指出自己出现的位置。负数不需要等到全部正数结束后才开始。"},
+        {"type":"p","text":"正负交错给出自然数与整数之间的完整对应。无限集合的大小由配对决定，不能因为整数轴看起来有两条无限尾巴就直接判它更大。"},
+        p(String.raw`采用 $0,1,-1,2,-2,\ldots$。正整数的先后位置和负整数的先后位置交错安排，使每个指定整数只需要等待有限步。若先走 $0,1,2,\ldots$ 再说“接着列负数”，负数永远没有有限开始位置。`),
  callout('Claim',String.raw`With $\mathbb N=\{1,2,\ldots\}$, there is a bijection $e:\mathbb N\to\mathbb Z$, hence Z is countable in the course's countably infinite sense.`)),
  s('formula','Separate even and odd positions','位置奇偶负责列表的两半','把省略号改成一个对所有指标定义的法则。',
  m(String.raw`e(1)=0,\qquad e(2k)=k,\qquad e(2k+1)=-k\quad(k\ge1).`),
@@ -57,10 +61,12 @@ export const countabilityExtraLessons:DeepLesson[]=[
 },
 {
  id:'rational-countable',minutes:28,sourcePages:[18,18],sourceRefs:['Theorem 2.30 · printed p.18 (lecture proof is an exercise)','Teaching expansion: surjective fraction list, deterministic duplicate handling and infinitude'],
- lead:'有理数有许多分数表示，但这种重复不会阻止可数性。先把所有整数分子与正分母组织成二维列表，保证每个有理数出现，再把覆盖转成无重复编号。',
+ lead:"两个数之间总能再插入一个数，不代表这些数无法逐个编号。稠密程度与基数回答不同的问题。",
  sections:[
  s('representation','Positive denominators give a uniform source set','每个有理数至少有一种合法表示','把符号和分母约定先统一。',
- callout('Rational representation',String.raw`Every rational number has the form p/q with $p\in\mathbb Z$ and $q\in\mathbb N$. Negative denominators can be made positive by changing both signs.`),
+ {"type":"p","text":"分数 1/2 与 2/4 表示同一个数，若按分子、分母列举，会遇到重复，却仍可能完整覆盖每个有理数。先解决遗漏，再解决重复即可。"},
+        {"type":"p","text":"用整数分子和正整数分母作为可数的来源网格，再取它们的商。有理数的列表不按数值从小到大排列；稠密性不妨碍这种编号。"},
+        callout('Rational representation',String.raw`Every rational number has the form p/q with $p\in\mathbb Z$ and $q\in\mathbb N$. Negative denominators can be made positive by changing both signs.`),
  p(String.raw`分母不能为零，零本身可以由 0/1 表示。表示无需先约成最简：为了覆盖全部有理数，允许 1/2、2/4 等同时出现，随后单独处理重复。`)),
  s('grid','Fractions form an image of a countable grid','先给位置编号，不急着给不同有理数编号','位置不同并不保证分数值不同。',
  m(String.raw`F:\mathbb Z\times\mathbb N\to\mathbb Q,\qquad F(p,q)=p/q.`),

@@ -2,10 +2,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const topologyResultLessons:DeepLesson[]=[
 {
  id:'connected',minutes:30,sourcePages:[40,40],sourceRefs:['Definition 4.13 and Remark 4.14 · printed p.40','Teaching expansion: complete interval characterisation using the supremum property'],
- lead:'连通性问的是一个集合能否被真正分成互不接触的两部分。在实数线上，这个整体问题有非常清楚的答案：只要集合含两个点，就不能漏掉它们之间的任何位置。',
+ lead:"两个允许状态之间如果存在真正的断层，集合就能被分成互不接触的两块。连通性排除这种分离。",
  sections:[
  s('definition','A separation must split the whole set','两部分都非空，而且必须覆盖全部','只画两块不相交区域，并不自动形成分离。',
- callout('Connectedness',String.raw`A separation of $A\subseteq\mathbb R$ is a pair of disjoint, nonempty subsets $P,Q$ open relative to $A$, with $A=P\cup Q$. The set is connected if it has no separation.`),
+ {"type":"p","text":"设备允许温度在 [0,1] 或 [2,3]，中间有不可用温区；若允许全部 [0,3]，就不再能用这段缺口分开。这里讨论允许状态的结构，不是设备实际怎样移动。"},
+        {"type":"p","text":"在 R 中，非空连通集合恰好是区间。正式分离需覆盖整个集合，且两部分都非空；只在图上挑出左右两片还不构成证明。"},
+        callout('Connectedness',String.raw`A separation of $A\subseteq\mathbb R$ is a pair of disjoint, nonempty subsets $P,Q$ open relative to $A$, with $A=P\cup Q$. The set is connected if it has no separation.`),
  p(String.raw`讲义用两个互不相交的实开集 U、V，要求 A⊆U∪V 且 A 同时遇到两边。本节在 R 中用等价的相对开集表述，并通过区间刻画建立它们的一致性。若没有覆盖 A，中间还可有点把两边连起来，不能算分离。空集和单点集没有这样的分离，因而连通。`)),
  s('gap','A missing intermediate point creates a separation','实数的线性次序让缺口可直接切开','集合是否含端点，不决定是否有内部缺口。',
  proof('Connected subsets of R have the interval property',String.raw`Let A be connected and let u,v∈A with $u<v$.`,String.raw`Show every c with $u<c<v$ lies in A.`,[
@@ -31,10 +33,12 @@ export const topologyResultLessons:DeepLesson[]=[
 },
 {
  id:'bw-sets',minutes:32,sourcePages:[41,42],sourceRefs:['Theorems 4.15–4.16 · printed pp.41–42','Teaching expansion: deterministic bisection, punctured witnesses and exact Archimedean dependence'],
- lead:'BW 定理说：无限多个不同实数若被限制在有限范围内，就不可能处处保持孤立而又没有任何聚集位置。二分构造把全局的无限性不断压进越来越小的局部窗口。',
+ lead:"无限多个不同位置被压在有限范围内，不能始终保持彼此完全疏离。至少有一个位置附近会不断聚集成员。",
  sections:[
  s('statement','Infinite and bounded forces a limit point','结论在 R 中，不保证在原集合中','无限性与有界性各有不可删除的职责。',
- callout('Bolzano–Weierstrass for sets',String.raw`Every infinite bounded set $A\subseteq\mathbb R$ has a limit point: $A'\ne\varnothing$. The point need not belong to A.`),
+ {"type":"p","text":"设想在有限长度的刻度线上放下无限多个不同标记。若每一小段都只有有限标记，就难以容纳整份无限集合；逐层二分能追踪到持续聚集的区域。"},
+        {"type":"p","text":"Bolzano–Weierstrass 对无限有界实数集保证聚点，但聚点未必属于原集合。将它留在集合内部，还需要闭性。"},
+        callout('Bolzano–Weierstrass for sets',String.raw`Every infinite bounded set $A\subseteq\mathbb R$ has a limit point: $A'\ne\varnothing$. The point need not belong to A.`),
  p(String.raw`有限集 $\{0,1\}$ 没有聚点；无限但无界的 N 也没有聚点。倒数集合 $\{1/n:n\in \mathbb N\}$ 的聚点 0 不在集合内，说明定理没有自动证明 A 闭。若 A 另有闭性，才可把聚点收回 A。`)),
  s('construction','Keep an infinite half at every stage','有限并若无限，至少一部分必须无限','共享中点不会破坏这个逻辑。',
  p(String.raw`先把 A 放进非退化闭区间 $I_0=[a,b]$。用中点把当前闭区间分成两个闭半区间；若两边与 A 的交都有限，它们的并就有限，与当前交无限矛盾。因此至少一半含无限多个 A 点。`),
@@ -61,10 +65,12 @@ export const topologyResultLessons:DeepLesson[]=[
 },
 {
  id:'compact-characterisation',minutes:36,sourcePages:[44,44],sourceRefs:['Theorem 4.18 and Remark 4.19 · printed p.44','Corrections: both directions of unboundedness; only sufficiently short intervals contain at most one separated point','Teaching expansion: distinct witness selection and exclusion of all other cluster points'],
- lead:'紧性可以从所有无限子集的行为来识别：它们总要在原集合内留下聚点。正向把有界与闭性分别使用；反向则构造两种逃逸，一种逃向无穷，一种聚到原集合漏掉的位置。',
+ lead:"一个集合自己有聚点还不够，真正的紧性要求它内部任意无限子集都不能逃掉内部的聚集位置。",
  sections:[
  s('criterion','Every infinite subset must accumulate inside A','聚点属于 A，而非必须属于子集 B','这是比 BW 更强的保留要求。',
- callout('Compactness criterion in R',String.raw`$A\subseteq \mathbb R$ is compact iff every infinite subset $B\subseteq A$ has a limit point $x\in A$. Finite A satisfy the condition vacuously and are compact.`),
+ {"type":"p","text":"集合 [0,1] 与全部正整数的并，既有聚点也包含一条向外逃的整数尾巴。只观察前一部分，会误以为整个集合受到良好控制。"},
+        {"type":"p","text":"刻画中的 every infinite subset 是全称条件，聚点还必须落在原集合 A 中。它同时检验无界逃逸和遗漏极限两种故障。"},
+        callout('Compactness criterion in R',String.raw`$A\subseteq \mathbb R$ is compact iff every infinite subset $B\subseteq A$ has a limit point $x\in A$. Finite A satisfy the condition vacuously and are compact.`),
  p(String.raw`“每个无限子集”是全称要求，不能只展示 A 自己有一个聚点。例如 $[0,1]$∪N 有聚点，却因包含 N 这个无聚点的无限子集而不满足刻画。空集与有限集的真空情况也必须保留。`)),
  s('forward','Boundedness produces a point and closedness retains it','两个假设各完成一步','聚点沿包含关系向大集合传递。',
  proof('Compactness implies the infinite-subset property',String.raw`Let A be closed and bounded, and let $B\subseteq A$ be infinite.`,String.raw`Find $x\in A\cap B'$.`,[
@@ -94,10 +100,12 @@ export const topologyResultLessons:DeepLesson[]=[
 },
 {
  id:'completeness-equivalences',minutes:38,sourcePages:[42,43],sourceRefs:['Theorems 4.16–4.17 · printed pp.42–43; Exercise 3.20 context','Correction: an endpoint set must be proved infinite before applying set BW','Teaching expansion: ordered-field assumptions, bisection invariants and AP plus NIP'],
- lead:'完备性的等价表达不是几个熟悉定理互相引用，而是对每条箭头交代起点。确界填序缺口，区间套保留无穷约束，BW 迫使有界无限点产生聚集；把依赖拆开，才能避免循环。',
+ lead:"最紧边界存在、嵌套约束有解、无限有界集合会聚集，看似不同，却在合适背景下暴露同一种数系没有缺口的结构。",
  sections:[
  s('landscape','State the background before claiming equivalence','等价性需要在共同公理背景下理解','R 中定理都真，不等于证明已经完成。',
- callout('Ordered-field framework',String.raw`For an ordered field with its standard natural-number copy, the least-upper-bound property implies AP, NIP and BW. Conversely BW implies the least-upper-bound property. AP together with the closed bounded nested-interval property also implies the least-upper-bound property.`),
+ {"type":"p","text":"寻找一个精确位置，可以从左侧候选的确界出发，也可以不断缩小闭区间，或追踪候选的聚点。换一种寻找路径，不应把目标偷偷搬到数系之外。"},
+        {"type":"p","text":"这些等价关系必须先声明有序域背景和所需的阿基米德条件。比较定理时，逐一追踪“对象存在于哪个域”，避免用实数的结论循环证明完备性。"},
+        callout('Ordered-field framework',String.raw`For an ordered field with its standard natural-number copy, the least-upper-bound property implies AP, NIP and BW. Conversely BW implies the least-upper-bound property. AP together with the closed bounded nested-interval property also implies the least-upper-bound property.`),
  p(String.raw`此处 BW 指每个无限有界子集在同一域内有聚点，NIP 指每列非空有界闭区间嵌套后有共同域内点。不能把 R 中的公共点当成 Q 中的公共点，也不能在一般有序域反向推导时预先假设 AP。`)),
  s('forward','Completeness gives both existence and scale','先确界，再区间套和无界自然数','已经完成的证明各自承担一条箭头。',
  p(String.raw`确界公理推出自然数无上界：若 s=sup N，选 n>s−1 后用 $n+1$>s 矛盾。确界公理还推出闭区间套：取左端点集合的确界，并逐一验证不超过每个右端点。`),

@@ -2,7 +2,7 @@
 
 ## Status and goal
 
-This is a proposed editorial and evaluation framework, not a proven universal optimum. On 2026-11-16 it was applied to three MTH117 pilots: sequence-limit, supremum and series-definition. The remaining 173 articles retain their existing teaching structure. The end-of-article recommendation and neighbouring-article cards have been removed course-wide at the user's request. Essential connections may be explained in the lesson itself; navigation remains available in the map.
+This is a proposed editorial and evaluation framework, not a proven universal optimum. The deeper reading-route pilots are sequence-limit, supremum and series-definition. On 2026-11-16, the accepted opening style was extended across all 176 MTH117 articles: four accepted examples retain their complete earlier revisions, and the remaining 172 now have individually authored essence-led openings, concrete cases and a bridge into the existing mathematics. This course-wide opening pass does not claim that every later section has received the same structural consolidation as the pilots. The end-of-article recommendation and neighbouring-article cards have been removed course-wide at the user's request. Essential connections may be explained in the lesson itself; navigation remains available in the map.
 
 Optimize the time needed to independently explain and distinguish a concept, subject to mathematical correctness. Short reading time, slider use and immediate confidence are insufficient measures of learning. Rapid orientation, independent reasoning, fluent use and durable retention are separate outcomes.
 
@@ -12,7 +12,9 @@ Start with one accurate insight that creates a reason to learn, then use a concr
 
 Choose an analogy to fit the concept; no topic is required to use finance, history or relationships. State a modelling boundary when real-world features do not transfer. Formal definitions, theorem conditions and proofs remain authoritative. The future explanation Agent is assumed to handle individual follow-up; it is not part of this content-editing implementation.
 
-First accepted batch: quantifiers (explicit companionship relation), sign-preservation (known limiting unit-profit margin), series-definition (idealized cumulative costs), induction (observed cases versus a proven transition). Additional articles retain their earlier editing status.
+First accepted batch: quantifiers (explicit companionship relation), sign-preservation (known limiting unit-profit margin), series-definition (idealized cumulative costs), induction (observed cases versus a proven transition). The subsequent course-wide opening pass covers the other 172 articles without changing their definitions, theorem conditions, structured proofs or demonstrations.
+
+The rollout preserves all original mathematical blocks. Examples introduce a particular structure rather than prove a general theorem. Root existence still uses the supremum construction before continuity; geometric-mean and ratio-to-root introductions use product bounds rather than introducing a new dependency on the later logarithm chapter. No additional reader sections or mandatory tabs were added.
 
 ## Default route, with repair branches
 

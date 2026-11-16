@@ -4,12 +4,14 @@ import { p, m, callout, table, proof, visual } from "./lesson-types";
 export const completenessLessons: DeepLesson[] = [
   {
     id: "approximation",
-    lead: "上确界的定义比较所有上界；ε 刻画则把这件整体的事转化成可操作的局部构造：无论把候选边界向左退多少，总能在集合里找到越过它的点。",
+    lead: "一条边界如果真是最紧的上界，集合中的值就不能与它隔着一段固定空白。近似性质把“最紧”变成可寻找的见证。",
     minutes: 23,
     sourcePages: [25, 27],
     sourceRefs: ["Definition 3.5, printed p.25", "Consequences (i), printed p.27", "Worked examples and quantifier analysis: teaching expansion"],
     sections: [
       { id: "why-approximation", title: "From leastness to proximity", zh: "把最小上界变成可以找到的点", summary: "上界限制整个集合，逼近条件排除所有更小的上界。", blocks: [
+        {"type":"p","text":"沿用效率只能取 (0,1) 的模型：无论把目标定在离 1 多近的位置，只要仍在 1 左侧，就能找到效率越过这个目标。若永远越不过 0.99，1 就不是最紧上界。"},
+        {"type":"p","text":"把任意正余量记为 ε，目标写成 s−ε。supremum 的最小性保证这个目标不是上界，因而能选到真正属于 A 且超过它的元素。"},
         p(String.raw`设 $s$ 是集合 $A$ 的一个上界。仅知道所有 $a\in A$ 都满足 $a\le s$，还不能判断 $s$ 是否贴紧集合：例如 $2$ 和 $100$ 都是 $(0,1)$ 的上界，却都留出了多余空间。上确界要求删掉这段多余空间。定义的说法是：任何比 $s$ 小的数都不能继续做上界。`),
         p(String.raw`现在把任意较小的数写成 $s-\varepsilon$，其中 $\varepsilon>0$。它不是上界，展开“不是所有元素都小于等于它”的否定，就得到存在 $a\in A$ 使 $s-\varepsilon<a$。原有的上界条件又给出 $a\le s$。这便是一个宽度由我们指定、一定能碰到集合的窄带 $(s-\varepsilon,s]$。`),
         m(String.raw`s=\sup A\quad\Longleftrightarrow\quad \left[\forall a\in A,\ a\le s\right]\ \land\ \left[\forall\varepsilon>0\ \exists a_\varepsilon\in A:\ s-\varepsilon<a_\varepsilon\le s\right]`),
@@ -63,12 +65,14 @@ export const completenessLessons: DeepLesson[] = [
   },
   {
     id: "completeness",
-    lead: "加减乘除和大小比较并不足以保证数轴没有缺口。完备性额外承诺：只要一个实数集合非空且有上界，它的最紧上边界仍然是一个实数。",
+    lead: "运算规则能告诉你怎样处理已有的数，却不保证你逼近的边界也在数系里。完备性补上的是这种存在保证。",
     minutes: 25,
     sourcePages: [24, 27],
     sourceRefs: ["Axiom of Completeness and Remark 3.9, printed p.26", "Exercise 3.10, printed p.26", "Proof of the infimum property and separator formulation: teaching expansion"],
     sections: [
       { id: "need-an-axiom", title: "Order does not fill every boundary", zh: "有序域公理留下的存在性问题", summary: "能算、能比较，不代表所有有界集合都有最紧边界。", blocks: [
+        {"type":"p","text":"正方形面积为 2 时，边长可以用有理数不断逼近，但没有一个有理数的平方恰好为 2。逼近得再细，与数系中存在精确边界，仍然是两回事。"},
+        {"type":"p","text":"实数的上确界公理要求非空、上方有界的集合在同一数系中有最小上界。接下来的论证从这条公理推出存在性，不用图形直觉替代证明。"},
         p(String.raw`有序域公理告诉我们怎样对已存在的数进行运算，也告诉我们不等式怎样随加法、正数乘法变化。它们却不会自动创造一个尚未在数系中的数。例如在 $\mathbb Q$ 中，加减乘除都能正常进行，任意两个不同的有理数之间还有它们的平均数，但这些事实仍不能提供一个平方等于 $2$ 的有理数。`),
         p(String.raw`上确界定义同样不负责保证存在。它只说明如果有一个数同时是上界且不大于其他上界，我们就把它叫作上确界。若把定义误读为存在定理，便会在尚未证明的地方偷偷使用实数的额外性质。完备性正是补上这一缺口的公理。`),
         callout("Axiom · Completeness of the real numbers", String.raw`Every nonempty subset $A\subseteq\mathbb R$ that is bounded above has a supremum in $\mathbb R$.`),
@@ -127,12 +131,14 @@ export const completenessLessons: DeepLesson[] = [
   },
   {
     id: "rational-gap",
-    lead: "有理数之间永远还能插入有理数，却仍然可能缺少一个集合的最紧边界。我们不用预先存在的根号二，而只用有理运算，证明这个边界无法留在有理数中。",
+    lead: "越来越精细的近似，不一定把缺失的精确对象变成现有成员。有理数的缺口揭示了“稠密”仍然不够。",
     minutes: 26,
     sourcePages: [23, 27],
     sourceRefs: ["Theorem 3.3, printed pp.23–24", "Example 3.11, printed p.26", "Rational perturbation proof and Dedekind-boundary interpretation: teaching expansion"],
     sections: [
       { id: "define-without-root", title: "Describe the boundary without naming it", zh: "不先借用根号二", summary: "集合用平方不等式定义，所有输入都已经是有理数。", blocks: [
+        {"type":"p","text":"设想测量面积为 2 的正方形边长，只允许用分数记录。分数可以不断逼近边长，但“记录精度任意高”不等于某个分数恰好就是它。"},
+        {"type":"p","text":"证明时不先借用尚待建立的平方根对象，而从正有理数中平方小于 2 的集合出发。检查任何候选有理边界为何失败，才能在有理数内部看清缺口。"},
         p(String.raw`如果要证明有理数缺少某个边界，直接写“这个集合的上确界就是 $\sqrt2$”会把关键问题藏起来：$\sqrt2$ 是否已经作为实数存在，又为什么恰好是这个边界。这里从一个只含整数与有理运算的集合开始，使论证不依赖尚未完成的实数构造。`),
         m(String.raw`A=\{q\in\mathbb Q:q>0\ \text{and}\ q^2<2\}`),
         p(String.raw`这个集合非空，因为 $1\in A$。它在 $\mathbb Q$ 中有上界，例如 $2$：如果正有理数 $q\ge2$，则 $q^2\ge4>2$，所以不可能属于 $A$。我们面对的不是空集，也不是无界集，完备性公理在有理数中的对应输入条件完全成立。剩下的问题只在于最小上界能否仍是有理数。`),
@@ -187,12 +193,14 @@ export const completenessLessons: DeepLesson[] = [
   },
   {
     id: "real-intervals",
-    lead: "区间不只是两端画括号的记号。它的本质是保留任意两点之间的全部实数；端点是否保留、是否有限，会决定交集与极限过程还能留下什么。",
+    lead: "如果两个状态都允许，它们之间的每个中间状态也允许，这种“不漏中间”的结构才是区间的本质。",
     minutes: 20,
     sourcePages: [30, 31],
     sourceRefs: ["Definition 3.17, printed p.31", "Degenerate intervals, order-convexity, and intersection proof: teaching expansion"],
     sections: [
       { id: "between-points", title: "Intervals preserve everything in between", zh: "区间的本质是中间不漏点", summary: "用次序性质统一有界、无界和退化情形。", blocks: [
+        {"type":"p","text":"假设设备允许温度从 10 到 20 度连续调节，而不是只允许 10、15、20 三档。两种规则即使共享端点，允许状态的集合也完全不同。"},
+        {"type":"p","text":"将温度理想化为实数；interval 要求任意两个集合成员之间的所有实数也属于集合。端点是否允许由括号决定，中间不能漏点由区间性质决定。"},
         p(String.raw`在实数轴上，区间表达连续的一段允许位置。如果两个允许的位置之间漏掉一个数，得到的集合便不再是一个区间。这个“中间不漏点”的性质比具体括号更根本，因为它同时描述有限区间、射线、整条实线和只有一个点的集合。`),
         callout("Definition · Interval", String.raw`A set $I\subseteq\mathbb R$ is an interval if, whenever $x,y\in I$ and $x<z<y$, one has $z\in I$. This order-convexity condition also allows the empty set and singleton sets.`),
         p(String.raw`例如 $[0,2]$ 包含 $0$ 和 $2$ 之间的每个实数，所以是区间；$[0,1]\cup[2,3]$ 不是，因为 $1,2$ 属于它，$3/2$ 却不属于它。$\mathbb Q$ 作为 $\mathbb R$ 的子集也不是区间：即使它稠密，两个有理数之间仍有不属于它的无理数。稠密只要求中间找得到点，区间要求中间每个点都在。`),
@@ -250,12 +258,14 @@ export const completenessLessons: DeepLesson[] = [
   },
   {
     id: "nested",
-    lead: "嵌套表示每一步只收紧已有条件：后面的集合包含于前面的集合。若每层非空，它保证任意有限阶段都兼容，却还不足以保证无限多个阶段共享一个对象。",
+    lead: "不断增加限制，应该只排除旧候选，而不把已经淘汰的对象重新加回。嵌套记录的就是这种单向收缩。",
     minutes: 21,
     sourcePages: [31, 32],
     sourceRefs: ["Nested family in Theorem 3.18, printed p.31", "Exercise 3.19, printed p.32", "Cross-index lemma and finite-intersection discussion: teaching expansion"],
     sections: [
       { id: "nested-definition", title: "Successive constraints", zh: "每一层保留前面全部条件", summary: "递减指集合包含，不是元素值或集合长度的变化。", blocks: [
+        {"type":"p","text":"设想第一轮保留所有可用场地，第二轮剔除太远的，第三轮再剔除容量不足的。后轮候选都来自前轮，名单可以暂时不变，但不能换入此前已排除的场地。"},
+        {"type":"p","text":"把各轮剩余集合写成 E_n，方向是 $E_{n+1}\\subseteq E_n$。每轮都非空与最终存在一个通过全部轮次的候选，仍是不同的保证。"},
         callout("Definition · Decreasing nested sets", String.raw`A sequence of sets $(E_n)_{n\in\mathbb N}$ is decreasing and nested if $E_{n+1}\subseteq E_n$ for every $n\in\mathbb N$. Equivalently, $E_m\subseteq E_n$ whenever $m\ge n$.`),
         p(String.raw`如果 $E_n$ 表示第 $n$ 步仍然允许的候选对象，嵌套就是说后来只排除候选，不重新加入先前已经排除的候选。属于后面一层的对象会自动满足所有较早限制。符号方向尤其要注意：指标越来越大，集合却越来越小，写成 $E_1\supseteq E_2\supseteq E_3\supseteq\cdots$。`),
         p(String.raw`集合相等也允许，所以嵌套不要求每一步都严格缩小。常数列 $E_n=[0,1]$ 是嵌套的。还有递增嵌套 $E_n\subseteq E_{n+1}$ 的约定，但闭区间套讨论的是递减方向；不说明方向，只说“越来越多层”容易掩盖真正的包含关系。`),
@@ -309,12 +319,14 @@ export const completenessLessons: DeepLesson[] = [
   },
   {
     id: "nested-intervals",
-    lead: "非空的有界闭实区间逐层嵌套，必有一个点留在全部区间中。证明的核心不是想象无限缩小，而是用上确界构造一个同时满足所有端点不等式的实数。",
+    lead: "每一轮都有可行点，不一定有一个点能坚持到所有轮次。嵌套闭区间定理说明哪些精确条件能保住这个共同候选。",
     minutes: 33,
     sourcePages: [31, 32],
     sourceRefs: ["Theorem 3.18, printed p.31", "Exercises 3.19–3.20, printed p.32", "Full cross-index proof, exact intersection, uniqueness, and repaired converse: teaching expansion"],
     sections: [
       { id: "statement-and-purpose", title: "The nested interval property", zh: "从每层非空到存在共同点", summary: "闭、有界、非空、嵌套与实数环境一起保证存在。", blocks: [
+        {"type":"p","text":"把待定位的位置限制在 [0,1]，再限制在 [0,1/2]、[0,1/3]……，零一直留下。若改成 (0,1/n)，每轮仍有人选，却没有任何正数能永远留在里面。"},
+        {"type":"p","text":"闭端点保留可能成为极限的位置，有界性阻止整个约束向无穷逃走。长度趋零只负责共同点唯一，不是存在性定理本身的必需条件。"},
         callout("Theorem 3.18 · Nested Interval Property", String.raw`Let $I_n=[a_n,b_n]$ be nonempty bounded closed intervals in $\mathbb R$, with $I_{n+1}\subseteq I_n$ for every $n\in\mathbb N$. Then $\bigcap_{n\in\mathbb N}I_n\ne\varnothing$.`),
         p(String.raw`每一层有候选点，并不自动提供一个永久有效的候选点。这个定理的力量正是把无限多条兼容约束同时实现。它没有要求区间长度趋于零，也没有断言公共点唯一。若所有区间都是 $[0,1]$，每个区间都符合假设，交集仍是整个 $[0,1]$。`),
         p(String.raw`“有界闭区间”在此具体写为有限实端点的 $[a_n,b_n]$，并且 $a_n\le b_n$。这份具体信息让我们可以把公共点条件写成 $a_n\le x\le b_n$ 对所有 $n$ 成立。证明会同时处理这些不等式，而不是依靠图上看起来越来越细的区间。`),

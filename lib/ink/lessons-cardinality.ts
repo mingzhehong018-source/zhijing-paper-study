@@ -3,10 +3,12 @@ import {type DeepLesson,p,m,callout,table,proof} from './lesson-types';
 export const cardinalityLessons:DeepLesson[]=[
 {
  id:'cardinality',minutes:29,sourcePages:[15,16],sourceRefs:['Definitions 2.20–2.21 and Example 2.23 · printed pp.15–16','Teaching expansion: equivalence properties, infinite intervals and the limits of infinity notation'],
- lead:'比较无限集合的大小，不能只看包含、长度或稀疏程度。基数用单射比较能否嵌入，用双射判断能否完整配对；这把“多少个”的直觉变成了可以证明的映射任务。',
+ lead:"比较数量，不一定先会数到最后。只要能把成员逐个无遗漏地配对，就能比较集合的大小。",
  sections:[
  {id:'definitions',title:'Definitions: compare by injections, match by bijections',zh:'比较大小与证明等势需要不同证据',summary:'无限集合中，箭头比直觉大小更可靠。',blocks:[
- callout('Definition 2.21',String.raw`Write $|A|\le|B|$ if an injection $A\to B$ exists, and $|A|=|B|$ if a bijection $A\to B$ exists. Equal cardinality does not mean that A and B have the same members.`),
+ {"type":"p","text":"两排座位即使看不到尽头，也可以尝试让左排第 n 个座位与右排第 n 个配对。无限情形下，留出一些位置仍可能有完整配对，有限计数的直觉需要重新检查。"},
+        {"type":"p","text":"cardinality 忽略位置和距离，保留是否存在单射或双射。自然数与偶数的对应会展示：真子集在无限情形下未必有更小的基数。"},
+        callout('Definition 2.21',String.raw`Write $|A|\le|B|$ if an injection $A\to B$ exists, and $|A|=|B|$ if a bijection $A\to B$ exists. Equal cardinality does not mean that A and B have the same members.`),
  p(String.raw`包含映射给出 $A\subseteq B\Rightarrow|A|\le|B|$，但等基数的集合未必相等，真子集也未必基数更小。基数忽略对象的名字、位置和距离，只关心能否一一对应。`),
  p(String.raw`讲义用 $|A|=+\infty$ 简记 A 无限，这是一种有限/无限的粗分类，不是断言所有无限集合等势。定义 2.21 保留了不同无限基数的比较，不能用同一个“无穷大”符号抹平它们的差别。`)
  ]},
@@ -43,10 +45,12 @@ export const cardinalityLessons:DeepLesson[]=[
 },
 {
  id:'cantor-bernstein',minutes:38,sourcePages:[16,16],sourceRefs:['Theorem 2.22 · printed p.16 (the lecture omits the proof)','Teaching expansion: full forward-chain construction and verification below','External theorem check: C. McMullen, Math 101, Theorem 2.12, https://people.math.harvard.edu/~ctm/papers/home/text/class/harvard/101/course/course.pdf'],
- lead:'两个方向各有一个不碰撞的嵌入，并不表示它们本来互为逆。Cantor–Bernstein 的内容是：可以把这两份局部配对组织成一个真正覆盖两边的双射。关键在于怎样分区，避免切换规则时出现碰撞或遗漏。',
+ lead:"能把双方分别无碰撞地放进对方，竟然足以保证它们可以完整配对；两次放法本身不必互为反向。",
  sections:[
  {id:'statement',title:'The theorem is stronger than the definition',zh:'双向单射不是字面上的双射',summary:'结论需要构造新的对应。',blocks:[
- callout('Theorem 2.22: Cantor–Bernstein',String.raw`If injections $f:A\to B$ and $g:B\to A$ exist, then a bijection $h:A\to B$ exists. Conversely, a bijection supplies injections in both directions through itself and its inverse.`),
+ {"type":"p","text":"设想 A 的成员各自占到不同的 B 位置，同时另有一种办法让 B 的成员各占不同的 A 位置。每种安排都可能留空，但它们共同限制了双方的大小关系。"},
+        {"type":"p","text":"两份安排分别是 A to B 与 B to A 的单射。Cantor–Bernstein 构造一份新的双射，关键是协调局部选用哪条规则，而不是声称任一原映射已经满射。"},
+        callout('Theorem 2.22: Cantor–Bernstein',String.raw`If injections $f:A\to B$ and $g:B\to A$ exist, then a bijection $h:A\to B$ exists. Conversely, a bijection supplies injections in both directions through itself and its inverse.`),
  p(String.raw`f 可能遗漏 B 的一部分，g 也可能遗漏 A 的一部分，它们不必互为逆。直接把 f 当作所求双射会跳过满射；在某些地方改用 g 的反向规则，又必须保证反向有定义，而且两个区域之间不制造碰撞。`),
  p(String.raw`讲义将证明略去。下面给出独立的教学构造，使用已建立的集合差、像、并集、单射及自然数递归，不以“基数的反对称性”循环证明本定理。`)
  ]},
@@ -86,10 +90,12 @@ export const cardinalityLessons:DeepLesson[]=[
 },
 {
  id:'countable-definition',minutes:29,sourcePages:[16,17],sourceRefs:['Definition 2.24 and Remark 2.26 · printed p.16','Remark 2.27 boundary case · printed pp.16–17','Teaching expansion: increasing enumeration of infinite natural subsets and convention comparison'],
- lead:'本课程把 countable 用于与正整数一一对应的无限集合，把有限和无限都纳入 at most countable。先说明术语约定，再寻找编号映射，才能避免同一单词在不同教材中造成误会。',
+ lead:"无限不一定意味着无法逐个编号。可数性关心每个成员能否在某个有限位置被安排到。",
  sections:[
  {id:'definitions',title:'The course convention distinguishes two terms',zh:'可数与至多可数的范围不同',summary:'不要把其他教材的约定直接移过来。',blocks:[
- callout('Definition 2.24',String.raw`In this course, A is countable if $|A|=|\mathbb N|$, and at most countable if $|A|\le|\mathbb N|$. Thus finite sets and the empty set are at most countable, while countable means countably infinite.`),
+ {"type":"p","text":"一份无限播放列表可以没有最后一首，但若某首歌永远排不到任何具体位置，它就没有被真正列入。重复播放已有歌曲也不能弥补遗漏。"},
+        {"type":"p","text":"本课把 countable 用于与自然数等势的无限集合，把有限或可数无限称为 at most countable。先核对术语，再把“可以列出”翻译成映射条件。"},
+        callout('Definition 2.24',String.raw`In this course, A is countable if $|A|=|\mathbb N|$, and at most countable if $|A|\le|\mathbb N|$. Thus finite sets and the empty set are at most countable, while countable means countably infinite.`),
  p(String.raw`有些教材将 countable 直接用于“有限或可数无限”，所以阅读外部资料时应先核对定义。这里一律保留课程区分。uncountable 表示不是至多可数；不能仅因为集合无限，就判它不可数。`)
  ]},
  {id:'examples',title:'Size is established by a map',zh:'成员的表示不决定可数性',summary:'自然数可以编号一些看起来更稀疏或更大的集合。',blocks:[
@@ -126,10 +132,12 @@ export const cardinalityLessons:DeepLesson[]=[
 },
 {
  id:'enumeration',minutes:31,sourcePages:[16,18],sourceRefs:['Remark 2.27 · printed pp.16–17','Diagonal-list discussion · printed pp.17–18','Teaching expansion: first-occurrence indices, duplicate removal and fair traversal'],
- lead:'枚举首先要求不遗漏，列表则可以重复；要得到一一编号，还必须删除重复而不丢掉任何成员。最小出现指标让这件事变成一个明确构造，而不依赖随意挑选。',
+ lead:"一份无限名单的完成方式，不是最后终于列完，而是任意指定成员都有一个有限编号。",
  sections:[
  {id:'list',title:'A list is a surjection, not necessarily a bijection',zh:'每个对象都出现，允许同一个对象多次出现',summary:'列表位置与不同成员数量应区分。',blocks:[
- callout('Enumeration as a list',String.raw`For nonempty A, a sequence $s:\mathbb N\to A$ lists all elements when it is surjective. It may contain repetitions. A bijective enumeration additionally gives each member exactly one position.`),
+ {"type":"p","text":"若想先列完全部正整数，再开始列负整数，负整数永远等不到开始。改成交错列出正负两侧，就能让每个整数在有限步出现。"},
+        {"type":"p","text":"enumeration 要检查覆盖性；是否允许重复会决定列表对应满射还是双射。没有终点的列表仍必须给每个成员一个明确会到达的位置。"},
+        callout('Enumeration as a list',String.raw`For nonempty A, a sequence $s:\mathbb N\to A$ lists all elements when it is surjective. It may contain repetitions. A bijective enumeration additionally gives each member exactly one position.`),
  p(String.raw`列表 $a,b,a,b,\ldots$ 覆盖两元素集合，却不是双射；正自然数的恒等列表则无重复。有限非空集合也能用无限重复列表覆盖，所以“有自然数列表”对应至多可数，而非本课程只表示无限的 countable。`)
  ]},
  {id:'from-injection',title:'From an injection to a complete list',zh:'有唯一编号后，空位置可以填入固定成员',summary:'一个非空见证就足以处理未使用的自然数。',blocks:[
@@ -162,10 +170,12 @@ export const cardinalityLessons:DeepLesson[]=[
 },
 {
  id:'countable-products',minutes:34,sourcePages:[17,18],sourceRefs:['Diagonal enumeration underlying Remark 2.28 · printed pp.17–18','Teaching expansion: an explicit positive-integer pairing bijection and finite products','Boundary expansion: a countably infinite product of two-point sets is uncountable'],
- lead:'二维位置可以沿有限对角线逐一编号，因此有限多个至多可数集合的乘积仍至多可数。这里的“有限多个”至关重要；无限长的二进制选择序列已经超出任何自然数列表。',
+ lead:"面对无限行和无限列，按行扫到底会把后面的行永远搁置。对角遍历用公平的先后次序避免这种遗漏。",
  sections:[
  {id:'diagonal',title:'Finite diagonals cover the whole grid',zh:'每条对角线有限，每个坐标都会到达',summary:'把无限二维网格组织成有限阶段。',blocks:[
- p(String.raw`在正整数网格中，先走 (1,1)，再走 (1,2),(2,1)，接着走 (1,3),(2,2),(3,1)，依次按 m+n 增加。任意 (m,n) 都在第 m+n−2 条辅助对角线上，该线之前只有有限多个位置，所以它会获得有限自然数编号。`),
+ {"type":"p","text":"设想每位作者都有无限篇编号文章。若读完第一位作者再换下一位，其他人永远轮不到；先处理作者编号与文章编号之和较小的组合，就能逐步覆盖整个表格。"},
+        {"type":"p","text":"一对正整数是网格位置。每条对角线只有有限个位置，任一给定位置前面也只有有限条对角线，这才保证它获得有限编号。"},
+        p(String.raw`在正整数网格中，先走 (1,1)，再走 (1,2),(2,1)，接着走 (1,3),(2,2),(3,1)，依次按 m+n 增加。任意 (m,n) 都在第 m+n−2 条辅助对角线上，该线之前只有有限多个位置，所以它会获得有限自然数编号。`),
  m(String.raw`T_d=\frac{d(d+1)}2,\qquad\pi(m,n)=T_{m+n-2}+m\quad(m,n\ge1).`),
  p(String.raw`辅助 d 从零开始。对角线 d 有 d+1 个位置，之前总共 T_d 个，所以本线编号从 T_d+1 到 T_{d+1}。这个明确公式不仅说明有遍历直觉，也允许逐项验证不重复与不遗漏。`)
  ]},

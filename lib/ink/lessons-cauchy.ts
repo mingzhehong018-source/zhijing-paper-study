@@ -2,10 +2,12 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const cauchyLessons:DeepLesson[]=[
 {
  id:'cauchy',minutes:26,sourcePages:[78,78],sourceRefs:['Definition 7.33 · printed p.78','Teaching expansion: two free tail indices, full boundedness and nonuniform adjacent gaps'],
- lead:'Cauchy 数列不预先指定一个目标，而是要求所有足够晚的项彼此接近。它把“接近某个未知极限”改成一个内部一致性条件，但能否保证目标仍在原数系内，需要完备性。',
+ lead:"不知道终点在哪里，也可以检查晚期结果彼此是否一致。柯西条件把收敛的检验从目标距离转向尾部内部距离。",
  sections:[
  s('definition','All sufficiently late pairs must be close','两个指标都可以独立变化','不是只比较相邻项。',
- callout('Cauchy sequence',String.raw`A real sequence $(a_n)$ is Cauchy if $\forall\varepsilon>0\ \exists N\in\mathbb N\ \forall m,n\ge N:\ |a_n-a_m|<\varepsilon$. No limit value is part of this definition.`),
+ {"type":"p","text":"设想一串高精度测量，最终任意两次晚期读数都能靠得任意近。只比较相邻两次不够：每次仅移动一点，也可能在长时间里累积出巨大漂移。"},
+        {"type":"p","text":"Cauchy 要求选定 N 后，所有 m、n≥N 的两两距离都小于 ε。它没有先指定 L；终点是否存在于当前数系，还要靠完备性。"},
+        callout('Cauchy sequence',String.raw`A real sequence $(a_n)$ is Cauchy if $\forall\varepsilon>0\ \exists N\in\mathbb N\ \forall m,n\ge N:\ |a_n-a_m|<\varepsilon$. No limit value is part of this definition.`),
  p(String.raw`N 在看到精度后选定，然后服务全部两两晚项，不能随着 m 或 n 改。固定一对很近、无限多对很近，或相邻差趋零，都比这个条件弱。`)),
  s('example','A reciprocal tail is internally small','两个指标用同一个阈值控制','不必先知道它趋零才能证明 Cauchy。',
  proof('The reciprocal sequence is Cauchy directly',String.raw`Let $a_n=1/n$.`,String.raw`Verify the Cauchy definition without using its limit.`,[
@@ -30,10 +32,12 @@ export const cauchyLessons:DeepLesson[]=[
 },
 {
  id:'cauchy-criterion',minutes:27,sourcePages:[78,78],sourceRefs:['Theorem 7.34 · printed p.78','Corrections: include the finite head in boundedness and rescale tolerance explicitly to ε/2','Teaching expansion: one fixed late subsequence anchor controls the full tail'],
- lead:'在 R 中，Cauchy 不只是必要条件，它足以保证有限收敛。BW 先从有界尾部里提供一个目标，Cauchy 再让所有晚项靠近那条好子列，所以没有别的尾部可以逃开。',
+ lead:"晚期记录彼此任意接近，在实数中确实足以找到共同终点。这个“足以”来自数系没有缺口，而不只是误差很小。",
  sections:[
  s('statement','In R, convergence is equivalent to being Cauchy','有限极限与实数环境都是条件','不是任何数系都能直接套用。',
- callout('Cauchy criterion in R',String.raw`A sequence of real numbers converges to a finite real limit if and only if it is Cauchy.`),
+ {"type":"p","text":"若只允许有理数，逼近平方根的有理近似可以彼此越来越近，目标却可能不属于有理数。将数系换成实数后，同样的内部一致性才有域内终点保证。"},
+        {"type":"p","text":"实数中的 Cauchy criterion 将 Cauchy 与有限收敛等同。正向用三角不等式，反向要建立目标存在，不能把两个方向都说成纯定义改写。"},
+        callout('Cauchy criterion in R',String.raw`A sequence of real numbers converges to a finite real limit if and only if it is Cauchy.`),
  p(String.raw`正向主要依赖三角不等式，能在更一般环境成立；反向的目标存在性则使用实数完备结构，通过 BW 进入证明。`)),
  s('forward','Two terms close to one limit are close to each other','精度各用一半','对每个 ε 的要求直接落回定义。',
  proof('Convergence implies Cauchy',String.raw`Assume $a_n\to L$.`,String.raw`Show $(a_n)$ is Cauchy.`,[
@@ -59,10 +63,12 @@ export const cauchyLessons:DeepLesson[]=[
 },
 {
  id:'sequence-completeness',minutes:34,sourcePages:[77,79],sourceRefs:['Theorems 7.30 and 7.35; final implication scheme · printed pp.77–79','Corrections: bisection left endpoint is a non-upper-bound, not always a member; interlaced Cauchy estimate uses a common interval diameter, not an adjacent-gap bound','Teaching expansion: explicit field assumptions and AP before geometric scale control'],
- lead:'实数完备性可以通过数列重新识别，但每条反向箭头都必须交代公理背景。尤其 Cauchy 收敛再推确界存在时，需要 AP 把二分宽度压到任意尺度；相邻间距变小本身不够证明 Cauchy。',
+ lead:"一种数系若容纳每条内部越来越一致的数列的终点，就在数列意义下没有缺口。终点必须仍在这个数系里。",
  sections:[
  s('network','State the ordered-field framework before the equivalences','R 中定理都成立，不等于互推已证明','自然数与距离均在同一域里解释。',
- callout('Completeness network',String.raw`In an ordered field with its natural-number copy and the usual selection background, least-upper-bound completeness is equivalent to monotone convergence and to BW in either formulation. It is also equivalent to AP plus the assertion that every Cauchy sequence converges in the field.`),
+ {"type":"p","text":"有理近似逼近平方为 2 的目标时，放进实数可找到终点，留在有理数则找不到。比较完备性时，不能用扩大数系后的答案替原数系过关。"},
+        {"type":"p","text":"本课在明确的有序域与阿基米德条件下讨论 sequence completeness 及其他完备性质。每次换一种刻画，都要追踪同一研究域与反向证明所需前提。"},
+        callout('Completeness network',String.raw`In an ordered field with its natural-number copy and the usual selection background, least-upper-bound completeness is equivalent to monotone convergence and to BW in either formulation. It is also equivalent to AP plus the assertion that every Cauchy sequence converges in the field.`),
  p(String.raw`这里每个目标都必须留在同一研究域。讲义将 Cauchy 准则单独能否推出确界公理列为更深的边界问题；本篇已证的反向条件明确保留 AP，不把未给证明的更强推广当作现成结论。`)),
  s('forward','Completeness feeds the existing sequence theorems','MCT→单调子列→BW→Cauchy 形成主链','每一步都有独立论证。',
  p(String.raw`确界公理先给单调有界列的上、下确界极限；独立的单调子列定理再给有界列的收敛子列；Cauchy 先有界，然后用 BW 与三角不等式推出整列收敛。`),
