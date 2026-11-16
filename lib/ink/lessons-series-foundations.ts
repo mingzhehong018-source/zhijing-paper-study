@@ -9,23 +9,24 @@ export const seriesFoundationLessons:DeepLesson[]=[
   ],
   "sourceRefs": [
     "Definition 8.1; Remark 8.2; Example 8.3 · printed p.80",
-    "Teaching expansion: term/partial-sum distinction and empty initial sum"
+    "Teaching expansion: term/partial-sum distinction and empty initial sum",
+    "Teaching analogy: idealized real-valued transaction costs; no market-data or investment-performance claim"
   ],
-  "lead": "每次增加得越来越少，累计结果仍可能没有上限。级数研究的是：无穷多个增量，能否共同形成一个有限的总量。",
+  "lead": "“下一次只损失一点点”，并没有回答这些损失最终会累积多少。级数把每次增量与累计结果分开，研究累计量是否趋向有限目标。",
   "sections": [
     {
       "id": "start-here",
-      "title": "Can smaller steps still carry you arbitrarily far?",
-      "zh": "每步越来越短，最终会停在有限距离内吗？",
-      "summary": "从一段能想象的行程，分清单步长度与累计距离。",
+      "title": "Can shrinking costs still accumulate without a bound?",
+      "zh": "每次成本都在下降，总成本会停在某个上限内吗？",
+      "summary": "把单次成本与累计支出分别追踪，再比较两种下降速度。",
       "blocks": [
         {
           "type": "p",
-          "text": "沿直线向前走：第一步走1/2米，第二步1/4米，第三步1/8米。前三步共走7/8米。后面的步长继续减半，累计距离逐渐接近1米。若把步长改成1、1/2、1/3、…米，每步也越来越短，累计距离却能超过任意给定的有限数。为什么两段行程会有这样不同的命运？"
+          "text": "设想一个理想化的操作成本模型：第n次操作的成本是1/n个金额单位，依次为1、1/2、1/3、……。单次成本持续下降并趋近零，累计成本却可以超过任意给定的有限数。若改成每次成本减半，即1/2、1/4、1/8、……，累计成本就趋向1。两种成本都越来越小，差别在哪里？"
         },
         {
           "type": "p",
-          "text": "把第 n 步的位移写成 a_n，前 n 步的位置写成 s_n，若这些位置趋向一个有限目标，把它记为 S。这里的 ∑ 表示对指定范围的项相加。我们需要研究累计位置形成的数列，而不能仅凭下一步很短就决定终点。"
+          "text": "将第n次成本记为a_n，前n次累计支出记为s_n，若累计量有有限极限则记为S。∑表示对指定指标范围内的项相加。先看同色的两处：上图的第n项，正是下图累计量从s_(n−1)到s_n增加的那一段。"
         },
         {
           "type": "visual",
@@ -33,7 +34,7 @@ export const seriesFoundationLessons:DeepLesson[]=[
         },
         {
           "type": "p",
-          "text": "行程只帮助理解“单次增量—累计结果”的对应。一般级数允许负项，此时可以理解为带方向的位移；级数收敛的正式对象始终是部分和数列。"
+          "text": "这个模型用可连续取值的实数表示金额，忽略最小计价单位，抽出“单次增量—累计结果”的结构。一般级数还允许负项，此时表示带符号的增减；若研究连续投资的收益率，复利需要连乘建模，不能直接把收益率当作这里的金额相加。"
         }
       ]
     },
@@ -63,7 +64,7 @@ export const seriesFoundationLessons:DeepLesson[]=[
       "blocks": [
         {
           "type": "p",
-          "text": "继续追踪同一段减半行程。此时每个 s_n 都是有限次加法，能够先用普通代数精确计算；我们要找的是一个对每个 n 都有效的表达式。"
+          "text": "继续追踪同一项减半成本：s_n=1/2+1/4+⋯+2^(−n)。每个阶段都只做有限次加法，我们先寻找对所有n有效的精确等式，再讨论n增长时的极限。"
         },
         {
           "type": "p",
@@ -117,6 +118,18 @@ export const seriesFoundationLessons:DeepLesson[]=[
         {
           "type": "math",
           "tex": "\\sum_{k=n+1}^{2n}\\frac1k\\ge n\\cdot\\frac1{2n}=\\frac12."
+        },
+        {
+          "type": "p",
+          "text": "将这些倍长段连续分组：从第2项到第 $2^m$ 项，共有 $m$ 个这样的块，每块至少贡献1/2，因此："
+        },
+        {
+          "type": "math",
+          "tex": "s_{2^m}\\ge1+\\frac m2\\longrightarrow+\\infty."
+        },
+        {
+          "type": "p",
+          "text": "这先证明部分和在这些指标处无界。由于当前各项为正，部分和非递减，所以一旦超过某个有限目标，此后也持续超过它，整个部分和数列趋于正无穷。仅凭每次成本下降，无法阻止越来越多的小成本共同积累。"
         },
         {
           "type": "pause",

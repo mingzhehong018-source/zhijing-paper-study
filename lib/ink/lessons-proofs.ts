@@ -221,50 +221,293 @@ export const proofLessons:DeepLesson[]=[
  ],takeaways:['反例必须属于原范围，满足全部假设，并违反原结论。','严格不等式失败也包括等号边界。','一个成功例子不证明全称，一个合法失败者可以推翻全称。','反例否定原句，但不自动证明全称反面或修补后的定理。'],connections:[{id:'quantifier-negation',reason:'反例的证据形状来自否定全称量词。'},{id:'implication',reason:'前提真且结论假，才构成条件保证的失败。'},{id:'maximum-minimum',reason:'有界与达到最大值之间的缺口由开区间揭示。'},{id:'converse',reason:'逆命题的反例必须满足原结论而违反原前提。'}]
 },
 {
- id:'induction',minutes:31,sourcePages:[9,10],sourceRefs:['Proof by induction and Example 1.39 · printed pp.9–10','Course convention: natural numbers start at 1','Teaching expansion: finite sums, strong induction, starting indices and missing links'],
- lead:'归纳法不把“检查很多项”升级成“所有项都成立”。它利用自然数从起点一步步到达每个指标的结构：起点是真的，而且无论走到哪一步，都能继续走下一步。',
- sections:[
- {id:'principle',title:'A starting point and a uniform transition',zh:'起点与统一的传递规则缺一不可',summary:'归纳原理说明有限步可达结构怎样支持无限个结论。',blocks:[
- callout('Mathematical induction',String.raw`Let $n_0\in\mathbb Z$ and let $P(n)$ be a statement for every integer $n\ge n_0$. If $P(n_0)$ holds and $\forall k\in\mathbb Z,\ k\ge n_0:\ P(k)\Rightarrow P(k+1)$ holds, then $P(n)$ holds for every integer $n\ge n_0$.`),
- p(String.raw`本课程 $\mathbb N=\{1,2,3,\ldots\}$，但具体结论可以从二开始，或从更大的指定整数开始。基步要对齐真正的起点，归纳步也要在相同范围内统一成立。检查 $P(1),P(2),P(3)$ 没有提供从任意 $P(k)$ 到 $P(k+1)$ 的机制。`),
- p(String.raw`多米诺骨牌可以帮助直觉，但真正承担保证的是归纳原理。每个自然数都能从起点经有限次加一到达，不存在一个自然数需要“无限次以后”才轮到。这个结构不能直接搬到所有实数指标上。`)
- ]},
- {id:'hypothesis',title:'The induction hypothesis is local',zh:'只在证明传递规则时暂时接受这一项',summary:'假设 P(k) 不等于假设所有 P(n)。',blocks:[
- p(String.raw`归纳步先固定任意合法的 $k$，临时假设 $P(k)$ 成立，目标是推出 $P(k+1)$。这只是为了证明一个条件蕴含；不需要事先知道每个 $P(k)$ 都真。基步和统一蕴含建立后，归纳原理才把真假结论传播到所有指标。`),
- callout('No circular assumption',String.raw`During the induction step, assume only the stated induction hypothesis (or the stated collection of earlier cases for strong induction). Do not assume $P(k+1)$ or the final universal conclusion in order to prove the next case.`,'caution'),
- p(String.raw`目标 $P(k+1)$ 需要把原命题里每个指标位置都替换正确。例如目标若是 $n^2>n+1$，下一项就是 $(k+1)^2>(k+1)+1$，而不是只改左边平方，右边仍停留在 $k+1$。写出完整下一项，可以防止证明了比目标更弱的句子。`)
- ]},
- {id:'sum',title:'A complete example: a finite sum',zh:'把下一项拆成旧部分与新增部分',summary:'归纳假设只有嵌入可识别的结构，才真正派上用场。',blocks:[
- proof('The sum of the first n positive integers',String.raw`For $n\in\mathbb N$, define $S_n=1+2+\cdots+n$.`,String.raw`Prove $S_n=n(n+1)/2$ for all $n\ge1$.`,[
- {title:'Base case',body:String.raw`For $n=1$, $S_1=1=1(1+1)/2$.`,why:'先验证起点确实符合公式，给传播提供一个真项。'},
- {title:'Fix the induction hypothesis',body:String.raw`Let $k\ge1$ be arbitrary and assume $S_k=k(k+1)/2$.`,why:'只暂时假设第 k 项，尚未使用第 k+1 项的公式。'},
- {title:'Connect the next case to the previous one',body:String.raw`By the definition of the sums, $S_{k+1}=S_k+(k+1)$. Hence $S_{k+1}=k(k+1)/2+(k+1)=(k+1)(k+2)/2$.`,why:'先用求和结构拆出 S_k，再合法代入归纳假设。'},
- {title:'Apply the principle',body:String.raw`Thus $P(1)$ holds and $P(k)\Rightarrow P(k+1)$ holds for every $k\ge1$. Induction proves the formula for all $n\ge1$.`,why:'将已完成的基步和统一传递规则一起交给归纳原理，明确结束任务。'}
- ],String.raw`For every positive integer $n$, $1+\cdots+n=n(n+1)/2$.`)
- ]},
- {id:'course-example',title:'Start exactly where the claim becomes true',zh:'讲义中的不等式为何从二开始',summary:'起点范围不是可以忽略的装饰。',blocks:[
- proof('The inequality in Example 1.39',String.raw`Let $n$ range over integers with $n\ge2$.`,String.raw`Prove $n^2>n+1$.`,[
- {title:'Verify the correct base',body:String.raw`For $n=2$, $n^2=4>3=n+1$.`,why:'n=1 时原不等式为假，所以不能从一启动。'},
- {title:'Prove the transition',body:String.raw`Let $k\ge2$ and assume $k^2>k+1$. Then $(k+1)^2=k^2+2k+1>(k+1)+2k+1=3k+2>k+2$.`,why:'第一处严格大于使用归纳假设，第二处使用 k>0，最后得到的正是下一项要求。'},
- {title:'Conclude by induction',body:String.raw`The base and transition establish $n^2>n+1$ for every integer $n\ge2$.`,why:'结论保留起点限制，没有把不成立的 n=1 偷偷加回来。'}
- ],String.raw`The stated inequality holds on the full range $n\ge2$.`),
- p(String.raw`这个结论也可用直接估计证明。此处保留归纳写法，是为了看清起点与传递结构，并非声称每个自然数不等式都必须归纳。方法应服务于结构，而不是根据出现字母 $n$ 就自动套用。`)
- ]},
- {id:'strong',title:'Strong induction keeps all earlier information',zh:'强归纳可以使用此前全部项',summary:'更方便的假设形式，并没有增加一个未经说明的新公理。',blocks:[
- callout('Strong induction',String.raw`If $P(n_0)$ holds and, for every $k\ge n_0$, the assumptions $P(n_0),P(n_0+1),\ldots,P(k)$ together imply $P(k+1)$, then $P(n)$ holds for all integers $n\ge n_0$.`),
- p(String.raw`它适合下一项依赖较早多个项的结构。可把 $Q(k)$ 定义为“从 $n_0$ 到 $k$ 的所有 $P$ 都成立”：基步给出 $Q(n_0)$；若 $Q(k)$ 成立，强归纳的传递条件给出 $P(k+1)$，从而得到 $Q(k+1)$。对 $Q$ 应用普通归纳，就得到全部 $P$。`),
- p(String.raw`因此强归纳是一种保留更多已知信息的组织方式。若递推从两个起始值开始，并只给出对 $k\ge2$ 的双项传递规则，必须核对所需的两个基值。不能把“递推式存在”当成“所有初始条件已经齐全”。`)
- ]},
- {id:'boundaries',title:'Why both parts and the index structure matter',zh:'缺起点、缺连接或换范围会怎样',summary:'归纳的有效性不来自数据趋势。',blocks:[
- table(['Missing ingredient','What can go wrong'],[
- ['No base case',String.raw`$P(n):n<0$ satisfies $P(k)\Rightarrow P(k+1)$ vacuously for positive integers, but every P(n) is false.`],
- ['No uniform transition','Any finite collection of true initial cases can be followed by a failure.'],
- ['The step jumps by 2','Starting from 1 reaches only the odd indices unless another base covers even ones.'],
- ['Real rather than integer indices',String.raw`$P(x):x\in\mathbb Z$ has P(1) and P(x) ⇒ P(x+1), but fails at real x=3/2.`]]),
- p(String.raw`良序性给出另一个解释：若从一开始的基步与归纳步都成立，却仍有失败的自然数，就能取最小失败指标；它不是一，所以前一个指标成功，归纳步又迫使它成功，矛盾。这里把良序性作为后续联系，不用它循环证明同时依赖归纳的结论。`),
- p(String.raw`归纳法的高层意义，是把无限多项的证明压缩成一个起点和一个对任意指标有效的有限论证。压缩之所以可靠，依赖自然数的递进结构和明确的范围，不能只靠“后面应该也类似”的趋势感。`)
- ]}
- ],takeaways:['基步与对任意指标成立的传递规则共同支撑归纳。','归纳假设只在传递证明中临时使用，不可假设下一项。','起点、步长与所需初始值必须覆盖全部目标指标。','归纳适用自然数递进结构，不能直接推广到实数索引。'],connections:[{id:'quantifiers',reason:'归纳步必须对任意合法 k 统一成立。'},{id:'direct-proof',reason:'传递规则本身通常是一段直接证明。'},{id:'naturals',reason:'从起点经有限次加一可达，是归纳的结构基础。'},{id:'well-ordering',reason:'最小失败指标解释了归纳与良序性的联系。'}]
+  "id": "induction",
+  "minutes": 31,
+  "sourcePages": [
+    9,
+    10
+  ],
+  "sourceRefs": [
+    "Proof by induction and Example 1.39 · printed pp.9–10",
+    "Course convention: natural numbers start at 1",
+    "Teaching expansion: finite sums, strong induction, starting indices and missing links",
+    "Teaching expansion: odd-number sum; historical-case analogy distinguishes observed instances from a proven induction step"
+  ],
+  "lead": "过去反复出现的结果，可以积累证据；数学上的必然还需要一条不会中断的传递规则。归纳法把无限多个结论交给一个起点和一种可验证的连接。",
+  "sections": [
+    {
+      "id": "start-here",
+      "title": "What connects the hundredth case to the next one?",
+      "zh": "看见一百次成立，还缺少什么？",
+      "summary": "先区分已经观察到的案例，与对所有阶段作出的承诺。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "设想你查阅了一百个历史案例，某种安排之后都出现了相似结果。这些案例记录了已经发生的情况，但还没有给出“只要第k次成立，第k+1次就必定成立”的统一保证；下一次的条件也可能不同。数学归纳法研究的是：在明确的递进结构中，怎样建立并验证这条连接。"
+        },
+        {
+          "type": "p",
+          "text": "先看一个可精确计算的模式：1=1²，1+3=2²，1+3+5=3²。它提示“前n个奇数之和等于n²”。继续试算能增加例子；要说明每一个自然数都成立，还需要解释相邻阶段如何连接。"
+        },
+        {
+          "type": "math",
+          "tex": "(k+1)^2-k^2=2k+1."
+        },
+        {
+          "type": "p",
+          "text": "右边恰好是下一次要加入的奇数。这个代数关系给出了可证明的传递机制。历史案例的类比只对应“已检查若干次与掌握统一传递条件”的区别；现实规律的证据与适用条件仍需另行研究。"
+        }
+      ]
+    },
+    {
+      "id": "principle",
+      "title": "A starting point and a uniform transition",
+      "zh": "起点与统一的传递规则缺一不可",
+      "summary": "归纳原理说明有限步可达结构怎样支持无限个结论。",
+      "blocks": [
+        {
+          "type": "callout",
+          "title": "Mathematical induction",
+          "text": "Let $n_0\\in\\mathbb Z$ and let $P(n)$ be a statement for every integer $n\\ge n_0$. If $P(n_0)$ holds and $\\forall k\\in\\mathbb Z,\\ k\\ge n_0:\\ P(k)\\Rightarrow P(k+1)$ holds, then $P(n)$ holds for every integer $n\\ge n_0$.",
+          "tone": "insight"
+        },
+        {
+          "type": "p",
+          "text": "本课程 $\\mathbb N=\\{1,2,3,\\ldots\\}$，但具体结论可以从二开始，或从更大的指定整数开始。基步要对齐真正的起点，归纳步也要在相同范围内统一成立。检查 $P(1),P(2),P(3)$ 没有提供从任意 $P(k)$ 到 $P(k+1)$ 的机制。"
+        },
+        {
+          "type": "p",
+          "text": "多米诺骨牌可以帮助直觉，但真正承担保证的是归纳原理。每个自然数都能从起点经有限次加一到达，不存在一个自然数需要“无限次以后”才轮到。这个结构不能直接搬到所有实数指标上。"
+        }
+      ]
+    },
+    {
+      "id": "odd-sum",
+      "title": "Find the mechanism, then write the proof",
+      "zh": "新增的奇数，为什么刚好补成下一个平方？",
+      "summary": "先从目标的差额反推新增项，再按基步与归纳步验证。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "假设旧和已经是k²，想让新和变成(k+1)²，就需要新增(k+1)²−k²=2k+1。求和定义恰好提供同一项，因此归纳假设有一个明确可用的位置。"
+        },
+        {
+          "type": "proof",
+          "title": "The sum of the first n odd numbers",
+          "given": "For $n\\ge1$, let $S_n=\\sum_{j=1}^n(2j-1)$.",
+          "goal": "Prove $S_n=n^2$ for every $n\\in\\mathbb N$.",
+          "steps": [
+            {
+              "title": "Verify the starting point",
+              "body": "For $n=1$, $S_1=1=1^2$.",
+              "why": "验证一个真实起点，让传递规则有可以启动的真命题。"
+            },
+            {
+              "title": "Fix an arbitrary stage",
+              "body": "Let $k\\ge1$ be arbitrary and assume $S_k=k^2$. We must prove $S_{k+1}=(k+1)^2$.",
+              "why": "只在证明这一条蕴含时临时接受第k项；没有提前接受下一项。"
+            },
+            {
+              "title": "Identify what the new stage adds",
+              "body": "By the definition, $S_{k+1}=S_k+(2k+1)$. The hypothesis gives $S_{k+1}=k^2+2k+1=(k+1)^2$.",
+              "why": "新增奇数正好等于两个相邻平方的差，因而可以把旧结论嵌入下一项。"
+            },
+            {
+              "title": "Apply induction",
+              "body": "The base case holds and $P(k)\\Rightarrow P(k+1)$ holds for every $k\\ge1$. Hence $S_n=n^2$ for every $n\\ge1$.",
+              "why": "起点与对任意指标有效的传递规则共同支持结论，有限次试算不能替代后者。"
+            }
+          ],
+          "conclusion": "Thus $1+3+\\cdots+(2n-1)=n^2$ for every positive integer $n$."
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "The induction hypothesis is local",
+      "zh": "只在证明传递规则时暂时接受这一项",
+      "summary": "假设 P(k) 不等于假设所有 P(n)。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "归纳步先固定任意合法的 $k$，临时假设 $P(k)$ 成立，目标是推出 $P(k+1)$。这只是为了证明一个条件蕴含；不需要事先知道每个 $P(k)$ 都真。基步和统一蕴含建立后，归纳原理才把真假结论传播到所有指标。"
+        },
+        {
+          "type": "callout",
+          "title": "No circular assumption",
+          "text": "During the induction step, assume only the stated induction hypothesis (or the stated collection of earlier cases for strong induction). Do not assume $P(k+1)$ or the final universal conclusion in order to prove the next case.",
+          "tone": "caution"
+        },
+        {
+          "type": "p",
+          "text": "目标 $P(k+1)$ 需要把原命题里每个指标位置都替换正确。例如目标若是 $n^2>n+1$，下一项就是 $(k+1)^2>(k+1)+1$，而不是只改左边平方，右边仍停留在 $k+1$。写出完整下一项，可以防止证明了比目标更弱的句子。"
+        }
+      ]
+    },
+    {
+      "id": "sum",
+      "title": "Reuse the transition in two further examples",
+      "zh": "同一种传递思路，怎样处理不同的目标？",
+      "summary": "下面保留完整的有限和推导与课程中的不等式证明。",
+      "blocks": [
+        {
+          "type": "proof",
+          "title": "The sum of the first n positive integers",
+          "given": "For $n\\in\\mathbb N$, define $S_n=1+2+\\cdots+n$.",
+          "goal": "Prove $S_n=n(n+1)/2$ for all $n\\ge1$.",
+          "steps": [
+            {
+              "title": "Base case",
+              "body": "For $n=1$, $S_1=1=1(1+1)/2$.",
+              "why": "先验证起点确实符合公式，给传播提供一个真项。"
+            },
+            {
+              "title": "Fix the induction hypothesis",
+              "body": "Let $k\\ge1$ be arbitrary and assume $S_k=k(k+1)/2$.",
+              "why": "只暂时假设第 k 项，尚未使用第 k+1 项的公式。"
+            },
+            {
+              "title": "Connect the next case to the previous one",
+              "body": "By the definition of the sums, $S_{k+1}=S_k+(k+1)$. Hence $S_{k+1}=k(k+1)/2+(k+1)=(k+1)(k+2)/2$.",
+              "why": "先用求和结构拆出 S_k，再合法代入归纳假设。"
+            },
+            {
+              "title": "Apply the principle",
+              "body": "Thus $P(1)$ holds and $P(k)\\Rightarrow P(k+1)$ holds for every $k\\ge1$. Induction proves the formula for all $n\\ge1$.",
+              "why": "将已完成的基步和统一传递规则一起交给归纳原理，明确结束任务。"
+            }
+          ],
+          "conclusion": "For every positive integer $n$, $1+\\cdots+n=n(n+1)/2$."
+        },
+        {
+          "type": "proof",
+          "title": "The inequality in Example 1.39",
+          "given": "Let $n$ range over integers with $n\\ge2$.",
+          "goal": "Prove $n^2>n+1$.",
+          "steps": [
+            {
+              "title": "Verify the correct base",
+              "body": "For $n=2$, $n^2=4>3=n+1$.",
+              "why": "n=1 时原不等式为假，所以不能从一启动。"
+            },
+            {
+              "title": "Prove the transition",
+              "body": "Let $k\\ge2$ and assume $k^2>k+1$. Then $(k+1)^2=k^2+2k+1>(k+1)+2k+1=3k+2>k+2$.",
+              "why": "第一处严格大于使用归纳假设，第二处使用 k>0，最后得到的正是下一项要求。"
+            },
+            {
+              "title": "Conclude by induction",
+              "body": "The base and transition establish $n^2>n+1$ for every integer $n\\ge2$.",
+              "why": "结论保留起点限制，没有把不成立的 n=1 偷偷加回来。"
+            }
+          ],
+          "conclusion": "The stated inequality holds on the full range $n\\ge2$."
+        },
+        {
+          "type": "p",
+          "text": "这个结论也可用直接估计证明。此处保留归纳写法，是为了看清起点与传递结构，并非声称每个自然数不等式都必须归纳。方法应服务于结构，而不是根据出现字母 $n$ 就自动套用。"
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "title": "Strong induction keeps all earlier information",
+      "zh": "强归纳可以使用此前全部项",
+      "summary": "更方便的假设形式，并没有增加一个未经说明的新公理。",
+      "blocks": [
+        {
+          "type": "callout",
+          "title": "Strong induction",
+          "text": "If $P(n_0)$ holds and, for every $k\\ge n_0$, the assumptions $P(n_0),P(n_0+1),\\ldots,P(k)$ together imply $P(k+1)$, then $P(n)$ holds for all integers $n\\ge n_0$.",
+          "tone": "insight"
+        },
+        {
+          "type": "p",
+          "text": "它适合下一项依赖较早多个项的结构。可把 $Q(k)$ 定义为“从 $n_0$ 到 $k$ 的所有 $P$ 都成立”：基步给出 $Q(n_0)$；若 $Q(k)$ 成立，强归纳的传递条件给出 $P(k+1)$，从而得到 $Q(k+1)$。对 $Q$ 应用普通归纳，就得到全部 $P$。"
+        },
+        {
+          "type": "p",
+          "text": "因此强归纳是一种保留更多已知信息的组织方式。若递推从两个起始值开始，并只给出对 $k\\ge2$ 的双项传递规则，必须核对所需的两个基值。不能把“递推式存在”当成“所有初始条件已经齐全”。"
+        }
+      ]
+    },
+    {
+      "id": "boundaries",
+      "title": "Why both parts and the index structure matter",
+      "zh": "缺起点、缺连接或换范围会怎样",
+      "summary": "归纳的有效性不来自数据趋势。",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Missing ingredient",
+            "What can go wrong"
+          ],
+          "rows": [
+            [
+              "No base case",
+              "$P(n):n<0$ satisfies $P(k)\\Rightarrow P(k+1)$ vacuously for positive integers, but every P(n) is false."
+            ],
+            [
+              "No uniform transition",
+              "Any finite collection of true initial cases can be followed by a failure."
+            ],
+            [
+              "The step jumps by 2",
+              "Starting from 1 reaches only the odd indices unless another base covers even ones."
+            ],
+            [
+              "Real rather than integer indices",
+              "$P(x):x\\in\\mathbb Z$ has P(1) and P(x) ⇒ P(x+1), but fails at real x=3/2."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "良序性给出另一个解释：若从一开始的基步与归纳步都成立，却仍有失败的自然数，就能取最小失败指标；它不是一，所以前一个指标成功，归纳步又迫使它成功，矛盾。这里把良序性作为后续联系，不用它循环证明同时依赖归纳的结论。"
+        },
+        {
+          "type": "p",
+          "text": "归纳法的高层意义，是把无限多项的证明压缩成一个起点和一个对任意指标有效的有限论证。压缩之所以可靠，依赖自然数的递进结构和明确的范围，不能只靠“后面应该也类似”的趋势感。"
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "title": "Inspect the connection before trusting a pattern",
+      "zh": "有起点，还要检查传递能到达哪些指标",
+      "summary": "改变一次步长，定位缺少的保证。",
+      "blocks": [
+        {
+          "type": "pause",
+          "question": "若只证明了P(1)及“P(k)推出P(k+2)”，能得到所有正整数处都成立吗？",
+          "answer": "不能。由1开始每次加2只能到达奇数。若命题在偶数处全为假，现有条件仍可能满足。要覆盖所有正整数，需要补上偶数的起点及相应传递，或者证明步长为1的统一连接。"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "归纳法需要一个真实起点和对任意合法指标成立的传递规则；试算数量不能替代连接。",
+    "构造归纳步时，先找出新目标怎样包含旧结构，并保留正确的起点与步长。"
+  ],
+  "connections": [
+    {
+      "id": "quantifiers",
+      "reason": "归纳步必须对任意合法 k 统一成立。"
+    },
+    {
+      "id": "direct-proof",
+      "reason": "传递规则本身通常是一段直接证明。"
+    },
+    {
+      "id": "naturals",
+      "reason": "从起点经有限次加一可达，是归纳的结构基础。"
+    },
+    {
+      "id": "well-ordering",
+      "reason": "最小失败指标解释了归纳与良序性的联系。"
+    }
+  ]
 },
 {
  id:'membership',minutes:24,sourcePages:[6,7],sourceRefs:['Definitions 1.18, 1.20 and Examples 1.22–1.23 · printed pp.6–7','Teaching expansion: nested sets, empty sets and singleton membership','Capital/lowercase notation is a convention, not a ban on sets as elements'],

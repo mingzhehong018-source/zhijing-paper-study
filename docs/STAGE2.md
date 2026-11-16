@@ -230,3 +230,10 @@ Managed-profile production build passed. The existing Vinext route-classificatio
 - Reworked sign-preservation around a positive margin from a threshold. The formal theorem states the domain, accumulation-point hypothesis and punctured neighbourhood; existing two proofs retained.
 - Added an analytic sign-window illustration for L=2,-2,0, adjustable radius and an independently alterable centre value. Exact radius boundary and counterexample witnesses are checked for every slider state.
 - Learning/exam separation and end-of-article recommendation removal retained. Future explanation Agent is an assumed companion, with no backend integration in this demonstration.
+
+### v21 · First reality-led content batch
+- Applied the accepted opening style to quantifiers, sign-preservation, series-definition and induction. Each hook is mapped to explicit mathematical objects rather than an asserted empirical rule.
+- Companionship matrix explicitly specifies willingness/availability, enabling a genuine counterexample to exchanging mixed quantifiers. Domain and empty-set discussions retained.
+- Profit example assumes a known function limit; costs are real-valued additive increments, distinguished from compound returns. Added the dyadic accumulation step completing harmonic divergence.
+- Historical-case opening leads into a new complete odd-sum induction proof. Original five structured proofs across these four articles preserved byte-for-byte at the data level; total course proof blocks 262.
+- No new agent backend or alternative map introduced. Existing demonstration components reused.

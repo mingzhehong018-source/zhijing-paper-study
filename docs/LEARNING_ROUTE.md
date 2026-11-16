@@ -6,6 +6,14 @@ This is a proposed editorial and evaluation framework, not a proven universal op
 
 Optimize the time needed to independently explain and distinguish a concept, subject to mathematical correctness. Short reading time, slider use and immediate confidence are insufficient measures of learning. Rapid orientation, independent reasoning, fluent use and durable retention are separate outcomes.
 
+## Accepted opening style: reality and mathematical essence
+
+Start with one accurate insight that creates a reason to learn, then use a concrete real or explicitly hypothetical situation to expose the mathematical structure. Map the situation's objects and assumptions into the formal definition, and carry that structure through a derivation and a revealing contrast. Reuse the same example where useful. Keep essential connections in the argument, not a recommendation footer.
+
+Choose an analogy to fit the concept; no topic is required to use finance, history or relationships. State a modelling boundary when real-world features do not transfer. Formal definitions, theorem conditions and proofs remain authoritative. The future explanation Agent is assumed to handle individual follow-up; it is not part of this content-editing implementation.
+
+First accepted batch: quantifiers (explicit companionship relation), sign-preservation (known limiting unit-profit margin), series-definition (idealized cumulative costs), induction (observed cases versus a proven transition). Additional articles retain their earlier editing status.
+
 ## Default route, with repair branches
 
 | Step | Learner's task | Content / interface | Observable check | Repair if it fails |

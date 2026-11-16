@@ -194,23 +194,28 @@ export const limitFoundationLessons:DeepLesson[]=[
   ],
   "sourceRefs": [
     "Proposition 5.5(ii)–(iii) · printed pp.47–50",
-    "Teaching expansion: reciprocal safety and zero-limit boundary"
+    "Teaching expansion: reciprocal safety and zero-limit boundary",
+    "Teaching analogy: hypothetical unit-profit model; a known functional limit is assumed, not inferred from a forecast"
   ],
-  "lead": "只要目标与临界线之间留有正余量，就能把误差压小，让附近的结果持续留在同一侧。局部保号性研究的正是这份余量。",
+  "lead": "一个结论能承受多少扰动，取决于它离失效的边界还有多少余量。局部保号性把这份余量变成整个邻近范围的保证。",
   "sections": [
     {
       "id": "start-here",
-      "title": "A margin keeps a decision from flipping",
-      "zh": "离零还有余量，误差就有可控制的空间",
-      "summary": "先把正负号看成相对于零的位置，再研究整个邻近范围。",
+      "title": "How much error can a conclusion tolerate?",
+      "zh": "同样的误差，为什么有时会翻转盈亏判断？",
+      "summary": "从一个简化的利润模型，理解目标离零的距离。",
       "blocks": [
         {
           "type": "p",
-          "text": "想象一个判断：读数大于零时判为正。若目标读数是2，只要实际读数与它的差小于1，实际读数就在1与3之间，符号不会翻转。若目标恰好是0，再小的误差范围也同时容纳正数和负数。决定符号能否被保证的，是目标离零还剩多少距离。"
+          "text": "假设某项经营参数趋近基准时，每件产品的利润趋近2元。若能把利润与这个目标的差控制在1元以内，实际利润就在1与3元之间，盈利的符号可以保住。若目标恰好是收支平衡的0元，再小的误差带都同时容纳正值和负值，符号便不能仅由目标决定。"
         },
         {
           "type": "p",
-          "text": "把目标记为极限 L，把输入位置记为 x、接近的位置记为 a。距离 |f(x)−L| 是输出误差；|x−a| 是输入距离。极限定义允许我们通过缩小输入范围，让全部合法的附近输出满足指定误差。这里将这份误差选得小于离零的余量。"
+          "text": "把参数写成x，单位利润写成f(x)，基准位置记为a，已知的利润极限记为L。|f(x)−L|表示输出误差，|x−a|表示参数距离。这里先以已建立的极限关系为前提，再选取小于离零余量的误差。一个利润预测值本身不提供这种数学保证。"
+        },
+        {
+          "type": "p",
+          "text": "为了直接观察同一结构，图示使用a=0、x≠0时f(x)=L+4x，并提供L=2、−2、0三种目标。调整δ会改变整个输入窗口；单独改变中心值则检验去心条件的作用。"
         },
         {
           "type": "visual",
@@ -283,7 +288,7 @@ export const limitFoundationLessons:DeepLesson[]=[
       "blocks": [
         {
           "type": "p",
-          "text": "同一函数在远处仍可为负：2+4x 在 x<−1/2 时为负，这与零附近保正完全相容。若另外规定 f(0)=−2，极限仍为2，去心邻域仍可为正，中心点却为负。要把中心也纳入保证，需要额外知道它的值；连续性提供 f(a)=L。"
+          "text": "这个模型只给当前基准附近的保证：f(x)=2+4x在x<−1/2时仍为负。若单独规定f(0)=−2，极限仍为2，足够小的去心窗口仍为正，中心本身却为负。讨论包含中心的整个邻域时，需要另外检查中心值；连续性通过f(a)=L把这部分接起来。"
         },
         {
           "type": "pause",

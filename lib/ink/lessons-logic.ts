@@ -89,51 +89,280 @@ export const logicLessons:DeepLesson[]=[
  ],takeaways:['否定精确覆盖原主张失败的全部情形，而非随意选择更强的反面。','实数不等式的否定必须正确处理端点。','否定复合命题先识别括号，再交换且与或。','反例要满足前提并违反结论；逆命题不是否定。'],connections:[{id:'quantifier-negation',reason:'把精确否定从单个条件扩展到任意和存在。'},{id:'connectives',reason:'且与或决定复合条件怎样失败。'},{id:'contradiction',reason:'反证法需要假设目标的完整否定。'}]
 },
 {
- id:'quantifiers',minutes:28,sourcePages:[2,3],sourceRefs:['§1.1.1 Quantifiers and Example 1.5 · printed pp.2–3','Teaching expansion: scope, dependency, empty domains and estimates'],
- lead:'量词表达的不是语气强弱，而是谁可以先选、谁必须适用于所有对象。读懂这种依赖关系，就能分清每个对象各有办法，与存在一个办法照顾所有对象。',
- sections:[
- {id:'scope',title:'Two kinds of commitment',zh:'全部对象与一个见证',summary:'先写清范围，再讨论性质覆盖了多少对象。',blocks:[
- callout('Universal and existential quantifiers',String.raw`Let $A$ be a set and $P(x)$ a property defined for $x\in A$. The statement $\forall x\in A,\ P(x)$ asserts that every member satisfies $P$. The statement $\exists x\in A,\ P(x)$ asserts that at least one member satisfies $P$.`),
- p(String.raw`存在量词不要求唯一，也不要求作者列出所有解。$\exists x\in\mathbb R:x^2=1$ 可由 $x=1$ 证明，即使还有 $x=-1$。全称量词不允许遗漏“麻烦”的对象；若范围包含零，证明中便不能无条件除以正在讨论的变量。`),
- p(String.raw`“for every”对应任意但固定的对象，“there exists”对应需要给出的见证。证明者面对全称任务不能替对象挑选一个方便值，面对存在任务则可以主动构造一个足够好的值。这两种职责是许多分析证明的骨架。`)
- ]},
- {id:'methods',title:'Evidence must match the quantifier',zh:'量词决定证明需要什么证据',summary:'全称覆盖整个范围，存在只需合法见证。',blocks:[
- table(['Task','Valid evidence','What does not suffice'],[
- [String.raw`$\forall x\in A:P(x)$`,'Take an arbitrary member and derive P using only allowed assumptions.','A few successful examples.'],
- [String.raw`$\exists x\in A:P(x)$`,'Construct or establish an admissible witness and verify P.','A value outside A, or an unverified formula.'],
- [String.raw`$\exists!x\in A:P(x)$`,'Prove existence and prove any two witnesses are equal.','Existence alone.']]),
- proof('A dependent witness',String.raw`Let $x\in\mathbb R$ be arbitrary.`,String.raw`Prove that $\exists y\in\mathbb R$ such that $y>x$.`,[
- {title:'Construct after the input is fixed',body:String.raw`Define $y=x+1$. Since $x\in\mathbb R$, we have $y\in\mathbb R$.`,why:'见证可以使用外层已经给出的 x；先检查它确实在规定范围内。'},
- {title:'Check the target property',body:String.raw`We have $y-x=1>0$, hence $y>x$. As $x$ was arbitrary, $\forall x\in\mathbb R\ \exists y\in\mathbb R:y>x$.`,why:'构造式还不是结论，必须把它代入并验证要求。'}
- ],String.raw`Every real number has a larger real number.`)
- ]},
- {id:'order',title:'Order records dependence',zh:'交换顺序，改变谁能依赖谁',summary:'内层见证可以依赖外层对象，反过来不行。',blocks:[
- m(String.raw`\forall x\in\mathbb R\ \exists y\in\mathbb R:\ y>x\qquad\text{versus}\qquad\exists y\in\mathbb R\ \forall x\in\mathbb R:\ y>x.`),
- p(String.raw`左边真：先给出 $x$，再用 $y=x+1$ 回应。右边要求先给出一个固定 $y$，它必须大于所有实数；一旦提出候选 $y$，取 $x=y+1$ 就使目标失败。左边的 $y$ 可以随 $x$ 变化，右边不允许这样变化。`),
- p(String.raw`这种“先后”是逻辑依赖，不是程序运行的时间顺序。写证明时可以先在草稿上猜出答案，但正式论证中要说明答案允许依赖哪些已知参数。表达式里出现某个变量并不自动错误；关键是该变量在见证被选择之前是否已被固定。`),
- callout('A valid implication, with a boundary',String.raw`For sets $A,B$, $\exists y\in B\ \forall x\in A:P(x,y)$ implies $\forall x\in A\ \exists y\in B:P(x,y)$ by reusing the same witness. The converse generally fails. If $A=\varnothing$ and $B=\varnothing$, the first statement is false and the second is true.`),
- p(String.raw`统一见证若存在，自然可用于每个对象；反向则不仅可能失去统一性，还可能隐藏存在性问题。空范围的例子提醒我们：全称陈述本身不保证有任何见证，不能省略对象是否存在的检查。`)
- ]},
- {id:'binding',title:'Scope and bound variables',zh:'括号决定量词究竟管到哪里',summary:'变量名称可变，绑定关系不能变。',blocks:[
- p(String.raw`在 $\forall x\in A:P(x)$ 中，$x$ 被量词绑定；把整句一致地改成 $\forall t\in A:P(t)$ 不改变含义。名称只是占位符。若只改一处而让其他出现的 $x$ 游离出来，就会改变主张。`),
- m(String.raw`\forall x\in A\,(P(x)\lor Q(x))`),
- p(String.raw`这句话允许不同对象通过不同分支。它通常不等价于 $(\forall x\in A:P(x))\lor(\forall x\in A:Q(x))$。例如每个实数都满足 $x\ge0$ 或 $x<0$，但并非所有实数都非负，也并非所有实数都负。把量词随意搬出括号，会强迫整族对象共用同一分支。`),
- p(String.raw`连续相同类型的量词，如对固定集合的 $\forall x\in A\forall y\in B$，可以交换；两个存在量词也可以交换。混合的全称和存在则不能凭这个类比交换。范围若本身依赖前一个变量，也必须连同这种依赖一起分析。`)
- ]},
- {id:'unique-empty',title:'Uniqueness and empty domains',zh:'至少一个、恰好一个与没有对象',summary:'量词自带的数量条件必须单独检查。',blocks:[
- m(String.raw`\exists!x\in A:P(x)\ \Longleftrightarrow\ \exists x\in A\,\bigl(P(x)\land\forall z\in A\,(P(z)\Rightarrow z=x)\bigr).`),
- p(String.raw`唯一性分成两步：有一个合法见证；任何其他合法见证都与它相等。若 $P(x)$ 是 $x^2=1$ 且范围是实数，存在成立、唯一不成立；若范围改成正实数，则唯一成立。这个区别会出现在逆函数和唯一极限中。`),
- callout('Vacuous truth',String.raw`For any predicate on $\varnothing$, the statement $\forall x\in\varnothing:P(x)$ is true, whereas $\exists x\in\varnothing:P(x)$ is false. There is no element that violates the universal claim, and there is no witness for the existential claim.`),
- p(String.raw`所以“所有对象都满足”本身不保证对象存在。若要从全称命题提取一个具体实例，必须先有一个合法对象。后续很多定理特意写 nonempty，正是为了避免需要构造对象时范围却为空。`)
- ]},
- {id:'uniform',title:'Uniform control is a quantifier pattern',zh:'统一控制的本质就是量词顺序',summary:'相同的不等式可以表达完全不同的强度。',blocks:[
- table(['Pattern','Allowed dependence','Interpretation'],[
- [String.raw`$\forall x\in A\ \exists M>0:|x|\le M$`,'M may depend on x','Every individual real number has a finite bound.'],
- [String.raw`$\exists M>0\ \forall x\in A:|x|\le M$`,'M must work for all x','The set A is bounded.']]),
- p(String.raw`第一行对任意实数集都成立，可选 $M=|x|+1$；第二行对 $A=\mathbb R$ 不成立，因为给定 $M$ 后可以选择 $x=M+1$。这种差异也会区分连续与一致连续、逐点控制与统一估计。现在不必提前掌握那些定义，只要记住追踪“同一个常数究竟服务哪些对象”。`),
- p(String.raw`一个实用的阅读习惯是，遇到“choose”就问它允许依赖什么，遇到“for all”就问范围是什么。把这个习惯带到证明里，常常能在计算开始之前发现一个构造是否合法。`)
- ]}
- ],takeaways:['全称要求任意对象，存在要求至少一个合法见证，唯一存在还需排除其他见证。','混合量词的次序记录对象之间的依赖关系。','括号决定量词作用范围；绑定变量可一致改名。','空范围下全称真、存在假，不能默认对象存在。'],connections:[{id:'quantifier-negation',reason:'失败的量词承诺需要逐层精确否定。'},{id:'bounded-sets',reason:'共同的界必须独立于集合中正在变化的元素。'},{id:'sequence-limit',reason:'收敛定义中的指标由误差要求决定，不能反过来。'}]
+  "id": "quantifiers",
+  "minutes": 28,
+  "sourcePages": [
+    2,
+    3
+  ],
+  "sourceRefs": [
+    "§1.1.1 Quantifiers and Example 1.5 · printed pp.2–3",
+    "Teaching expansion: scope, dependency, empty domains and estimates",
+    "Teaching analogy: explicitly specified companionship matrix; not an empirical claim about relationships"
+  ],
+  "lead": "“每次需要时，都有人愿意出现”，与“有一个人，每次都愿意出现”，承诺的覆盖范围很不一样。量词把这个差别精确地表达出来。",
+  "sections": [
+    {
+      "id": "start-here",
+      "title": "Someone each time, or the same person every time?",
+      "zh": "一句承诺，为什么换个顺序就变了？",
+      "summary": "先分清：每次可以换人，还是同一个人承担全部时刻。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "设想三次需要陪伴的时刻。下面的“是”表示这个人当时愿意且能够出现，“否”表示不满足这项条件。我们把情况明确写全，便能检查承诺究竟覆盖了哪些对象。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Person",
+            "First occasion",
+            "Second occasion",
+            "Third occasion"
+          ],
+          "rows": [
+            [
+              "A",
+              "Yes",
+              "No",
+              "No"
+            ],
+            [
+              "B",
+              "No",
+              "Yes",
+              "No"
+            ],
+            [
+              "C",
+              "No",
+              "No",
+              "Yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "每个时刻都能找到一个合适的人，但没有同一个人在这三个时刻全部满足条件。差别来自见证是否允许随时刻改变。这里只比较命题的覆盖范围；意愿与能力被合并成一个真假明确的条件，现实中也可以把它们分别建模。"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Definition: universal and existential quantifiers",
+      "zh": "把时刻、人物与承诺翻译成符号",
+      "summary": "每个符号都对应刚才表格中的一个对象或条件。",
+      "blocks": [
+        {
+          "type": "callout",
+          "title": "Universal and existential quantifiers",
+          "text": "Let $A$ be a set and $P(x)$ a property defined for $x\\in A$. The statement $\\forall x\\in A,\\ P(x)$ asserts that every member satisfies $P$. The statement $\\exists x\\in A,\\ P(x)$ asserts that at least one member satisfies $P$.",
+          "tone": "insight"
+        },
+        {
+          "type": "p",
+          "text": "令 T 是所讨论的时刻集合，B 是人物集合，H(p,t) 表示“p 在 t 时愿意且能够出现”。本例的 T 和 B 都非空。第一种承诺写成："
+        },
+        {
+          "type": "math",
+          "tex": "\\forall t\\in T\\ \\exists p\\in B:\\ H(p,t)."
+        },
+        {
+          "type": "p",
+          "text": "先取任意时刻 t，再寻找一个合适的人 p；不同 t 可以选不同 p。第二种承诺写成："
+        },
+        {
+          "type": "math",
+          "tex": "\\exists p\\in B\\ \\forall t\\in T:\\ H(p,t)."
+        },
+        {
+          "type": "p",
+          "text": "先固定同一个 p，再检查全部时刻。第二种成立时，重复使用这个人就满足第一种；刚才的表格说明反方向一般不成立。选择次序记录允许的依赖，不能随意交换。"
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "Use the same dependency in a mathematical proof",
+      "zh": "从陪伴的例子，走到数学中的见证构造",
+      "summary": "外层输入固定后，内层响应才可以依赖它。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "把时刻与人物换成实数，结构仍然相同：对每个 x，都能找到比它更大的 y。为了找到见证，先整理目标 y>x；加上一个固定正数即可满足。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Task",
+            "Valid evidence",
+            "What does not suffice"
+          ],
+          "rows": [
+            [
+              "$\\forall x\\in A:P(x)$",
+              "Take an arbitrary member and derive P using only allowed assumptions.",
+              "A few successful examples."
+            ],
+            [
+              "$\\exists x\\in A:P(x)$",
+              "Construct or establish an admissible witness and verify P.",
+              "A value outside A, or an unverified formula."
+            ],
+            [
+              "$\\exists!x\\in A:P(x)$",
+              "Prove existence and prove any two witnesses are equal.",
+              "Existence alone."
+            ]
+          ]
+        },
+        {
+          "type": "proof",
+          "title": "A dependent witness",
+          "given": "Let $x\\in\\mathbb R$ be arbitrary.",
+          "goal": "Prove that $\\exists y\\in\\mathbb R$ such that $y>x$.",
+          "steps": [
+            {
+              "title": "Construct after the input is fixed",
+              "body": "Define $y=x+1$. Since $x\\in\\mathbb R$, we have $y\\in\\mathbb R$.",
+              "why": "见证可以使用外层已经给出的 x；先检查它确实在规定范围内。"
+            },
+            {
+              "title": "Check the target property",
+              "body": "We have $y-x=1>0$, hence $y>x$. As $x$ was arbitrary, $\\forall x\\in\\mathbb R\\ \\exists y\\in\\mathbb R:y>x$.",
+              "why": "构造式还不是结论，必须把它代入并验证要求。"
+            }
+          ],
+          "conclusion": "Every real number has a larger real number."
+        },
+        {
+          "type": "math",
+          "tex": "\\forall x\\in\\mathbb R\\ \\exists y\\in\\mathbb R:\\ y>x\\qquad\\text{versus}\\qquad\\exists y\\in\\mathbb R\\ \\forall x\\in\\mathbb R:\\ y>x."
+        },
+        {
+          "type": "p",
+          "text": "前一句可用 y=x+1；后一句要求同一个 y 比所有实数都大，但对任何候选 y，x=y+1 都会击败它。这与表格中“每次换人”及“同一人照顾全部”的区别完全对应。逻辑依赖不要求你发现证明的时间顺序相同；草稿可以先猜，正式论证要说明选择依赖哪些已固定对象。"
+        }
+      ]
+    },
+    {
+      "id": "binding",
+      "title": "Scope and bound variables",
+      "zh": "括号决定量词究竟管到哪里",
+      "summary": "变量名称可变，绑定关系不能变。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在 $\\forall x\\in A:P(x)$ 中，$x$ 被量词绑定；把整句一致地改成 $\\forall t\\in A:P(t)$ 不改变含义。名称只是占位符。若只改一处而让其他出现的 $x$ 游离出来，就会改变主张。"
+        },
+        {
+          "type": "math",
+          "tex": "\\forall x\\in A\\,(P(x)\\lor Q(x))"
+        },
+        {
+          "type": "p",
+          "text": "这句话允许不同对象通过不同分支。它通常不等价于 $(\\forall x\\in A:P(x))\\lor(\\forall x\\in A:Q(x))$。例如每个实数都满足 $x\\ge0$ 或 $x<0$，但并非所有实数都非负，也并非所有实数都负。把量词随意搬出括号，会强迫整族对象共用同一分支。"
+        },
+        {
+          "type": "p",
+          "text": "连续相同类型的量词，如对固定集合的 $\\forall x\\in A\\forall y\\in B$，可以交换；两个存在量词也可以交换。混合的全称和存在则不能凭这个类比交换。范围若本身依赖前一个变量，也必须连同这种依赖一起分析。"
+        }
+      ]
+    },
+    {
+      "id": "unique-empty",
+      "title": "Uniqueness and empty domains",
+      "zh": "至少一个、恰好一个与没有对象",
+      "summary": "量词自带的数量条件必须单独检查。",
+      "blocks": [
+        {
+          "type": "math",
+          "tex": "\\exists!x\\in A:P(x)\\ \\Longleftrightarrow\\ \\exists x\\in A\\,\\bigl(P(x)\\land\\forall z\\in A\\,(P(z)\\Rightarrow z=x)\\bigr)."
+        },
+        {
+          "type": "p",
+          "text": "唯一性分成两步：有一个合法见证；任何其他合法见证都与它相等。若 $P(x)$ 是 $x^2=1$ 且范围是实数，存在成立、唯一不成立；若范围改成正实数，则唯一成立。这个区别会出现在逆函数和唯一极限中。"
+        },
+        {
+          "type": "callout",
+          "title": "Vacuous truth",
+          "text": "For any predicate on $\\varnothing$, the statement $\\forall x\\in\\varnothing:P(x)$ is true, whereas $\\exists x\\in\\varnothing:P(x)$ is false. There is no element that violates the universal claim, and there is no witness for the existential claim.",
+          "tone": "insight"
+        },
+        {
+          "type": "p",
+          "text": "所以“所有对象都满足”本身不保证对象存在。若要从全称命题提取一个具体实例，必须先有一个合法对象。后续很多定理特意写 nonempty，正是为了避免需要构造对象时范围却为空。"
+        }
+      ]
+    },
+    {
+      "id": "uniform",
+      "title": "Uniform control is a quantifier pattern",
+      "zh": "统一控制的本质就是量词顺序",
+      "summary": "相同的不等式可以表达完全不同的强度。",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Pattern",
+            "Allowed dependence",
+            "Interpretation"
+          ],
+          "rows": [
+            [
+              "$\\forall x\\in A\\ \\exists M>0:|x|\\le M$",
+              "M may depend on x",
+              "Every individual real number has a finite bound."
+            ],
+            [
+              "$\\exists M>0\\ \\forall x\\in A:|x|\\le M$",
+              "M must work for all x",
+              "The set A is bounded."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "第一行对任意实数集都成立，可选 $M=|x|+1$；第二行对 $A=\\mathbb R$ 不成立，因为给定 $M$ 后可以选择 $x=M+1$。这种差异也会区分连续与一致连续、逐点控制与统一估计。现在不必提前掌握那些定义，只要记住追踪“同一个常数究竟服务哪些对象”。"
+        },
+        {
+          "type": "p",
+          "text": "一个实用的阅读习惯是，遇到“choose”就问它允许依赖什么，遇到“for all”就问范围是什么。把这个习惯带到证明里，常常能在计算开始之前发现一个构造是否合法。"
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "title": "Keep the request fixed, then choose a response",
+      "zh": "换成误差要求，仍然追踪同一种依赖",
+      "summary": "将同一逻辑带到收敛定义中，而不提前假设更多分析结论。",
+      "blocks": [
+        {
+          "type": "pause",
+          "question": "若每个正误差 ε 都能找到一个起点 N，是否自动存在同一个 N 适用于所有正误差？",
+          "answer": "不自动成立。例如数列1/n：给定ε，可选N>1/ε；但固定任意N，再取ε=1/(2N)，第N项就不满足误差要求。若同一个N对所有正误差都有效，则尾部每一项到目标的距离都必须为零。这是更强的保证。"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "量词规定覆盖范围与见证的依赖：每次各有一个响应，通常弱于一个响应适用全部。",
+    "读到 choose 就追踪允许依赖的对象；读到 for all 就核对范围，包括空范围。"
+  ],
+  "connections": [
+    {
+      "id": "quantifier-negation",
+      "reason": "失败的量词承诺需要逐层精确否定。"
+    },
+    {
+      "id": "bounded-sets",
+      "reason": "共同的界必须独立于集合中正在变化的元素。"
+    },
+    {
+      "id": "sequence-limit",
+      "reason": "收敛定义中的指标由误差要求决定，不能反过来。"
+    }
+  ]
 },
 {
  id:'quantifier-negation',minutes:28,sourcePages:[3,3],sourceRefs:['Negation of statements with quantifiers; Examples 1.7–1.8 · printed p.3','Teaching expansion: bounded domains, failed boundedness and sequence-limit negation'],
