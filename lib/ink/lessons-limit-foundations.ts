@@ -186,32 +186,206 @@ export const limitFoundationLessons:DeepLesson[]=[
  ],takeaways:['有限极限用 ε=1 即给共同局部界。','定义了中心值后可放大界包含它。','局部有界不保证极限，振荡提供反例。','粗界帮助乘积估计摆脱对当前输入的依赖。'],connections:[{id:'epsilon-delta',reason:'粗窗口与精度窗口先后构造。'},{id:'limit-algebra',reason:'乘积证明需要固定一个因子的局部界。'},{id:'bounded-sets',reason:'局部函数值域由统一常数控制。'}]
 },
 {
- id:'sign-preservation',minutes:24,sourcePages:[47,50],sourceRefs:['Proposition 5.5(ii)–(iii) · printed pp.47–50','Teaching expansion: reciprocal safety and zero-limit boundary'],
- lead:'极限严格位于某条水平线一侧时，附近输出最终也会留在那一侧。真正发挥作用的是极限与界线之间的正间隔；间隔为零时，严格符号就不能保留。',
- sections:[
- s('statement','A strict limiting margin gives a local strict bound','不只保正负，也能保留任意严格阈值','距离边界还有余量，才可选误差带。',
- callout('Local threshold preservation',String.raw`If $f\to L$ at a and $L>k$, then for some $r>0$ all legal punctured inputs with $|x-a|$<r satisfy $f(x)>k$. If $L<k$, the analogous conclusion is $f(x)<k$.`),
- p(String.raw`令 k=0 就得到正负保号。更有用的形式是 L≠0 时 |f(x)|>|L|/2，在分母极限证明里提供远离零的固定距离。`)),
- s('proof','Spend only half of the available margin','ε 由 L−k 的正间隔构造','误差带不能碰到要避开的水平线。',
- proof('Local lower-bound preservation',String.raw`Let $\lim_{x\to a}f(x)=L$ with $L>k$.`,String.raw`Show $f(x)>k$ sufficiently near a on the punctured domain.`,[
- {title:'Choose a positive output tolerance',body:String.raw`Set $\varepsilon =(L-k)/2>0$. Obtain $r>0$ from the limit definition.`,why:'间隔为正才有合法精度，不能在 L=k 时照用。'},
- {title:'Read the lower side of the error band',body:String.raw`For every legal nearby input, f(x)>$L-\varepsilon =(L+k)/2>k$.`,why:'绝对值误差蕴含双侧比较，当前只需下侧。'}
- ],String.raw`Thus the local strict lower bound holds. Applying the same argument to −f gives the upper-bound version.`)),
- s('denominator','A nonzero limit makes division locally safe','固定下界控制分母倒数','保证的不只是分母某次不为零。',
- p(String.raw`若 $g\to K$≠0，用误差 |K|/2 得 $|g-K|<|K|/2$。反三角不等式给 |g|≥|K|−$|g-K|$>|K|/2>0，所以整个小去心窗口内分母都不为零。`),
- m(String.raw`\left|\frac1{g(x)}-\frac1K\right|=\frac{|g(x)-K|}{|g(x)||K|}<\frac{2}{|K|^2}|g(x)-K|.`),
- p(String.raw`这既建立倒数定义域合法性，也把倒数误差变成固定倍数的原误差。只有“g 不等于零”而没有统一正下界，不足以得到这样的固定误差控制。`)),
- s('zero','A zero limit gives no eventual sign','任意小幅度仍可保持正、负或反复变号','不能把非严格目标当成严格间隔。',
- p(String.raw`x² 在 $x\to 0$ 时趋零且去心后为正；−x² 趋零且为负；x 趋零却左右异号。三种情况共同说明零极限不能决定附近符号。`),
- p(String.raw`因此 f(x)>0 在附近成立，也只可推出有限极限 L≥0，不能推出 L>0。严格性在取极限时可能丢失，正间隔才是可传递回局部的资源。`)),
- s('reverse','An eventual bound becomes a nonstrict limiting bound','从局部回到目标时可能贴住界线','用反向保号构造矛盾。',
- proof('A local lower bound passes to the limit',String.raw`Assume $f\to L$ and $f(x)\ge k$ for all sufficiently near punctured domain points.`,String.raw`Show $L\ge k$.`,[
- {title:'Assume the target lies below the bound',body:String.raw`If $L<k$, upper-threshold preservation gives a small window where $f(x)<k$.`,why:'假定极限严格偏到另一边，就得到相反的局部严格要求。'},
- {title:'Use a shared input',body:String.raw`Intersect this window with the original lower-bound window. Since $a\in A'$, a legal input exists there and would satisfy $f(x)\ge k$ and $f(x)<k$, impossible.`,why:'共同窗口非空仍需聚点，不能只列两个互相冲突的空条件。'}
- ],String.raw`Thus $L\ge k$.`)),
- s('interpretation','Preservation is local and relative to the domain','全域可变号，不妨碍某点附近保号','半径只负责当前中心。',
- p(String.raw`$f(x)=1$−x² 在 $x\to 0$ 时趋一，所以零附近为正；在远处它变成负数并不冲突。对定义域有限制的函数，保号只检查窗口内合法输入，不替它补充定义域外的值。`),
- p(String.raw`后面讨论多项式远处符号、有理函数分母以及连续函数零点时，都会重复同一想法：先确认一个固定正余量，再让误差小于这份余量。`))
- ],takeaways:['严格极限间隔给出附近严格阈值保证。','非零分母极限给出统一远离零的界。','零极限不能决定符号。','附近不等式传到有限极限时通常只保留非严格方向。'],connections:[{id:'order-limits',reason:'局部比较与极限比较互相连接。'},{id:'limit-algebra',reason:'倒数与商证明依赖分母统一远离零。'},{id:'epsilon-delta',reason:'用固定正间隔选择精度是典型构造。'}]
+  "id": "sign-preservation",
+  "minutes": 24,
+  "sourcePages": [
+    47,
+    50
+  ],
+  "sourceRefs": [
+    "Proposition 5.5(ii)–(iii) · printed pp.47–50",
+    "Teaching expansion: reciprocal safety and zero-limit boundary"
+  ],
+  "lead": "只要目标与临界线之间留有正余量，就能把误差压小，让附近的结果持续留在同一侧。局部保号性研究的正是这份余量。",
+  "sections": [
+    {
+      "id": "start-here",
+      "title": "A margin keeps a decision from flipping",
+      "zh": "离零还有余量，误差就有可控制的空间",
+      "summary": "先把正负号看成相对于零的位置，再研究整个邻近范围。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "想象一个判断：读数大于零时判为正。若目标读数是2，只要实际读数与它的差小于1，实际读数就在1与3之间，符号不会翻转。若目标恰好是0，再小的误差范围也同时容纳正数和负数。决定符号能否被保证的，是目标离零还剩多少距离。"
+        },
+        {
+          "type": "p",
+          "text": "把目标记为极限 L，把输入位置记为 x、接近的位置记为 a。距离 |f(x)−L| 是输出误差；|x−a| 是输入距离。极限定义允许我们通过缩小输入范围，让全部合法的附近输出满足指定误差。这里将这份误差选得小于离零的余量。"
+        },
+        {
+          "type": "visual",
+          "kind": "sign-window"
+        }
+      ]
+    },
+    {
+      "id": "statement",
+      "title": "Theorem: preservation of a strict threshold",
+      "zh": "从直观的余量，写出精确条件",
+      "summary": "中心是定义域的聚点；检查的是合法的去心输入。",
+      "blocks": [
+        {
+          "type": "callout",
+          "title": "Local threshold preservation",
+          "text": "Let $f:A\\to\\mathbb R$, let $a$ be an accumulation point of $A$, and suppose $\\lim_{x\\to a}f(x)=L\\in\\mathbb R$. If $L>k$, then there exists $\\delta>0$ such that $x\\in A$ and $0<|x-a|<\\delta$ imply $f(x)>k$. If $L<k$, the analogous conclusion is $f(x)<k$.",
+          "tone": "insight"
+        },
+        {
+          "type": "p",
+          "text": "取 k=0 就得到局部保正、保负。L>k 给出严格余量；存在一个 δ 要控制窗口里的全部合法输入；0<|x−a| 把中心本身排除，因此不要求 f(a) 存在，也不要求它与 L 同号。聚点条件保证可以不断在中心附近找到合法异点。"
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "title": "Discover the tolerance from the gap",
+      "zh": "为什么选择 ε=(L−k)/2？",
+      "summary": "先找一条不会碰到临界线的误差带，再调用极限定义。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "目标是 f(x)>k。若已知 |f(x)−L|<ε，就能推出 f(x)>L−ε。因此先要求 ε≤L−k，并保持 ε>0。取一半余量 ε=(L−k)/2，既容易验证，也让整个误差带与临界线保留间隔。一半是方便的选择；任何 0<ε≤L−k 都足够。"
+        },
+        {
+          "type": "math",
+          "tex": "L-\\varepsilon=\\frac{L+k}{2}>k,\\qquad |f(x)-L|<\\varepsilon\\Longrightarrow f(x)>k."
+        },
+        {
+          "type": "proof",
+          "title": "Local lower-bound preservation",
+          "given": "Let $\\lim_{x\\to a}f(x)=L$ with $L>k$.",
+          "goal": "Show $f(x)>k$ sufficiently near a on the punctured domain.",
+          "steps": [
+            {
+              "title": "Choose a positive output tolerance",
+              "body": "Set $\\varepsilon =(L-k)/2>0$. Obtain $r>0$ from the limit definition.",
+              "why": "间隔为正才有合法精度，不能在 L=k 时照用。"
+            },
+            {
+              "title": "Read the lower side of the error band",
+              "body": "For every legal nearby input, f(x)>$L-\\varepsilon =(L+k)/2>k$.",
+              "why": "绝对值误差蕴含双侧比较，当前只需下侧。"
+            }
+          ],
+          "conclusion": "Thus the local strict lower bound holds. Applying the same argument to −f gives the upper-bound version."
+        },
+        {
+          "type": "p",
+          "text": "对贯穿例子 f(x)=2+4x（x≠0），取 ε=1。由于 |f(x)−2|=4|x|，选 δ=1/4 就使整个去心窗口内 |f(x)−2|<1，从而 f(x)>1>0。先安排输出误差，再找到足够小的输入窗口。"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What is local, and what may happen at the centre?",
+      "zh": "局部、去心、同号：三件事分别检查",
+      "summary": "一个中心附近的保证，不能扩展成整个定义域的保证。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "同一函数在远处仍可为负：2+4x 在 x<−1/2 时为负，这与零附近保正完全相容。若另外规定 f(0)=−2，极限仍为2，去心邻域仍可为正，中心点却为负。要把中心也纳入保证，需要额外知道它的值；连续性提供 f(a)=L。"
+        },
+        {
+          "type": "pause",
+          "question": "极限为2，但 f(0)=−2，会推翻局部保号性吗？",
+          "answer": "不会。定理检查的是0<|x|<δ的合法输入，排除了x=0。改变中心单点的值不改变该极限。若讨论包含中心的整个邻域，就必须另外检查中心值。"
+        }
+      ]
+    },
+    {
+      "id": "zero",
+      "title": "A zero limit gives no eventual sign",
+      "zh": "任意小幅度仍可保持正、负或反复变号",
+      "summary": "不能把非严格目标当成严格间隔。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "x² 在 $x\\to 0$ 时趋零且去心后为正；−x² 趋零且为负；x 趋零却左右异号。三种情况共同说明零极限不能决定附近符号。"
+        },
+        {
+          "type": "p",
+          "text": "因此 f(x)>0 在附近成立，也只可推出有限极限 L≥0，不能推出 L>0。严格性在取极限时可能丢失，正间隔才是可传递回局部的资源。"
+        }
+      ]
+    },
+    {
+      "id": "denominator",
+      "title": "A nonzero limit makes division locally safe",
+      "zh": "固定下界控制分母倒数",
+      "summary": "保证的不只是分母某次不为零。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "若 $g\\to K$≠0，用误差 |K|/2 得 $|g-K|<|K|/2$。反三角不等式给 |g|≥|K|−$|g-K|$>|K|/2>0，所以整个小去心窗口内分母都不为零。"
+        },
+        {
+          "type": "math",
+          "tex": "\\left|\\frac1{g(x)}-\\frac1K\\right|=\\frac{|g(x)-K|}{|g(x)||K|}<\\frac{2}{|K|^2}|g(x)-K|."
+        },
+        {
+          "type": "p",
+          "text": "这既建立倒数定义域合法性，也把倒数误差变成固定倍数的原误差。只有“g 不等于零”而没有统一正下界，不足以得到这样的固定误差控制。"
+        }
+      ]
+    },
+    {
+      "id": "reverse",
+      "title": "An eventual bound becomes a nonstrict limiting bound",
+      "zh": "从局部回到目标时可能贴住界线",
+      "summary": "用反向保号构造矛盾。",
+      "blocks": [
+        {
+          "type": "proof",
+          "title": "A local lower bound passes to the limit",
+          "given": "Assume $f\\to L$ and $f(x)\\ge k$ for all sufficiently near punctured domain points.",
+          "goal": "Show $L\\ge k$.",
+          "steps": [
+            {
+              "title": "Assume the target lies below the bound",
+              "body": "If $L<k$, upper-threshold preservation gives a small window where $f(x)<k$.",
+              "why": "假定极限严格偏到另一边，就得到相反的局部严格要求。"
+            },
+            {
+              "title": "Use a shared input",
+              "body": "Intersect this window with the original lower-bound window. Since $a\\in A'$, a legal input exists there and would satisfy $f(x)\\ge k$ and $f(x)<k$, impossible.",
+              "why": "共同窗口非空仍需聚点，不能只列两个互相冲突的空条件。"
+            }
+          ],
+          "conclusion": "Thus $L\\ge k$."
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "title": "Use the same gap at a different boundary",
+      "zh": "把零换成别的临界线，思路仍然成立",
+      "summary": "最后用一个变化后的情形，检验是否理解了正余量。",
+      "blocks": [
+        {
+          "type": "pause",
+          "question": "若 f(x)→3，能保证附近 f(x)>2.9 吗？若 f(x)→2.9 呢？",
+          "answer": "第一种可以。目标与2.9的差为0.1，取ε=0.05，再由极限定义取得δ，就有 f(x)>2.95>2.9。第二种无法保证：例如 f(x)=2.9−|x| 在x→0时趋于2.9，所有去心点却都低于2.9。决定严格保证的是正余量。"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "有限极限与临界线之间的正间隔，可以转化为整个局部去心窗口的严格保证。",
+    "极限为零时无法由极限值决定附近符号；中心值、远处行为与局部去心保证须分别检查。"
+  ],
+  "connections": [
+    {
+      "id": "order-limits",
+      "reason": "局部比较与极限比较互相连接。"
+    },
+    {
+      "id": "limit-algebra",
+      "reason": "倒数与商证明依赖分母统一远离零。"
+    },
+    {
+      "id": "epsilon-delta",
+      "reason": "用固定正间隔选择精度是典型构造。"
+    }
+  ]
 }
 ];

@@ -11,25 +11,29 @@ export const seriesFoundationLessons:DeepLesson[]=[
     "Definition 8.1; Remark 8.2; Example 8.3 · printed p.80",
     "Teaching expansion: term/partial-sum distinction and empty initial sum"
   ],
-  "lead": "级数是否收敛，由有限部分和是否趋向一个有限值决定。通项是单次增量，部分和是累计结果。",
+  "lead": "每次增加得越来越少，累计结果仍可能没有上限。级数研究的是：无穷多个增量，能否共同形成一个有限的总量。",
   "sections": [
     {
       "id": "start-here",
-      "title": "From one increment to an accumulated total",
-      "zh": "先分清正在研究的对象",
-      "summary": "本篇目标：把级数问题准确转成部分和数列的问题。",
+      "title": "Can smaller steps still carry you arbitrarily far?",
+      "zh": "每步越来越短，最终会停在有限距离内吗？",
+      "summary": "从一段能想象的行程，分清单步长度与累计距离。",
       "blocks": [
         {
           "type": "p",
-          "text": "先会读：a_n 是第 n 项，s_n 是前 n 项的累计量，S 是累计量可能趋向的有限目标。求和号 ∑ 表示把指定指标范围内的项相加；这里先从 n=1 开始。"
+          "text": "沿直线向前走：第一步走1/2米，第二步1/4米，第三步1/8米。前三步共走7/8米。后面的步长继续减半，累计距离逐渐接近1米。若把步长改成1、1/2、1/3、…米，每步也越来越短，累计距离却能超过任意给定的有限数。为什么两段行程会有这样不同的命运？"
         },
         {
           "type": "p",
-          "text": "每笔加入的量逐渐变小，累计量也许稳定，也许持续增长。观察图中同色的两处：同一项 a_n，正是部分和从 s_(n−1) 到 s_n 增加的那一段。"
+          "text": "把第 n 步的位移写成 a_n，前 n 步的位置写成 s_n，若这些位置趋向一个有限目标，把它记为 S。这里的 ∑ 表示对指定范围的项相加。我们需要研究累计位置形成的数列，而不能仅凭下一步很短就决定终点。"
         },
         {
           "type": "visual",
           "kind": "series-sums"
+        },
+        {
+          "type": "p",
+          "text": "行程只帮助理解“单次增量—累计结果”的对应。一般级数允许负项，此时可以理解为带方向的位移；级数收敛的正式对象始终是部分和数列。"
         }
       ]
     },
@@ -41,8 +45,8 @@ export const seriesFoundationLessons:DeepLesson[]=[
       "blocks": [
         {
           "type": "callout",
-          "title": "Series and convergence",
-          "text": "For a real sequence $(a_n)$, define $s_0=0$ and $s_n=\\sum_{k=1}^n a_k$. The series $\\sum_{n=1}^{\\infty}a_n$ converges if $s_n\\to S\\in R$. Its sum is then S. If no finite limit exists, the series is not convergent.",
+          "title": "Definition: series and convergence",
+          "text": "Let $(a_n)$ be a real sequence. Define $s_0=0$ and $s_n=\\sum_{k=1}^n a_k$. The series $\\sum_{n=1}^{\\infty}a_n$ converges to $S\\in\\mathbb R$ if the sequence of partial sums satisfies $s_n\\to S$. Its sum is then $S$.",
           "tone": "insight"
         },
         {
@@ -57,6 +61,10 @@ export const seriesFoundationLessons:DeepLesson[]=[
       "zh": "先算有限部分和，再讨论无限过程",
       "summary": "几何例子的结论来自一个对每个 n 都成立的等式。",
       "blocks": [
+        {
+          "type": "p",
+          "text": "继续追踪同一段减半行程。此时每个 s_n 都是有限次加法，能够先用普通代数精确计算；我们要找的是一个对每个 n 都有效的表达式。"
+        },
         {
           "type": "p",
           "text": "令 s_n=1/2+1/4+⋯+2^(−n)。将它乘1/2后与原式相减，中间项抵消，得到 s_n/2=1/2−2^(−n−1)。"
@@ -172,8 +180,8 @@ export const seriesFoundationLessons:DeepLesson[]=[
     }
   ],
   "takeaways": [
-    "级数的有限和是部分和数列的有限极限；每个 a_n 是累计量 s_n−s_(n−1) 的增量。",
-    "通项趋零或部分和有界，单独都不足以保证级数收敛。"
+    "单次增量是 a_n，累计结果是 s_n；级数收敛要求部分和趋向一个有限目标。",
+    "小步长不保证有限总量；有限和的恒等式与对所有指标成立的估计，才支撑无限过程的结论。"
   ],
   "connections": [
     {

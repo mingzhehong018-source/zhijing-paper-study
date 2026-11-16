@@ -224,3 +224,9 @@ Managed-profile production build passed. The existing Vinext route-classificatio
 - Consolidated the same three pilots (sequence 10→7 sections, supremum 10→8, series 8→7), preserving their original structured proof objects exactly. Full course still has 176 lessons and 261 proofs.
 - Added an alternating-amplitude sequence contrast, an explicit failed/repaired supremum witness, and a linked term/partial-sum increment. Interactive feedback is based on analytic conditions with boundary tests.
 - Proposed a branching general editorial route in docs/LEARNING_ROUTE.md, with topic-specific adjustments, risks, evaluation limits and one admissible order of all 176 explicit prerequisite nodes. This is not a demonstrated optimal curriculum or an automatic adaptive tutor.
+
+### v20 · Series and sign-preservation demonstrations
+- Reworked series-definition around a shrinking-step journey, with explicit mapping to terms / partial sums, the finite geometric derivation and a stated analogy boundary for signed terms.
+- Reworked sign-preservation around a positive margin from a threshold. The formal theorem states the domain, accumulation-point hypothesis and punctured neighbourhood; existing two proofs retained.
+- Added an analytic sign-window illustration for L=2,-2,0, adjustable radius and an independently alterable centre value. Exact radius boundary and counterexample witnesses are checked for every slider state.
+- Learning/exam separation and end-of-article recommendation removal retained. Future explanation Agent is an assumed companion, with no backend integration in this demonstration.
