@@ -1,67 +1,403 @@
 import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-types';
 export const sequenceConstructionLessons:DeepLesson[]=[
 {
- id:'arithmetic-mean-limit',minutes:28,sourcePages:[73,73],sourceRefs:['Corollary 7.12 · printed p.73 (proof supplied as teaching expansion)','Teaching expansion: finite-head/tail proof, converse failure and general averaging boundary'],
- lead:"早期的偏差会被越来越多的新数据摊薄。如果原数据最终稳定，累计平均也会走向同一目标。",
- sections:[
- s('statement','Averaging convergent terms preserves the limit','平均是另一条数列，不是原项','有限收敛是当前前提。',
- {"type":"p","text":"设想开头几次测量偏差很大，后来读数稳定趋向 L。前几次误差总量固定，除以越来越大的样本数会变小；后面各次误差则由同一精度控制。"},
-        {"type":"p","text":"arithmetic mean 把前 n 项相加后除以 n。证明分成有限 prefix 与统一受控 tail；平均收敛的逆命题不成立，正负振荡也可能在平均中抵消。"},
-        callout('Arithmetic mean theorem',String.raw`If $a_n\to L$∈R, then $A_n=(a_1+\cdots+a_n)/n\to L$. This is often called the Cesàro mean theorem.`),
- p(String.raw`$A_n$ 的每一项使用前 n 个原项，随着 n 改变，参与平均的数量也改变。不能把固定有限和的极限法则直接搬到“n 项的和”，因为加项数量并非固定。`)),
- s('decomposition','Separate a fixed head from an accurate tail','先固定精度对应的分界，再让分母增长','前段可能很大，但项数固定。',
- m(String.raw`A_n-L=\frac1n\sum_{k=1}^{n}(a_k-L).`),
- p(String.raw`给目标精度后，先选 N 使 k≥N 时 |$a_k$−L| 很小。前 N−1 项不必接近 L，却只有固定有限多个，可把其误差绝对值总和记为 C。随后 n 增大时，C/n 会变小。`)),
- s('proof','Dilute the finite head and bound the whole tail','不能把每项误差都假装很小','空前段按零和处理。',
- proof('Convergence of arithmetic means',String.raw`Assume $a_n\to L$.`,String.raw`Show $A_n$→L.`,[
- {title:'Fix the accurate tail',body:String.raw`Given $\varepsilon>0$, choose N so that $k\ge N$ implies $|a_k-L|<\varepsilon/2$. Let $C=\sum_{k=1}^{N-1}|a_k-L|$, with $C=0$ when $N=1$.`,why:'先固定分界，C 才成为与当前平均长度 n 无关的常数。'},
- {title:'Choose a large averaging length',body:String.raw`Take $M\in \mathbb N$ with M≥N and M>2C/ε. For $n\ge M$, split the sum at N.`,why:'AP 保证有限前段误差除以 n 后足够小。'},
- {title:'Control both contributions',body:String.raw`$|A_n-L|\le C/n+(1/n)\sum_{k=N}^{n}|a_k-L|<\varepsilon/2+[(n-N+1)/n](\varepsilon/2)\le\varepsilon$.`,why:'全部后段共有至多 n 项，每项 ε/2，平均后仍不超过 ε/2。'}
- ],String.raw`Thus $A_n$→L.`)),
- s('converse','An average can converge while the original sequence does not','相反误差可能在和里抵消','平滑结果不恢复逐项目标。',
- p(String.raw`令 $a_n=(-1)^n$。前 n 项和在偶数 n 时为零、奇数 n 时为负一，因此 |$A_n$|≤$1/n$→0。原数列却在一与负一之间持续振荡。`),
- p(String.raw`所以均值收敛不能反推原列收敛。定理保留已存在的极限，而不是保证任何数列都能通过平均得到原本的极限。`)),
- s('finite-changes','The initial segment affects the mean only by O(1/n)','改动有限项仍逐渐被稀释','和的数值改变，但极限不变。',
- p(String.raw`若只改前 r 项，两个平均之差为固定误差和除以 n（n≥r），故趋零。这个结论甚至不要求两条原列本身收敛；只要一个平均有有限极限，另一个就有同样极限。`),
- p(String.raw`但若按不受控制的权重平均，让早期项始终占固定比例，前段未必被稀释。当前 theorem 使用等权 $1/n$，不能直接推广到任意权重。`)),
- s('meaning','The proof is a reusable finite-head/tail pattern','不靠每项统一最优估计','先粗控固定部分，再精控变化部分。',
- p(String.raw`这与收敛蕴含有界的证明有相似分段，但用途不同：那里用有限最大值包住前段，这里用固定总误差 C 再除以 n。它们都明确区分有限异常与真正尾部结构。`),
- p(String.raw`后面的几何平均会把误差相加改成乘积控制，需要正项保证合法；比值与根式定理又会通过望远镜乘积，回到几何平均。每一步都依赖前面真正已证明的结论。`))
- ],takeaways:['平均收敛由固定前段稀释与后段逐项精度共同保证。','不能对变化项数直接套固定有限和法则。','逆命题失败，交替列的均值仍趋零。','等权条件保护前段权重消失，不能任意改成其他平均。'],connections:[{id:'sequence-limit',reason:'精度先确定固定的尾部分界。'},{id:'sequence-algebra',reason:'有限和与误差估计用于分段控制。'},{id:'geometric-mean-limit',reason:'乘法均值需要相应的正项与固定因子分析。'}]
+  "id": "arithmetic-mean-limit",
+  "minutes": 28,
+  "sourcePages": [
+    73,
+    73
+  ],
+  "sourceRefs": [
+    "Corollary 7.12 · printed p.73 (proof supplied as teaching expansion)",
+    "Teaching expansion: finite-head/tail proof, converse failure and general averaging boundary"
+  ],
+  "lead": "平均线越来越平，单次表现却可能一直大起大落。平均保留下来的稳定，有时恰恰来自被它抹掉的波动。",
+  "sections": [
+    {
+      "id": "statement",
+      "title": "A stable average can hide unstable performances",
+      "zh": "平均分稳了，为什么每次发挥还没稳？",
+      "summary": "先看平均怎样隐藏波动，再问原项稳定时平均为何跟随。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "假设一条练习评分记录是0、100、0、100……。每次发挥都在两个极端切换，累计平均却依次为0、50、33⅓、50、40、50……，逐渐靠近50。看平均曲线，很容易错把统计结果的平稳，当成单次表现的平稳。"
+        },
+        {
+          "type": "math",
+          "tex": "a_{2k-1}=0,\\quad a_{2k}=100;\\qquad A_{2k}=50,\\quad A_{2k-1}=\\frac{100(k-1)}{2k-1}\\longrightarrow50."
+        },
+        {
+          "type": "p",
+          "text": "这个例子否定的是逆方向：平均收敛不能恢复被平均掉的每项信息。现在把问题反过来：如果每一次的评分确实趋向L，早期的几次低分会不会把累计平均永远拖在下面？"
+        },
+        {
+          "type": "callout",
+          "title": "Arithmetic mean theorem",
+          "text": "If $a_n\\to L$∈R, then $A_n=(a_1+\\cdots+a_n)/n\\to L$. This is often called the Cesàro mean theorem.",
+          "tone": "insight"
+        },
+        {
+          "type": "p",
+          "text": "定理保证不会。关键不在于早期误差突然消失，而在于固定的早期记录占全部记录的比例趋零；新加入的大多数记录则已经接近L。接下来把这两种影响分开控制。"
+        }
+      ]
+    },
+    {
+      "id": "decomposition",
+      "title": "Separate a fixed head from an accurate tail",
+      "zh": "先固定精度对应的分界，再让分母增长",
+      "summary": "前段可能很大，但项数固定。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "先看最简单的版本：第一次数值为0，此后每次都是100，那么n次平均为100−100/n，确实趋向100。一次失误的权重是1/n。一般证明允许前面有任意有限多次大偏差，后面也不必恰等于L，只需逐渐接近。"
+        },
+        {
+          "type": "math",
+          "tex": "A_n-L=\\frac1n\\sum_{k=1}^{n}(a_k-L)."
+        },
+        {
+          "type": "p",
+          "text": "给目标精度后，先选 N 使 k≥N 时 |$a_k$−L| 很小。前 N−1 项不必接近 L，却只有固定有限多个，可把其误差绝对值总和记为 C。随后 n 增大时，C/n 会变小。"
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "title": "Dilute the finite head and bound the whole tail",
+      "zh": "不能把每项误差都假装很小",
+      "summary": "空前段按零和处理。",
+      "blocks": [
+        {
+          "type": "proof",
+          "title": "Convergence of arithmetic means",
+          "given": "Assume $a_n\\to L$.",
+          "goal": "Show $A_n$→L.",
+          "steps": [
+            {
+              "title": "Fix the accurate tail",
+              "body": "Given $\\varepsilon>0$, choose N so that $k\\ge N$ implies $|a_k-L|<\\varepsilon/2$. Let $C=\\sum_{k=1}^{N-1}|a_k-L|$, with $C=0$ when $N=1$.",
+              "why": "先固定分界，C 才成为与当前平均长度 n 无关的常数。"
+            },
+            {
+              "title": "Choose a large averaging length",
+              "body": "Take $M\\in \\mathbb N$ with M≥N and M>2C/ε. For $n\\ge M$, split the sum at N.",
+              "why": "AP 保证有限前段误差除以 n 后足够小。"
+            },
+            {
+              "title": "Control both contributions",
+              "body": "$|A_n-L|\\le C/n+(1/n)\\sum_{k=N}^{n}|a_k-L|<\\varepsilon/2+[(n-N+1)/n](\\varepsilon/2)\\le\\varepsilon$.",
+              "why": "全部后段共有至多 n 项，每项 ε/2，平均后仍不超过 ε/2。"
+            }
+          ],
+          "conclusion": "Thus $A_n$→L."
+        }
+      ]
+    },
+    {
+      "id": "converse",
+      "title": "An average can converge while the original sequence does not",
+      "zh": "相反误差可能在和里抵消",
+      "summary": "平滑结果不恢复逐项目标。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "令 $a_n=(-1)^n$。前 n 项和在偶数 n 时为零、奇数 n 时为负一，因此 |$A_n$|≤$1/n$→0。原数列却在一与负一之间持续振荡。"
+        },
+        {
+          "type": "p",
+          "text": "所以均值收敛不能反推原列收敛。定理保留已存在的极限，而不是保证任何数列都能通过平均得到原本的极限。"
+        }
+      ]
+    },
+    {
+      "id": "finite-changes",
+      "title": "The initial segment affects the mean only by O(1/n)",
+      "zh": "改动有限项仍逐渐被稀释",
+      "summary": "和的数值改变，但极限不变。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "若只改前 r 项，两个平均之差为固定误差和除以 n（n≥r），故趋零。这个结论甚至不要求两条原列本身收敛；只要一个平均有有限极限，另一个就有同样极限。"
+        },
+        {
+          "type": "p",
+          "text": "但若按不受控制的权重平均，让早期项始终占固定比例，前段未必被稀释。当前 theorem 使用等权 $1/n$，不能直接推广到任意权重。"
+        }
+      ]
+    },
+    {
+      "id": "meaning",
+      "title": "The proof is a reusable finite-head/tail pattern",
+      "zh": "不靠每项统一最优估计",
+      "summary": "先粗控固定部分，再精控变化部分。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "这与收敛蕴含有界的证明有相似分段，但用途不同：那里用有限最大值包住前段，这里用固定总误差 C 再除以 n。它们都明确区分有限异常与真正尾部结构。"
+        },
+        {
+          "type": "p",
+          "text": "后面的几何平均会把误差相加改成乘积控制，需要正项保证合法；比值与根式定理又会通过望远镜乘积，回到几何平均。每一步都依赖前面真正已证明的结论。"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "原项收敛会传给等权平均，平均收敛却可能掩盖原项的持续振荡。",
+    "不能对变化项数直接套固定有限和法则。",
+    "逆命题失败，交替列的均值仍趋零。",
+    "等权条件保护前段权重消失，不能任意改成其他平均。"
+  ],
+  "connections": [
+    {
+      "id": "sequence-limit",
+      "reason": "精度先确定固定的尾部分界。"
+    },
+    {
+      "id": "sequence-algebra",
+      "reason": "有限和与误差估计用于分段控制。"
+    },
+    {
+      "id": "geometric-mean-limit",
+      "reason": "乘法均值需要相应的正项与固定因子分析。"
+    }
+  ]
 },
 {
- id:'geometric-mean-limit',minutes:34,sourcePages:[73,73],sourceRefs:['Corollary 7.13 · printed p.73 (proof supplied as teaching expansion)','Teaching expansion: constant-root lemma, logarithm-free proof and separate zero-limit case'],
- lead:"连续倍率的平均不能靠相加描述。几何平均寻找的是一个重复 n 次后，产生同样总乘积的统一倍率。",
- sections:[
- s('statement','Positive convergent terms have matching geometric means','极限可为零，但证明必须分开','全项严格正避免乘积根式歧义。',
- {"type":"p","text":"两期倍率分别为 2 与 1/2，总乘积是 1；统一每期倍率应是 1，而不是算术平均 1.25。这里比较倍率，不把收益率直接当金额相加。"},
-        {"type":"p","text":"正项的 geometric mean 是前 n 项乘积的 n 次根。固定前段的乘积开 n 次根后趋近 1，尾部则用共同的正上、下界控制；目标为零时单独处理。"},
-        callout('Geometric mean theorem',String.raw`If $a_n>0$ for every n and $a_n\to L$∈$[0,\infty )$, then $G_n=(a_1a_2\cdots a_n)^{1/n}\to L$.`),
- p(String.raw`负项会让某些偶次根没有实数意义，不能照搬。$L=0$ 时 log L 不存在，因此只用“取对数再用算术平均”并不是完整证明；本篇给不依赖对数的路线。`)),
- s('constant-root','A fixed positive factor has nth root tending to one','有限前段乘积的影响由此消失','先独立证明这条基础。',
- proof('Constant nth-root lemma',String.raw`Fix $C>0$ and let $r_n=C^{1/n}$, using the already established nonnegative root.`,String.raw`Show $r_n\to 1$.`,[
- {title:'Handle C≥1',body:String.raw`Let $u_n=r_n-1\ge 0$. Bernoulli gives $C=(1+u_n)^n\ge 1+nu_n$, so $0\le u_n\le (C-1)/n\to 0$.`,why:'有限整数幂不等式把根的偏差压成常数除以 n。'},
- {title:'Handle 0<C<1',body:String.raw`Apply the first case to 1/C>1, obtaining $(1/C)^{1/n}\to 1$. Since $r_n$ is its reciprocal, the nonzero-limit reciprocal law gives $r_n\to 1$.`,why:'不需取 log，也没有对零取倒数。'}
- ],String.raw`Every fixed $C>0$ satisfies $C^{1/n}\to 1$.`)),
- s('positive-proof','Trap a positive-limit product between two nearby constant tails','固定前段变成常数的 n 次根','不预先假定几何平均已收敛。',
- proof('Geometric means when L>0',String.raw`Let $a_n>0$ and $a_n\to L$>0.`,String.raw`Show $G_n$→L.`,[
- {title:'Fix a positive tail band',body:String.raw`Given $\varepsilon>0$ set $\eta=\min\{L/2,\varepsilon/3\}>0$. Choose N such that $L-\eta<a_k<L+\eta$ for $k\ge N$. Let $P=\prod_{k=1}^{N-1}a_k>0$, with empty product $P=1$.`,why:'正下界保证比较乘积与后续除法合法。'},
- {title:'Bound the product and rewrite the constants',body:String.raw`For $n\ge N$, $P(L-\eta)^{n-N+1}\le G_n^n\le P(L+\eta)^{n-N+1}$. Taking positive roots bounds $G_n$ below by $(L-\eta)[P/(L-\eta)^{N-1}]^{1/n}$ and above by the analogous expression with L+η.`,why:'把变化指数整理成固定主因子乘固定常数的根。'},
- {title:'Use the root lemma and the chosen error',body:String.raw`The lower and upper bounding sequences tend to L−η and L+η. For all sufficiently large n, they lie respectively above L−2η and below L+2η. Hence $L-\varepsilon <G_n<L+\varepsilon $ because $2\eta \le 2\varepsilon /3<\varepsilon $.`,why:'边界目标虽不同，先按给定 ε 选 η，再取得直接误差，而非错误套同目标夹逼。'}
- ],String.raw`Thus $G_n$→L for positive L.`)),
- s('zero-proof','A zero limit needs only a vanishing upper tail','没有正下界，也不需要 log 零','正性提供自然下界。',
- proof('Geometric means when L=0',String.raw`Let $a_n>0$ and $a_n\to 0$.`,String.raw`Show $G_n$→0.`,[
- {title:'Make all tail factors small',body:String.raw`For $\varepsilon>0$ put $\eta=\varepsilon/2$. Choose N such that $0<a_k<\eta$ for $k\ge N$ and let $P=\prod_{k=1}^{N-1}a_k>0$, with empty product 1.`,why:'零目标只需一个正上界 η，不尝试构造负的乘积下界。'},
- {title:'Separate the fixed head factor',body:String.raw`For $n\ge N$, $0<G_n\le\eta[P/\eta^{N-1}]^{1/n}$. The bracketed constant is positive, so its nth root tends to 1 and is eventually less than 2.`,why:'有限前段影响仍由同一常数根引理控制。'},
- {title:'Read the final tolerance',body:String.raw`Thus eventually $0<G_n<2\eta =\varepsilon $.`,why:'直接建立零极限定义，不调用不合法 log(0)。'}
- ],String.raw`The zero-limit case is complete.`)),
- s('converse','Stable multiplicative averages do not recover the terms','乘积可隐藏长期来回变化','反方向须用反例排除。',
- p(String.raw`令 $a_{2k-1}=2$、$a_{2k}=1/2$。偶数个前项的乘积为一，奇数个的乘积为二，所以 $G_n$ 等于一或 $2^{1/n}$，都趋一。原数列却不收敛。`),
- p(String.raw`一个固定前项为零会让此后的几何平均恒零，即使后项趋于正 L。因此严格正项假设不仅是美观约定，还防止有限零因子永久改变乘积。`)),
- s('ratio-link','Telescoping ratios turn root limits into a mean problem','前段因子不能遗失','精确乘积等式比模糊增长直觉可靠。',
- p(String.raw`给正项数列 $x_n$，定义 $b_1=x_1$，$b_n=x_n/x_{n-1}$（$n\ge 2$），则 $b_1\cdots b_n=x_n$。若相邻比值趋 L，$b_n$ 也趋 L，几何平均定理便直接给 $x_n^{1/n}\to L$。`),
- p(String.raw`这条路线保留首项，避免把 n 与 n−1 的根指标混用。下一篇会把所有范围与逆命题失败完整展开。`))
- ],takeaways:['严格正项保证几何平均合法，零极限必须单独证明。','固定 C>0 的 n 次根趋一可由 Bernoulli 独立建立。','正目标用两侧常数尾夹持，零目标只用正上界。','几何平均收敛不能反推原列收敛。'],connections:[{id:'inverse-elementary',reason:'非负根的存在与连续结构已先建立。'},{id:'sequence-algebra',reason:'常数根的倒数与有限误差法则需合法使用。'},{id:'ratio-root',reason:'精确望远镜乘积把比值变为根式极限。'}]
+  "id": "geometric-mean-limit",
+  "minutes": 34,
+  "sourcePages": [
+    73,
+    73
+  ],
+  "sourceRefs": [
+    "Corollary 7.13 · printed p.73 (proof supplied as teaching expansion)",
+    "Teaching expansion: constant-root lemma, logarithm-free proof and separate zero-limit case",
+    "Teaching case: exact two-period return arithmetic, no fees or cash flows; finite motivation distinguished from the geometric-mean limit theorem"
+  ],
+  "lead": "平均涨幅是25%，账户却一分钱没赚。问题出在：连续发生的涨跌，究竟应该怎样“平均”？",
+  "sections": [
+    {
+      "id": "statement",
+      "title": "A positive average return, yet no gain",
+      "zh": "先涨100%，再跌50%，平均数漏掉了什么？",
+      "summary": "先找能重现实际结果的平均，再讨论无限多个倍率的极限。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "设想只有两期、没有费用和额外投入：100元先上涨100%，变成200元；再下跌50%，又回到100元。两期涨跌幅的算术平均是25%，可若真按每期上涨25%计算，最终会有156.25元，与实际路径不同。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Path",
+            "First multiplier",
+            "Second multiplier",
+            "Final amount"
+          ],
+          "rows": [
+            [
+              "Actual",
+              "2",
+              "1/2",
+              "100"
+            ],
+            [
+              "25% each period",
+              "1.25",
+              "1.25",
+              "156.25"
+            ],
+            [
+              "0% each period",
+              "1",
+              "1",
+              "100"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "我们要找一个每期相同的正倍率 g，让它连续作用两次，恰好重现原来的总倍率。这个目标决定了该求什么平均："
+        },
+        {
+          "type": "math",
+          "tex": "g^2=2\\cdot\\frac12=1,\\qquad g=1,\\qquad \\text{equivalent per-period return}=g-1=0."
+        },
+        {
+          "type": "p",
+          "text": "对正倍率 a₁,…,aₙ，同样要求 gⁿ=a₁⋯aₙ，于是得到几何平均。它保留总乘积；算术平均保留总和。这是“平均什么”决定“怎样平均”，并非其中一种平均在所有问题里都更正确。"
+        },
+        {
+          "type": "math",
+          "tex": "G_n=\\left(\\prod_{k=1}^{n}a_k\\right)^{1/n}."
+        },
+        {
+          "type": "p",
+          "text": "有限例子解释了定义。现在换一个问题：若每期倍率本身趋向 L，前 n 期的等效倍率是否也趋向 L？下面的定理回答这一点。刚才反复交替的 2、1/2 本身不收敛，所以不能用这条定理证明它的几何平均收敛；后面会直接计算这个反例。"
+        },
+        {
+          "type": "callout",
+          "title": "Geometric mean theorem",
+          "text": "If $a_n>0$ for every n and $a_n\\to L$∈$[0,\\infty )$, then $G_n=(a_1a_2\\cdots a_n)^{1/n}\\to L$.",
+          "tone": "insight"
+        },
+        {
+          "type": "p",
+          "text": "所有因子须严格为正。一个早期零因子就能让此后全部乘积为零；L=0 又不能取 log L。接下来的完整证明用乘积上下界处理这两处条件，不依赖尚未构造的对数。"
+        }
+      ]
+    },
+    {
+      "id": "constant-root",
+      "title": "A fixed positive factor has nth root tending to one",
+      "zh": "有限前段乘积的影响由此消失",
+      "summary": "先独立证明这条基础。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "先看100元模型里的“早期经历”：假设前面若干期的倍率乘成固定正数 C。它在 n 期等效倍率里变成 C 的 n 次根。无论早期这段曾经翻倍还是减半，其平均到每一期的影响最终都会趋向倍率1。下面先把这件事独立证明。"
+        },
+        {
+          "type": "proof",
+          "title": "Constant nth-root lemma",
+          "given": "Fix $C>0$ and let $r_n=C^{1/n}$, using the already established nonnegative root.",
+          "goal": "Show $r_n\\to 1$.",
+          "steps": [
+            {
+              "title": "Handle C≥1",
+              "body": "Let $u_n=r_n-1\\ge 0$. Bernoulli gives $C=(1+u_n)^n\\ge 1+nu_n$, so $0\\le u_n\\le (C-1)/n\\to 0$.",
+              "why": "有限整数幂不等式把根的偏差压成常数除以 n。"
+            },
+            {
+              "title": "Handle 0<C<1",
+              "body": "Apply the first case to 1/C>1, obtaining $(1/C)^{1/n}\\to 1$. Since $r_n$ is its reciprocal, the nonzero-limit reciprocal law gives $r_n\\to 1$.",
+              "why": "不需取 log，也没有对零取倒数。"
+            }
+          ],
+          "conclusion": "Every fixed $C>0$ satisfies $C^{1/n}\\to 1$."
+        }
+      ]
+    },
+    {
+      "id": "positive-proof",
+      "title": "Trap a positive-limit product between two nearby constant tails",
+      "zh": "固定前段变成常数的 n 次根",
+      "summary": "不预先假定几何平均已收敛。",
+      "blocks": [
+        {
+          "type": "proof",
+          "title": "Geometric means when L>0",
+          "given": "Let $a_n>0$ and $a_n\\to L$>0.",
+          "goal": "Show $G_n$→L.",
+          "steps": [
+            {
+              "title": "Fix a positive tail band",
+              "body": "Given $\\varepsilon>0$ set $\\eta=\\min\\{L/2,\\varepsilon/3\\}>0$. Choose N such that $L-\\eta<a_k<L+\\eta$ for $k\\ge N$. Let $P=\\prod_{k=1}^{N-1}a_k>0$, with empty product $P=1$.",
+              "why": "正下界保证比较乘积与后续除法合法。"
+            },
+            {
+              "title": "Bound the product and rewrite the constants",
+              "body": "For $n\\ge N$, $P(L-\\eta)^{n-N+1}\\le G_n^n\\le P(L+\\eta)^{n-N+1}$. Taking positive roots bounds $G_n$ below by $(L-\\eta)[P/(L-\\eta)^{N-1}]^{1/n}$ and above by the analogous expression with L+η.",
+              "why": "把变化指数整理成固定主因子乘固定常数的根。"
+            },
+            {
+              "title": "Use the root lemma and the chosen error",
+              "body": "The lower and upper bounding sequences tend to L−η and L+η. For all sufficiently large n, they lie respectively above L−2η and below L+2η. Hence $L-\\varepsilon <G_n<L+\\varepsilon $ because $2\\eta \\le 2\\varepsilon /3<\\varepsilon $.",
+              "why": "边界目标虽不同，先按给定 ε 选 η，再取得直接误差，而非错误套同目标夹逼。"
+            }
+          ],
+          "conclusion": "Thus $G_n$→L for positive L."
+        }
+      ]
+    },
+    {
+      "id": "zero-proof",
+      "title": "A zero limit needs only a vanishing upper tail",
+      "zh": "没有正下界，也不需要 log 零",
+      "summary": "正性提供自然下界。",
+      "blocks": [
+        {
+          "type": "proof",
+          "title": "Geometric means when L=0",
+          "given": "Let $a_n>0$ and $a_n\\to 0$.",
+          "goal": "Show $G_n$→0.",
+          "steps": [
+            {
+              "title": "Make all tail factors small",
+              "body": "For $\\varepsilon>0$ put $\\eta=\\varepsilon/2$. Choose N such that $0<a_k<\\eta$ for $k\\ge N$ and let $P=\\prod_{k=1}^{N-1}a_k>0$, with empty product 1.",
+              "why": "零目标只需一个正上界 η，不尝试构造负的乘积下界。"
+            },
+            {
+              "title": "Separate the fixed head factor",
+              "body": "For $n\\ge N$, $0<G_n\\le\\eta[P/\\eta^{N-1}]^{1/n}$. The bracketed constant is positive, so its nth root tends to 1 and is eventually less than 2.",
+              "why": "有限前段影响仍由同一常数根引理控制。"
+            },
+            {
+              "title": "Read the final tolerance",
+              "body": "Thus eventually $0<G_n<2\\eta =\\varepsilon $.",
+              "why": "直接建立零极限定义，不调用不合法 log(0)。"
+            }
+          ],
+          "conclusion": "The zero-limit case is complete."
+        }
+      ]
+    },
+    {
+      "id": "converse",
+      "title": "Stable multiplicative averages do not recover the terms",
+      "zh": "乘积可隐藏长期来回变化",
+      "summary": "反方向须用反例排除。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "令 $a_{2k-1}=2$、$a_{2k}=1/2$。偶数个前项的乘积为一，奇数个的乘积为二，所以 $G_n$ 等于一或 $2^{1/n}$，都趋一。原数列却不收敛。"
+        },
+        {
+          "type": "p",
+          "text": "一个固定前项为零会让此后的几何平均恒零，即使后项趋于正 L。因此严格正项假设不仅是美观约定，还防止有限零因子永久改变乘积。"
+        }
+      ]
+    },
+    {
+      "id": "ratio-link",
+      "title": "Telescoping ratios turn root limits into a mean problem",
+      "zh": "前段因子不能遗失",
+      "summary": "精确乘积等式比模糊增长直觉可靠。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "给正项数列 $x_n$，定义 $b_1=x_1$，$b_n=x_n/x_{n-1}$（$n\\ge 2$），则 $b_1\\cdots b_n=x_n$。若相邻比值趋 L，$b_n$ 也趋 L，几何平均定理便直接给 $x_n^{1/n}\\to L$。"
+        },
+        {
+          "type": "p",
+          "text": "这条路线保留首项，避免把 n 与 n−1 的根指标混用。下一篇会把所有范围与逆命题失败完整展开。"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "先问平均要保留总和还是总乘积；连续倍率对应几何平均，等效收益率再减一。",
+    "固定 C>0 的 n 次根趋一可由 Bernoulli 独立建立。",
+    "正目标用两侧常数尾夹持，零目标只用正上界。",
+    "几何平均收敛不能反推原列收敛。"
+  ],
+  "connections": [
+    {
+      "id": "inverse-elementary",
+      "reason": "非负根的存在与连续结构已先建立。"
+    },
+    {
+      "id": "sequence-algebra",
+      "reason": "常数根的倒数与有限误差法则需合法使用。"
+    },
+    {
+      "id": "ratio-root",
+      "reason": "精确望远镜乘积把比值变为根式极限。"
+    }
+  ]
 },
 {
  id:'ratio-root',minutes:26,sourcePages:[73,73],sourceRefs:['Corollary 7.14 · printed p.73 (proof supplied as teaching expansion)','Teaching expansion: exact initial-factor encoding, zero limit and converse counterexample'],

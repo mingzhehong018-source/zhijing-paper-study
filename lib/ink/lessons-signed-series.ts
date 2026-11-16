@@ -2,33 +2,193 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 
 export const signedSeriesLessons:DeepLesson[]=[
 {
- id:'absolute-convergence',minutes:25,sourcePages:[84,84],sourceRefs:['Definition 8.20; Remark 8.21 · printed p.84','Teaching expansion: finite tail budgets, comparison and the distinction between total variation and net displacement'],
- lead:"净变化很小，可能只是大量正负变化互相抵消。绝对收敛进一步要求不依赖方向的总变动也有限。",
- sections:[
- s('definition','Absolute convergence is convergence after taking termwise magnitudes','先逐项取绝对值，再形成部分和','不能把求和外的一次绝对值当成定义。',
- {"type":"p","text":"走路可以不断折返，最终位置很稳定，总路程却仍不断增加。用带符号位移描述净结果，用每步位移绝对值描述路程，两份累计回答不同问题。"},
-        {"type":"p","text":"对级数逐项取绝对值后再求和，不能只给最终和取绝对值。absolute convergence 控制所有项的大小，为尾和与重排提供更强保障。"},
-        callout('Absolute convergence',String.raw`A real series $\sum_{n=1}^{\infty}a_n$ is absolutely convergent if the nonnegative series $\sum_{n=1}^{\infty}|a_n|$ converges to a finite real number.`),
- m(String.raw`S_m=\sum_{n=1}^{m}a_n,\qquad T_m=\sum_{n=1}^{m}|a_n|,\qquad |S_m|\le T_m.`),
- p(String.raw`$|S_m|$ 记录净位移，$T_m$ 记录走过的总路程。来回抵消可能让前者很小，后者仍不断增长。绝对收敛要求后者也存在有限上限。`)),
- s('tests','Positive-series tests apply to the magnitude series','绝对值让比较重新拥有正性','每个判别的边界条件仍需保留。',
- p(String.raw`若最终 $|a_n|\le b_n$，其中 $b_n\ge0$ 且 $\sum b_n$ 收敛，比较判别即给绝对收敛。例：$a_n=(-1)^n/n^2$ 的大小恰为收敛的 p 级数项。`),
- p(String.raw`比值判别应作用于 $|a_{n+1}|/|a_n|$，并先检查分母最终非零。极限小于一给绝对收敛；极限等于一无结论。对 $\sum r^n$，$|r|<1$ 使大小级数成为正几何级数。`)),
- s('budget','A small absolute tail controls every signed finite tail','先控制总量，再允许方向抵消','统一尾和估计是后续定理的核心。',
- m(String.raw`\left|\sum_{k=n+1}^{m}a_k\right|\le\sum_{k=n+1}^{m}|a_k|\qquad(m\ge n).`),
- p(String.raw`若绝对值部分和已收敛，右侧对全部足够晚的两个端点都很小。于是有符号部分和满足 Cauchy 条件，再借实数完备性得到实际的和。下一篇会完整展开这一存在性论证。`)),
- s('examples','Net cancellation alone does not establish absolute convergence','交错调和级数区分两种收敛','通项趋零也无法替代总量控制。',
- table(['Series','Magnitude series','Conclusion'],[[String.raw`$\sum (-1)^{n+1}/n^2$`,String.raw`$\sum 1/n^2$`,'Absolutely convergent'],[String.raw`$\sum (-1)^{n+1}/n$`,String.raw`$\sum 1/n$`,'Convergent by Leibniz; not absolutely convergent'],[String.raw`$\sum (-1)^n$`,String.raw`$\sum 1$`,'Neither series converges']]),
- p(String.raw`交错调和级数的原和存在要用 Leibniz 判别，不能因为绝对值级数发散就认定原级数发散。绝对收敛测试成功是强结论，失败则需要继续研究符号结构。`)),
- s('finite-changes','Finite changes preserve absolute convergence','绝对值和的数值可变，收敛性质不变','只需在共同尾部上比较。',
- proof('Absolute convergence is a tail property',String.raw`Suppose $a_n=b_n$ for every $n>r$, where $r$ is a fixed nonnegative integer.`,String.raw`Show that $\sum a_n$ is absolutely convergent if and only if $\sum b_n$ is.`,[
- {title:'Separate the finite discrepancy',body:String.raw`For $m\ge r$, $\sum_{n=1}^{m}|a_n|-\sum_{n=1}^{m}|b_n|=\sum_{n=1}^{r}(|a_n|-|b_n|)=C$, a fixed real number.`,why:'前段差异固定后不再随截断长度变化。'},
- {title:'Transfer a finite limit',body:String.raw`Either magnitude partial-sum sequence converges exactly when the other does, by adding or subtracting $C$.`,why:'有限常数平移保持有限收敛，不需要判断原符号如何抵消。'}
- ],String.raw`Finite changes preserve absolute convergence, although the magnitude sums need not be equal.`)),
- s('structure','Absolute convergence buys stability beyond the original order','稳健性来自可加的误差预算','后续连接应以定理证明为依据。',
- p(String.raw`绝对值尾和把剩余影响压成一个统一预算。后面将用它证明有符号和存在、正负贡献分别有限，以及任意双射重排保持同一和。三条结论共享这个估计，却各自仍需论证。`),
- p(String.raw`反过来，知道原和很接近零不意味着总贡献很小；两个很大的相反项就能净抵消。阅读一个级数时，应同时辨认它是在控制净和，还是在控制逐项大小的总量。`))
- ],takeaways:['绝对收敛检验逐项大小组成的正项级数。','绝对值尾和统一控制全部有符号尾和。','绝对收敛失败不能直接判定原级数发散。','有限前段不影响性质，绝对收敛还将带来重排稳定性。'],connections:[{id:'comparison-test',reason:'正项比较可直接作用于逐项绝对值。'},{id:'absolute-implies',reason:'统一尾和估计通过 Cauchy 准则建立原和。'},{id:'conditional',reason:'原和存在而大小总量无穷是另一种收敛。'}]
+  "id": "absolute-convergence",
+  "minutes": 25,
+  "sourcePages": [
+    84,
+    84
+  ],
+  "sourceRefs": [
+    "Definition 8.20; Remark 8.21 · printed p.84",
+    "Teaching expansion: finite tail budgets, comparison and the distinction between total variation and net displacement"
+  ],
+  "lead": "最后停在离起点不远的地方，不代表一路走得少。正负抵消能让净结果稳定，却可能把巨大的总变动藏起来。",
+  "sections": [
+    {
+      "id": "definition",
+      "title": "Near the start after an unbounded journey",
+      "zh": "结果没怎么动，过程就没有消耗吗？",
+      "summary": "同时记录净位移与总路程，看清抵消究竟隐藏了什么。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "设想沿一条直线行走，依次向右1米、向左1/2米、向右1/3米、向左1/4米……。每次折返都更短。你会关心两个不同结果：最后离起点多远，以及这一路总共走了多远。"
+        },
+        {
+          "type": "math",
+          "tex": "a_n=\\frac{(-1)^{n+1}}n,\\qquad S_m=\\sum_{n=1}^m a_n,\\qquad T_m=\\sum_{n=1}^m|a_n|=\\sum_{n=1}^m\\frac1n."
+        },
+        {
+          "type": "p",
+          "text": "净位置Sₘ会趋向有限目标，这一点要由后面的Leibniz判别证明；总路程Tₘ却是已经研究过的调和部分和，可以超过任意有限距离。因此“最终位置稳定”与“总路程有限”并不等价。无限步是数学模型，用来把两种累计分开。"
+        },
+        {
+          "type": "p",
+          "text": "绝对收敛提出更强的问题：先去掉每一步的方向，再累加大小，连这份没有抵消的总量也能否收住？"
+        },
+        {
+          "type": "callout",
+          "title": "Absolute convergence",
+          "text": "A real series $\\sum_{n=1}^{\\infty}a_n$ is absolutely convergent if the nonnegative series $\\sum_{n=1}^{\\infty}|a_n|$ converges to a finite real number.",
+          "tone": "insight"
+        },
+        {
+          "type": "math",
+          "tex": "S_m=\\sum_{n=1}^{m}a_n,\\qquad T_m=\\sum_{n=1}^{m}|a_n|,\\qquad |S_m|\\le T_m."
+        },
+        {
+          "type": "p",
+          "text": "总路程控制净位移大小，所以有|Sₘ|≤Tₘ；反过来不能用一个很小的净位移证明总路程也小。即使只走有限两步，先向右100米再向左100米，也已经能看见这份信息损失。"
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "Positive-series tests apply to the magnitude series",
+      "zh": "绝对值让比较重新拥有正性",
+      "summary": "每个判别的边界条件仍需保留。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "若最终 $|a_n|\\le b_n$，其中 $b_n\\ge0$ 且 $\\sum b_n$ 收敛，比较判别即给绝对收敛。例：$a_n=(-1)^n/n^2$ 的大小恰为收敛的 p 级数项。"
+        },
+        {
+          "type": "p",
+          "text": "比值判别应作用于 $|a_{n+1}|/|a_n|$，并先检查分母最终非零。极限小于一给绝对收敛；极限等于一无结论。对 $\\sum r^n$，$|r|<1$ 使大小级数成为正几何级数。"
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "A small absolute tail controls every signed finite tail",
+      "zh": "先控制总量，再允许方向抵消",
+      "summary": "统一尾和估计是后续定理的核心。",
+      "blocks": [
+        {
+          "type": "math",
+          "tex": "\\left|\\sum_{k=n+1}^{m}a_k\\right|\\le\\sum_{k=n+1}^{m}|a_k|\\qquad(m\\ge n)."
+        },
+        {
+          "type": "p",
+          "text": "若绝对值部分和已收敛，右侧对全部足够晚的两个端点都很小。于是有符号部分和满足 Cauchy 条件，再借实数完备性得到实际的和。下一篇会完整展开这一存在性论证。"
+        },
+        {
+          "type": "p",
+          "text": "更有用的是把同一比较放在任意一段足够晚的路程上。若连这段总路程都很小，它的净位移一定小；于是稳定不再依赖这段里正负项恰好怎样抵消。这条统一尾部估计，是绝对收敛带来更强稳定性的机制。"
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Net cancellation alone does not establish absolute convergence",
+      "zh": "交错调和级数区分两种收敛",
+      "summary": "通项趋零也无法替代总量控制。",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Series",
+            "Magnitude series",
+            "Conclusion"
+          ],
+          "rows": [
+            [
+              "$\\sum (-1)^{n+1}/n^2$",
+              "$\\sum 1/n^2$",
+              "Absolutely convergent"
+            ],
+            [
+              "$\\sum (-1)^{n+1}/n$",
+              "$\\sum 1/n$",
+              "Convergent by Leibniz; not absolutely convergent"
+            ],
+            [
+              "$\\sum (-1)^n$",
+              "$\\sum 1$",
+              "Neither series converges"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "交错调和级数的原和存在要用 Leibniz 判别，不能因为绝对值级数发散就认定原级数发散。绝对收敛测试成功是强结论，失败则需要继续研究符号结构。"
+        }
+      ]
+    },
+    {
+      "id": "finite-changes",
+      "title": "Finite changes preserve absolute convergence",
+      "zh": "绝对值和的数值可变，收敛性质不变",
+      "summary": "只需在共同尾部上比较。",
+      "blocks": [
+        {
+          "type": "proof",
+          "title": "Absolute convergence is a tail property",
+          "given": "Suppose $a_n=b_n$ for every $n>r$, where $r$ is a fixed nonnegative integer.",
+          "goal": "Show that $\\sum a_n$ is absolutely convergent if and only if $\\sum b_n$ is.",
+          "steps": [
+            {
+              "title": "Separate the finite discrepancy",
+              "body": "For $m\\ge r$, $\\sum_{n=1}^{m}|a_n|-\\sum_{n=1}^{m}|b_n|=\\sum_{n=1}^{r}(|a_n|-|b_n|)=C$, a fixed real number.",
+              "why": "前段差异固定后不再随截断长度变化。"
+            },
+            {
+              "title": "Transfer a finite limit",
+              "body": "Either magnitude partial-sum sequence converges exactly when the other does, by adding or subtracting $C$.",
+              "why": "有限常数平移保持有限收敛，不需要判断原符号如何抵消。"
+            }
+          ],
+          "conclusion": "Finite changes preserve absolute convergence, although the magnitude sums need not be equal."
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "title": "Absolute convergence buys stability beyond the original order",
+      "zh": "稳健性来自可加的误差预算",
+      "summary": "后续连接应以定理证明为依据。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "绝对值尾和把剩余影响压成一个统一预算。后面将用它证明有符号和存在、正负贡献分别有限，以及任意双射重排保持同一和。三条结论共享这个估计，却各自仍需论证。"
+        },
+        {
+          "type": "p",
+          "text": "反过来，知道原和很接近零不意味着总贡献很小；两个很大的相反项就能净抵消。阅读一个级数时，应同时辨认它是在控制净和，还是在控制逐项大小的总量。"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "净结果的稳定可能依赖抵消；绝对收敛进一步控制所有项大小的总量。",
+    "绝对值尾和统一控制全部有符号尾和。",
+    "绝对收敛失败不能直接判定原级数发散。",
+    "有限前段不影响性质，绝对收敛还将带来重排稳定性。"
+  ],
+  "connections": [
+    {
+      "id": "comparison-test",
+      "reason": "正项比较可直接作用于逐项绝对值。"
+    },
+    {
+      "id": "absolute-implies",
+      "reason": "统一尾和估计通过 Cauchy 准则建立原和。"
+    },
+    {
+      "id": "conditional",
+      "reason": "原和存在而大小总量无穷是另一种收敛。"
+    }
+  ]
 },
 {
  id:'absolute-implies',minutes:27,sourcePages:[84,84],sourceRefs:['Theorem 8.22 · printed p.84','Teaching expansion: explicit Cauchy proof, finite-sum triangle bound and proof dependence on real completeness'],

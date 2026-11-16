@@ -91,37 +91,232 @@ export const exponentialLessons:DeepLesson[]=[
  ],takeaways:['exp 的定义先依赖每个固定参数的正有限极限。','exp(0)=1，正输入满足 exp(x)≥1+x>1。','e 是 exp(1)，e^x 先作为 exp(x) 的记号。','逐点构造不自动给连续性、加法法则或可逆性。'],connections:[{id:'exp-sequence',reason:'单调有界正尾部建立定义合法性。'},{id:'exp-perturbation',reason:'微小累积误差将连接两个输入的乘积。'},{id:'exp-laws',reason:'加法法则使函数记号具有预期的指数代数。'}]
 },
 {
- id:'exp-perturbation',minutes:29,sourcePages:[88,89],sourceRefs:['Lemma 9.4 and its use in Theorem 9.5 · printed pp.88–89','Teaching expansion: a single absolute-error sandwich for both signs, reciprocal legality and the redundancy of a_n→0'],
- lead:"重复很多次的小误差，是否仍可忽略，要看单次误差与重复次数的乘积。小本身不是充分的尺度判断。",
- sections:[
- s('statement','A perturbation negligible on the 1/n scale has no lasting effect','误差本身小，还需控制重复次数','结论是一，不是零。',
- {"type":"p","text":"每次更新除了 x/n 又多一个 $a_n$，若误差大小约为 1/n，重复 n 次可能留下有限影响；若 $a_n$ 为 1/n²，累计尺度 n $a_n$ 才趋零。"},
-        {"type":"p","text":"扰动定理以 $na_n\\to0$ 等条件控制相对变化，并检查尾部底数为正。它研究确定性数学误差，不假设现实随机误差必然互相抵消。"},
-        callout('Perturbation lemma',String.raw`If $(a_n)$ is real and $n a_n\to0$, then $(1+a_n)^n\to1$. In particular, $a_n\to0$ follows and $1+a_n>0$ eventually.`),
- p(String.raw`讲义同时列 $a_n\to0$ 与 $na_n\to0$。后者已蕴含前者，因为 $|a_n|\le|na_n|$。保留两个条件有助直觉，但证明时应看出真正控制累积的是第二条。`)),
- s('bounds','Bernoulli bounds both signs through the absolute error','先让所有分母严格正','再用一个统一夹逼。',
- m(String.raw`t_n=|a_n|,\qquad 1-nt_n\le(1+a_n)^n\le\frac1{1-nt_n}\quad\text{eventually}.`),
- p(String.raw`因为 $nt_n\to0$，最终 $nt_n<1/2$，于是 $t_n<1$、$1-nt_n>0$。这些条件既保证负扰动的底数为正，也保证上界取倒数合法。`),
- proof('The finite Bernoulli inequality used here',String.raw`Let $t\ge-1$ and $r\in\mathbb N$.`,String.raw`Show $(1+t)^r\ge1+rt$.`,[
- {title:'Start with one factor',body:String.raw`For $r=1$ the statement is equality.`,why:'归纳不需要预先假定指数函数或对数。'},
- {title:'Multiply by a nonnegative factor',body:String.raw`If $(1+t)^r\ge1+rt$, multiply by $1+t\ge0$ to obtain $(1+t)^{r+1}\ge(1+rt)(1+t)=1+(r+1)t+rt^2\ge1+(r+1)t$.`,why:'即使线性下界本身为负，乘非负数仍保持次序，平方项则非负。'}
- ],String.raw`Induction proves the inequality for all positive integers r.`)),
- s('proof','Control the whole repeated product without logarithms','下界直接用 Bernoulli','上界先控制倒数，再反转。',
- proof('A two-sided perturbation sandwich',String.raw`Assume $na_n\to0$ and set $t_n=|a_n|$. Work after $nt_n<1/2$.`,String.raw`Prove $(1+a_n)^n\to1$.`,[
- {title:'Obtain the lower bound',body:String.raw`Since $1+a_n\ge1-t_n>0$, $(1+a_n)^n\ge(1-t_n)^n\ge1-nt_n$ by Bernoulli.`,why:'把正负扰动统一收进绝对值下界，整数幂保持正底数的次序。'},
- {title:'Obtain the upper bound',body:String.raw`We have $(1+t_n)^{-n}=(1-t_n/(1+t_n))^n\ge1-nt_n/(1+t_n)\ge1-nt_n>0$. Taking reciprocals yields $(1+t_n)^n\le1/(1-nt_n)$, and $(1+a_n)^n\le(1+t_n)^n$.`,why:'上界不是直接假定的标准式；正倒数反转次序，并明确检查分母。'},
- {title:'Squeeze the repeated product',body:String.raw`Both $1-nt_n$ and $1/(1-nt_n)$ tend to one. The squeeze theorem therefore gives $(1+a_n)^n\to1$.`,why:'对全部晚指标成立的夹逼控制整列，不只是选中的子列。'}
- ],String.raw`The perturbation disappears after n repetitions.`)),
- s('scale','An error of order 1/n need not disappear after n repetitions','普通趋零条件不够','二阶误差与一阶误差有不同效果。',
- table(['Perturbation','Accumulated scale','Limit of the repeated product'],[[String.raw`$a_n=c/n^2$`,String.raw`$na_n=c/n\to0$`,'1 by the lemma'],[String.raw`$a_n=1/n$`,String.raw`$na_n=1$`,String.raw`$\exp(1)=e>1$`],[String.raw`$a_n=0$`,String.raw`$na_n=0$`,'Identically 1']]),
- p(String.raw`第二行保留 $a_n\to0$ 却去掉累积条件，结果不再为一，说明“每次误差越来越小”不是足够理由。本引理是一个有明确尺度的充分条件。`)),
- s('normalisation','Factor a relative perturbation, not just the visible extra term','附着在变化基底上的误差需要除以基底','精确等式先于量级直觉。',
- m(String.raw`\left(1+\frac{x+y}{n}+\frac{xy}{n^2}\right)^n=\left(1+\frac{x+y}{n}\right)^n(1+b_n)^n,\quad b_n=\frac{xy}{n^2(1+(x+y)/n)}.`),
- p(String.raw`不能只看见 $xy/n^2$ 就直接把原式拆成另一个基底乘 $(1+xy/n^2)^n$，那不是精确因式分解。正确的相对误差是 $b_n$，其分母最终靠近一，因而 $nb_n\to0$。`)),
- s('dependence','The lemma must precede the exponential addition law','不提前使用 log 或指数连续性','有限不等式提供独立的支点。',
- p(String.raw`用 log 把幂转成 $n\log(1+a_n)$ 也能启发理解，但当前 log 还没有定义，而且其小量性质需要后续证明。在构造阶段用它会造成依赖循环。`),
- p(String.raw`这里全部估计来自有限 Bernoulli、次序与夹逼。它能在不预用指数法则的情况下证明指数法则，因此是整条构造链中必要的连接。`))
- ],takeaways:['na_n→0 控制误差乘 n 次后的累积。','用绝对值统一夹逼，可同时处理两种符号。','取倒数前必须确认下界与分母严格正。','加法法则所需的扰动是精确因式分解后的相对误差。'],connections:[{id:'squeeze',reason:'两条都趋一的边界提供重复乘积极限。'},{id:'induction',reason:'有限 Bernoulli 由归纳证明，独立制造两侧界。'},{id:'exp-laws',reason:'二阶乘积误差的相对形式满足引理条件。'}]
+  "id": "exp-perturbation",
+  "minutes": 29,
+  "sourcePages": [
+    88,
+    89
+  ],
+  "sourceRefs": [
+    "Lemma 9.4 and its use in Theorem 9.5 · printed pp.88–89",
+    "Teaching expansion: a single absolute-error sandwich for both signs, reciprocal legality and the redundancy of a_n→0"
+  ],
+  "lead": "每次只偏一点，重复一万次之后还可以忽略吗？误差的大小要连同它被重复的次数一起看。",
+  "sections": [
+    {
+      "id": "statement",
+      "title": "A vanishing error can leave a lasting effect",
+      "zh": "每次误差都趋零，总影响为什么还可能留下？",
+      "summary": "比较同样趋零的两种单次扰动，再寻找正确的累积尺度。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "设想一段本应保持数量不变的过程，却在每次更新时多乘了一个1+aₙ。整个第n版方案重复同一个倍率n次，总倍率便是(1+aₙ)ⁿ。注意aₙ表示这一版的单次误差，不是在同一个乘积中依次使用a₁、a₂、……。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Plan",
+            "Error per repetition",
+            "Repetitions",
+            "Total multiplier"
+          ],
+          "rows": [
+            [
+              "First",
+              "1/n",
+              "n",
+              "(1+1/n)ⁿ"
+            ],
+            [
+              "Second",
+              "1/n²",
+              "n",
+              "(1+1/n²)ⁿ"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "两种单次误差都趋零，但第一种总倍率趋向exp(1)，严格大于1；第二种才趋向1。你若只检查aₙ→0，就看不出两版过程留下的差别。应当把重复次数n也放进误差尺度中。"
+        },
+        {
+          "type": "math",
+          "tex": "a_n=\\frac1n:\\ na_n=1;\\qquad a_n=\\frac1{n^2}:\\ na_n=\\frac1n\\longrightarrow0."
+        },
+        {
+          "type": "callout",
+          "title": "Perturbation lemma",
+          "text": "If $(a_n)$ is real and $n a_n\\to0$, then $(1+a_n)^n\\to1$. In particular, $a_n\\to0$ follows and $1+a_n>0$ eventually.",
+          "tone": "insight"
+        },
+        {
+          "type": "p",
+          "text": "为什么看n aₙ？一阶累计直觉给出这个候选尺度，完整证明还必须控制乘法中的高阶项。下面用Bernoulli不等式把总倍率夹在1−n|aₙ|与1/(1−n|aₙ|)之间，两端都趋向1，才真正兑现“可以忽略”。"
+        }
+      ]
+    },
+    {
+      "id": "bounds",
+      "title": "Bernoulli bounds both signs through the absolute error",
+      "zh": "先让所有分母严格正",
+      "summary": "再用一个统一夹逼。",
+      "blocks": [
+        {
+          "type": "math",
+          "tex": "t_n=|a_n|,\\qquad 1-nt_n\\le(1+a_n)^n\\le\\frac1{1-nt_n}\\quad\\text{eventually}."
+        },
+        {
+          "type": "p",
+          "text": "因为 $nt_n\\to0$，最终 $nt_n<1/2$，于是 $t_n<1$、$1-nt_n>0$。这些条件既保证负扰动的底数为正，也保证上界取倒数合法。"
+        },
+        {
+          "type": "proof",
+          "title": "The finite Bernoulli inequality used here",
+          "given": "Let $t\\ge-1$ and $r\\in\\mathbb N$.",
+          "goal": "Show $(1+t)^r\\ge1+rt$.",
+          "steps": [
+            {
+              "title": "Start with one factor",
+              "body": "For $r=1$ the statement is equality.",
+              "why": "归纳不需要预先假定指数函数或对数。"
+            },
+            {
+              "title": "Multiply by a nonnegative factor",
+              "body": "If $(1+t)^r\\ge1+rt$, multiply by $1+t\\ge0$ to obtain $(1+t)^{r+1}\\ge(1+rt)(1+t)=1+(r+1)t+rt^2\\ge1+(r+1)t$.",
+              "why": "即使线性下界本身为负，乘非负数仍保持次序，平方项则非负。"
+            }
+          ],
+          "conclusion": "Induction proves the inequality for all positive integers r."
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "title": "Control the whole repeated product without logarithms",
+      "zh": "下界直接用 Bernoulli",
+      "summary": "上界先控制倒数，再反转。",
+      "blocks": [
+        {
+          "type": "proof",
+          "title": "A two-sided perturbation sandwich",
+          "given": "Assume $na_n\\to0$ and set $t_n=|a_n|$. Work after $nt_n<1/2$.",
+          "goal": "Prove $(1+a_n)^n\\to1$.",
+          "steps": [
+            {
+              "title": "Obtain the lower bound",
+              "body": "Since $1+a_n\\ge1-t_n>0$, $(1+a_n)^n\\ge(1-t_n)^n\\ge1-nt_n$ by Bernoulli.",
+              "why": "把正负扰动统一收进绝对值下界，整数幂保持正底数的次序。"
+            },
+            {
+              "title": "Obtain the upper bound",
+              "body": "We have $(1+t_n)^{-n}=(1-t_n/(1+t_n))^n\\ge1-nt_n/(1+t_n)\\ge1-nt_n>0$. Taking reciprocals yields $(1+t_n)^n\\le1/(1-nt_n)$, and $(1+a_n)^n\\le(1+t_n)^n$.",
+              "why": "上界不是直接假定的标准式；正倒数反转次序，并明确检查分母。"
+            },
+            {
+              "title": "Squeeze the repeated product",
+              "body": "Both $1-nt_n$ and $1/(1-nt_n)$ tend to one. The squeeze theorem therefore gives $(1+a_n)^n\\to1$.",
+              "why": "对全部晚指标成立的夹逼控制整列，不只是选中的子列。"
+            }
+          ],
+          "conclusion": "The perturbation disappears after n repetitions."
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "title": "An error of order 1/n need not disappear after n repetitions",
+      "zh": "普通趋零条件不够",
+      "summary": "二阶误差与一阶误差有不同效果。",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Perturbation",
+            "Accumulated scale",
+            "Limit of the repeated product"
+          ],
+          "rows": [
+            [
+              "$a_n=c/n^2$",
+              "$na_n=c/n\\to0$",
+              "1 by the lemma"
+            ],
+            [
+              "$a_n=1/n$",
+              "$na_n=1$",
+              "$\\exp(1)=e>1$"
+            ],
+            [
+              "$a_n=0$",
+              "$na_n=0$",
+              "Identically 1"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "第二行保留 $a_n\\to0$ 却去掉累积条件，结果不再为一，说明“每次误差越来越小”不是足够理由。本引理是一个有明确尺度的充分条件。"
+        },
+        {
+          "type": "p",
+          "text": "还需防止一个常见误读：n aₙ是帮助判断总倍率能否回到1的控制量，并没有说总误差精确等于n aₙ。比如aₙ=1/n时，这个量等于1，总倍率却趋向exp(1)，并不是2。"
+        }
+      ]
+    },
+    {
+      "id": "normalisation",
+      "title": "Factor a relative perturbation, not just the visible extra term",
+      "zh": "附着在变化基底上的误差需要除以基底",
+      "summary": "精确等式先于量级直觉。",
+      "blocks": [
+        {
+          "type": "math",
+          "tex": "\\left(1+\\frac{x+y}{n}+\\frac{xy}{n^2}\\right)^n=\\left(1+\\frac{x+y}{n}\\right)^n(1+b_n)^n,\\quad b_n=\\frac{xy}{n^2(1+(x+y)/n)}."
+        },
+        {
+          "type": "p",
+          "text": "不能只看见 $xy/n^2$ 就直接把原式拆成另一个基底乘 $(1+xy/n^2)^n$，那不是精确因式分解。正确的相对误差是 $b_n$，其分母最终靠近一，因而 $nb_n\\to0$。"
+        }
+      ]
+    },
+    {
+      "id": "dependence",
+      "title": "The lemma must precede the exponential addition law",
+      "zh": "不提前使用 log 或指数连续性",
+      "summary": "有限不等式提供独立的支点。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "用 log 把幂转成 $n\\log(1+a_n)$ 也能启发理解，但当前 log 还没有定义，而且其小量性质需要后续证明。在构造阶段用它会造成依赖循环。"
+        },
+        {
+          "type": "p",
+          "text": "这里全部估计来自有限 Bernoulli、次序与夹逼。它能在不预用指数法则的情况下证明指数法则，因此是整条构造链中必要的连接。"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "单次误差趋零不够；重复n次的乘法扰动以n aₙ→0作为可忽略的充分条件。",
+    "用绝对值统一夹逼，可同时处理两种符号。",
+    "取倒数前必须确认下界与分母严格正。",
+    "加法法则所需的扰动是精确因式分解后的相对误差。"
+  ],
+  "connections": [
+    {
+      "id": "squeeze",
+      "reason": "两条都趋一的边界提供重复乘积极限。"
+    },
+    {
+      "id": "induction",
+      "reason": "有限 Bernoulli 由归纳证明，独立制造两侧界。"
+    },
+    {
+      "id": "exp-laws",
+      "reason": "二阶乘积误差的相对形式满足引理条件。"
+    }
+  ]
 },
 {
  id:'exp-laws',minutes:32,sourcePages:[88,89],sourceRefs:['Theorem 9.5 and Corollary 9.6 · printed pp.88–89','Correction: exp takes values in (0,∞), not (0,1)','Teaching expansion: exact relative perturbation, integer multiples and rational agreement for base e'],

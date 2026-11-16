@@ -31,32 +31,196 @@ export const subsequenceLessons:DeepLesson[]=[
  ],takeaways:['子列由严格递增自然数指标选取，数值允许重复。','n_k≥k 保证子列最终进入原列任意尾部。','子子列通过指标复合仍是原列子列。','一个子列的好行为不足以代表整列。'],connections:[{id:'sequence-definition',reason:'数列保留位置与重复，子列改变的是指标选择。'},{id:'subsequence-convergence',reason:'指标增长让极限保证传给子列。'},{id:'cluster-limits',reason:'收敛子列的目标形成聚值。'}]
 },
 {
- id:'subsequence-convergence',minutes:22,sourcePages:[75,76],sourceRefs:['Property (i) following Definition 7.19; Remark 7.22 · printed pp.75–76','Teaching expansion: direct finite/infinite proofs and one-subsequence counterexample'],
- lead:"如果所有足够晚的记录都合格，任何继续向后抽取的样本也会合格。原列收敛因此会约束全部子列。",
- sections:[
- s('statement','Every subsequence of a convergent sequence has the same limit','不是仅存在一条好子列','有限目标与有符号无穷都能继承。',
- {"type":"p","text":"一条误差列真正趋零时，只看周末、偶数日或平方编号的记录，也仍趋零。但某个抽样表现稳定，并不能排除被跳过的记录持续偏离。"},
-        {"type":"p","text":"合法子列的指标终会越过原列的每个固定 N，因而继承同一目标。证明方向从整列到子列，倒用时必须补充覆盖全部后项的条件。"},
-        callout('Subsequence limit inheritance',String.raw`If $a_n\to L\in\mathbb R$ and $(a_{n_k})$ is any subsequence, then $a_{n_k}\to L$. The same implication holds for $+\infty $, $-\infty $ and magnitude escape.`),
- p(String.raw`关键前提是原数列本身已经有相应极限。不能因为一个子列有极限，就把这个定理倒过来宣布全部项都收敛。`)),
- s('proof','Use the original threshold with the index-growth lemma','无需重新估计函数值','同一个 N 就能服务子列尾部。',
- proof('Finite limits pass to every subsequence',String.raw`Assume $a_n\to L$ and $n_k$ is strictly increasing in N.`,String.raw`Show $a_{n_k}\to L$.`,[
- {title:'Obtain the original tail guarantee',body:String.raw`For $ε>0$ choose N so that $n\ge N$ implies $|a_n-L|<ε$.`,why:'原列给的是全部晚指标，不挑选特定路径。'},
- {title:'Enter the tail through index growth',body:String.raw`For $k\ge N$, $n_k\ge k\ge N$, so $|a_{n_k}-L|<ε$.`,why:'严格指标增长补上从子列指标 k 到原列指标 n_k 的桥。'}
- ],String.raw`The subsequence converges to the same L.`)),
- s('infinite','Threshold escape also survives selection','输出很大这个保证不依赖是否漏项','仍须保持原有符号结论。',
- p(String.raw`若 $a_n\to +\infty $，给 $H>0$，取原列的 $N$。$k\ge N$ 时 $n_k\ge N$，便有 $a_{n_k}>H$。负无穷与绝对值无穷完全同理，只需替换输出条件。`),
- p(String.raw`模长趋无穷不能自动升级为每个子列都正向无穷；$(-1)^{n}n$ 的偶数、奇数子列方向相反，但它们的绝对值都逃逸。`)),
- s('counterexample','One convergent subsequence cannot certify the full sequence','被跳过的无限部分仍可能阻碍收敛','同一反例同时显示量词区别。',
- p(String.raw`$a_n=(-1)^{n}$ 的偶数子列恒一，收敛到一；奇数子列恒负一。原列并不收敛。因此“存在一个收敛子列”比“所有子列收敛到同一目标”弱得多。`),
- p(String.raw`若真的知道每个子列都趋同一 L，则原列也趋 L，因为取 $n_k=k$ 就把原列本身作为一个合法子列。另一种常用充分条件是：每个子列都还能抽出趋 L 的子子列，反向可用固定误差的坏子列反证。`)),
- s('nonconvergence','Two incompatible subsequence limits rule out a finite limit','无需遍历全部可能目标','唯一性统一排除所有候选。',
- p(String.raw`若两条子列分别趋 L 与 $K$，$L\ne K$，而原列若趋 T，则继承定理迫使两条都趋 T；唯一性给 $L=T=K$，矛盾。`),
- p(String.raw`对 $a_n=(-1)^{n}+1/n$，偶数子列趋一、奇数子列趋负一，故整列无有限极限。这比只反驳目标零更强，因为一次排除了全部有限目标。`)),
- s('tail-properties','Inheritance is broader than convergence','最终界与最终不等式也保留','反方向仍要关注选择丢掉的信息。',
- p(String.raw`最终 $|a_n|\le M$、最终 $a_n>0$ 或最终 $a_n\le b_n$，都可在相同的递增指标上继承。若把两数列选不同指标，就不能直接沿用原来同指标的比较。`),
- p(String.raw`这个细节在比较子列、Cauchy 估计和 BW 构造中会反复出现：需要确认比较对象是否仍使用同一条合法指标链。`))
- ],takeaways:['整列极限传给任意子列且目标不变。','证明依赖 n_k≥k，而不需重做数值估计。','一条好子列不够，两条不同目标子列可排除整列收敛。','同指标的尾部比较要在同一条选取链上使用。'],connections:[{id:'subsequence-definition',reason:'指标增长是继承证明的核心。'},{id:'sequence-uniqueness',reason:'不同子列目标通过唯一性排除整列极限。'},{id:'unique-cluster',reason:'有界条件下唯一聚值才能反过来控制整列。'}]
+  "id": "subsequence-convergence",
+  "minutes": 22,
+  "sourcePages": [
+    75,
+    76
+  ],
+  "sourceRefs": [
+    "Property (i) following Definition 7.19; Remark 7.22 · printed pp.75–76",
+    "Teaching expansion: direct finite/infinite proofs and one-subsequence counterexample"
+  ],
+  "lead": "一份只保留好时刻的剪辑，可以把反复失常呈现得始终稳定。子列让我们看清：抽样能继承什么，又可能遮掉什么。",
+  "sections": [
+    {
+      "id": "statement",
+      "title": "What does a highlight reel leave out?",
+      "zh": "看到的样本都很好，为什么还不能判断整体？",
+      "summary": "把挑选规则写出来，再区分整列保证与一条抽样路径。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "设想一条按演出次序排列的假想误差记录：第一次0，第二次1，第三次0，第四次1，如此延续。编辑只保留奇数次演出，看到的误差就始终为0；原记录却仍反复出现同样大的偏差。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Original index n",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "rows": [
+            [
+              "Error aₙ",
+              "0",
+              "1",
+              "0",
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "Odd-index selection",
+              "Keep",
+              "Skip",
+              "Keep",
+              "Skip",
+              "Keep",
+              "Skip"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "将选择无限延续，原指标 nₖ=2k−1 严格增长，抽出的 aₙₖ 就是一条子列。这里的无限记录是数学模型；有限剪辑的作用，是让我们注意到被跳过的部分。"
+        },
+        {
+          "type": "p",
+          "text": "反过来，若原来的全部晚期误差都已小于 ε，那么再怎样保持次序地抽取，足够晚的样本也不会跑出误差带。整体收敛对每一条合法子列都作出保证："
+        },
+        {
+          "type": "callout",
+          "title": "Subsequence limit inheritance",
+          "text": "If $a_n\\to L\\in\\mathbb R$ and $(a_{n_k})$ is any subsequence, then $a_{n_k}\\to L$. The same implication holds for $+\\infty $, $-\\infty $ and magnitude escape.",
+          "tone": "insight"
+        },
+        {
+          "type": "p",
+          "text": "因此两句话的方向完全不同：“整列稳定，所以任意子列稳定”成立；“找到一条稳定子列，所以整列稳定”不成立。证明里最关键的一步，是说明抽样指标最终必越过原列的起点 N。"
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "title": "Use the original threshold with the index-growth lemma",
+      "zh": "无需重新估计函数值",
+      "summary": "同一个 N 就能服务子列尾部。",
+      "blocks": [
+        {
+          "type": "proof",
+          "title": "Finite limits pass to every subsequence",
+          "given": "Assume $a_n\\to L$ and $n_k$ is strictly increasing in N.",
+          "goal": "Show $a_{n_k}\\to L$.",
+          "steps": [
+            {
+              "title": "Obtain the original tail guarantee",
+              "body": "For $ε>0$ choose N so that $n\\ge N$ implies $|a_n-L|<ε$.",
+              "why": "原列给的是全部晚指标，不挑选特定路径。"
+            },
+            {
+              "title": "Enter the tail through index growth",
+              "body": "For $k\\ge N$, $n_k\\ge k\\ge N$, so $|a_{n_k}-L|<ε$.",
+              "why": "严格指标增长补上从子列指标 k 到原列指标 n_k 的桥。"
+            }
+          ],
+          "conclusion": "The subsequence converges to the same L."
+        }
+      ]
+    },
+    {
+      "id": "infinite",
+      "title": "Threshold escape also survives selection",
+      "zh": "输出很大这个保证不依赖是否漏项",
+      "summary": "仍须保持原有符号结论。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "若 $a_n\\to +\\infty $，给 $H>0$，取原列的 $N$。$k\\ge N$ 时 $n_k\\ge N$，便有 $a_{n_k}>H$。负无穷与绝对值无穷完全同理，只需替换输出条件。"
+        },
+        {
+          "type": "p",
+          "text": "模长趋无穷不能自动升级为每个子列都正向无穷；$(-1)^{n}n$ 的偶数、奇数子列方向相反，但它们的绝对值都逃逸。"
+        }
+      ]
+    },
+    {
+      "id": "counterexample",
+      "title": "One convergent subsequence cannot certify the full sequence",
+      "zh": "被跳过的无限部分仍可能阻碍收敛",
+      "summary": "同一反例同时显示量词区别。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "上面的0、1剪辑已经否定了逆命题。再把两种状态换成−1与1，得到同一机制的标准反例：两条抽样各自稳定，却给出不同目标。"
+        },
+        {
+          "type": "p",
+          "text": "$a_n=(-1)^{n}$ 的偶数子列恒一，收敛到一；奇数子列恒负一。原列并不收敛。因此“存在一个收敛子列”比“所有子列收敛到同一目标”弱得多。"
+        },
+        {
+          "type": "p",
+          "text": "若真的知道每个子列都趋同一 L，则原列也趋 L，因为取 $n_k=k$ 就把原列本身作为一个合法子列。另一种常用充分条件是：每个子列都还能抽出趋 L 的子子列，反向可用固定误差的坏子列反证。"
+        }
+      ]
+    },
+    {
+      "id": "nonconvergence",
+      "title": "Two incompatible subsequence limits rule out a finite limit",
+      "zh": "无需遍历全部可能目标",
+      "summary": "唯一性统一排除所有候选。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "若两条子列分别趋 L 与 $K$，$L\\ne K$，而原列若趋 T，则继承定理迫使两条都趋 T；唯一性给 $L=T=K$，矛盾。"
+        },
+        {
+          "type": "p",
+          "text": "对 $a_n=(-1)^{n}+1/n$，偶数子列趋一、奇数子列趋负一，故整列无有限极限。这比只反驳目标零更强，因为一次排除了全部有限目标。"
+        }
+      ]
+    },
+    {
+      "id": "tail-properties",
+      "title": "Inheritance is broader than convergence",
+      "zh": "最终界与最终不等式也保留",
+      "summary": "反方向仍要关注选择丢掉的信息。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "最终 $|a_n|\\le M$、最终 $a_n>0$ 或最终 $a_n\\le b_n$，都可在相同的递增指标上继承。若把两数列选不同指标，就不能直接沿用原来同指标的比较。"
+        },
+        {
+          "type": "p",
+          "text": "这个细节在比较子列、Cauchy 估计和 BW 构造中会反复出现：需要确认比较对象是否仍使用同一条合法指标链。"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "整列收敛控制每条合法子列；一条好子列无法替被遗漏的记录作保证。",
+    "证明依赖 n_k≥k，而不需重做数值估计。",
+    "一条好子列不够，两条不同目标子列可排除整列收敛。",
+    "同指标的尾部比较要在同一条选取链上使用。"
+  ],
+  "connections": [
+    {
+      "id": "subsequence-definition",
+      "reason": "指标增长是继承证明的核心。"
+    },
+    {
+      "id": "sequence-uniqueness",
+      "reason": "不同子列目标通过唯一性排除整列极限。"
+    },
+    {
+      "id": "unique-cluster",
+      "reason": "有界条件下唯一聚值才能反过来控制整列。"
+    }
+  ]
 },
 {
  id:'monotone-subsequence',minutes:26,sourcePages:[75,76],sourceRefs:['Proposition 7.20 and proof · printed pp.75–76','Teaching expansion: no-floor-index case and deterministic least-index selections'],

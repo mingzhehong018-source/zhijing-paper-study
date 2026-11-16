@@ -1,34 +1,179 @@
 import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-types';
 export const cauchyLessons:DeepLesson[]=[
 {
- id:'cauchy',minutes:26,sourcePages:[78,78],sourceRefs:['Definition 7.33 · printed p.78','Teaching expansion: two free tail indices, full boundedness and nonuniform adjacent gaps'],
- lead:"不知道终点在哪里，也可以检查晚期结果彼此是否一致。柯西条件把收敛的检验从目标距离转向尾部内部距离。",
- sections:[
- s('definition','All sufficiently late pairs must be close','两个指标都可以独立变化','不是只比较相邻项。',
- {"type":"p","text":"设想一串高精度测量，最终任意两次晚期读数都能靠得任意近。只比较相邻两次不够：每次仅移动一点，也可能在长时间里累积出巨大漂移。"},
-        {"type":"p","text":"Cauchy 要求选定 N 后，所有 m、n≥N 的两两距离都小于 ε。它没有先指定 L；终点是否存在于当前数系，还要靠完备性。"},
-        callout('Cauchy sequence',String.raw`A real sequence $(a_n)$ is Cauchy if $\forall\varepsilon>0\ \exists N\in\mathbb N\ \forall m,n\ge N:\ |a_n-a_m|<\varepsilon$. No limit value is part of this definition.`),
- p(String.raw`N 在看到精度后选定，然后服务全部两两晚项，不能随着 m 或 n 改。固定一对很近、无限多对很近，或相邻差趋零，都比这个条件弱。`)),
- s('example','A reciprocal tail is internally small','两个指标用同一个阈值控制','不必先知道它趋零才能证明 Cauchy。',
- proof('The reciprocal sequence is Cauchy directly',String.raw`Let $a_n=1/n$.`,String.raw`Verify the Cauchy definition without using its limit.`,[
- {title:'Choose a shared threshold',body:String.raw`Given $ε>0$, choose $N\in N$ with $2/N<ε$.`,why:'AP 保证能给两个误差同时留出足够尺度。'},
- {title:'Check any two late indices',body:String.raw`For $m,n\ge N$, $|1/n-1/m|\le 1/n+1/m\le 2/N<ε$.`,why:'两个自由指标都被同一个 N 控制，而非一个固定参考指标。'}
- ],String.raw`Thus (1/n) is Cauchy.`)),
- s('boundedness','Cauchy gives a global bound after adding the finite head','先固定一个晚参考项','单个尾部界还不覆盖全部指标。',
- proof('Every Cauchy sequence is bounded',String.raw`Assume $(a_n)$ is Cauchy.`,String.raw`Construct a bound for every term.`,[
- {title:'Anchor the unit-tolerance tail',body:String.raw`For $ε=1$ choose N with $|a_n-a_m|<1$ for $m,n\ge N$. Fix $m=N$. Then $|a_n|\le |a_N|+1$ for $n\ge N$.`,why:'Cauchy 的双指标条件允许把一个晚指标固定为参考。'},
- {title:'Include every earlier term',body:String.raw`Let $M=1+\operatorname{max}(\{|a_N|+1\}\cup \{|a_j|:1\le j<N\})$. This finite nonempty set gives $M>0$ and $|a_n|\le M$ for all n.`,why:'前段可能很大，必须单独收入有限最大值；N=1 也保留固定候选。'}
- ],String.raw`The entire Cauchy sequence is bounded.`)),
- s('adjacent','Vanishing adjacent gaps do not imply Cauchy','小步长仍可累积成固定总距离','自由的远端指标是本质。',
- p(String.raw`令 $H_n=\sum _{k=1}^n1/k$。相邻差 $H_{n+1}-H_n=1/(n+1)\to 0$，但 $H_{2n}-H_n=\sum _{k=n+1}^{2n}1/k\ge n/(2n)=1/2$。给 $ε_{0}=1/4$，任意起点后仍可选 $m=2n$，使两晚项距离不小。`),
- p(String.raw`因此“每一步越来越小”不保证全尾部挤在一起。Cauchy 要求对所有 m,n 同时成立，正是在排除这种累积漂移。`)),
- s('negation','One fixed separation recurring arbitrarily late refutes Cauchy','坏的两项可依赖起点','不需要同一对项永远留在尾部。',
- m(String.raw`\neg\mathrm{Cauchy}\iff\exists\varepsilon_0>0\ \forall N\ \exists m,n\ge N:\ |a_n-a_m|\ge\varepsilon_0.`),
- p(String.raw`交替单位列每个尾部都有一和负一，固定距离二使它不是 Cauchy。上面的调和部分和则用越来越远的一对指标反驳，不需要原项本身振幅固定。`)),
- s('environment','The definition is internal but the limit may leave the number system','Cauchy 与同域收敛需要区分','R 的完备性将补上存在目标。',
- p(String.raw`有理数可构成趋 $\sqrt{2}$ 的 Cauchy 数列：例如 $q_n=\operatorname{floor}(10^{n}\sqrt{2})/10^{n}$，每项有理，误差小于 $10^{-n}$，所以任意两晚项距离很小；但它没有有理数极限。`),
- p(String.raw`同一列作为实数列则收敛。Cauchy 条件的距离估计没变，变的是极限是否属于研究环境。下一篇会明确 R 中双向准则的完备性入口。`))
- ],takeaways:['Cauchy 同时控制全部晚指标对，不预设极限。','固定一个晚参考项再加有限前段可证明全局有界。','相邻差趋零不够，调和部分和给出反例。','Cauchy 能否收敛于原数系取决于完备性。'],connections:[{id:'quantifiers',reason:'两个自由指标与统一阈值决定条件强度。'},{id:'cauchy-criterion',reason:'实数完备性将内部一致性转成实际有限极限。'},{id:'series-cauchy',reason:'部分和的 Cauchy 条件就是任意有限尾和控制。'}]
+  "id": "cauchy",
+  "minutes": 26,
+  "sourcePages": [
+    78,
+    78
+  ],
+  "sourceRefs": [
+    "Definition 7.33 · printed p.78",
+    "Teaching expansion: two free tail indices, full boundedness and nonuniform adjacent gaps"
+  ],
+  "lead": "不知道正确答案是多少，能不能先知道一连串答案是否正在稳定下来？柯西条件把目光从未知终点，转向晚期结果彼此的距离。",
+  "sections": [
+    {
+      "id": "definition",
+      "title": "Can stability be checked before the target is known?",
+      "zh": "没有标准答案时，先比较什么？",
+      "summary": "检查全部晚期读数之间的距离，同时分清稳定与准确。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "你在反复测量同一个长度，却没有真值可供对照。读数依次为11、10.5、10.333…，规则是 aₙ=10+1/n。现在先不猜终点，而问：只要测得足够晚，任意两次读数能否都靠得很近？"
+        },
+        {
+          "type": "math",
+          "tex": "a_n=10+\\frac1n,\\qquad |a_n-a_m|=\\left|\\frac1n-\\frac1m\\right|\\le\\frac2N\\quad(m,n\\ge N)."
+        },
+        {
+          "type": "p",
+          "text": "给定任何正容差 ε，只需选 N>2/ε，上式便同时控制第 N 次之后的每一对读数。共同的10被相减消掉了：我们甚至不需要先给终点命名，就能验证内部一致性。柯西条件把这种检查抽出来。"
+        },
+        {
+          "type": "callout",
+          "title": "Cauchy sequence",
+          "text": "A real sequence $(a_n)$ is Cauchy if $\\forall\\varepsilon>0\\ \\exists N\\in\\mathbb N\\ \\forall m,n\\ge N:\\ |a_n-a_m|<\\varepsilon$. No limit value is part of this definition.",
+          "tone": "insight"
+        },
+        {
+          "type": "p",
+          "text": "两个指标 m、n 都可任意选，不能只比较相邻两次。相邻差很小，很多小变化仍可能累积成一次大漂移；后面会用调和部分和给出精确反例。"
+        },
+        {
+          "type": "p",
+          "text": "这里检查的是稳定性，并没有测出真值。若这把尺始终带着固定偏差，稳定读数仍可能不准确。在实数中，柯西条件最终保证某个极限存在；它不保证那个极限就是现实中希望测到的值。"
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "A reciprocal tail is internally small",
+      "zh": "减去固定偏移，直接检查两两晚项",
+      "summary": "不必先知道它趋零才能证明 Cauchy。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "测量模型中的固定10完全不影响两两距离，因此只需证明核心数列1/n满足柯西条件。下面按“给容差—选共同起点—检查任意两项”的顺序写完整证明。"
+        },
+        {
+          "type": "proof",
+          "title": "The reciprocal sequence is Cauchy directly",
+          "given": "Let $a_n=1/n$.",
+          "goal": "Verify the Cauchy definition without using its limit.",
+          "steps": [
+            {
+              "title": "Choose a shared threshold",
+              "body": "Given $ε>0$, choose $N\\in N$ with $2/N<ε$.",
+              "why": "AP 保证能给两个误差同时留出足够尺度。"
+            },
+            {
+              "title": "Check any two late indices",
+              "body": "For $m,n\\ge N$, $|1/n-1/m|\\le 1/n+1/m\\le 2/N<ε$.",
+              "why": "两个自由指标都被同一个 N 控制，而非一个固定参考指标。"
+            }
+          ],
+          "conclusion": "Thus (1/n) is Cauchy."
+        }
+      ]
+    },
+    {
+      "id": "boundedness",
+      "title": "Cauchy gives a global bound after adding the finite head",
+      "zh": "先固定一个晚参考项",
+      "summary": "单个尾部界还不覆盖全部指标。",
+      "blocks": [
+        {
+          "type": "proof",
+          "title": "Every Cauchy sequence is bounded",
+          "given": "Assume $(a_n)$ is Cauchy.",
+          "goal": "Construct a bound for every term.",
+          "steps": [
+            {
+              "title": "Anchor the unit-tolerance tail",
+              "body": "For $ε=1$ choose N with $|a_n-a_m|<1$ for $m,n\\ge N$. Fix $m=N$. Then $|a_n|\\le |a_N|+1$ for $n\\ge N$.",
+              "why": "Cauchy 的双指标条件允许把一个晚指标固定为参考。"
+            },
+            {
+              "title": "Include every earlier term",
+              "body": "Let $M=1+\\operatorname{max}(\\{|a_N|+1\\}\\cup \\{|a_j|:1\\le j<N\\})$. This finite nonempty set gives $M>0$ and $|a_n|\\le M$ for all n.",
+              "why": "前段可能很大，必须单独收入有限最大值；N=1 也保留固定候选。"
+            }
+          ],
+          "conclusion": "The entire Cauchy sequence is bounded."
+        }
+      ]
+    },
+    {
+      "id": "adjacent",
+      "title": "Vanishing adjacent gaps do not imply Cauchy",
+      "zh": "小步长仍可累积成固定总距离",
+      "summary": "自由的远端指标是本质。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "令 $H_n=\\sum _{k=1}^n1/k$。相邻差 $H_{n+1}-H_n=1/(n+1)\\to 0$，但 $H_{2n}-H_n=\\sum _{k=n+1}^{2n}1/k\\ge n/(2n)=1/2$。给 $ε_{0}=1/4$，任意起点后仍可选 $m=2n$，使两晚项距离不小。"
+        },
+        {
+          "type": "p",
+          "text": "因此“每一步越来越小”不保证全尾部挤在一起。Cauchy 要求对所有 m,n 同时成立，正是在排除这种累积漂移。"
+        }
+      ]
+    },
+    {
+      "id": "negation",
+      "title": "One fixed separation recurring arbitrarily late refutes Cauchy",
+      "zh": "坏的两项可依赖起点",
+      "summary": "不需要同一对项永远留在尾部。",
+      "blocks": [
+        {
+          "type": "math",
+          "tex": "\\neg\\mathrm{Cauchy}\\iff\\exists\\varepsilon_0>0\\ \\forall N\\ \\exists m,n\\ge N:\\ |a_n-a_m|\\ge\\varepsilon_0."
+        },
+        {
+          "type": "p",
+          "text": "交替单位列每个尾部都有一和负一，固定距离二使它不是 Cauchy。上面的调和部分和则用越来越远的一对指标反驳，不需要原项本身振幅固定。"
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "The definition is internal but the limit may leave the number system",
+      "zh": "Cauchy 与同域收敛需要区分",
+      "summary": "R 的完备性将补上存在目标。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "有理数可构成趋 $\\sqrt{2}$ 的 Cauchy 数列：例如 $q_n=\\operatorname{floor}(10^{n}\\sqrt{2})/10^{n}$，每项有理，误差小于 $10^{-n}$，所以任意两晚项距离很小；但它没有有理数极限。"
+        },
+        {
+          "type": "p",
+          "text": "同一列作为实数列则收敛。Cauchy 条件的距离估计没变，变的是极限是否属于研究环境。下一篇会明确 R 中双向准则的完备性入口。"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "不必预先知道极限，也能检查任意两项晚期结果是否彼此接近；稳定不等于测量准确。",
+    "固定一个晚参考项再加有限前段可证明全局有界。",
+    "相邻差趋零不够，调和部分和给出反例。",
+    "Cauchy 能否收敛于原数系取决于完备性。"
+  ],
+  "connections": [
+    {
+      "id": "quantifiers",
+      "reason": "两个自由指标与统一阈值决定条件强度。"
+    },
+    {
+      "id": "cauchy-criterion",
+      "reason": "实数完备性将内部一致性转成实际有限极限。"
+    },
+    {
+      "id": "series-cauchy",
+      "reason": "部分和的 Cauchy 条件就是任意有限尾和控制。"
+    }
+  ]
 },
 {
  id:'cauchy-criterion',minutes:27,sourcePages:[78,78],sourceRefs:['Theorem 7.34 · printed p.78','Corrections: include the finite head in boundedness and rescale tolerance explicitly to ε/2','Teaching expansion: one fixed late subsequence anchor controls the full tail'],

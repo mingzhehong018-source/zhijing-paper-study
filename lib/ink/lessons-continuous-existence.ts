@@ -174,32 +174,198 @@ export const continuousExistenceLessons:DeepLesson[]=[
  ],takeaways:['实际次数为正奇数、系数实且首项非零时必有实根。','最高次项控制尾部符号，有限端点承接零点定理。','偶次可能有根也可能无根。','奇次不保证唯一，严格单调可另加唯一性。'],connections:[{id:'limits-at-infinity',reason:'尾部首项比较提供相反符号。'},{id:'bolzano',reason:'有限异号端点间存在零点。'},{id:'monotonicity',reason:'额外严格单调性可保证根唯一。'}]
 },
 {
- id:'intermediate-value',minutes:28,sourcePages:[64,65],sourceRefs:['Corollary 6.9 · printed pp.64–65','Correction: order extremising inputs before applying the zero theorem','Teaching expansion: interval image and non-uniqueness'],
- lead:"连续变化若已经取到两个数值，就不能漏掉它们之间的某个目标。介值定理把“没有跳过”变成存在保证。",
- sections:[
- s('statement','A continuous interval image has no missing intermediate values','不需要单调，也不要求目标唯一出现','先给两点版本，再推整个闭区间版本。',
- {"type":"p","text":"在理想连续的升温过程中，若某时为 15 度、后来为 25 度，就曾经过 20 度。它不要求一直升温；来回波动也不改变这个存在结论。"},
-        {"type":"p","text":"固定两个输入及其中间目标 y，连续性保证存在某个中间输入 c 使 f(c)=y。不保证达到次数或位置唯一，也不能据两个端点确定整段走势。"},
-        callout('Intermediate value theorem',String.raw`Let f be continuous on an interval I. If u,v∈I and y lies between $f(u)$ and $f(v)$, then there exists c between u and v with $f(c)=y$. Endpoints are allowed when y equals an endpoint value.`),
- p(String.raw`若 y 严格位于两个不同函数值之间，则可选 c 严格在两个输入之间。两个输入谁大谁小不由函数值大小决定，尤其函数未必递增。`)),
- s('proof','Shift the desired value to zero','目标值 y 是常数，不是新的输入','先处理等号，再应用严格异号结论。',
- proof('Intermediate values from Bolzano',String.raw`Let f be continuous on I and let y lie between $f(u)$,$f(v)$.`,String.raw`Find c∈[min{u,v},max{u,v}] with $f(c)=y$.`,[
- {title:'Handle attained endpoint targets',body:String.raw`If $y=f(u)$ or $y=f(v)$, choose the corresponding input. If $f(u)=f(v)$, this already covers every allowed target.`,why:'等号不满足严格异号前提，但已有直接见证。'},
- {title:'Form a legal closed subinterval',body:String.raw`Otherwise define $a=\min \{u,v\}$, $b=\max \{u,v\}$. Then $a<b$ and $[a,b]\subseteq I$ because I is an interval. Set $g(x)=f(x)-y$.`,why:'极值输入或给定输入不必按函数值顺序排列，必须先排序实际位置。'},
- {title:'Check opposite signs and continuity',body:String.raw`The function g is continuous on [a,b], and $g(a)g(b)<0$ because y is strictly between the endpoint values. Bolzano gives $c\in (a,b)$ with $g(c)$=0.`,why:'平移后的零点就是原函数达到目标 y。'}
- ],String.raw`Thus $f(c)=y$ for an input between u and v.`)),
- s('closed-image','On a closed bounded interval, the image is [m,M]','极值定理给端点，介值定理补满中间','两项整体结构共同工作。',
- p(String.raw`若 f:[a,b]→R 连续且 $a\le b$，极值定理给 m=min $f([a,b])$、M=max $f([a,b])$，并有取得它们的输入 $x_m$、$x_M$。对 y∈[m,M]，前面的两点版本给输出 y，所以像恰为 [m,M]。`),
- p(String.raw`即使 $x_m$>$x_M$，也只需在 [min{$x_m$,$x_M$},max{$x_m$,$x_M$}] 上应用证明。不能照函数值的大小把输入默认排成 $x_m$<$x_M$。a=b 的单点情况直接成立。`)),
- s('nonunique','Intermediate targets may have several preimages','存在不等于函数可逆','单调性是另一项结构。',
- p(String.raw`$f(x)=x^2$ 在 $[-1,1]$ 的像为 $[0,1]$，每个 y∈$(0,1]$ 有两个输入 ±sqrt(y)。它连续并有介值性质，却不是这个域上的单射。`),
- p(String.raw`反过来，仅有介值性质也不足以保证连续，连续性是本定理的充分前提而非该性质的等价定义。这里不使用“一笔画”图像替代正式 ε–δ 定义。`)),
- s('domain','A disconnected domain can omit whole bands of outputs','定义域的区间条件不可隐藏','每个分块连续不足以跨越间隙。',
- p(String.raw`在 A=$\{0,1\}$ 上 $f(x)=x$ 连续，却没有输出 1/2。每个点在 A 中孤立，连续性成立；失败的是两输入之间的整段区间不在定义域内。`),
- p(String.raw`更一般，连续函数把连通集映成连通集。在 R 中非空连通集就是区间，因此介值定理是这种结构保持的具体表达。正式证明也可用目标值两侧开集拉回，形成假定的定义域分离。`)),
- s('application','Existence can be posed as a level-set question','求 f(x)=y 与求 f(x)−y=0 完全相同','前提决定能不能安全迁移。',
- p(String.raw`根式存在就是 xⁿ 达到任意给定非负值的问题；反函数的像不遗漏值也依赖区间上的介值性质。每次都先确认目标位于实际端点函数值之间，再引入平移函数。`),
- p(String.raw`定理没有告诉你位置的精确公式，也没有承诺连续函数在开或无界区间取到像的上下边界。闭区间像为闭区间的结论，额外使用了紧性和非空性。`))
- ],takeaways:['连续区间函数不漏掉两输出之间的值。','平移目标变零点，等号情形先给直接见证。','极值输入需按位置排序，而非按输出大小默认排序。','存在不等于唯一或可逆，定义域区间条件不可删。'],connections:[{id:'bolzano',reason:'任意目标平移后应用零点定理。'},{id:'weierstrass',reason:'闭区间像的端点由极值定理取得。'},{id:'continuous-inverse',reason:'介值性质使严格单调连续函数的像没有遗漏。'}]
+  "id": "intermediate-value",
+  "minutes": 28,
+  "sourcePages": [
+    64,
+    65
+  ],
+  "sourceRefs": [
+    "Corollary 6.9 · printed pp.64–65",
+    "Correction: order extremising inputs before applying the zero theorem",
+    "Teaching expansion: interval image and non-uniqueness",
+    "Teaching expansion: two continuous mountain journeys, synchronized clock parameter; additional complete IVT application proof"
+  ],
+  "lead": "同样8点出发、10点结束，昨天上山，今天下山。只要高度连续变化，即使速度完全不同，两天也必有一个钟点恰好处在同一高度。这个没有测过的重合，为什么躲不开？",
+  "sections": [
+    {
+      "id": "statement",
+      "title": "Two days, one matching height",
+      "zh": "同一个钟点、同一个高度，为什么躲不开？",
+      "summary": "把跨越两天的比较，变成同一时间区间上的连续函数。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "设想你昨天8点从山脚出发，10点到达山顶；今天同样8点从山顶出发，10点回到山脚。途中可以停留，也可以折返，只要求高度随时间连续变化。是否必有一个钟点，比如9点17分，在两天都对应同一个高度？"
+        },
+        {
+          "type": "p",
+          "text": "现在把两段录像放在一起，从8点同步播放：开头，昨天的你在山脚，今天的你在山顶；结尾，两人的上下关系刚好交换。要交换这份高低次序，它们之间的高度差就必须经过零。"
+        },
+        {
+          "type": "math",
+          "tex": "d(t)=h_{\\mathrm{up}}(t)-h_{\\mathrm{down}}(t),\\qquad d(0)=-H<0,\\quad d(1)=H>0."
+        },
+        {
+          "type": "p",
+          "text": "这里把8点到10点归一化为t∈[0,1]，山脚高度设为0，山顶为H>0。d连续，因为两条高度函数连续。异号定理保证某个c满足d(c)=0，也就是同一钟点的两段录像显示同一高度。无需事先知道速度，更不需要速度相同。"
+        },
+        {
+          "type": "p",
+          "text": "“高度差达到0”只是一般问题“连续函数达到中间目标y”的一个特例。把任意目标减掉，就都能转成零点问题："
+        },
+        {
+          "type": "callout",
+          "title": "Intermediate value theorem",
+          "text": "Let f be continuous on an interval I. If u,v∈I and y lies between $f(u)$ and $f(v)$, then there exists c between u and v with $f(c)=y$. Endpoints are allowed when y equals an endpoint value.",
+          "tone": "insight"
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "title": "Shift the desired value to zero",
+      "zh": "目标值 y 是常数，不是新的输入",
+      "summary": "先处理等号，再应用严格异号结论。",
+      "blocks": [
+        {
+          "type": "proof",
+          "title": "Intermediate values from Bolzano",
+          "given": "Let f be continuous on I and let y lie between $f(u)$,$f(v)$.",
+          "goal": "Find c∈[min{u,v},max{u,v}] with $f(c)=y$.",
+          "steps": [
+            {
+              "title": "Handle attained endpoint targets",
+              "body": "If $y=f(u)$ or $y=f(v)$, choose the corresponding input. If $f(u)=f(v)$, this already covers every allowed target.",
+              "why": "等号不满足严格异号前提，但已有直接见证。"
+            },
+            {
+              "title": "Form a legal closed subinterval",
+              "body": "Otherwise define $a=\\min \\{u,v\\}$, $b=\\max \\{u,v\\}$. Then $a<b$ and $[a,b]\\subseteq I$ because I is an interval. Set $g(x)=f(x)-y$.",
+              "why": "极值输入或给定输入不必按函数值顺序排列，必须先排序实际位置。"
+            },
+            {
+              "title": "Check opposite signs and continuity",
+              "body": "The function g is continuous on [a,b], and $g(a)g(b)<0$ because y is strictly between the endpoint values. Bolzano gives $c\\in (a,b)$ with $g(c)$=0.",
+              "why": "平移后的零点就是原函数达到目标 y。"
+            }
+          ],
+          "conclusion": "Thus $f(c)=y$ for an input between u and v."
+        }
+      ]
+    },
+    {
+      "id": "closed-image",
+      "title": "On a closed bounded interval, the image is [m,M]",
+      "zh": "极值定理给端点，介值定理补满中间",
+      "summary": "两项整体结构共同工作。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "若 f:[a,b]→R 连续且 $a\\le b$，极值定理给 m=min $f([a,b])$、M=max $f([a,b])$，并有取得它们的输入 $x_m$、$x_M$。对 y∈[m,M]，前面的两点版本给输出 y，所以像恰为 [m,M]。"
+        },
+        {
+          "type": "p",
+          "text": "即使 $x_m$>$x_M$，也只需在 [min{$x_m$,$x_M$},max{$x_m$,$x_M$}] 上应用证明。不能照函数值的大小把输入默认排成 $x_m$<$x_M$。a=b 的单点情况直接成立。"
+        }
+      ]
+    },
+    {
+      "id": "nonunique",
+      "title": "Intermediate targets may have several preimages",
+      "zh": "存在不等于函数可逆",
+      "summary": "单调性是另一项结构。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "$f(x)=x^2$ 在 $[-1,1]$ 的像为 $[0,1]$，每个 y∈$(0,1]$ 有两个输入 ±sqrt(y)。它连续并有介值性质，却不是这个域上的单射。"
+        },
+        {
+          "type": "p",
+          "text": "反过来，仅有介值性质也不足以保证连续，连续性是本定理的充分前提而非该性质的等价定义。这里不使用“一笔画”图像替代正式 ε–δ 定义。"
+        }
+      ]
+    },
+    {
+      "id": "domain",
+      "title": "A disconnected domain can omit whole bands of outputs",
+      "zh": "定义域的区间条件不可隐藏",
+      "summary": "每个分块连续不足以跨越间隙。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在 A=$\\{0,1\\}$ 上 $f(x)=x$ 连续，却没有输出 1/2。每个点在 A 中孤立，连续性成立；失败的是两输入之间的整段区间不在定义域内。"
+        },
+        {
+          "type": "p",
+          "text": "更一般，连续函数把连通集映成连通集。在 R 中非空连通集就是区间，因此介值定理是这种结构保持的具体表达。正式证明也可用目标值两侧开集拉回，形成假定的定义域分离。"
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "title": "Write the two-journey argument precisely",
+      "zh": "把直觉中的交换，落实成可验证的存在证明",
+      "summary": "归一化同一钟点，检查端点异号，再恢复原问题。",
+      "blocks": [
+        {
+          "type": "proof",
+          "title": "A matching height at the same clock time",
+          "given": "Let $H>0$ and let $u,v:[0,1]\\to\\mathbb R$ be continuous, with $u(0)=0$, $u(1)=H$, $v(0)=H$, and $v(1)=0$.",
+          "goal": "Find $c\\in(0,1)$ such that $u(c)=v(c)$.",
+          "steps": [
+            {
+              "title": "Compare values at the same time",
+              "body": "Define $d(t)=u(t)-v(t)$. The difference rule makes $d$ continuous on $[0,1]$.",
+              "why": "两天要比较同一钟点，因此使用同一个参数t，而不是分别寻找任意两个高度相同的时刻。"
+            },
+            {
+              "title": "Check the endpoint gap",
+              "body": "We have $d(0)=-H<0$ and $d(1)=H>0$. Thus $0$ lies strictly between the endpoint values.",
+              "why": "起点与终点的高低关系交换，给出精确的异号前提。"
+            },
+            {
+              "title": "Apply the existence theorem",
+              "body": "The intermediate value theorem gives $c\\in(0,1)$ with $d(c)=0$, hence $u(c)=v(c)$.",
+              "why": "得到的是存在某个共同钟点，不是从录像里猜中一个钟点，也不要求唯一。"
+            }
+          ],
+          "conclusion": "At the same normalized clock time $c$, the two journeys have the same height."
+        },
+        {
+          "type": "p",
+          "text": "结论不要求两天严格单调，也不保证只发生一次。若把高度允许为瞬时跳跃的规则，上下次序就可能直接交换而不相等；连续性负责排除这种跳过。这里保证同一高度，并不单凭高度相等就断言两人处在同一地理位置。"
+        },
+        {
+          "type": "p",
+          "text": "根式存在就是 xⁿ 达到任意给定非负值的问题；反函数的像不遗漏值也依赖区间上的介值性质。每次都先确认目标位于实际端点函数值之间，再引入平移函数。"
+        },
+        {
+          "type": "p",
+          "text": "定理没有告诉你位置的精确公式，也没有承诺连续函数在开或无界区间取到像的上下边界。闭区间像为闭区间的结论，额外使用了紧性和非空性。"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "把两个过程在同一参数处作差，高低次序的连续交换就转成零点存在问题。",
+    "平移目标变零点，等号情形先给直接见证。",
+    "极值输入需按位置排序，而非按输出大小默认排序。",
+    "存在不等于唯一或可逆，定义域区间条件不可删。"
+  ],
+  "connections": [
+    {
+      "id": "bolzano",
+      "reason": "任意目标平移后应用零点定理。"
+    },
+    {
+      "id": "weierstrass",
+      "reason": "闭区间像的端点由极值定理取得。"
+    },
+    {
+      "id": "continuous-inverse",
+      "reason": "介值性质使严格单调连续函数的像没有遗漏。"
+    }
+  ]
 }
 ];

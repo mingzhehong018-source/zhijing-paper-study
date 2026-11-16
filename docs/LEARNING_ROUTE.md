@@ -16,6 +16,14 @@ First accepted batch: quantifiers (explicit companionship relation), sign-preser
 
 The rollout preserves all original mathematical blocks. Examples introduce a particular structure rather than prove a general theorem. Root existence still uses the supremum construction before continuity; geometric-mean and ratio-to-root introductions use product bounds rather than introducing a new dependency on the later logarithm chapter. No additional reader sections or mandatory tabs were added.
 
+## Revision after feedback: interest is not scene decoration
+
+The v22 course-wide opening pass was not accepted as matching the four original examples in interest. Coverage alone is not the quality criterion. A scene about cost, membership or temperature is insufficient if the reader has no reason to ask the underlying question.
+
+For the next pass, begin with a concrete surprise, unresolved question or loss of information that remains worth considering before mathematical terminology appears. Calculate or reason through the same example, map it explicitly to the formal object, and revisit its limitation in the later explanation. Replace duplicated introductory prose rather than stacking another prefatory paragraph. Preserve theorem hypotheses and existing proofs; use a direct mathematical question when a real scenario would distort the structure.
+
+The first deeper revision covers 12 articles: geometric-mean-limit, cauchy, subsequence-convergence, supremum, completeness, sequence-limit, continuity, intermediate-value, arithmetic-mean-limit, order-limits, exp-perturbation and absolute-convergence. The previously accepted quantifiers, induction, sign-preservation and series-definition are unchanged. The other 160 articles retain their v22 state and have not received this newer narrative pass. This is editorial verification, not evidence of measured learner engagement or retention.
+
 ## Default route, with repair branches
 
 | Step | Learner's task | Content / interface | Observable check | Repair if it fails |

@@ -64,33 +64,169 @@ export const limitCalculusLessons:DeepLesson[]=[
  ],takeaways:['外层在中间目标连续是安全复合条件。','证明按 ε→ρ→δ 选择。','内层可能恰好命中目标，使两个去心极限不足以复合。','外层不连续时，局部避免命中可作为另一条充分条件。'],connections:[{id:'continuity',reason:'含中心的误差控制修复命中目标的漏洞。'},{id:'composition',reason:'实际像包含决定复合是否合法。'},{id:'limit-algebra',reason:'误差与定义域条件比形式代入优先。'}]
 },
 {
- id:'order-limits',minutes:26,sourcePages:[47,50],sourceRefs:['Proposition 5.5(ii)–(iii) · printed pp.47–50','Teaching expansion: two-function comparison and strictness loss'],
- lead:"逐次严格领先，不代表最终目标仍保持严格差距。极限保留的是不越过的次序，差距本身可能消失。",
- sections:[
- s('statement','Local order passes to finite limits nonstrictly','只需在足够近处比较','两个函数必须在共同聚近域上研究。',
- {"type":"p","text":"两种误差分别为 1/n 与 2/n，每一步前者都更小，但二者都趋近零。逐项比较是真的，两个最终目标严格不等的结论却是额外要求。"},
-        {"type":"p","text":"在共同局部范围内有 f≤g 且两个有限极限存在，可推出对应目标 L≤M。严格不等式通常会退化为非严格不等式，不能直接沿用原符号。"},
-        callout('Order theorem',String.raw`Let $f,g:A\to \mathbb R$ with $a\in A'$, $f\to L$ and $g\to K$. If $f(x)\le g(x)$ for every sufficiently near punctured $x\in A$, then $L\le K$. The same nonstrict conclusion follows from $f(x)<g(x)$.`),
- p(String.raw`远处偶尔 f>g 不影响结论；极限只看一个局部窗口。但两个有限极限的存在必须先有依据，局部比较本身不保证它们存在。`)),
- s('proof','A reversed target gap contradicts the local comparison','误差各花三分之一间隔','同时取最小半径确保三项条件共存。',
- proof('Passing an inequality to finite limits',String.raw`Assume the order theorem's hypotheses.`,String.raw`Show $L\le K$.`,[
- {title:'Assume the limit order is reversed',body:String.raw`If $L>K$, set $d=L-K>0$ and $\varepsilon =d/3$. Choose limit windows with $|f-L|$<ε and $|g-K|$<ε.`,why:'反向严格间隔为误差构造提供正量。'},
- {title:'Intersect with the order window',body:String.raw`Within the minimum of all radii, $f>L-d/3=K+2d/3$ while $g<K+d/3$, so f>g.`,why:'目标带之间留下正空隙，强制相反局部顺序。'},
- {title:'Use a legal common input',body:String.raw`Because $a\in A'$, such an input exists and violates $f\le g$.`,why:'若没有聚点，两个互相冲突的条件可能都在空窗口成立。'}
- ],String.raw`Thus $L\le K$.`)),
- s('strictness','Strict inequalities can collapse to equality','小正间隔可能随输入消失','不能直接把小于号穿过极限。',
- p(String.raw`在 $x\ne 0$ 时 0<x²，但 $x\to 0$ 的两边极限都是零。因此 $f<g$ 不能保证 lim f<lim g。常数间隔若有固定 η>0、f+η≤g，则取极限给 L+η≤K，才保留严格性。`),
- p(String.raw`这与保号性一致：严格正极限推出附近正；附近正函数只能给非负极限。两个方向交换时，严格与非严格的差异不能省略。`)),
- s('reverse','Separated limits force separated local values','从 L<K 可以推出局部 f<g','需要极限之间严格有间隔。',
- p(String.raw`若 $L<K$，取 ε=(K−L)/3。足够近时 f<L+ε<K−ε<g，因此 $f<g$。这是前面证明结构的正向使用。若 $L=K$，则没有可用正间隔，函数可以在目标两侧交错。`),
- p(String.raw`例如 f=x、g=−x 在零处极限同为零，但左右顺序相反。相同极限只说明差趋零，不说明差的符号。`)),
- s('bounds','Constant comparisons recover upper and lower bounds','常函数是特殊但非常常用的比较对象','区间约束可以传成闭区间约束。',
- p(String.raw`若 m≤f(x)≤M 在附近成立且 f 有有限极限 L，则 m≤L≤M。即使原约束是开区间 m<f<M，极限仍可能到达端点，例如 f=x² 在零附近可落在 $(0,1)$ 而极限为零。`),
- p(String.raw`若已知函数值都在闭集 F 中，闭性还可更一般地保证有限极限属于 F；区间不等式是这种“保留极限位置”的特别具体形式。`)),
- s('failure','Comparison without converging bounds does not force a target','两道固定围栏只是有界','夹逼还需要围栏本身合向同一目标。',
- p(String.raw`−1≤$\sin (1/x)$≤1 只给有界性，不能推出极限。夹逼定理要求上下函数都趋于同一个 L；若上下极限不同，仍留下容纳振荡的空间。`),
- p(String.raw`理解次序传递后，可以把误差目标写成 $L-\varepsilon <f<L+\varepsilon $。极限定义本身就像一组对每个 ε 都能收紧的局部夹逼；这会自然引向下一篇完整夹逼证明。`))
- ],takeaways:['局部比较传到有限极限时保证非严格顺序。','严格不等式可在极限处变成等号。','严格分离的极限反过来保证局部严格分离。','固定上下界不足以收敛，夹逼需同一目标。'],connections:[{id:'sign-preservation',reason:'常数比较是保号与界线保持的特例。'},{id:'squeeze',reason:'同目标上下界能进一步强制中间函数收敛。'},{id:'closed-sets',reason:'闭区间约束在极限中被保留。'}]
+  "id": "order-limits",
+  "minutes": 26,
+  "sourcePages": [
+    47,
+    50
+  ],
+  "sourceRefs": [
+    "Proposition 5.5(ii)–(iii) · printed pp.47–50",
+    "Teaching expansion: two-function comparison and strictness loss"
+  ],
+  "lead": "每个阶段都严格领先，最后的差距却可以为零。取极限会保留次序，却未必保留那一道越来越薄的间隔。",
+  "sections": [
+    {
+      "id": "statement",
+      "title": "Always ahead, yet equal in the limit",
+      "zh": "每一轮都更高，为什么最终目标可以相同？",
+      "summary": "把“始终有差距”与“差距始终不小于一个固定正数”分开。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "设想两种理想报价随参数x变小而提高：A报100−2x，B报100−x，其中0<x<1。x=0.1时是99.8与99.9，x=0.01时是99.98与99.99。每次B都严格高于A，二者的目标却同样是100。"
+        },
+        {
+          "type": "math",
+          "tex": "f(x)=100-2x<100-x=g(x),\\qquad \\lim_{x\\to0^+}f(x)=\\lim_{x\\to0^+}g(x)=100."
+        },
+        {
+          "type": "p",
+          "text": "差距g(x)−f(x)=x始终为正，却没有一个固定正数能在所有足够近的输入处垫住它。极限把这段正在消失的差距一起带到零，所以两个目标相等并不违背每次的严格比较。"
+        },
+        {
+          "type": "callout",
+          "title": "Order theorem",
+          "text": "Let $f,g:A\\to \\mathbb R$ with $a\\in A'$, $f\\to L$ and $g\\to K$. If $f(x)\\le g(x)$ for every sufficiently near punctured $x\\in A$, then $L\\le K$. The same nonstrict conclusion follows from $f(x)<g(x)$.",
+          "tone": "insight"
+        },
+        {
+          "type": "p",
+          "text": "这里的共同定义域是(0,1)，零是它的聚点，两份有限极限也各自已经存在。比较定理把这些已有趋势的次序传下去；它不会仅凭一条不等式替我们制造极限。"
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "title": "A reversed target gap contradicts the local comparison",
+      "zh": "误差各花三分之一间隔",
+      "summary": "同时取最小半径确保三项条件共存。",
+      "blocks": [
+        {
+          "type": "proof",
+          "title": "Passing an inequality to finite limits",
+          "given": "Assume the order theorem's hypotheses.",
+          "goal": "Show $L\\le K$.",
+          "steps": [
+            {
+              "title": "Assume the limit order is reversed",
+              "body": "If $L>K$, set $d=L-K>0$ and $\\varepsilon =d/3$. Choose limit windows with $|f-L|$<ε and $|g-K|$<ε.",
+              "why": "反向严格间隔为误差构造提供正量。"
+            },
+            {
+              "title": "Intersect with the order window",
+              "body": "Within the minimum of all radii, $f>L-d/3=K+2d/3$ while $g<K+d/3$, so f>g.",
+              "why": "目标带之间留下正空隙，强制相反局部顺序。"
+            },
+            {
+              "title": "Use a legal common input",
+              "body": "Because $a\\in A'$, such an input exists and violates $f\\le g$.",
+              "why": "若没有聚点，两个互相冲突的条件可能都在空窗口成立。"
+            }
+          ],
+          "conclusion": "Thus $L\\le K$."
+        }
+      ]
+    },
+    {
+      "id": "strictness",
+      "title": "Strict inequalities can collapse to equality",
+      "zh": "小正间隔可能随输入消失",
+      "summary": "不能直接把小于号穿过极限。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在 $x\\ne 0$ 时 0<x²，但 $x\\to 0$ 的两边极限都是零。因此 $f<g$ 不能保证 lim f<lim g。常数间隔若有固定 η>0、f+η≤g，则取极限给 L+η≤K，才保留严格性。"
+        },
+        {
+          "type": "p",
+          "text": "这与保号性一致：严格正极限推出附近正；附近正函数只能给非负极限。两个方向交换时，严格与非严格的差异不能省略。"
+        },
+        {
+          "type": "p",
+          "text": "如果真要保留严格领先，必须增加不会消失的余量。例如在报价模型中额外保证B至少比A高0.5，即f(x)+0.5≤g(x)，取极限就有L+0.5≤K。原先“每次高一点”的信息，没有自动包含这份统一余量。"
+        }
+      ]
+    },
+    {
+      "id": "reverse",
+      "title": "Separated limits force separated local values",
+      "zh": "从 L<K 可以推出局部 f<g",
+      "summary": "需要极限之间严格有间隔。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "若 $L<K$，取 ε=(K−L)/3。足够近时 f<L+ε<K−ε<g，因此 $f<g$。这是前面证明结构的正向使用。若 $L=K$，则没有可用正间隔，函数可以在目标两侧交错。"
+        },
+        {
+          "type": "p",
+          "text": "例如 f=x、g=−x 在零处极限同为零，但左右顺序相反。相同极限只说明差趋零，不说明差的符号。"
+        }
+      ]
+    },
+    {
+      "id": "bounds",
+      "title": "Constant comparisons recover upper and lower bounds",
+      "zh": "常函数是特殊但非常常用的比较对象",
+      "summary": "区间约束可以传成闭区间约束。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "若 m≤f(x)≤M 在附近成立且 f 有有限极限 L，则 m≤L≤M。即使原约束是开区间 m<f<M，极限仍可能到达端点，例如 f=x² 在零附近可落在 $(0,1)$ 而极限为零。"
+        },
+        {
+          "type": "p",
+          "text": "若已知函数值都在闭集 F 中，闭性还可更一般地保证有限极限属于 F；区间不等式是这种“保留极限位置”的特别具体形式。"
+        }
+      ]
+    },
+    {
+      "id": "failure",
+      "title": "Comparison without converging bounds does not force a target",
+      "zh": "两道固定围栏只是有界",
+      "summary": "夹逼还需要围栏本身合向同一目标。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "−1≤$\\sin (1/x)$≤1 只给有界性，不能推出极限。夹逼定理要求上下函数都趋于同一个 L；若上下极限不同，仍留下容纳振荡的空间。"
+        },
+        {
+          "type": "p",
+          "text": "理解次序传递后，可以把误差目标写成 $L-\\varepsilon <f<L+\\varepsilon $。极限定义本身就像一组对每个 ε 都能收紧的局部夹逼；这会自然引向下一篇完整夹逼证明。"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "严格比较可以在极限中退化为相等；固定的正间隔才让严格差距留下来。",
+    "严格不等式可在极限处变成等号。",
+    "严格分离的极限反过来保证局部严格分离。",
+    "固定上下界不足以收敛，夹逼需同一目标。"
+  ],
+  "connections": [
+    {
+      "id": "sign-preservation",
+      "reason": "常数比较是保号与界线保持的特例。"
+    },
+    {
+      "id": "squeeze",
+      "reason": "同目标上下界能进一步强制中间函数收敛。"
+    },
+    {
+      "id": "closed-sets",
+      "reason": "闭区间约束在极限中被保留。"
+    }
+  ]
 },
 {
  id:'squeeze',minutes:25,sourcePages:[47,51],sourceRefs:['Proposition 5.5(iv) · printed pp.47–51','Teaching expansion: local hypotheses and vanishing-amplitude oscillation'],

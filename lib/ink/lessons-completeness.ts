@@ -64,71 +64,296 @@ export const completenessLessons: DeepLesson[] = [
     connections: [{ id: "supremum", reason: "把最小上界定义改写成可构造的逼近条件。" }, { id: "completeness", reason: "区分确界的刻画与确界的存在。" }, { id: "sequence-limit", reason: "比较依赖精度选择一点与控制整个数列尾部。" }],
   },
   {
-    id: "completeness",
-    lead: "运算规则能告诉你怎样处理已有的数，却不保证你逼近的边界也在数系里。完备性补上的是这种存在保证。",
-    minutes: 25,
-    sourcePages: [24, 27],
-    sourceRefs: ["Axiom of Completeness and Remark 3.9, printed p.26", "Exercise 3.10, printed p.26", "Proof of the infimum property and separator formulation: teaching expansion"],
-    sections: [
-      { id: "need-an-axiom", title: "Order does not fill every boundary", zh: "有序域公理留下的存在性问题", summary: "能算、能比较，不代表所有有界集合都有最紧边界。", blocks: [
-        {"type":"p","text":"正方形面积为 2 时，边长可以用有理数不断逼近，但没有一个有理数的平方恰好为 2。逼近得再细，与数系中存在精确边界，仍然是两回事。"},
-        {"type":"p","text":"实数的上确界公理要求非空、上方有界的集合在同一数系中有最小上界。接下来的论证从这条公理推出存在性，不用图形直觉替代证明。"},
-        p(String.raw`有序域公理告诉我们怎样对已存在的数进行运算，也告诉我们不等式怎样随加法、正数乘法变化。它们却不会自动创造一个尚未在数系中的数。例如在 $\mathbb Q$ 中，加减乘除都能正常进行，任意两个不同的有理数之间还有它们的平均数，但这些事实仍不能提供一个平方等于 $2$ 的有理数。`),
-        p(String.raw`上确界定义同样不负责保证存在。它只说明如果有一个数同时是上界且不大于其他上界，我们就把它叫作上确界。若把定义误读为存在定理，便会在尚未证明的地方偷偷使用实数的额外性质。完备性正是补上这一缺口的公理。`),
-        callout("Axiom · Completeness of the real numbers", String.raw`Every nonempty subset $A\subseteq\mathbb R$ that is bounded above has a supremum in $\mathbb R$.`),
-        m(String.raw`A\subseteq\mathbb R,\quad A\ne\varnothing,\quad \exists M\in\mathbb R\ \forall a\in A:\ a\le M\quad\Longrightarrow\quad \exists s\in\mathbb R:\ s=\sup A`),
-        p(String.raw`本课程把实数视为完备有序域，因此这是一条出发点，不是由前面的域公理推导出来的定理。后面可以证明其他表述与它等价，但“等价”仍要明确在哪些背景假设下成立，不能循环地用结论证明公理。`),
-      ] },
-      { id: "three-hypotheses", title: "Every hypothesis has a job", zh: "逐一检查存在定理的输入", summary: "非空、上有界和实数环境各自排除一种障碍。", blocks: [
-        table(["Hypothesis", "What it prevents", "Failure if omitted"], [
-          [String.raw`$A\ne\varnothing$`, "没有元素可提供底部约束。", String.raw`$\varnothing$ 的每个实数都是上界，但不存在最小实数。`],
-          ["Bounded above", "集合不断越过每个有限候选上界。", String.raw`$\mathbb R$ 自身无上界；若 $M$ 是候选，$M+1$ 便超过它。`],
-          [String.raw`$A\subseteq\mathbb R$; supremum in $\mathbb R$`, "边界可能位于所讨论数系之外。", String.raw`$\{q\in\mathbb Q:q>0,\ q^2<2\}$ 在 $\mathbb Q$ 中无上确界。`],
-        ]),
-        p(String.raw`对空集，问题不是找不到上界，而是上界太多：若 $b$ 是一个上界，$b-1$ 也是，所以不可能选出最小者。对向上无界的集合，问题恰好相反：没有任何实数上界可供取最小值。两种失败原因必须分清。`),
-        p(String.raw`“有上界”只要求存在一个上界，不要求我们已经知道最优上界，也不要求集合有下界。譬如 $(-\infty,3)$ 向下无界，但它仍满足完备性公理的输入条件，并且上确界为 $3$。如果目标只是上确界，额外要求双侧有界会不必要地缩小定理范围。`),
-      ] },
-      { id: "infimum-property", title: "Obtaining infima by reflection", zh: "用取负号建立下确界存在性", summary: "上方存在性经由次序反转成为下方存在性。", blocks: [
-        callout("Theorem · Infimum property", String.raw`Every nonempty subset of $\mathbb R$ that is bounded below has an infimum in $\mathbb R$.`),
-        proof("Proof · Reflect the set", String.raw`Let $A\subseteq\mathbb R$ be nonempty and let $\ell$ be a lower bound of $A$. Assume the completeness axiom.`, String.raw`Construct $\inf A$ from a supremum.`, [
-          { title: "Construction", body: String.raw`Define $-A=\{-a:a\in A\}$. This set is nonempty, and $-a\le-\ell$ for every $a\in A$. By completeness, let $s=\sup(-A)$ and set $t=-s$.`, why: String.raw`取负号把下界变成上界。必须先验证新集合非空且有上界，才能合法使用公理。` },
-          { title: "Show that the candidate is a lower bound", body: String.raw`For each $a\in A$, the inequality $-a\le s$ gives $t=-s\le a$. Thus $t$ is a lower bound of $A$.`, why: String.raw`先验证下确界定义的第一半：候选数不能超过任何集合元素。` },
-          { title: "Compare with every lower bound", body: String.raw`If $b$ is any lower bound of $A$, then $-b$ is an upper bound of $-A$. Hence $s\le-b$, which implies $b\le-s=t$.`, why: String.raw`下界 $b$ 是任意的。通过反射后的最小上界性质，得到原集合中的最大下界性质。` },
-        ], String.raw`Therefore $\inf A=-\sup(-A)$.`),
-        p(String.raw`反过来，如果以“每个非空有下界集合都有下确界”为公理，也可以对 $-A$ 应用它，并令 $\sup A=-\inf(-A)$。所以这两个存在性原则等价。这里的对称性来自取负号反转次序，不是因为上确界与下确界恰好长得相似。`),
-      ] },
-      { id: "existence-versus-attainment", title: "A boundary need not belong to the set", zh: "公理保证实数存在，不保证极值被取得", summary: "确界属于环境数系，最大值还要求属于原集合。", blocks: [
-        p(String.raw`完备性的结论是 $s\in\mathbb R$，并不是 $s\in A$。对 $A=(0,1)$，$1$ 是上界；若 $b<1$，可以在 $\max\{b,0\}$ 与 $1$ 之间取平均数，它属于 $A$ 且大于 $b$，故 $1$ 是最小上界。然而 $1\notin A$，因此它不是最大值。`),
-        p(String.raw`另一个例子 $B=\{1/n:n\in\mathbb N\}$ 有最大值 $1$，但没有最小值：每个 $1/n$ 后面还有更小的 $1/(n+1)$。它的下确界为 $0$；$0$ 属于实数却不属于 $B$。集合可以只取得一端，也可以两端都不取得，完备性在这些情形下一样适用。`),
-        callout("Existence is not a formula", String.raw`知道 $s=\sup A$ 存在，并不意味着已经拥有它的十进制展开或简洁公式。公理允许先得到一个对象，再用它的定义证明性质；这正是构造根、极限和最优化边界时常用的方式。`),
-      ] },
-      { id: "separators", title: "A separator between two sides", zh: "把没有缺口写成精确命题", summary: "上确界可在彼此有序的两组数之间提供一个实数分界。", blocks: [
-        callout("Theorem · Separator form", String.raw`Let $L,U\subseteq\mathbb R$ be nonempty. If $l\le u$ for every $l\in L$ and every $u\in U$, then there exists $c\in\mathbb R$ such that $l\le c\le u$ for all $l\in L$ and $u\in U$.`),
-        proof("Teaching expansion · Construct a separator", String.raw`Nonempty sets $L,U\subseteq\mathbb R$ satisfy $l\le u$ for all $l\in L$, $u\in U$.`, String.raw`Find a real number separating the two sets.`, [
-          { title: "Construction", body: String.raw`Choose $u_0\in U$. It is an upper bound of $L$, so completeness gives $c=\sup L$.`, why: String.raw`选一个右侧元素只是为了确认左侧集合有上界；真正构造的分界点是左侧集合的上确界。` },
-          { title: "Control the left side", body: String.raw`Since $c$ is an upper bound of $L$, every $l\in L$ satisfies $l\le c$.`, why: String.raw`这是上确界定义的上界部分。` },
-          { title: "Control the entire right side", body: String.raw`For each $u\in U$, the hypothesis makes $u$ an upper bound of $L$. The leastness of $c$ yields $c\le u$.`, why: String.raw`不能只证明 $c\le u_0$ 就结束；要分隔两组数，必须对每一个右侧元素重新使用最小性。` },
-        ], String.raw`The number $c$ separates $L$ and $U$.`),
-        p(String.raw`这个分界点未必唯一。例如 $L=(0,1)$、$U=(2,3)$ 之间的每个 $c\in[1,2]$ 都能分隔两边。只有当两侧把中间空间压缩到一个位置时，分界才唯一。因此“存在分界”与“唯一分界”依然是两层信息。闭区间套证明会把同样的思想用于所有左端点与所有右端点。`),
-      ] },
-      { id: "where-completeness-enters", title: "Locating the completeness step", zh: "在长证明中认出真正的存在性入口", summary: "完备性通常只在关键一行出现，其余步骤负责验证这个对象。", blocks: [
-        p(String.raw`许多分析证明采用同一个流程。先从问题构造集合，检查它非空、有上界，然后写出 $s=\sup A$ 存在。接下来再用有序域代数、ε 逼近或反证法，证明 $s$ 具有想要的性质。例如构造平方等于 $2$ 的正实数时，先取平方小于 $2$ 的正数集合，再证明其上确界既不能平方小于 $2$，也不能平方大于 $2$。`),
-        p(String.raw`这个流程有助于避免循环论证。在证明根存在之前，不能用 $\sqrt2$ 为集合命名后就把它当作已知实数边界；在证明自然数无上界之前，也不能悄悄使用阿基米德性质。一个清楚的依赖链是：完备性保证假定的上确界，ε 刻画提供接近它的自然数，再加一产生矛盾，随后才得到阿基米德性质。`),
-        table(["Task", "Completeness contributes", "Further reasoning contributes"], [
-          ["Construct a positive root", "提供平方小于目标值的集合的确界。", "扰动候选数，排除平方过小和过大。"],
-          ["Prove the nested interval property", "提供左端点的上确界。", "跨指标比较保证它位于每一个右端点左侧。"],
-          ["Prove monotone convergence", "提供有界值域的上确界。", "ε 逼近与单调性把一个接近点变成整个尾部的控制。"],
-        ]),
-      ] },
-      { id: "not-just-density", title: "Completeness is stronger than density", zh: "处处有点不等于边界齐全", summary: "有理数的稠密性与实数的完备性回答不同问题。", blocks: [
-        p(String.raw`稠密性处理已经给定的两个不同实数之间是否有某类数；完备性处理某个由集合确定的边界是否存在于当前数系。$\mathbb Q$ 在 $\mathbb R$ 中稠密，所以不存在一整段非空实开区间完全没有有理数。但有理数仍然可能漏掉某个分割边界。这不是一个有正长度的空洞，而是缺少一个本应承接两侧次序的点。`),
-        p(String.raw`从更高一层看，完备性把无限多条不等式压缩为一个存在性结论。一个上确界同时回应集合中所有元素与所有上界；一个区间套公共点同时满足无限多个区间约束。有限次计算无法替代这个原则，因此实分析需要在有序域结构之外单独规定它。`),
-        callout("Logical boundary", String.raw`在任意有序域中讨论其他完备性表述时，要逐项说明附加假设。特别是用闭区间套性质反推上确界公理的本课程证明还需要阿基米德性质；不能把这个前提省略。`),
-      ] },
-    ],
-    takeaways: ["完备性是实数的额外公理，不由有序域运算规则推出。", "非空且有上界的实数集合有实上确界，但未必有最大值。", "下确界存在性通过取负号得到；分界思想将连接区间套与极限。"],
-    connections: [{ id: "rational-gap", reason: "用一个具体集合看见有序域为何不自动完备。" }, { id: "root-existence", reason: "把公理提供的确界进一步验证为正平方根。" }, { id: "nested-intervals", reason: "用确界同时满足无限多个闭区间约束。" }],
-  },
+  "id": "completeness",
+  "lead": "误差可以比任意指定精度更小，精确答案却仍可能不在允许的数系里。完备性关心的是：逼近所指向的边界，有没有一个数能真正接住。",
+  "minutes": 25,
+  "sourcePages": [
+    24,
+    27
+  ],
+  "sourceRefs": [
+    "Axiom of Completeness and Remark 3.9, printed p.26",
+    "Exercise 3.10, printed p.26",
+    "Proof of the infimum property and separator formulation: teaching expansion"
+  ],
+  "sections": [
+    {
+      "id": "need-an-axiom",
+      "title": "Better approximations, but still no admissible answer",
+      "zh": "为什么一直能更精确，仍可能交不出答案？",
+      "summary": "把“任意精度可逼近”与“同一数系内存在精确边界”分开。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "假设一个设计任务要求正方形面积恰好为2，但边长只许填写整数之比。填1.4，面积是1.96；填1.41，面积是1.9881；继续寻找分数，可以把面积误差压得越来越小。为什么精度已经任意高，仍可能永远交不出精确答案？"
+        },
+        {
+          "type": "p",
+          "text": "原因不靠试算多少位小数来决定。无理性的证明已经排除了所有平方等于2的有理数：分数格式本身无法表示这个边长。然而有理数的加减乘除和次序比较都正常，任意两个不同有理数之间也还有有理数。能运算、能继续插入候选，并没有保证所有边界都在场。"
+        },
+        {
+          "type": "math",
+          "tex": "A_{\\mathbb Q}=\\{q\\in\\mathbb Q:q>0,\\ q^2<2\\}."
+        },
+        {
+          "type": "p",
+          "text": "这个集合有成员，也有有理上界；缺少的是一个位于有理数内部的最小上界。有理数缺口一节会直接检查每个候选为什么失败，不把尚待构造的平方根当作现成答案。实数的完备性则额外承诺：非空且上方有界的实数集合，一定有实数边界。"
+        },
+        {
+          "type": "callout",
+          "title": "Axiom · Completeness of the real numbers",
+          "text": "Every nonempty subset $A\\subseteq\\mathbb R$ that is bounded above has a supremum in $\\mathbb R$.",
+          "tone": "insight"
+        },
+        {
+          "type": "math",
+          "tex": "A\\subseteq\\mathbb R,\\quad A\\ne\\varnothing,\\quad \\exists M\\in\\mathbb R\\ \\forall a\\in A:\\ a\\le M\\quad\\Longrightarrow\\quad \\exists s\\in\\mathbb R:\\ s=\\sup A"
+        },
+        {
+          "type": "p",
+          "text": "本课程把实数视为完备有序域，因此这是一条出发点，不是由前面的域公理推导出来的定理。后面可以证明其他表述与它等价，但“等价”仍要明确在哪些背景假设下成立，不能循环地用结论证明公理。"
+        },
+        {
+          "type": "p",
+          "text": "还要分清边界属于哪里：完备性保证 s 在实数中，不保证 s 属于原来的候选集合 A。它让边界存在；最优候选是否达到边界，仍是另外的问题。"
+        }
+      ]
+    },
+    {
+      "id": "three-hypotheses",
+      "title": "Every hypothesis has a job",
+      "zh": "逐一检查存在定理的输入",
+      "summary": "非空、上有界和实数环境各自排除一种障碍。",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Hypothesis",
+            "What it prevents",
+            "Failure if omitted"
+          ],
+          "rows": [
+            [
+              "$A\\ne\\varnothing$",
+              "没有元素可提供底部约束。",
+              "$\\varnothing$ 的每个实数都是上界，但不存在最小实数。"
+            ],
+            [
+              "Bounded above",
+              "集合不断越过每个有限候选上界。",
+              "$\\mathbb R$ 自身无上界；若 $M$ 是候选，$M+1$ 便超过它。"
+            ],
+            [
+              "$A\\subseteq\\mathbb R$; supremum in $\\mathbb R$",
+              "边界可能位于所讨论数系之外。",
+              "$\\{q\\in\\mathbb Q:q>0,\\ q^2<2\\}$ 在 $\\mathbb Q$ 中无上确界。"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "对空集，问题不是找不到上界，而是上界太多：若 $b$ 是一个上界，$b-1$ 也是，所以不可能选出最小者。对向上无界的集合，问题恰好相反：没有任何实数上界可供取最小值。两种失败原因必须分清。"
+        },
+        {
+          "type": "p",
+          "text": "“有上界”只要求存在一个上界，不要求我们已经知道最优上界，也不要求集合有下界。譬如 $(-\\infty,3)$ 向下无界，但它仍满足完备性公理的输入条件，并且上确界为 $3$。如果目标只是上确界，额外要求双侧有界会不必要地缩小定理范围。"
+        }
+      ]
+    },
+    {
+      "id": "infimum-property",
+      "title": "Obtaining infima by reflection",
+      "zh": "用取负号建立下确界存在性",
+      "summary": "上方存在性经由次序反转成为下方存在性。",
+      "blocks": [
+        {
+          "type": "callout",
+          "title": "Theorem · Infimum property",
+          "text": "Every nonempty subset of $\\mathbb R$ that is bounded below has an infimum in $\\mathbb R$.",
+          "tone": "insight"
+        },
+        {
+          "type": "proof",
+          "title": "Proof · Reflect the set",
+          "given": "Let $A\\subseteq\\mathbb R$ be nonempty and let $\\ell$ be a lower bound of $A$. Assume the completeness axiom.",
+          "goal": "Construct $\\inf A$ from a supremum.",
+          "steps": [
+            {
+              "title": "Construction",
+              "body": "Define $-A=\\{-a:a\\in A\\}$. This set is nonempty, and $-a\\le-\\ell$ for every $a\\in A$. By completeness, let $s=\\sup(-A)$ and set $t=-s$.",
+              "why": "取负号把下界变成上界。必须先验证新集合非空且有上界，才能合法使用公理。"
+            },
+            {
+              "title": "Show that the candidate is a lower bound",
+              "body": "For each $a\\in A$, the inequality $-a\\le s$ gives $t=-s\\le a$. Thus $t$ is a lower bound of $A$.",
+              "why": "先验证下确界定义的第一半：候选数不能超过任何集合元素。"
+            },
+            {
+              "title": "Compare with every lower bound",
+              "body": "If $b$ is any lower bound of $A$, then $-b$ is an upper bound of $-A$. Hence $s\\le-b$, which implies $b\\le-s=t$.",
+              "why": "下界 $b$ 是任意的。通过反射后的最小上界性质，得到原集合中的最大下界性质。"
+            }
+          ],
+          "conclusion": "Therefore $\\inf A=-\\sup(-A)$."
+        },
+        {
+          "type": "p",
+          "text": "反过来，如果以“每个非空有下界集合都有下确界”为公理，也可以对 $-A$ 应用它，并令 $\\sup A=-\\inf(-A)$。所以这两个存在性原则等价。这里的对称性来自取负号反转次序，不是因为上确界与下确界恰好长得相似。"
+        }
+      ]
+    },
+    {
+      "id": "existence-versus-attainment",
+      "title": "A boundary need not belong to the set",
+      "zh": "公理保证实数存在，不保证极值被取得",
+      "summary": "确界属于环境数系，最大值还要求属于原集合。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "完备性的结论是 $s\\in\\mathbb R$，并不是 $s\\in A$。对 $A=(0,1)$，$1$ 是上界；若 $b<1$，可以在 $\\max\\{b,0\\}$ 与 $1$ 之间取平均数，它属于 $A$ 且大于 $b$，故 $1$ 是最小上界。然而 $1\\notin A$，因此它不是最大值。"
+        },
+        {
+          "type": "p",
+          "text": "另一个例子 $B=\\{1/n:n\\in\\mathbb N\\}$ 有最大值 $1$，但没有最小值：每个 $1/n$ 后面还有更小的 $1/(n+1)$。它的下确界为 $0$；$0$ 属于实数却不属于 $B$。集合可以只取得一端，也可以两端都不取得，完备性在这些情形下一样适用。"
+        },
+        {
+          "type": "callout",
+          "title": "Existence is not a formula",
+          "text": "知道 $s=\\sup A$ 存在，并不意味着已经拥有它的十进制展开或简洁公式。公理允许先得到一个对象，再用它的定义证明性质；这正是构造根、极限和最优化边界时常用的方式。",
+          "tone": "insight"
+        }
+      ]
+    },
+    {
+      "id": "separators",
+      "title": "A separator between two sides",
+      "zh": "把没有缺口写成精确命题",
+      "summary": "上确界可在彼此有序的两组数之间提供一个实数分界。",
+      "blocks": [
+        {
+          "type": "callout",
+          "title": "Theorem · Separator form",
+          "text": "Let $L,U\\subseteq\\mathbb R$ be nonempty. If $l\\le u$ for every $l\\in L$ and every $u\\in U$, then there exists $c\\in\\mathbb R$ such that $l\\le c\\le u$ for all $l\\in L$ and $u\\in U$.",
+          "tone": "insight"
+        },
+        {
+          "type": "proof",
+          "title": "Teaching expansion · Construct a separator",
+          "given": "Nonempty sets $L,U\\subseteq\\mathbb R$ satisfy $l\\le u$ for all $l\\in L$, $u\\in U$.",
+          "goal": "Find a real number separating the two sets.",
+          "steps": [
+            {
+              "title": "Construction",
+              "body": "Choose $u_0\\in U$. It is an upper bound of $L$, so completeness gives $c=\\sup L$.",
+              "why": "选一个右侧元素只是为了确认左侧集合有上界；真正构造的分界点是左侧集合的上确界。"
+            },
+            {
+              "title": "Control the left side",
+              "body": "Since $c$ is an upper bound of $L$, every $l\\in L$ satisfies $l\\le c$.",
+              "why": "这是上确界定义的上界部分。"
+            },
+            {
+              "title": "Control the entire right side",
+              "body": "For each $u\\in U$, the hypothesis makes $u$ an upper bound of $L$. The leastness of $c$ yields $c\\le u$.",
+              "why": "不能只证明 $c\\le u_0$ 就结束；要分隔两组数，必须对每一个右侧元素重新使用最小性。"
+            }
+          ],
+          "conclusion": "The number $c$ separates $L$ and $U$."
+        },
+        {
+          "type": "p",
+          "text": "这个分界点未必唯一。例如 $L=(0,1)$、$U=(2,3)$ 之间的每个 $c\\in[1,2]$ 都能分隔两边。只有当两侧把中间空间压缩到一个位置时，分界才唯一。因此“存在分界”与“唯一分界”依然是两层信息。闭区间套证明会把同样的思想用于所有左端点与所有右端点。"
+        }
+      ]
+    },
+    {
+      "id": "where-completeness-enters",
+      "title": "Locating the completeness step",
+      "zh": "在长证明中认出真正的存在性入口",
+      "summary": "完备性通常只在关键一行出现，其余步骤负责验证这个对象。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "许多分析证明采用同一个流程。先从问题构造集合，检查它非空、有上界，然后写出 $s=\\sup A$ 存在。接下来再用有序域代数、ε 逼近或反证法，证明 $s$ 具有想要的性质。例如构造平方等于 $2$ 的正实数时，先取平方小于 $2$ 的正数集合，再证明其上确界既不能平方小于 $2$，也不能平方大于 $2$。"
+        },
+        {
+          "type": "p",
+          "text": "这个流程有助于避免循环论证。在证明根存在之前，不能用 $\\sqrt2$ 为集合命名后就把它当作已知实数边界；在证明自然数无上界之前，也不能悄悄使用阿基米德性质。一个清楚的依赖链是：完备性保证假定的上确界，ε 刻画提供接近它的自然数，再加一产生矛盾，随后才得到阿基米德性质。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Task",
+            "Completeness contributes",
+            "Further reasoning contributes"
+          ],
+          "rows": [
+            [
+              "Construct a positive root",
+              "提供平方小于目标值的集合的确界。",
+              "扰动候选数，排除平方过小和过大。"
+            ],
+            [
+              "Prove the nested interval property",
+              "提供左端点的上确界。",
+              "跨指标比较保证它位于每一个右端点左侧。"
+            ],
+            [
+              "Prove monotone convergence",
+              "提供有界值域的上确界。",
+              "ε 逼近与单调性把一个接近点变成整个尾部的控制。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-just-density",
+      "title": "Completeness is stronger than density",
+      "zh": "处处有点不等于边界齐全",
+      "summary": "有理数的稠密性与实数的完备性回答不同问题。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "稠密性处理已经给定的两个不同实数之间是否有某类数；完备性处理某个由集合确定的边界是否存在于当前数系。$\\mathbb Q$ 在 $\\mathbb R$ 中稠密，所以不存在一整段非空实开区间完全没有有理数。但有理数仍然可能漏掉某个分割边界。这不是一个有正长度的空洞，而是缺少一个本应承接两侧次序的点。"
+        },
+        {
+          "type": "p",
+          "text": "从更高一层看，完备性把无限多条不等式压缩为一个存在性结论。一个上确界同时回应集合中所有元素与所有上界；一个区间套公共点同时满足无限多个区间约束。有限次计算无法替代这个原则，因此实分析需要在有序域结构之外单独规定它。"
+        },
+        {
+          "type": "callout",
+          "title": "Logical boundary",
+          "text": "在任意有序域中讨论其他完备性表述时，要逐项说明附加假设。特别是用闭区间套性质反推上确界公理的本课程证明还需要阿基米德性质；不能把这个前提省略。",
+          "tone": "insight"
+        },
+        {
+          "type": "p",
+          "text": "因此，“数轴有缺口”在这里不是说缺了一段正长度区间。有理数已经能进入每个实数开窗口，却仍会漏掉某个精确边界。这个设计任务把密与完备的差别集中在同一目标上。"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "任意精度的近似不能替代同一数系内的存在保证；密、完备与最优值取得分别回答不同问题。",
+    "非空且有上界的实数集合有实上确界，但未必有最大值。",
+    "下确界存在性通过取负号得到；分界思想将连接区间套与极限。"
+  ],
+  "connections": [
+    {
+      "id": "rational-gap",
+      "reason": "用一个具体集合看见有序域为何不自动完备。"
+    },
+    {
+      "id": "root-existence",
+      "reason": "把公理提供的确界进一步验证为正平方根。"
+    },
+    {
+      "id": "nested-intervals",
+      "reason": "用确界同时满足无限多个闭区间约束。"
+    }
+  ]
+},
   {
     id: "rational-gap",
     lead: "越来越精细的近似，不一定把缺失的精确对象变成现有成员。有理数的缺口揭示了“稠密”仍然不够。",

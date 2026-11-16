@@ -1,34 +1,179 @@
 import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-types';
 export const continuityLessons:DeepLesson[]=[
 {
- id:'continuity',minutes:28,sourcePages:[56,57],sourceRefs:['Definition 5.7; Remarks 5.8–5.10; Example 5.11 · printed pp.56–57','Correction: isolated-point continuity uses the full neighbourhood, not 0<|x−a|'],
- lead:"想让模型在当前点可信，只描述周围趋势还不够：它在当前点真正给出的值也必须与趋势接上。",
- sections:[
- s('definition','Continuity compares with the actual value at the point','中心必须有定义，窗口不去心','只检查定义域里的输入。',
- {"type":"p","text":"设想传感器在基准附近趋近读数 2，却在基准处单独报出 7。修正中心读数为 2 后，这个局部缺口才可能补好；极限存在本身没有完成修正。"},
-        {"type":"p","text":"continuity at a 的目标固定为 f(a)，并按定义域内输入检查。对孤立点也使用直接定义，避免仅靠去心极限改写而遗漏合法情形。"},
-        callout('Continuity at a point',String.raw`Let $f:A\to \mathbb R$ and $a\in A$. The function is continuous at a if $\forall\varepsilon>0\ \exists\delta>0\ \forall x\in A:\ |x-a|<\delta\Rightarrow|f(x)-f(a)|<\varepsilon$. It is continuous on A if this holds at every $a\in A$.`),
- p(String.raw`与极限相比，目标已固定为 $f(a)$，且输入允许 $x=a$。中心处误差自动为零，附近其他输入是否也能一起被控制，才是需要检验的内容。`)),
- s('limit-link','At a domain limit point, continuity means matching the limit','存在、值匹配，两项都要成立','聚点条件说明何时能改写成极限。',
- proof('Continuity and the limit value',String.raw`Let $a\in A\cap A'$.`,String.raw`Show f is continuous at a iff lim f(x)=$f(a)$ as $x\to a$.`,[
- {title:'Restrict a continuous estimate',body:String.raw`A continuity window controls all $x\in A$ with $|x-a|<\delta $, hence also the punctured inputs $0<|x-a|<\delta $. This is the limit definition with target $f(a)$.`,why:'全窗口保证可限制到去心窗口。'},
- {title:'Restore the missing centre',body:String.raw`Conversely, a punctured estimate for target $f(a)$ controls $x\ne a$. For $x=a$, $|f(x)-f(a)|=0<\varepsilon $, so the same radius controls the full window.`,why:'加入中心不会产生新的误差，故可从极限回到连续。'}
- ],String.raw`The two formulations agree at domain limit points.`)),
- s('isolated','Every function is continuous at an isolated domain point','只有中心一个合法近点，误差就是零','不需要在那里指定一个去心极限。',
- proof('Continuity at isolated points',String.raw`Let $a\in A$ and suppose some $r>0$ satisfies $B_r(a)\cap A=\{a\}$.`,String.raw`Show any real-valued f on A is continuous at a.`,[
- {title:'Use the isolating window',body:String.raw`Given $\varepsilon >0$, choose δ=r. If $x\in A$ and $|x-a|<\delta $, then $x=a$.`,why:'完整球与定义域相交只有中心，直接确定合法输入。'},
- {title:'Check the actual error',body:String.raw`Therefore $|f(x)-f(a)|=0<\varepsilon $.`,why:'使用含中心连续定义，不是用去心空条件冒充函数极限。'}
- ],String.raw`Thus f is continuous at a.`)),
- s('ambient','The domain determines which approaches matter','同一公式换域，连续性判断可变','端点与稠密子域都需相对解释。',
- p(String.raw`任意 $f:\mathbb N\to \mathbb R$ 都连续，因为每个自然数在 N 中孤立。对定义在 $[0,\infty )$ 的平方根，零处只需从非负域靠近。对定义在 Q 上的函数，连续性只检查有理输入，不能自动声称它可连续延拓到全部 R。`),
- p(String.raw`相反，狄利克雷函数在 R 上处处不连续：任意小窗口同时有有理与无理输入，输出相差一。若限制到 Q，它恒为一，则处处连续。改变的是允许输入，不能忽略环境。`)),
- s('local','Pointwise continuity does not promise a global common radius','每个中心有自己的控制','统一连续会是更强、另有量词的性质。',
- p(String.raw`$f(x)=x^2$ 在 R 上每点连续，前面构造的 δ=min{1,ε/(2|a|+1)} 可随中心 a 改变。定义不要求对所有 a 只选一个 δ。后续若讨论统一连续，才要特别交换这一依赖。`),
- p(String.raw`连续也不保证全域有界、单调或可导。x 在 R 上连续而无界；sin x 连续而不全局单调；|x| 在零连续却不可导。每个新结论都需要自己的附加结构。`)),
- s('picture','A pen sketch is intuition rather than a definition','图像连起来不是普适判据','间断判断以量词为准。',
- p(String.raw`定义域可能是 N 或更稀疏的集合，根本不是可一笔连出的曲线。即使定义域是区间，“不跳过中间值”也只是连续性的后续结果，不是等价定义。`),
- p(String.raw`最可靠的阅读顺序是：先写 $a\in \operatorname{Dom} f$；若 a 孤立，直接用隔离窗口；若 a 是聚点，检查极限是否存在且等于 $f(a)$。这把看图直觉落实成完整可检验的分类。`))
- ],takeaways:['连续性要求 a∈Dom f，并控制完整域内邻域。','在定义域聚点，连续等价于极限等于中心值。','孤立域点处任何实函数都连续。','连续是相对定义域的局部性质，不自动给全局界或导数。'],connections:[{id:'function-limit',reason:'去心行为与实际中心值通过连续性连接。'},{id:'isolated',reason:'孤立窗口给出直接连续性证明。'},{id:'endpoint-behaviour',reason:'端点只需检查合法域内方向。'}]
+  "id": "continuity",
+  "minutes": 28,
+  "sourcePages": [
+    56,
+    57
+  ],
+  "sourceRefs": [
+    "Definition 5.7; Remarks 5.8–5.10; Example 5.11 · printed pp.56–57",
+    "Correction: isolated-point continuity uses the full neighbourhood, not 0<|x−a|"
+  ],
+  "lead": "只差0.01分，结果却可能从不通过变成通过。连续性追问的是：输入的变化再小，输出的变化也能跟着一起变小吗？",
+  "sections": [
+    {
+      "id": "definition",
+      "title": "A tiny change, a completely different outcome",
+      "zh": "门槛附近，为什么“小变化”不再意味着“小影响”？",
+      "summary": "用一个明确的门槛规则，找出连续定义无法满足的位置。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "设想一个只按分数判定的制度模型：分数低于60记为0，不低于60记为1。59.99与60的分数很近，判定却仍差整整1。把59.99改成59.999999，也没有缩小这份输出差距。"
+        },
+        {
+          "type": "math",
+          "tex": "f(x)=\\begin{cases}0,&0\\le x<60,\\\\1,&60\\le x\\le100.\\end{cases}"
+        },
+        {
+          "type": "p",
+          "text": "若要求输出误差小于1/2，在60周围不论给多小的正输入窗口，总能找到一个略低于60的分数。它与中心值f(60)=1的输出距离仍为1。这正是一次连续性保证无法兑现的情形。"
+        },
+        {
+          "type": "p",
+          "text": "将规则换成连续评分f(x)=x，小于0.01的输入变化就带来小于0.01的输出变化。两种规则处理同一分数范围，却有不同的局部响应结构。连续性并不评价门槛制度是否合理，而是精确描述这种差别。"
+        },
+        {
+          "type": "callout",
+          "title": "Continuity at a point",
+          "text": "Let $f:A\\to \\mathbb R$ and $a\\in A$. The function is continuous at a if $\\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall x\\in A:\\ |x-a|<\\delta\\Rightarrow|f(x)-f(a)|<\\varepsilon$. It is continuous on A if this holds at every $a\\in A$.",
+          "tone": "insight"
+        },
+        {
+          "type": "p",
+          "text": "定义里的ε先指定输出可以改变多少，δ再规定输入必须靠多近；目标是当前点的实际值f(a)。若只讨论附近极限却不检查中心取值，仍然可能漏掉一个单点错误。"
+        }
+      ]
+    },
+    {
+      "id": "limit-link",
+      "title": "At a domain limit point, continuity means matching the limit",
+      "zh": "存在、值匹配，两项都要成立",
+      "summary": "聚点条件说明何时能改写成极限。",
+      "blocks": [
+        {
+          "type": "proof",
+          "title": "Continuity and the limit value",
+          "given": "Let $a\\in A\\cap A'$.",
+          "goal": "Show f is continuous at a iff lim f(x)=$f(a)$ as $x\\to a$.",
+          "steps": [
+            {
+              "title": "Restrict a continuous estimate",
+              "body": "A continuity window controls all $x\\in A$ with $|x-a|<\\delta $, hence also the punctured inputs $0<|x-a|<\\delta $. This is the limit definition with target $f(a)$.",
+              "why": "全窗口保证可限制到去心窗口。"
+            },
+            {
+              "title": "Restore the missing centre",
+              "body": "Conversely, a punctured estimate for target $f(a)$ controls $x\\ne a$. For $x=a$, $|f(x)-f(a)|=0<\\varepsilon $, so the same radius controls the full window.",
+              "why": "加入中心不会产生新的误差，故可从极限回到连续。"
+            }
+          ],
+          "conclusion": "The two formulations agree at domain limit points."
+        }
+      ]
+    },
+    {
+      "id": "isolated",
+      "title": "Every function is continuous at an isolated domain point",
+      "zh": "只有中心一个合法近点，误差就是零",
+      "summary": "不需要在那里指定一个去心极限。",
+      "blocks": [
+        {
+          "type": "proof",
+          "title": "Continuity at isolated points",
+          "given": "Let $a\\in A$ and suppose some $r>0$ satisfies $B_r(a)\\cap A=\\{a\\}$.",
+          "goal": "Show any real-valued f on A is continuous at a.",
+          "steps": [
+            {
+              "title": "Use the isolating window",
+              "body": "Given $\\varepsilon >0$, choose δ=r. If $x\\in A$ and $|x-a|<\\delta $, then $x=a$.",
+              "why": "完整球与定义域相交只有中心，直接确定合法输入。"
+            },
+            {
+              "title": "Check the actual error",
+              "body": "Therefore $|f(x)-f(a)|=0<\\varepsilon $.",
+              "why": "使用含中心连续定义，不是用去心空条件冒充函数极限。"
+            }
+          ],
+          "conclusion": "Thus f is continuous at a."
+        }
+      ]
+    },
+    {
+      "id": "ambient",
+      "title": "The domain determines which approaches matter",
+      "zh": "同一公式换域，连续性判断可变",
+      "summary": "端点与稠密子域都需相对解释。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "任意 $f:\\mathbb N\\to \\mathbb R$ 都连续，因为每个自然数在 N 中孤立。对定义在 $[0,\\infty )$ 的平方根，零处只需从非负域靠近。对定义在 Q 上的函数，连续性只检查有理输入，不能自动声称它可连续延拓到全部 R。"
+        },
+        {
+          "type": "p",
+          "text": "相反，狄利克雷函数在 R 上处处不连续：任意小窗口同时有有理与无理输入，输出相差一。若限制到 Q，它恒为一，则处处连续。改变的是允许输入，不能忽略环境。"
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "title": "Pointwise continuity does not promise a global common radius",
+      "zh": "每个中心有自己的控制",
+      "summary": "统一连续会是更强、另有量词的性质。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "$f(x)=x^2$ 在 R 上每点连续，前面构造的 δ=min{1,ε/(2|a|+1)} 可随中心 a 改变。定义不要求对所有 a 只选一个 δ。后续若讨论统一连续，才要特别交换这一依赖。"
+        },
+        {
+          "type": "p",
+          "text": "连续也不保证全域有界、单调或可导。x 在 R 上连续而无界；sin x 连续而不全局单调；|x| 在零连续却不可导。每个新结论都需要自己的附加结构。"
+        }
+      ]
+    },
+    {
+      "id": "picture",
+      "title": "A pen sketch is intuition rather than a definition",
+      "zh": "图像连起来不是普适判据",
+      "summary": "间断判断以量词为准。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "定义域可能是 N 或更稀疏的集合，根本不是可一笔连出的曲线。即使定义域是区间，“不跳过中间值”也只是连续性的后续结果，不是等价定义。"
+        },
+        {
+          "type": "p",
+          "text": "最可靠的阅读顺序是：先写 $a\\in \\operatorname{Dom} f$；若 a 孤立，直接用隔离窗口；若 a 是聚点，检查极限是否存在且等于 $f(a)$。这把看图直觉落实成完整可检验的分类。"
+        },
+        {
+          "type": "p",
+          "text": "门槛的失败还要与“很敏感”区分：函数g(x)=1000x变化很快，但给定ε后仍可取δ=ε/1000，所以连续。门槛模型则在固定ε=1/2时，根本不存在可用的δ。连续并不要求所有变化都缓慢。"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "连续性要求任意小的输出容差都能用输入窗口保证；敏感、跳变与中心填错是不同问题。",
+    "在定义域聚点，连续等价于极限等于中心值。",
+    "孤立域点处任何实函数都连续。",
+    "连续是相对定义域的局部性质，不自动给全局界或导数。"
+  ],
+  "connections": [
+    {
+      "id": "function-limit",
+      "reason": "去心行为与实际中心值通过连续性连接。"
+    },
+    {
+      "id": "isolated",
+      "reason": "孤立窗口给出直接连续性证明。"
+    },
+    {
+      "id": "endpoint-behaviour",
+      "reason": "端点只需检查合法域内方向。"
+    }
+  ]
 },
 {
  id:'continuity-algebra',minutes:28,sourcePages:[57,57],sourceRefs:['§5.3; Exercise 5.12 · printed p.57','Teaching expansion: direct proofs valid at isolated points and quotient domains'],
