@@ -1,6 +1,7 @@
-import assert from 'node:assert/strict';import fs from 'node:fs';import ts from 'typescript';
+import assert from 'node:assert/strict';import katex from 'katex';import fs from 'node:fs';import ts from 'typescript';
 const code=ts.transpileModule(fs.readFileSync('lib/ink/learning-models.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
-const mod={exports:{}};new Function('module','exports',code)(mod,mod.exports);const {assessTail,sequenceValue,intervalWitness}=mod.exports;
+const mod={exports:{}};new Function('module','exports',code)(mod,mod.exports);const {assessTail,sequenceValue,intervalWitness,learningMath}=mod.exports;
+for(const tex of Object.values(learningMath))katex.renderToString(tex,{throwOnError:true,strict:'error'});
 assert.equal(assessTail(20,6,'reciprocal').valid,true);
 assert.deepEqual(assessTail(20,6,'zigzag'),{valid:false,firstBad:7,sufficientStart:11});
 assert.equal(assessTail(10,10,'reciprocal').valid,false);assert.equal(assessTail(10,11,'reciprocal').valid,true);

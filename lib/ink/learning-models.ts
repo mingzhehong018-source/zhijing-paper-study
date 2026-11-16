@@ -10,3 +10,6 @@ export function intervalWitness(b:number,corrected:boolean){
  const c=corrected?Math.max(b,0):b,a=(c+1)/2;
  return {c,a,inside:a>0&&a<1,exceeds:a>b};
 }
+export const learningMath={
+ alternatingSequence:String.raw`a_n=\begin{cases}2/n,&n\text{ odd},\\1/n,&n\text{ even}.\end{cases}`,
+};

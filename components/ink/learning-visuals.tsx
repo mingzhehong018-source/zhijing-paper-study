@@ -1,7 +1,7 @@
 "use client";
 import {useState} from "react";
 import {Formula} from "./math-text";
-import {assessTail,sequenceValue,intervalWitness,type TailKind} from "@/lib/ink/learning-models";
+import {assessTail,sequenceValue,intervalWitness,learningMath,type TailKind} from "@/lib/ink/learning-models";
 const num=(v:number)=>v===0?"0":Number(v.toPrecision(4)).toString();
 export default function LearningVisual({kind}:{kind:"sequence-tail"|"series-sums"|"sup-witness"}){
  const [error,setError]=useState(20),[start,setStart]=useState(6),[tail,setTail]=useState<TailKind>("reciprocal"),[terms,setTerms]=useState(12),[series,setSeries]=useState<"geometric"|"harmonic">("geometric"),[bound,setBound]=useState(-3),[corrected,setCorrected]=useState(false);
@@ -28,7 +28,7 @@ export default function LearningVisual({kind}:{kind:"sequence-tail"|"series-sums
   return <figure className="concept-figure learning-visual"><figcaption>An entire tail · 进入一次，是否就一直留在里面？</figcaption>
    <p className="visual-prompt">保持 ε=0.20、N=6，切换数列。第6项仍然合格，后面的项呢？</p>
    <div className="visual-switch" role="group" aria-label="选择数列"><button aria-pressed={!zig} onClick={()=>setTail("reciprocal")}>aₙ = 1/n</button><button aria-pressed={zig} onClick={()=>setTail("zigzag")}>奇数项加倍</button></div>
-   {zig&&<Formula display tex="a_n=\\begin{cases}2/n,&n\\text{ odd},\\\\1/n,&n\\text{ even}.\\end{cases}"/>}
+   {zig&&<Formula display tex={learningMath.alternatingSequence}/>}
    <svg viewBox="0 0 510 236" role="img" aria-label={`${zig?"奇数项加倍":"1/n"}数列，误差${epsilon}，起点${start}，${state.valid?"整个尾部满足要求":`第${state.firstBad}项使该尾部失败`}`}>
     <rect x="28" y={py(epsilon)} width="462" height={epsilon*140} fill="#8a9c7b" opacity=".14"/>
     <path d={`M28 ${py(epsilon)}H490 M28 ${py(-epsilon)}H490`} stroke="#829174" strokeDasharray="4 4"/>
