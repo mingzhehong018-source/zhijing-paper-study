@@ -34,6 +34,14 @@ Do not give every article a separate real-world story. Choose the motivation fro
 
 The v24 batch applies these treatments to 21 further articles: six reality-led (implication, converse, counterexample, injectivity, inverse, weierstrass), six mathematics-led (countable-definition, rational-density, diagonal, nested-intervals, compact, rearrangements), and nine concise tools (empty-universe, membership, cartesian, identity, restriction, truth-tables, limit-uniqueness, limit-algebra, ordered-field). These are editorial choices, not extra UI tabs or fixed categories imposed on the learner. The 16 previously accepted/revised articles remain unchanged; 139 others retain earlier content status. This selection does not claim measured engagement or an optimal universal learning route.
 
+## Failure, repair, then a useful hypothesis
+
+The v25 pilot makes the conditional guarantee visible in three theorem articles before the formal statement: change a single endpoint value in the extrema model, retain endpoints in the nested-interval model, and compare bounded oscillation with bounded monotone growth and unbounded monotone growth. A late successful term only controls a full tail after monotonicity is supplied. Each example returns to the retained proof, rather than presenting a prefatory story disconnected from construction.
+
+Local figures are user-operated and use fixed analytic models. Finite points/intervals illustrate the mechanism; status text states the infinite argument separately. Their existence conclusions are not inferred from a finite numerical scan. Motion shows changed positions or endpoint membership, with reduced-motion handling and native keyboard controls.
+
+Counterexamples justify that a hypothesis cannot simply be removed from a universal guarantee. They do not prove that it is necessary in every individual successful case. Definitions need a separate treatment: the paired adherence/limit-point explanations compare the same set and target, showing exactly what allowing or excluding the centre expresses, without claiming either definition is defective.
+
 ## Default route, with repair branches
 
 | Step | Learner's task | Content / interface | Observable check | Repair if it fails |

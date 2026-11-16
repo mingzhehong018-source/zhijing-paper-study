@@ -59,13 +59,67 @@ export const topologyPointLessons:DeepLesson[]=[
 },
 {
  id:'limit-point',minutes:29,sourcePages:[37,40],sourceRefs:['Definition 4.1; Proposition 4.4; Definition 4.12 · printed pp.37–40','Teaching expansion: infinitely many nearby points and finite modifications'],
- lead:"一个位置周围，总有别的集合成员能靠过来，它才是聚点。中心自己反复充当证人，会掩盖真正的逼近。",
+ lead:"若要描述“总有别的点靠近这里”，就不能让中心自己反复作证。聚点定义中的去心条件，排除了这个看似合格的冒名见证。",
  sections:[
- s('definition','Every punctured neighbourhood must meet the set','任意尺度，都有另一个点','见证点可以依赖半径。',
- {"type":"p","text":"设想允许位置是 1、1/2、1/3……。零不在名单里，却在任意小窗口内都有别的位置接近它；单独一个允许位置则没有这样的性质。"},
-        {"type":"p","text":"limit point 要求每个去心邻域都遇到 A。去掉中心，是为了保证见证确实来自其他点；聚点可以属于 A，也可以在 A 外。"},
-        callout('Limit point',String.raw`A real a is a limit point of $A\subseteq \mathbb R$ if $\forall r>0 \exists x\in A, 0<|x-a|<r$. Write A′ for all such a. Neither $a\in A$ nor $a\notin A$ is required.`),
- p(String.raw`否定定义得到：存在 $r>0$，使 $B_r(a)\cap (A\setminus \{a\})=\varnothing $。注意这里是存在一个隔离尺度，而不是要求所有尺度都完全避开。若漏掉 0<$|x-a|$，每个成员都可用自己作见证，聚点就退化成附着点。`)),
+ {
+  "id": "definition",
+  "title": "Why exclude the centre?",
+  "zh": "只去掉一个候选，定义在描述什么？",
+  "summary": "先试不去心的检查，再发现它与“别的点逼近”的差别。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "想判断0是否被A={0}中的点不断逼近。若只要求“每个半径内都找到A的成员”，0自己永远满足距离小于r，检查就一直通过了。但集合里根本没有另一个点。这项检查描述的是附着关系，尚未表达由别的点逼近。"
+    },
+    {
+      "type": "math",
+      "tex": "|x-a|<r\\quad\\longrightarrow\\quad 0<|x-a|<r."
+    },
+    {
+      "type": "p",
+      "text": "补上左侧的严格正数条件，就排除x=a。A={0}不再能通过；A={1/n:n∈N}却仍能在任意r>0时选n>1/r，用另一个点1/n作证。两种定义各有用途，区别只在是否允许中心。"
+    },
+    {
+      "type": "callout",
+      "title": "Limit point",
+      "text": "A real a is a limit point of $A\\subseteq \\mathbb R$ if $\\forall r>0 \\exists x\\in A, 0<|x-a|<r$. Write A′ for all such a. Neither $a\\in A$ nor $a\\notin A$ is required.",
+      "tone": "insight"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Set A",
+        "Target a",
+        "Adherence point?",
+        "Limit point?"
+      ],
+      "rows": [
+        [
+          "$\\{0\\}$",
+          "0",
+          "Yes: use x=0",
+          "No: no other member"
+        ],
+        [
+          "$\\{1/n:n\\in\\mathbb N\\}$",
+          "0",
+          "Yes",
+          "Yes: choose n>1/r"
+        ],
+        [
+          "$\\{0\\}$",
+          "1",
+          "No: radius 1/2 avoids A",
+          "No"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "聚点未必属于集合：上表倒数集合的目标0就在集合外。见证点允许随半径改变，但每个半径都必须找到合法的非中心见证。"
+    }
+  ]
+},
  s('examples','Endpoints can be limit points outside the set','集合可以靠近一个没有收进来的位置','不要先检查成员关系再决定能否是聚点。',
  p(String.raw`对 $A=(0,1)$，0 与 1 都是聚点。给 $r>0$，取 x=min{r/2,1/2}，则 0<x<1 且 |x−0|<r；1 处可取 1−x。同一区间内部的点也是聚点。`),
  p(String.raw`对 $A=\{a\}$，a 不是聚点，因为 $A\setminus \{a\}$=$\varnothing $。对于外部 b≠a，半径 |b−a|/2 的球避开 A，故单点集完全没有聚点。`)),
@@ -89,13 +143,59 @@ export const topologyPointLessons:DeepLesson[]=[
 },
 {
  id:'adherence',minutes:22,sourcePages:[37,38],sourceRefs:['Definition 4.1; Proposition 4.4(ii) · printed pp.37–38','Teaching expansion: closure decomposition and distance-zero interpretation'],
- lead:"一个位置可以因为自己就在集合里而被接触到，也可以由其他成员不断靠近。附着点容纳这两种情况。",
+ lead:"附着检查附近是否总能遇到集合，聚点进一步要求遇到中心之外的成员。允许不允许中心作证，就是这两个概念的最小差别。",
  sections:[
- s('definition','Every full neighbourhood meets the set','允许中心作为见证','这一个允许与否，区别了附着点和聚点。',
- {"type":"p","text":"对只有一个测量位置 a 的集合，无论窗口缩多小，窗口仍碰到 a 本身。因此 a 是附着点，却没有其他位置来保证它是聚点。"},
-        {"type":"p","text":"adherence 检查完整邻域与集合有交，不排除中心。把它与 limit point 并排看，唯一增加或移除的中心条件就决定了两者的差别。"},
-        callout('Adherence point',String.raw`A real a is an adherence point of $A\subseteq \mathbb R$ if $\forall r>0, B_r(a)\cap A\ne \varnothing $. The set of adherence points is the closure, denoted $\operatorname{cl} A$ or overline A.`),
- p(String.raw`若 $a\in A$，无论半径多小，a 本身都在 $B_r(a)\cap A$ 中，所以 A⊆$\operatorname{cl} A$。附着点不需要另一点逼近。$\{a\}$ 中的 a 就是最简洁的附着但非聚点的例子。`)),
+ {
+  "id": "definition",
+  "title": "Keep the centre, change the question",
+  "zh": "用同一个集合与目标，比较两种检查",
+  "summary": "附着允许中心，所以集合成员自然都是附着点。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "固定A={0}、目标a=0。任意r>0都可用x=0满足|x−a|<r，因此0是附着点；加上0<|x−a|后，没有其他成员可用，因此0不是聚点。这里没有更换集合或半径要求，只改变了中心能否作为见证。"
+    },
+    {
+      "type": "callout",
+      "title": "Adherence point",
+      "text": "A real a is an adherence point of $A\\subseteq \\mathbb R$ if $\\forall r>0, B_r(a)\\cap A\\ne \\varnothing $. The set of adherence points is the closure, denoted $\\operatorname{cl} A$ or overline A.",
+      "tone": "insight"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Set A",
+        "Target a",
+        "Adherence point?",
+        "Limit point?"
+      ],
+      "rows": [
+        [
+          "$\\{0\\}$",
+          "0",
+          "Yes: use x=0",
+          "No: no other member"
+        ],
+        [
+          "$\\{1/n:n\\in\\mathbb N\\}$",
+          "0",
+          "Yes",
+          "Yes: choose n>1/r"
+        ],
+        [
+          "$\\{0\\}$",
+          "1",
+          "No: radius 1/2 avoids A",
+          "No"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "若目标本来不属于A，任何集合见证都自动不同于目标，此时附着点与聚点的条件一致；若目标属于A，附着关系可以只靠它自身成立。这个区分会导出后面的闭包分解cl A=A∪A′。"
+    }
+  ]
+},
  s('decomposition','A closure adds exactly the missing limit points','成员已自动合格，外部点必须靠近','把两个来源分开，才能看清闭包添加什么。',
  proof('The closure decomposes as A union A′',String.raw`Let $A\subseteq \mathbb R$. Use the full-ball and punctured-ball definitions.`,String.raw`Show $\operatorname{cl} A=A\cup A'$.`,[
  {title:'Check members and limit points',body:String.raw`If $a\in A$, the point a lies in every $B_r(a)\cap A$. If $a\in A'$, every punctured intersection is nonempty and hence so is the full intersection. Thus $A\cup A'\subseteq \operatorname{cl} A$.`,why:'两类位置分别满足附着点定义。'},

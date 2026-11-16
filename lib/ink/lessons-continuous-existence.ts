@@ -90,21 +90,21 @@ export const continuousExistenceLessons:DeepLesson[]=[
  sections:[
  {
   "id": "statement",
-  "title": "A bounded search can still miss its best result",
-  "zh": "候选范围封好了，最优值就一定能实现吗？",
-  "summary": "沿同一个定价模型，定位连续性缺失造成的失败。",
+  "title": "Let the best candidate fail, then repair the rule",
+  "zh": "同一个候选范围，只改终点取值",
+  "summary": "先看到没有最大值，再问是哪条保证缺失。",
   "blocks": [
     {
       "type": "p",
-      "text": "沿用一个归一化定价模型：价格p可取[0,1]内任何实数，买家只在p<1时买。卖家收入f(p)在p<1时等于p，到p=1却变成0。价格范围非空、闭且有界，可收入仍没有最大值：任意正的可成交价格都能继续提高，边界价反而卖不出去。"
+      "text": "在归一化定价模型中，价格p可取[0,1]内任何实数，收入通常等于p，唯独p=1时收入掉到0。先选择一个看似最好的价格，看看它能否被另一个合法价格超过。再试“接上终点”，观察究竟修复了什么。"
     },
     {
-      "type": "math",
-      "tex": "K=[0,1],\\qquad f(p)=\\begin{cases}p,&0\\le p<1,\\\\0,&p=1.\\end{cases}"
+      "type": "visual",
+      "kind": "extremum-repair"
     },
     {
       "type": "p",
-      "text": "问题集中在1处：价格趋近1，收入也趋近1；到达1时，规则却突然把收入改成0。紧的候选域留住了输入位置，欠缺的连续性没有把接近最优的输出带到这个位置。"
+      "text": "接上终点时，候选域K没有改变，变的是评分规则在1处的连续性；再删去终点时，连续性仍保留，K却不再紧。图中的两种失败分别指出：留下极限位置，与把输出接到那里，是不同的任务。"
     },
     {
       "type": "callout",
@@ -114,7 +114,7 @@ export const continuousExistenceLessons:DeepLesson[]=[
     },
     {
       "type": "p",
-      "text": "定理把这两件事连起来：紧性约束候选，连续性保留输出的极限，非空性提供可以选择的对象。因此不只得到一个收益上确界，还得到某个合法方案真正实现它。"
+      "text": "因此紧性与连续性一起把“可以逼近的上确界”变成“某个合法输入真正取得的最大值”。接下来的证明要解释这一升级：先拿到有限上确界，再排除它被所有方案错过的可能。"
     }
   ]
 },
@@ -149,9 +149,48 @@ export const continuousExistenceLessons:DeepLesson[]=[
  {title:'Use the maximum theorem just proved',body:String.raw`There exists $x_{\mathrm{min}}\in K$ with −$f(x)$≤−$f(x_{\mathrm{min}})$ for every $x\in K$.`,why:'最大值结论可用于任何连续实函数，包括变号函数。'},
  {title:'Reverse the inequalities',body:String.raw`Multiplying by −1 gives $f(x)$≥$f(x_{\mathrm{min}})$ for every $x\in K$.`,why:'负数乘法反转方向，恰好得到最小值定义。'}
  ],String.raw`Thus both global extrema are attained.`)),
- s('hypotheses','Every hypothesis prevents a specific failure','用实际函数说明各处断点','紧性不是取到极值的必要条件。',
- table(['Removed hypothesis','Example','Failure'],[['Closedness within compactness','x on (0,1)','Neither endpoint value attained'],['Boundedness within compactness','x on R','No finite global bounds'],['Continuity','f(x)=x for x<1, f(1)=0 on [0,1]','Supremum 1 not attained'],['Nonemptiness','Empty domain','No extremising member']]),
- p(String.raw`反方向不成立：1/(1+$x^2$) 在非紧域 R 上仍取得最大值一。定理提供充分的整体结构，不是对每个具体函数的必要条件清单。`)),
+ {
+  "id": "hypotheses",
+  "title": "Every hypothesis prevents a specific failure",
+  "zh": "用实际函数说明各处断点",
+  "summary": "紧性不是取到极值的必要条件。",
+  "blocks": [
+    {
+      "type": "table",
+      "headers": [
+        "Removed hypothesis",
+        "Example",
+        "Failure"
+      ],
+      "rows": [
+        [
+          "Closedness within compactness",
+          "x on (0,1)",
+          "Neither endpoint value attained"
+        ],
+        [
+          "Boundedness within compactness",
+          "x on R",
+          "No finite global bounds"
+        ],
+        [
+          "Continuity",
+          "f(x)=x for x<1, f(1)=0 on [0,1]",
+          "Supremum 1 not attained"
+        ],
+        [
+          "Nonemptiness",
+          "Empty domain",
+          "No extremising member"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "这些反例排除的是删去条件后的普遍保证，不是具体对象取得极值的所有可能。例如 $1/(1+x^2)$ 在非紧域 R 上仍取得最大值1；在[0,1]上只让f(0)=1、其余取0，函数虽不连续，也取得最大值1。紧与连续提供一套充分结构，不能反推每个成功案例都具有它们。"
+    }
+  ]
+},
  {
   "id": "comparison",
   "title": "Extrema and intermediate values rely on different structures",

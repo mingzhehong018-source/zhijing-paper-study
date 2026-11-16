@@ -1,4 +1,12 @@
 export const visualMath={
+ extremumBroken:String.raw`K=[0,1],\quad f(p)=\begin{cases}p,&p<1,\\0,&p=1\end{cases}\quad\sup f(K)=1\notin f(K)`,
+ extremumRepaired:String.raw`K=[0,1],\quad f(p)=p,\quad \max_{p\in K}f(p)=f(1)=1`,
+ extremumOpen:String.raw`K=[0,1),\quad f(p)=p,\quad p<\frac{p+1}{2}<1`,
+ nestedRepairOpen:String.raw`I_n=(0,1/n),\quad\bigcap_{n=1}^{\infty}I_n=\varnothing`,
+ nestedRepairClosed:String.raw`I_n=[0,1/n],\quad\bigcap_{n=1}^{\infty}I_n=\{0\}`,
+ monotoneOscillating:String.raw`a_n=\frac{1+(-1)^n}{2},\quad 0\le a_n\le1,\quad a_{2k}=1,\ a_{2k-1}=0`,
+ monotoneRepaired:String.raw`a_n=1-\frac1n\uparrow1,\quad a_n\le1`,
+ monotoneUnbounded:String.raw`a_n=\frac n4\uparrow+\infty`,
  boundYes:String.raw`\forall a\in(0,1),\quad a\le b`,
  boundNo:String.raw`a=\frac{b+1}{2}\in(0,1),\quad a>b`,
  supremum:String.raw`s-\varepsilon<a=1-\frac{\varepsilon}{2}<s=1`,

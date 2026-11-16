@@ -551,21 +551,21 @@ export const completenessLessons: DeepLesson[] = [
     sections: [
       {
   "id": "statement-and-purpose",
-  "title": "A survivor at every stage, but none forever",
-  "zh": "每轮都有解，为什么最后仍可能无人留下？",
-  "summary": "让每轮的见证明确出现，再检查能否固定同一个见证。",
+  "title": "A different survivor each time is not a common survivor",
+  "zh": "先让每轮都有解，再找永久有效的见证",
+  "summary": "只改变端点是否保留，观察哪一个候选终于能留下。",
   "blocks": [
     {
       "type": "p",
-      "text": "第n轮只保留满足0<x<1/n的实数。每轮都有幸存者，例如x=1/(2n)；但这个候选随轮数改变。若先固定任意x>0，选n>1/x，它就不再通过该轮，所以没有一个数能永远留下。"
+      "text": "第n轮只保留0<x<1/n。每轮都能选出一个候选，但它是否必须随轮数改变？下面先看排除端点的情况，再保留端点，比较“前几层有共同点”与“所有层有共同点”。"
     },
     {
-      "type": "math",
-      "tex": "E_n=(0,1/n):\\quad \\forall n\\ \\exists x\\in E_n,\\qquad \\bigcap_{n=1}^{\\infty}E_n=\\varnothing."
+      "type": "visual",
+      "kind": "nested-repair"
     },
     {
       "type": "p",
-      "text": "候选范围一直在收缩，也一直有界，为什么还会失去共同点？因为它们逼近零，却始终排除零。若把候选改为闭区间[0,1/n]，这个被反复逼近的位置便能留下来。闭区间套定理给出更一般的保证："
+      "text": "没有共同点的原因现在具体了：任意固定正数迟早被排除，唯一可能的边界0又不被允许。把端点补回来，就为这列区间保住了0。要把这个观察推广到任意区间套，还需保留其余假设："
     },
     {
       "type": "callout",
@@ -575,11 +575,7 @@ export const completenessLessons: DeepLesson[] = [
     },
     {
       "type": "p",
-      "text": "定理只保证至少一个共同点。区间长度若不趋零，候选可能仍有很多：每轮都用[0,1]，共同部分就是整段。长度趋零负责唯一性；闭、有界、嵌套与实数完备性共同支持存在。"
-    },
-    {
-      "type": "visual",
-      "kind": "nested"
+      "text": "长度趋零另外负责共同点唯一，并不负责整个存在性保证。后面用所有左端点的上确界构造公共点，再分别检验存在、唯一与各条件的作用。"
     }
   ]
 },
@@ -638,21 +634,81 @@ export const completenessLessons: DeepLesson[] = [
           { title: "Every common point lies between the boundaries", body: String.raw`If $x\in\bigcap_n[a_n,b_n]$, then $a_n\le x$ for every $n$, so $x$ is an upper bound of $\{a_n\}$ and $\alpha\le x$. Also $x\le b_n$ for every $n$, so $x$ is a lower bound of $\{b_n\}$ and $x\le\beta$.`, why: String.raw`反方向必须证明：仅展示一个闭区间包含于交集，还不足以识别整个交集。确界的最优性排除了额外公共点。` },
         ], String.raw`Both inclusions hold; therefore $\bigcap_n[a_n,b_n]=[\alpha,\beta]$.`),
       ] },
-      { id: "when-unique", title: "Vanishing lengths give uniqueness", zh: "长度趋零负责唯一性，不负责存在性", summary: "两个不同公共点之间的固定距离无法装进任意窄区间。", blocks: [
-        callout("Corollary · A unique common point", String.raw`If, in addition, $b_n-a_n\to0$, then $\bigcap_{n\in\mathbb N}[a_n,b_n]$ consists of exactly one point.`),
-        proof("Proof · Compare any two common points", String.raw`The nested interval hypotheses hold, and for every $\varepsilon>0$ the widths eventually satisfy $b_n-a_n<\varepsilon$.`, String.raw`Show that there cannot be two distinct common points.`, [
-          { title: "Construction of a separating scale", body: String.raw`Existence is already guaranteed. Suppose $x<y$ are both common points, and set $\varepsilon=y-x>0$. Choose $n$ with $b_n-a_n<\varepsilon$.`, why: String.raw`两个不同点给出一个固定正距离，把它直接当成需要击破的宽度阈值。` },
-          { title: "Use membership in the same narrow interval", body: String.raw`Since $a_n\le x<y\le b_n$, one has $y-x\le b_n-a_n<\varepsilon=y-x$, a contradiction.`, why: String.raw`区间内任意两点的距离都不超过区间长度，因而不可能容纳这两个点。` },
-        ], String.raw`At most one common point exists; together with the nested interval property, exactly one exists.`),
-        p(String.raw`例如 $I_n=[-1/n,1/n]$ 的公共点唯一为 $0$。相比之下，$I_n=[0,1+1/n]$ 的交集是 $[0,1]$，长度并不趋零。存在性的证明在两个例子中都适用；只有唯一性的附加步骤在第二个例子中失效。若某一层已经是单点，则嵌套与非空直接强迫后面都保持同一点，无需再做误差估计。`),
-      ] },
-      { id: "necessary-hypotheses", title: "How the conclusion can fail", zh: "逐项删除假设的完整反例", summary: "每个反例保留其余关键结构，并指出公共点为什么不可能存在。", blocks: [
-        p(String.raw`删除闭性：$I_n=(0,1/n]$ 非空、有界、嵌套，但交集为空。假如 $x$ 属于全部区间，则 $x>0$ 且 $x\le1/n$ 对所有 $n$ 成立。阿基米德性质给出 $n>1/x$，于是 $1/n<x$，矛盾。唯一可能的边界 $0$ 被每一层排除了。`),
-        p(String.raw`删除有界性：$I_n=[n,\infty)$ 是非空闭区间并逐层嵌套。若实数 $x$ 属于全部区间，则它必须大于等于每个自然数；取自然数 $n>x$ 即矛盾。因此交集为空。右侧无限延伸不能提供一个实数上界来控制所有左端点。`),
-        p(String.raw`删除嵌套：取 $I_n=[2n,2n+1/n]$。每项非空、闭、有界，长度甚至趋零；但第一项位于 $[2,3]$，第二项位于 $[4,9/2]$，它们已经不相交，所以无限交为空。控制长度无法阻止区间位置彼此分离。`),
-        p(String.raw`删除非空性：令每个 $I_n=\varnothing$，包含关系仍成立，交集当然为空。它们不再是以 $a_n\le b_n$ 定义的非空闭区间，所以不能作为原定理的输入。把端点写反而产生空集，也不能靠“括号是闭的”来补救。`),
-        callout("Scope of the theorem", String.raw`The theorem concerns closed bounded intervals in $\mathbb R$. It is not the claim that every nested sequence of arbitrary nonempty closed sets has a common point. Nonempty nested compact sets admit a related theorem, but that extension requires its own compactness hypotheses and proof.`, "caution"),
-      ] },
+      {
+  "id": "when-unique",
+  "title": "Vanishing lengths give uniqueness",
+  "zh": "长度趋零负责唯一性，不负责存在性",
+  "summary": "两个不同公共点之间的固定距离无法装进任意窄区间。",
+  "blocks": [
+    {
+      "type": "callout",
+      "title": "Corollary · A unique common point",
+      "text": "If, in addition, $b_n-a_n\\to0$, then $\\bigcap_{n\\in\\mathbb N}[a_n,b_n]$ consists of exactly one point.",
+      "tone": "insight"
+    },
+    {
+      "type": "proof",
+      "title": "Proof · Compare any two common points",
+      "given": "The nested interval hypotheses hold, and for every $\\varepsilon>0$ the widths eventually satisfy $b_n-a_n<\\varepsilon$.",
+      "goal": "Show that there cannot be two distinct common points.",
+      "steps": [
+        {
+          "title": "Construction of a separating scale",
+          "body": "Existence is already guaranteed. Suppose $x<y$ are both common points, and set $\\varepsilon=y-x>0$. Choose $n$ with $b_n-a_n<\\varepsilon$.",
+          "why": "两个不同点给出一个固定正距离，把它直接当成需要击破的宽度阈值。"
+        },
+        {
+          "title": "Use membership in the same narrow interval",
+          "body": "Since $a_n\\le x<y\\le b_n$, one has $y-x\\le b_n-a_n<\\varepsilon=y-x$, a contradiction.",
+          "why": "区间内任意两点的距离都不超过区间长度，因而不可能容纳这两个点。"
+        }
+      ],
+      "conclusion": "At most one common point exists; together with the nested interval property, exactly one exists."
+    },
+    {
+      "type": "p",
+      "text": "例如 $I_n=[-1/n,1/n]$ 的公共点唯一为 $0$。相比之下，$I_n=[0,1+1/n]$ 的交集是 $[0,1]$，长度并不趋零。存在性的证明在两个例子中都适用；只有唯一性的附加步骤在第二个例子中失效。若某一层已经是单点，则嵌套与非空直接强迫后面都保持同一点，无需再做误差估计。"
+    },
+    {
+      "type": "visual",
+      "kind": "nested"
+    }
+  ]
+},
+      {
+  "id": "necessary-hypotheses",
+  "title": "How the conclusion can fail",
+  "zh": "逐项删除假设的完整反例",
+  "summary": "每个反例保留其余关键结构，并指出公共点为什么不可能存在。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "删除闭性：$I_n=(0,1/n]$ 非空、有界、嵌套，但交集为空。假如 $x$ 属于全部区间，则 $x>0$ 且 $x\\le1/n$ 对所有 $n$ 成立。阿基米德性质给出 $n>1/x$，于是 $1/n<x$，矛盾。唯一可能的边界 $0$ 被每一层排除了。"
+    },
+    {
+      "type": "p",
+      "text": "删除有界性：$I_n=[n,\\infty)$ 是非空闭区间并逐层嵌套。若实数 $x$ 属于全部区间，则它必须大于等于每个自然数；取自然数 $n>x$ 即矛盾。因此交集为空。右侧无限延伸不能提供一个实数上界来控制所有左端点。"
+    },
+    {
+      "type": "p",
+      "text": "删除嵌套：取 $I_n=[2n,2n+1/n]$。每项非空、闭、有界，长度甚至趋零；但第一项位于 $[2,3]$，第二项位于 $[4,9/2]$，它们已经不相交，所以无限交为空。控制长度无法阻止区间位置彼此分离。"
+    },
+    {
+      "type": "p",
+      "text": "删除非空性：令每个 $I_n=\\varnothing$，包含关系仍成立，交集当然为空。它们不再是以 $a_n\\le b_n$ 定义的非空闭区间，所以不能作为原定理的输入。把端点写反而产生空集，也不能靠“括号是闭的”来补救。"
+    },
+    {
+      "type": "callout",
+      "title": "Scope of the theorem",
+      "text": "The theorem concerns closed bounded intervals in $\\mathbb R$. It is not the claim that every nested sequence of arbitrary nonempty closed sets has a common point. Nonempty nested compact sets admit a related theorem, but that extension requires its own compactness hypotheses and proof.",
+      "tone": "caution"
+    },
+    {
+      "type": "p",
+      "text": "开区间套并非必然无共同点：每层都等于(0,1)时，交集仍为(0,1)。刚才的失败说明“非空、嵌套、有界”不足以单独支持普遍保证；它没有把闭性说成每一个成功区间套的必要条件。"
+    }
+  ]
+},
       { id: "converse-construction", title: "Reverse direction: build intervals around a supremum", zh: "用二分法把区间套变回上确界", summary: "反向证明同时假设区间套性质和阿基米德性质。", blocks: [
         callout("Theorem · Converse with the Archimedean property", String.raw`In an ordered field, the nested interval property together with the Archimedean property implies the least-upper-bound property.`),
         p(String.raw`这一方向不可以直接假设确界存在，否则会循环。设 $A$ 非空且有上界，选 $a_1\in A$ 与一个上界 $b_1$。我们要维护两个不变量：每个左端点 $a_n$ 都是真正的集合元素，每个右端点 $b_n$ 都是整个 $A$ 的上界。这样的区间把“已能达到的位置”和“全部元素不能越过的位置”夹在一起。`),

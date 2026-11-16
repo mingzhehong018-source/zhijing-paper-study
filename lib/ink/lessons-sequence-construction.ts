@@ -457,18 +457,65 @@ export const sequenceConstructionLessons:DeepLesson[]=[
 },
 {
  id:'monotone-convergence',minutes:29,sourcePages:[73,74],sourceRefs:['Theorem 7.16; Remark 7.17 and proof · printed pp.73–74','Correction: supremum approximation allows a_N=L, essential for constant or eventually constant sequences','Teaching expansion: decreasing proof and exact signed unbounded conclusions'],
- lead:"只向一个方向改进，再有一道共同边界拦住，候选就会趋向它们能达到的极限边缘。单调与有界各自缺一不可。",
+ lead:"有边界，仍可能一直来回；只往前走，又可能永远走向远处。单调与有界怎样一起把整个尾部留在一个有限目标附近？",
  sections:[
- s('theorem','Monotone sequences converge finitely exactly when bounded','递增取上确界，递减取下确界','最终恒定也在范围内。',
- {"type":"p","text":"设想优化过程的得分逐步不降，且所有得分都不超过 1。它不必在有限轮达到最高边缘，但在实数中必有有限极限；若允许回落，仅有上限就不够。"},
-        {"type":"p","text":"把非递减数列的值集取 supremum，再用近似性质找一项越过 L−ε。单调性让此后所有项也越过，从一次见证升级为整个尾部的保证。"},
-        callout('Monotone convergence theorem in R',String.raw`A monotone real sequence has a finite limit iff it is bounded. If nondecreasing and bounded above, its limit is sup{$a_n$:$n\in \mathbb N$}; if nonincreasing and bounded below, its limit is inf{$a_n$:$n\in \mathbb N$}.`),
- p(String.raw`“单调”是必要附加结构：有界振荡列 $(-1)^n$ 不收敛。定理的反向“收敛蕴含有界”已独立证明，不需要单调；新内容是单调加有界提供存在性。`)),
- s('increasing-proof','One near-supremum term controls the entire later tail','确界不必是某一项','逼近式右端允许等号。',
- proof('The increasing bounded case',String.raw`Let $a_n$ be nondecreasing and bounded above. Its nonempty value set has L=sup{$a_n$}.`,String.raw`Show $a_n\to L$.`,[
- {title:'Approach the least upper bound',body:String.raw`Given $\varepsilon >0$, supremum approximation gives an index N with $L-\varepsilon <a_N\le L$.`,why:'如果最大值已取到，a_N=L 完全合法；不能强求 a_N<L。'},
- {title:'Use monotonicity for all later indices',body:String.raw`For $n\ge N$, $L-\varepsilon <a_N\le a_n\le L$, so $|a_n-L|=L-a_n<\varepsilon $.`,why:'一个接近上界的成员通过单调性升级为全尾部保证。'}
- ],String.raw`Thus the sequence converges to its value-set supremum.`)),
+ {
+  "id": "theorem",
+  "title": "Bounded is not enough; monotone is not enough",
+  "zh": "先让两个单独的保证各自失败",
+  "summary": "范围与方向分别解决一种障碍，再共同支持有限极限。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "先看一条只在0与1之间交替的数列。它没有跑出有限范围，却也没有停在一个目标附近。若把它改成1−1/n，范围仍被1限制，新增的“不再后退”究竟带来了什么？再看只保留单调、撤去上界的情况。"
+    },
+    {
+      "type": "visual",
+      "kind": "monotone-repair"
+    },
+    {
+      "type": "p",
+      "text": "有界性给非递减列的值集一个有限上确界L。上确界近似性质只能先找到某一项进入(L−ε,L]；单调性才让后面所有项也留下来。这就是从“一次成功”走到“整个尾部成功”的缺失连接。"
+    },
+    {
+      "type": "callout",
+      "title": "Monotone convergence theorem in R",
+      "text": "A monotone real sequence has a finite limit iff it is bounded. If nondecreasing and bounded above, its limit is sup{$a_n$:$n\\in \\mathbb N$}; if nonincreasing and bounded below, its limit is inf{$a_n$:$n\\in \\mathbb N$}.",
+      "tone": "insight"
+    }
+  ]
+},
+ {
+  "id": "increasing-proof",
+  "title": "One near-supremum term controls the entire later tail",
+  "zh": "确界不必是某一项",
+  "summary": "逼近式右端允许等号。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "对图中的1−1/n，边界是L=1。一般证明无需知道具体公式：先把L选成值集的上确界，再找一项超过L−ε；随后每项都不低于它，又都不超过L。下面把这条思路按选择顺序写完整。"
+    },
+    {
+      "type": "proof",
+      "title": "The increasing bounded case",
+      "given": "Let $a_n$ be nondecreasing and bounded above. Its nonempty value set has L=sup{$a_n$}.",
+      "goal": "Show $a_n\\to L$.",
+      "steps": [
+        {
+          "title": "Approach the least upper bound",
+          "body": "Given $\\varepsilon >0$, supremum approximation gives an index N with $L-\\varepsilon <a_N\\le L$.",
+          "why": "如果最大值已取到，a_N=L 完全合法；不能强求 a_N<L。"
+        },
+        {
+          "title": "Use monotonicity for all later indices",
+          "body": "For $n\\ge N$, $L-\\varepsilon <a_N\\le a_n\\le L$, so $|a_n-L|=L-a_n<\\varepsilon $.",
+          "why": "一个接近上界的成员通过单调性升级为全尾部保证。"
+        }
+      ],
+      "conclusion": "Thus the sequence converges to its value-set supremum."
+    }
+  ]
+},
  s('decreasing-proof','The lower-bound proof must reverse both comparisons','下确界逼近从右侧进入','同一逻辑但不可漏换方向。',
  proof('The decreasing bounded case',String.raw`Let $a_n$ be nonincreasing and bounded below. Let L=inf{$a_n$}.`,String.raw`Show $a_n\to L$.`,[
  {title:'Approach the greatest lower bound',body:String.raw`For $\varepsilon >0$, choose N with $L\le a_N<L+\varepsilon $ by infimum approximation.`,why:'下确界给一个在目标右侧的实际成员。'},
@@ -480,9 +527,26 @@ export const sequenceConstructionLessons:DeepLesson[]=[
  s('completeness','The existence of the boundary uses completeness','在 Q 中有理项仍可能逼近无理边界','同样不等式不保证极限留在任意数系。',
  p(String.raw`可在 Q 中逐次取越来越精确的正有理数平方根逼近，得到递增有理数列、又被二控制，却在 R 中趋 sqrt(2)。它没有有理数极限，显示 MCT 的实数环境不可忽略。`),
  p(String.raw`证明真正使用完备性的地方是 L 的存在。后面每个 ε 的估计只用确界性质与次序，但不能因此说整个定理不需要完备性。`)),
- s('application','A recurrence needs invariance before invoking the theorem','候选固定点不负责证明收敛','先建立方向与界，再辨认极限。',
- p(String.raw`递推 $x_{n+1}=F(x_n)$ 中，可先找保持不变的区间，证明首步方向，再用 F 的单调性或直接差式传递。方向和共同界完成后，MCT 才给有限极限。`),
- p(String.raw`只有此时并且 F 在极限点连续，才可把极限代入递推式得到 $L=F(L)$。解这条方程只提供必要候选，不能替代前面的存在证明。`))
+ {
+  "id": "application",
+  "title": "A recurrence needs invariance before invoking the theorem",
+  "zh": "候选固定点不负责证明收敛",
+  "summary": "先建立方向与界，再辨认极限。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "递推 $x_{n+1}=F(x_n)$ 中，可先找保持不变的区间，证明首步方向，再用 F 的单调性或直接差式传递。方向和共同界完成后，MCT 才给有限极限。"
+    },
+    {
+      "type": "p",
+      "text": "只有此时并且 F 在极限点连续，才可把极限代入递推式得到 $L=F(L)$。解这条方程只提供必要候选，不能替代前面的存在证明。"
+    },
+    {
+      "type": "p",
+      "text": "这里构造的是一条足以保证收敛的路线，不要求所有收敛列都单调。例如(−1)ⁿ/n并不单调，却仍趋零。有界加单调的作用，是让我们在尚未知晓极限存在时，直接把它建立出来。"
+    }
+  ]
+}
  ],takeaways:['单调加相应单侧有界保证有限收敛。','递增极限为上确界，递减极限为下确界。','逼近式必须允许确界已取到的等号。','单调无界给有符号无穷，完备性负责有限边界存在。'],connections:[{id:'supremum',reason:'上确界逼近与单调性共同控制尾部。'},{id:'infimum',reason:'递减版本使用下确界的右侧逼近。'},{id:'recurrence',reason:'先证明方向与界，才能安全进入固定点辨认。'}]
 },
 {

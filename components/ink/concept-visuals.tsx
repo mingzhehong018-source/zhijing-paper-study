@@ -2,13 +2,16 @@
 import {useState} from "react";
 import {Formula} from "./math-text";
 import SignVisual from "./sign-visual";
+import ConditionLab from "./condition-labs";
+import type {VisualKind} from "@/lib/ink/lesson-types";
 import LearningVisual from "./learning-visuals";
 import {visualMath} from "@/lib/ink/visual-math";
 const x=(v:number)=>45+v*350;
 function Axis(){return <><path d="M25 103 H485 m-7-4 7 4-7 4" fill="none" stroke="#89907e"/>{[0,1].map(v=><g key={v}><path d={`M${x(v)} 99 v8`} stroke="#89907e"/><text x={x(v)} y="130" textAnchor="middle">{v}</text></g>)}</>}
 function End({cx,closed=false}:{cx:number;closed?:boolean}){return <circle cx={cx} cy="103" r="4" fill={closed?"#65775b":"#f8f3e8"} stroke="#65775b" strokeWidth="1.4"/>}
-export default function ConceptVisual({kind}:{kind:"bounds"|"supremum"|"nested"|"rational-gap"|"sequence-tail"|"series-sums"|"sup-witness"|"sign-window"}){
+export default function ConceptVisual({kind}:{kind:VisualKind}){
  const [bound,setBound]=useState(1.15),[epsilon,setEpsilon]=useState(.3),[closed,setClosed]=useState(false),[level,setLevel]=useState(4),[wide,setWide]=useState(false),[precision,setPrecision]=useState(2);
+ if(kind==="extremum-repair"||kind==="nested-repair"||kind==="monotone-repair")return <ConditionLab kind={kind}/>;
  if(kind==="sign-window")return <SignVisual/>;
  if(kind==="sequence-tail"||kind==="series-sums"||kind==="sup-witness")return <LearningVisual kind={kind}/>;
  if(kind==="bounds")return <figure className="concept-figure"><figcaption>一个集合，可以有很多上界。</figcaption><svg viewBox="0 0 510 162" role="img" aria-label={`A=(0,1)，候选上界 b=${bound.toFixed(2)}`}><Axis/><path d={`M${x(0)} 103 H${x(1)}`} stroke="#9daa8b" strokeWidth="7" opacity=".48"/><End cx={x(0)}/><End cx={x(1)}/><path d={`M${x(bound)} 50 V110`} stroke="#987c56" strokeDasharray="3 4"/><text x={x(bound)} y="38" textAnchor="middle">{`b = ${bound.toFixed(2)}`}</text><text x="215" y="155" textAnchor="middle">A = (0, 1)</text></svg><label className="visual-range">移动候选上界 b<input type="range" aria-label="移动上界 b" min="0.2" max="1.2" step="0.01" value={bound} onChange={e=>setBound(Number(e.target.value))}/><output>{bound.toFixed(2)}</output></label><p className="visual-explanation">{bound>=1?"b 盖住了 A 中所有元素，因此是上界。b 不必属于 A，也可以比 1 更大。":"b 小于 1，而 (b+1)/2 属于 A 且比 b 大，所以 b 不能盖住整个集合。"}</p><Formula display tex={bound>=1?visualMath.boundYes:visualMath.boundNo}/></figure>;
