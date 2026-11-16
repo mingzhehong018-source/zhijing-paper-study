@@ -138,3 +138,9 @@
  .knowledge-float,.selected-wash,.ink-ring,.ink-reveal,.knowledge-node.selected .node-mark{animation:none}
  .knowledge-node,.knowledge-node .node-mark{transition:none}
 }
+
+/* Quiet in-article pauses; the full original proofs remain available. */
+.understanding-pause{margin:1.7rem 0;padding:1.2rem 1.4rem;border-left:2px solid #9b8864;background:rgba(152,136,99,.065)}
+.understanding-pause .pause-label{font-size:.75rem;letter-spacing:.06em;color:#736b54;margin:0 0 .6rem}
+.understanding-pause details{margin-top:.8rem}.understanding-pause summary{cursor:pointer;color:#626e55;font-size:.9rem;padding:.35rem 0}.understanding-pause details p{margin-bottom:0}
+.learning-visual svg{width:100%;height:auto;display:block}.learning-visual svg text{font-size:11px;fill:#625e4e}.learning-visual .visual-scope{font-size:.78rem;line-height:1.8;color:#7b7565;margin:.8rem 0 0}.learning-visual .visual-range{flex-wrap:wrap}.learning-visual .visual-range input{min-width:100px}

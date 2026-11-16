@@ -31,6 +31,7 @@ function Block({block:b}:{block:LessonBlock}){
  if(b.type==="math")return <div className="lesson-equation"><Formula tex={b.tex} display/>{b.label&&<p className="equation-label"><MathText text={b.label}/></p>}</div>;
  if(b.type==="callout")return <aside className={`lesson-callout ${b.tone}`}><h3>{b.title}</h3><p><MathText text={b.text}/></p></aside>;
  if(b.type==="table")return <div className="lesson-table-scroll"><table><thead><tr>{b.headers.map(h=><th key={h}><MathText text={h}/></th>)}</tr></thead><tbody>{b.rows.map((r,i)=><tr key={i}>{r.map((cell,j)=><td key={j}><MathText text={cell}/></td>)}</tr>)}</tbody></table></div>;
+ if(b.type==="pause")return <div className="understanding-pause"><p className="pause-label">Pause & explain · 停一下，自己解释</p><p><MathText text={b.question}/></p><details><summary>展开理解</summary><p><MathText text={b.answer}/></p></details></div>;
  if(b.type==="visual")return <ConceptVisual kind={b.kind}/>;
  return <details className="lesson-proof" open><summary>{b.title}<span>完整推导</span></summary><div className="proof-content"><dl className="proof-setup"><dt>Given</dt><dd><MathText text={b.given}/></dd><dt>Goal</dt><dd><MathText text={b.goal}/></dd></dl><ol>{b.steps.map((s,i)=><li key={i}><h4>{s.title}</h4><p><MathText text={s.body}/></p><p className="proof-why"><span>Why</span><MathText text={s.why}/></p></li>)}</ol><p className="proof-conclusion"><strong>Conclusion</strong><MathText text={b.conclusion}/></p></div></details>;
 }

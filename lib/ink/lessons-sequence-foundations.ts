@@ -25,30 +25,160 @@ export const sequenceFoundationLessons:DeepLesson[]=[
  ],takeaways:['数列是 N 到 R 的函数，指标与项分开。','值域会丢掉顺序与重复次数。','递推与显式规则都须逐项定义良好。','尾部控制不同于任意子列或孤立指标处连续。'],connections:[{id:'function-definition',reason:'数列是特殊定义域上的函数。'},{id:'sequence-limit',reason:'收敛要求整个尾部进入目标窗口。'},{id:'recurrence',reason:'迭代规则需要初值与不变范围保证合法性。'}]
 },
 {
- id:'sequence-limit',minutes:27,sourcePages:[68,69],sourceRefs:['Definition 7.3; Example 7.5(1) · printed pp.68–69','Teaching expansion: explicit thresholds, complete negation and finite edits'],
+ id:'sequence-limit',minutes:35,sourcePages:[68,69],sourceRefs:['Definition 7.3; Example 7.5(1) · printed pp.68–69','Teaching expansion: explicit thresholds, complete negation and finite edits'],
  lead:'数列趋于 L 的意思是：给多小的误差，仍能找到一个起点，使以后每一项都落在 L 的误差窗口里。不是某项很近，也不是无限多项很近，而是全部足够晚的项都近。',
  sections:[
- s('definition','Every sufficiently late term must satisfy the error bound','ε先给，N随后，n最后任意','阈值不能依赖正在检查的 n。',
+{
+  "id": "start-here",
+  "title": "Start here: a promise about the entire tail",
+  "zh": "先看清：接近之后，还要一直保持",
+  "summary": "先带走一个想法，再进入正式定义与证明。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "我们要描述的不是某一项表现很好，而是整个数列最终稳定在目标附近。想象你提出一个误差要求：离零小于 $0.1$。对 $a_n=1/n$，从第 $11$ 项开始，所有项都满足；把要求收紧到 $0.01$，从第 $101$ 项开始也能一直满足。起点可以变，之后每一项都合格的承诺不能变。"
+    },
+    {
+      "type": "p",
+      "text": "本篇先用误差带观察“整段尾部”，再把这个承诺翻译成量词。读完定义与第一个证明，就已得到核心理解；后续的否定、有限改项与收敛速度进一步说明定义的边界。"
+    },
+    {
+      "type": "visual",
+      "kind": "sequence-tail"
+    }
+  ]
+},
+{
+  "id": "read-the-symbols",
+  "title": "Read the definition as a sequence of choices",
+  "zh": "把每个符号放回它负责的事情",
+  "summary": "量词顺序说明哪些选择可以依赖哪些对象。",
+  "blocks": [
+    {
+      "type": "table",
+      "headers": [
+        "Symbol",
+        "Role",
+        "Allowed dependence"
+      ],
+      "rows": [
+        [
+          "$L$",
+          "A fixed proposed limit",
+          "先固定目标，不能随项的位置改变。"
+        ],
+        [
+          "$\\varepsilon>0$",
+          "Any requested error tolerance",
+          "要求可以任意严格，只要保持正数。"
+        ],
+        [
+          "$N\\in\\mathbb N$",
+          "A starting index for the whole tail",
+          "可以依赖误差和已固定的数列、目标。"
+        ],
+        [
+          "$n\\ge N$",
+          "Every later index",
+          "选择 N 后，所有这些位置必须同时通过检查。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "“尾部”（tail）指从某个位置开始的全部后续项。“最终”（eventually）指存在这样一个位置；它没有承诺前面的项如何表现。读 $|a_n-L|<\\varepsilon$ 时，把绝对值理解成距离，把右侧理解成允许误差。"
+    },
+    {
+      "type": "pause",
+      "question": "如果允许每检查一个 n，就重新选一个 N，还能表达整个尾部都被控制吗？",
+      "answer": "不能。定义要求先为给定误差固定一个 N，然后让所有 n≥N 都通过检查。若把“n≥N”视为蕴含的前提，并允许 N 随 n 改变，甚至可取 N=n+1，使前提永远不成立；这完全失去了尾部控制。"
+    }
+  ]
+},
+s('definition','Every sufficiently late term must satisfy the error bound','ε先给，N随后，n最后任意','阈值不能依赖正在检查的 n。',
  callout('Convergence',String.raw`We write $a_n\to L\in\mathbb R$ if $\forall\varepsilon>0\ \exists N\in\mathbb N\ \forall n\ge N:\ |a_n-L|<\varepsilon$. The threshold N may depend on ε and the fixed sequence, but not on the later index n.`),
  p(String.raw`定义没有要求误差逐项变小，也没有要求每一项始终在目标同一侧。只要求每个精度最终能够覆盖整段尾部。`)),
- s('proof','The reciprocal threshold controls an entire tail','AP 负责选到真正自然数阈值','严格小于要注意边界。',
+{
+  "id": "discover-the-proof",
+  "title": "Discover the threshold before writing the proof",
+  "zh": "N 为什么会选在 1/ε 后面",
+  "summary": "先从目标反推条件，再按量词顺序写正式证明。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "先在草稿上问：想让哪条不等式成立？对这个例子，误差就是 $1/n$。给定 $\\varepsilon>0$，反向整理目标："
+    },
+    {
+      "type": "math",
+      "tex": "\\left|\\frac1n-0\\right|<\\varepsilon\\quad\\Longleftrightarrow\\quad n>\\frac1{\\varepsilon}."
+    },
+    {
+      "type": "p",
+      "text": "因此只要把整个尾部的起点放在 $1/\\varepsilon$ 后面即可。Archimedean property（阿基米德性质，简称 AP）保证能找到满足 $N>1/\\varepsilon$ 的自然数。随后 n≥N 自动继承这个严格下界。正式证明会先选 N 再检验 n；草稿里的反推帮助我们发现这个选择。"
+    },
+    {
+      "type": "pause",
+      "question": "误差是 0.1 时，N=10 为什么不满足这里的定义，而 N=11 可以？",
+      "answer": "本篇约定检查 n≥N，且误差要求是严格小于。N=10 时，第10项的误差正好是0.1，因此失败；N=11 时，每个 n≥11 都有 1/n≤1/11<0.1。N 不必最小，12或100也可以。"
+    }
+  ]
+},
+s('proof','The reciprocal threshold controls an entire tail','AP 负责选到真正自然数阈值','严格小于要注意边界。',
  proof('The reciprocal sequence converges to zero',String.raw`Let $a_n=1/n$ for $n\ge 1$.`,String.raw`Show $a_n\to0$.`,[
  {title:'Choose a threshold after the error',body:String.raw`Given $\varepsilon >0$, AP supplies $N\in \mathbb N$ with $N>1/\varepsilon $.`,why:'不是取可能非整数的 1/ε 作指标，而是选严格超过它的自然数。'},
  {title:'Check every later index',body:String.raw`For $n\ge N$, |$a_n$−0|=$1/n\le 1/N<\varepsilon $.`,why:'从一个阈值的严格界通过倒数单调控制整个尾部。'}
  ],String.raw`Thus $a_n\to 0$.`)),
- s('oscillating-small','Alternating signs do not prevent convergence','幅度消失比方向来回更关键','单调性不是收敛定义的一部分。',
+{
+  "id": "contrast-examples",
+  "title": "Compare examples that test the definition",
+  "zh": "三种现象，逐个检查同一个承诺",
+  "summary": "例子帮助定位误解；对任意误差的结论仍需证明。",
+  "blocks": [
+    {
+      "type": "table",
+      "headers": [
+        "Sequence",
+        "Behaviour",
+        "What it teaches"
+      ],
+      "rows": [
+        [
+          "$1/n$",
+          "$a_n\\to0$，每一项都不等于零。",
+          "极限可以永远没有被取到。"
+        ],
+        [
+          "$(-1)^n/n$",
+          "$a_n\\to0$，符号持续交替。",
+          "每一步方向一致并非必要；误差幅度受控即可。"
+        ],
+        [
+          "$a_{2k}=0,\\ a_{2k-1}=1$",
+          "不收敛到零，也没有其他有限极限。",
+          "无限多项命中目标，仍无法控制整个尾部。"
+        ]
+      ]
+    },
+    {
+      "type": "pause",
+      "question": "交错的 0、1 数列为什么不能趋于零？请先找一个能持续揭露问题的误差。",
+      "answer": "取 ε=1/2。无论起点 N 多晚，后面总能找到奇数指标，其项为1，离零的距离是1≥ε，因此该尾部失败。它也没有其他有限极限：若趋于 L，取 ε=1/3，每个尾部同时出现0和1，会要求二者到 L 的距离都小于1/3，与三角不等式给出的 1<2/3 矛盾。"
+    }
+  ]
+},
+s('oscillating-small','Alternating signs do not prevent convergence','幅度消失比方向来回更关键','单调性不是收敛定义的一部分。',
  p(String.raw`对 $a_n=(-1)^n/n$，有 $|a_n|=1/n$→0，因此同一阈值证明它趋零。它在正负间交替，却可以把全部后项压进任意小误差带。`),
  p(String.raw`相反 $(-1)^n$ 振幅始终一，不能收进同一个任意小目标带。是否交替只描述方向，是否消失的误差才决定当前极限。`)),
- s('negation','A fixed tolerance can defeat every proposed starting index','坏项可以出现得任意晚','否定某目标与否定所有目标分开。',
+s('negation','A fixed tolerance can defeat every proposed starting index','坏项可以出现得任意晚','否定某目标与否定所有目标分开。',
  m(String.raw`a_n\not\to L\iff\exists\varepsilon_0>0\ \forall N\in\mathbb N\ \exists n\ge N:\ |a_n-L|\ge\varepsilon_0.`),
  p(String.raw`这不要求每个晚项都坏，只要求无论从哪里开始，总还有一个坏项。若要说没有有限极限，还需对所有 L 排除，或通过唯一性、不同子列行为等工具完成整体否定。`)),
- s('finite-changes','Finite initial changes cannot affect the limit','重新编号有限起点也不改变目标','尾部之后的保证完全相同。',
+s('finite-changes','Finite initial changes cannot affect the limit','重新编号有限起点也不改变目标','尾部之后的保证完全相同。',
  p(String.raw`若两数列从某个 N₀ 以后逐项相同，已知其中一个趋 L，给 ε 后取其阈值与 N₀ 的最大值，另一个就满足同样误差。反向一样，故极限存在性和值均不变。`),
  p(String.raw`例如首项是十亿，后面是 $1/n$，仍趋零。但整个数列的共同界需要把这项十亿算进去；尾部极限与全项界的量词范围不同。`)),
- s('rates','A threshold gives sufficient control, not a unique speed','不必追求最小 N','没有单一 N 适用于所有正误差。',
+s('rates','A threshold gives sufficient control, not a unique speed','不必追求最小 N','没有单一 N 适用于所有正误差。',
  p(String.raw`若 $|a_n-L|\le C/n$，$C>0$ 固定，选 $N>C/\varepsilon $ 就足够。更大的 N 同样有效，证明无需找最早进入精度带的指标。`),
  p(String.raw`若试图选一个固定 N 对所有 $\varepsilon >0$ 都有效，则每个 $n\ge N$ 的误差必须为零，等于要求数列最终恒为 L。这比一般收敛强得多，说明量词不能交换。`))
- ],takeaways:['收敛控制所有足够晚的项，而非部分近项。','AP 把误差要求变成自然数阈值。','固定误差反驳每个起点构成精确否定。','有限改项不影响极限，振荡符号也不自动阻止收敛。'],connections:[{id:'quantifier-negation',reason:'反例构造遵循 ε₀、N、n 的选择顺序。'},{id:'archimedean',reason:'任意精度需要足够大自然数阈值。'},{id:'sequence-uniqueness',reason:'定义进一步推出唯一性、保号与夹逼。'}]
+],takeaways:['收敛控制所有足够晚的项，而非部分近项。','AP 把误差要求变成自然数阈值。','固定误差反驳每个起点构成精确否定。','有限改项不影响极限，振荡符号也不自动阻止收敛。'],connections:[{id:'quantifier-negation',reason:'反例构造遵循 ε₀、N、n 的选择顺序。'},{id:'archimedean',reason:'任意精度需要足够大自然数阈值。'},{id:'sequence-uniqueness',reason:'定义进一步推出唯一性、保号与夹逼。'}]
 },
 {
  id:'sequence-infinity',minutes:25,sourcePages:[68,69],sourceRefs:['Definition 7.3(ii)–(iv); Example 7.5(2) · printed pp.68–69','Teaching expansion: unboundedness versus tail escape and signed versus unsigned infinity'],

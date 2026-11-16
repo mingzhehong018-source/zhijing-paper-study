@@ -181,21 +181,92 @@ export const boundsLessons: DeepLesson[] = [
     connections:[{id:"upper-bound",reason:"反射把下界问题精确变为上界问题。"},{id:"infimum",reason:"下确界是在所有下界中选最大的一个。"},{id:"function-algebra",reason:"商的定义与统一倒数估计需要分开处理。"},{id:"quantifiers",reason:"逐点正性与统一正下界的差别属于量词层面。"}]
   },
   {
-    id:"supremum",minutes:35,sourcePages:[25,27],
+    id:"supremum",minutes:40,sourcePages:[25,27],
     sourceRefs:["Definition 3.5(i) · printed p.25","Definition 3.6 · printed p.25","Axiom of Completeness · printed p.26","Supremum characterisation, Consequences (i) · printed p.27","Teaching expansion: uniqueness and diagnostic counterexamples"],
     lead:"上确界把“所有元素都不超过它”和“任何更小的数都不够”合在一起。它是全局控制与任意逼近的交汇点，而不是一个模糊的“最接近最大值的数”。",
     sections:[
-      {id:"why-least",title:"Why a least upper bound is needed",zh:"从许多可用的界中选最紧的一个",summary:"粗上界给安全范围，上确界确定精确边缘。",blocks:[
+{
+  "id": "start-here",
+  "title": "Start here: a boundary without a last element",
+  "zh": "没有最大元素，能不能仍有精确的右边界",
+  "summary": "先理解要解决的困难，再阅读两个正式条件。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "集合 $(0,1)$ 没有最大值：给定其中任意 a，$(a+1)/2$ 仍在集合内，而且更大。可是我们仍能明确指出它的右边界是1。上确界让我们在“没有最后一个元素”的情况下，仍然精确描述这个边界。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Candidate for (0,1)",
+        "Does it bound every element?",
+        "Can the ceiling be lowered?"
+      ],
+      "rows": [
+        [
+          "2",
+          "Yes",
+          "可以降到1，仍是上界。"
+        ],
+        [
+          "1",
+          "Yes",
+          "任何下降都会漏掉集合内的某些元素。"
+        ],
+        [
+          "0.9",
+          "No",
+          "0.95 已经超过它，连上界都不是。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "本篇的核心是两件事同时成立：盖住全部元素，并且再低一点就会失败。下面先把这个想法与正式定义对应，再解释怎样构造见证、怎样证明唯一性与任意逼近。"
+    },
+    {
+      "type": "pause",
+      "question": "把集合改成 (0,1]，上确界改变了吗？最大值又怎样？",
+      "answer": "上确界仍是1：它盖住全部元素，任何更小的数都不能盖住全部元素。现在1也属于原集合，所以它同时是最大值。是否包含边界，改变了最大值的存在性；两个集合的上确界相同。"
+    }
+  ]
+},
+{id:"why-least",title:"Why a least upper bound is needed",zh:"从许多可用的界中选最紧的一个",summary:"粗上界给安全范围，上确界确定精确边缘。",blocks:[
         p(String.raw`对 $(0,1)$，$2$、$10$ 与 $100$ 都是正确的上界，但这些答案没有抓住集合右侧的精确位置。我们希望降低天花板，直到再降低任何一点就会碰到集合元素。这样得到的对象可以不在集合里，却仍然由集合本身唯一决定。`),
         p(String.raw`“最紧”需要翻译成次序语言：它必须先是上界，再不大于每一个其他上界。第二条无法替代第一条。例如零小于 $(0,1)$ 的所有上界，但零本身不是上界。定义故意保留两个独立条件，避免把“太低”误认为“最优”。`),visual("supremum")
       ]},
-      {id:"definition",title:"Definition: the least upper bound",zh:"两层全称条件各自负责什么",summary:"一层比较原集合元素，一层比较所有上界。",blocks:[
+{id:"definition",title:"Definition: the least upper bound",zh:"两层全称条件各自负责什么",summary:"一层比较原集合元素，一层比较所有上界。",blocks:[
         callout("Definition 3.5(i)",String.raw`Let $\varnothing\ne A\subseteq\mathbb R$. A real number $s$ is the supremum of $A$, written $s=\sup A$, if (1) $a\le s$ for every $a\in A$, and (2) $s\le u$ for every upper bound $u$ of $A$.`),
         m(String.raw`s\in\operatorname{U.B.}(A)\quad\text{and}\quad\forall u\in\operatorname{U.B.}(A),\ s\le u.`),
         p(String.raw`第一条把 $s$ 放进上界集合，第二条让它成为该集合的最小元素。注意比较对象发生了层级变化：不是只拿 $s$ 与 $A$ 中的数比，还要拿它与所有可行边界比。写“$s$ 是最小的”却不注明在哪个集合中最小，会遮住这个核心结构。`),
         p(String.raw`等价地，第一条保证没有元素跑到 $s$ 右边；第二条保证任何 $b<s$ 都不再是上界。因此证明最小性时，可任选 $b<s$ 并构造某个 $a\in A$ 满足 $a>b$。这往往比直接面对所有上界更易操作。`)
       ]},
-      {id:"interval-proof",title:"A complete proof for the open interval",zh:"为什么 (0,1) 的上确界是 1",summary:"任意更小候选都要被一个真正的区间元素超过。",blocks:[
+{
+  "id": "finding-a-witness",
+  "title": "Discover a witness against a lower ceiling",
+  "zh": "为什么证明里会出现中点和 max",
+  "summary": "每个辅助构造都要对应一个具体障碍。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "要证明1最小，先任取 b<1，再找一个集合元素 a 超过 b。若 0≤b<1，中点 a=(b+1)/2 正好位于 b 与1之间。但当 b=-100 时，这个中点落在集合外，因此需要先修正 b。"
+    },
+    {
+      "type": "math",
+      "tex": "c=\\max\\{b,0\\},\\qquad a=\\frac{c+1}{2}."
+    },
+    {
+      "type": "p",
+      "text": "max 把过低的候选提升到合法左边界0，同时保留 c≥b；中点再把 c 推入开区间，并保证 a>c≥b。于是这个构造同时解决“必须属于 A”与“必须超过 b”两项要求。后面的正式证明逐项验证这些要求。"
+    },
+    {
+      "type": "pause",
+      "question": "只证明“每个 b<1 都不是上界”，为什么还要单独证明1是上界？",
+      "answer": "因为“下方没有可用上界”本身不保证候选值就是上界。例如对 (0,2)，每个 b<1 都不是上界，但1也不是上界。定义中的全局控制与最小性必须同时验证。"
+    }
+  ]
+},
+{id:"interval-proof",title:"A complete proof for the open interval",zh:"为什么 (0,1) 的上确界是 1",summary:"任意更小候选都要被一个真正的区间元素超过。",blocks:[
         p(String.raw`这个例子必须把非常负的候选数也包括在内。直接写 $a=(b+1)/2$ 只在 $b$ 不太小时才能保证 $a>0$；当 $b=-100$ 时会落在区间外。修正方法是先把候选提高到 $\max\{b,0\}$，再取它与 $1$ 的中点。`),
         proof("The supremum of (0,1)",String.raw`Let $A=(0,1)$.`,String.raw`Prove $\sup A=1$.`,[
           {title:"Verify the proposed upper bound",body:String.raw`For every $a\in A$, we have $a<1$, hence $a\le1$. Therefore $1\in\operatorname{U.B.}(A)$.`,why:"先完成定义第一条，不能仅靠后来逼近 1 的构造来代替全局控制。"},
@@ -204,12 +275,12 @@ export const boundsLessons: DeepLesson[] = [
           {title:"Convert failure into leastness",body:String.raw`Every real number smaller than $1$ fails to be an upper bound. Consequently, any upper bound $u$ must satisfy $1\le u$. Combined with the first step, this proves that $1$ is the least upper bound.`,why:"把排除所有更小者重新翻译为定义要求的对所有上界的比较。"}
         ],String.raw`Therefore $\sup(0,1)=1$, although $1\notin(0,1)$.`)
       ]},
-      {id:"uniqueness",title:"Uniqueness comes from order",zh:"为什么不会有两个上确界",summary:"存在需要完备性，唯一性只需要定义与反对称性。",blocks:[
+{id:"uniqueness",title:"Uniqueness comes from order",zh:"为什么不会有两个上确界",summary:"存在需要完备性，唯一性只需要定义与反对称性。",blocks:[
         p(String.raw`假设 $s$ 与 $t$ 都是 $A$ 的上确界。由于 $t$ 是上界，而 $s$ 不大于任何上界，得到 $s\le t$。交换角色同理得到 $t\le s$。实数次序的反对称性立即给出 $s=t$。这里没有诉诸图形，也不需要知道具体数值。`),
         m(String.raw`s=\sup A,\ t=\sup A\quad\Longrightarrow\quad s\le t\text{ and }t\le s\quad\Longrightarrow\quad s=t.`),
         p(String.raw`这个论证说明“如果存在，便唯一”，但没有证明一定存在。实数完备性额外保证：当 $A\subseteq\mathbb R$ 非空且有上界时，实数上确界存在。把唯一性与存在性拆开，是理解公理究竟增加了什么的重要一步；在有理数中，同样的唯一性证明仍成立，但某些非空有界集合却没有有理数上确界。`)
       ]},
-      {id:"epsilon",title:"Every band below the supremum is reached",zh:"任意逼近与最小上界为何等价",summary:"上界保证不越界，ε 条件保证没有空隙。",blocks:[
+{id:"epsilon",title:"Every band below the supremum is reached",zh:"任意逼近与最小上界为何等价",summary:"上界保证不越界，ε 条件保证没有空隙。",blocks:[
         m(String.raw`s=\sup A\quad\Longleftrightarrow\quad\left[\forall a\in A,\ a\le s\right]\ \land\ \left[\forall\varepsilon>0\ \exists a\in A:\ s-\varepsilon<a\le s\right].`),
         p(String.raw`右侧第一项是全局保证：整个集合都在 $s$ 左侧。第二项是局部逼近：无论指定多窄的左侧带状区间 $(s-\varepsilon,s]$，其中总能找到集合元素。元素可以随着 $\varepsilon$ 改变，也可以恰好等于 $s$；这个条件并没有要求严格小于 $s$。`),
         proof("The epsilon characterisation",String.raw`Let $\varnothing\ne A\subseteq\mathbb R$ and $s\in\mathbb R$.`,String.raw`Prove that $s=\sup A$ exactly when $s$ is an upper bound and every $\varepsilon>0$ admits $a\in A$ with $s-\varepsilon<a\le s$.`,[
@@ -218,22 +289,22 @@ export const boundsLessons: DeepLesson[] = [
           {title:"Exclude the smaller bound",body:String.raw`The inequality $a>u$ contradicts that $u$ is an upper bound. Therefore every upper bound satisfies $s\le u$. Since $s$ itself is an upper bound, it is the least one.`,why:"矛盾只排除小于 s 的上界；加上原先保留的上界条件，定义才完整。"}
         ],String.raw`The two conditions together are equivalent to $s=\sup A$.`)
       ]},
-      {id:"counterexamples",title:"Neither half of the definition is disposable",zh:"两个精确反例定位两种遗漏",summary:"看似很像上确界的性质，仍可能只完成一半。",blocks:[
+{id:"counterexamples",title:"Neither half of the definition is disposable",zh:"两个精确反例定位两种遗漏",summary:"看似很像上确界的性质，仍可能只完成一半。",blocks:[
         callout("Counterexample: the whole epsilon band is not enough",String.raw`Let $A=(0,1)$ and $s=1/2$. For every $\varepsilon>0$, choose the same $a=1/2\in A$. Then $s-\varepsilon<a\le s$ holds. Nevertheless $s$ is not an upper bound, since $3/4\in A$ and $3/4>s$. Thus even the full band condition does not replace the global upper-bound condition.`,"caution"),
         p(String.raw`这个反例比只满足左侧不等式更有针对性：它连 $a\le s$ 都满足，却仍然不是上确界。原因是存在量词只要求找出一个合适元素，并没有检查其他元素。全局上界条件的全称量词，不能从一个局部存在见证中推出来。`),
         callout("Counterexample: an upper bound need not be least",String.raw`For $A=(0,1)$, the number $2$ is an upper bound. Taking $\varepsilon=1/2$, the band $(2-\varepsilon,2]=(3/2,2]$ contains no element of $A$. Hence $2$ fails the approximation condition and is not the supremum.`,"caution"),
         p(String.raw`两个反例的失败原因不同：$1/2$ 的天花板太低，仍有元素越界；$2$ 的天花板太高，下方留有一整段空隙。上确界同时排除这两种错误，才能精确锁定边缘。`)
       ]},
-      {id:"existence-boundaries",title:"Existence, attainment, and ambient space",zh:"有限上确界何时得到保证",summary:"非空、有上界、实数环境缺一不可。",blocks:[
+{id:"existence-boundaries",title:"Existence, attainment, and ambient space",zh:"有限上确界何时得到保证",summary:"非空、有上界、实数环境缺一不可。",blocks:[
         p(String.raw`实数完备性只需上方有界，不要求两侧都有界。例如 $(-\infty,1)$ 没有下界，却有上确界 $1$。若集合无上界，例如 $\mathbb R$，便不可能有实数上确界，因为上确界首先必须是一个实数上界。符号 $+\infty$ 可在扩充实数约定中使用，但不是本定义中的实数。`),
         p(String.raw`集合非空且有上界，保证的是实数上确界存在，不保证它属于原集合。属于时才称最大值。对于空集，若采用全称命题的常见拓展，则所有实数都是上界，而所有实数组成的集合没有最小元，因此空集没有实数上确界。这个空集说明属于约定拓展，不应拿来悄悄删除讲义的非空条件。`),
         p(String.raw`环境数系同样重要。有理数集可以出现有界却缺少有理数上确界的情形；这不是最小上界定义失效，而是存在性保证失效。定义说明什么对象算上确界，完备性说明哪些集合一定拥有这样的对象，两者职责不同。`)
       ]},
-      {id:"higher",title:"An exact boundary without attainment",zh:"上确界如何成为分析的桥梁",summary:"教学拓展：比较、逼近与存在性在此汇合。",blocks:[
+{id:"higher",title:"An exact boundary without attainment",zh:"上确界如何成为分析的桥梁",summary:"教学拓展：比较、逼近与存在性在此汇合。",blocks:[
         p(String.raw`若非空 $A\subseteq B$ 且 $B$ 有上界，则 $\sup A\le\sup B$，因为 $\sup B$ 控制 $B$，也就控制 $A$，而 $\sup A$ 不大于任何这样的上界。这是上界集合反向包含转化出的确界同向比较。请留意两种对象：上界集合反向，最小上界数值同向。`),
         p(String.raw`上确界的力量在于不必先找到最大元素，就能得到一个精确的极限位置。之后可用任意逼近性质，从集合中不断取得靠近边缘的见证；也可结合上方没有集合元素越界、下方任意小带内都有集合元素这两项性质，证明某个方程有解。它把粗略有界信息转成精确存在信息，是实数完备性进入具体证明的主要入口。`)
       ]}
-    ],
+],
     takeaways:["上确界必须同时是上界，并且不大于任何其他上界。","证明最小性可排除每一个更小候选；开区间构造需检查成员资格。","ε 逼近必须与全局上界条件配套，单独的带状条件仍不充分。","非空且有上界的实数集合有唯一实数上确界，但未必有最大值。"],
     connections:[{id:"upper-bound",reason:"上确界是上界集合的最小元素。"},{id:"approximation",reason:"任意小左侧带都含有元素是最小性的可操作表达。"},{id:"completeness",reason:"完备性保证满足条件的集合真的有上确界。"},{id:"rational-gap",reason:"更换环境数系会改变确界存在性。"},{id:"maximum-minimum",reason:"上确界属于原集合时才是最大值。"}]
   },
