@@ -3,15 +3,34 @@ import {type DeepLesson,p,m,callout,table,proof} from './lesson-types';
 export const cardinalityLessons:DeepLesson[]=[
 {
  id:'cardinality',minutes:29,sourcePages:[15,16],sourceRefs:['Definitions 2.20–2.21 and Example 2.23 · printed pp.15–16','Teaching expansion: equivalence properties, infinite intervals and the limits of infinity notation'],
- lead:"比较数量，不一定先会数到最后。只要能把成员逐个无遗漏地配对，就能比较集合的大小。",
+ lead:"一厘米长的线段与一公里长的线段，可以拥有同样多的点。长度相差十万倍，为什么数量却能完整配对？",
  sections:[
- {id:'definitions',title:'Definitions: compare by injections, match by bijections',zh:'比较大小与证明等势需要不同证据',summary:'无限集合中，箭头比直觉大小更可靠。',blocks:[
- {"type":"p","text":"两排座位即使看不到尽头，也可以尝试让左排第 n 个座位与右排第 n 个配对。无限情形下，留出一些位置仍可能有完整配对，有限计数的直觉需要重新检查。"},
-        {"type":"p","text":"cardinality 忽略位置和距离，保留是否存在单射或双射。自然数与偶数的对应会展示：真子集在无限情形下未必有更小的基数。"},
-        callout('Definition 2.21',String.raw`Write $|A|\le|B|$ if an injection $A\to B$ exists, and $|A|=|B|$ if a bijection $A\to B$ exists. Equal cardinality does not mean that A and B have the same members.`),
- p(String.raw`包含映射给出 $A\subseteq B\Rightarrow|A|\le|B|$，但等基数的集合未必相等，真子集也未必基数更小。基数忽略对象的名字、位置和距离，只关心能否一一对应。`),
- p(String.raw`讲义用 $|A|=+\infty$ 简记 A 无限，这是一种有限/无限的粗分类，不是断言所有无限集合等势。定义 2.21 保留了不同无限基数的比较，不能用同一个“无穷大”符号抹平它们的差别。`)
- ]},
+ {
+  "id": "definitions",
+  "title": "A longer interval need not contain more points",
+  "zh": "测量长度，与比较成员数量是两种尺度",
+  "summary": "用明确配对替代“看起来多”的判断。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "先把两段理想化为[0,1]与[0,100000]。让左边每个x对应右边100000x，右边每个y又由y/100000找到唯一来源：不撞车，不漏点。它们长度不同，基数却相等。"
+    },
+    {
+      "type": "math",
+      "tex": "f:[0,1]\\to[0,100000],\\qquad f(x)=100000x,\\qquad f^{-1}(y)=y/100000."
+    },
+    {
+      "type": "p",
+      "text": "基数只问能否一一对应，不保留距离，也不要求成员名字相同。比较大小时可以先寻找单射；宣称等势时需要双射。有限集合的“删掉一部分就一定变少”到了无限集合，也必须重新用映射检查。"
+    },
+    {
+      "type": "callout",
+      "title": "Definition 2.21",
+      "text": "Write $|A|\\le|B|$ if an injection $A\\to B$ exists, and $|A|=|B|$ if a bijection $A\\to B$ exists. Equal cardinality does not mean that A and B have the same members.",
+      "tone": "insight"
+    }
+  ]
+},
  {id:'finite-infinite',title:'A proper subset can have the same size',zh:'无限配对与有限删减的直觉不同',summary:'给出双射，而不是只说元素很多。',blocks:[
  proof('Positive integers and nonnegative integers',String.raw`The course takes $\mathbb N=\{1,2,\ldots\}$. Let $\mathbb N_0=\{0,1,2,\ldots\}$.`,String.raw`Prove $|\mathbb N|=|\mathbb N_0|$.`,[
  {title:'Define and check injectivity',body:String.raw`Set $f(n)=n-1$. Its values lie in $\mathbb N_0$. If $f(m)=f(n)$, then $m-1=n-1$, so $m=n$.`,why:'先验证合法映射，再排除碰撞。'},
@@ -45,15 +64,30 @@ export const cardinalityLessons:DeepLesson[]=[
 },
 {
  id:'cantor-bernstein',minutes:38,sourcePages:[16,16],sourceRefs:['Theorem 2.22 · printed p.16 (the lecture omits the proof)','Teaching expansion: full forward-chain construction and verification below','External theorem check: C. McMullen, Math 101, Theorem 2.12, https://people.math.harvard.edu/~ctm/papers/home/text/class/harvard/101/course/course.pdf'],
- lead:"能把双方分别无碰撞地放进对方，竟然足以保证它们可以完整配对；两次放法本身不必互为反向。",
+ lead:"一边放得进另一边，反过来也放得进，为什么就能完整配对？更奇怪的是，两次“放法”可能都留空，也完全不是彼此的逆。",
  sections:[
- {id:'statement',title:'The theorem is stronger than the definition',zh:'双向单射不是字面上的双射',summary:'结论需要构造新的对应。',blocks:[
- {"type":"p","text":"设想 A 的成员各自占到不同的 B 位置，同时另有一种办法让 B 的成员各占不同的 A 位置。每种安排都可能留空，但它们共同限制了双方的大小关系。"},
-        {"type":"p","text":"两份安排分别是 A to B 与 B to A 的单射。Cantor–Bernstein 构造一份新的双射，关键是协调局部选用哪条规则，而不是声称任一原映射已经满射。"},
-        callout('Theorem 2.22: Cantor–Bernstein',String.raw`If injections $f:A\to B$ and $g:B\to A$ exist, then a bijection $h:A\to B$ exists. Conversely, a bijection supplies injections in both directions through itself and its inverse.`),
- p(String.raw`f 可能遗漏 B 的一部分，g 也可能遗漏 A 的一部分，它们不必互为逆。直接把 f 当作所求双射会跳过满射；在某些地方改用 g 的反向规则，又必须保证反向有定义，而且两个区域之间不制造碰撞。`),
- p(String.raw`讲义将证明略去。下面给出独立的教学构造，使用已建立的集合差、像、并集、单射及自然数递归，不以“基数的反对称性”循环证明本定理。`)
- ]},
+ {
+  "id": "statement",
+  "title": "Two incomplete embeddings can force a complete matching",
+  "zh": "双向都不拥挤，怎样协调成一次无遗漏？",
+  "summary": "结论需要新构造，不能把任何一条原规则直接叫作双射。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "以正整数为例，两边都用n↦n+1，就各自得到单射，却都漏掉1，往返更会变成n↦n+2。双向单射不等于两条现成规则已经互相撤销。Cantor–Bernstein说的是：这两份嵌入信息，足以保证另有一份真正完整的配对。"
+    },
+    {
+      "type": "p",
+      "text": "一般证明的难点不是在每个局部找一个伙伴，而是决定哪些位置沿正向规则走、哪些位置使用反向来源，且交界处不碰撞、不遗漏。下面从没有反向来源的位置出发，构造一个必须一直沿正向传递的区域，再协调剩余部分。"
+    },
+    {
+      "type": "callout",
+      "title": "Theorem 2.22: Cantor–Bernstein",
+      "text": "If injections $f:A\\to B$ and $g:B\\to A$ exist, then a bijection $h:A\\to B$ exists. Conversely, a bijection supplies injections in both directions through itself and its inverse.",
+      "tone": "insight"
+    }
+  ]
+},
  {id:'construction',title:'Start where the reverse rule cannot be used',zh:'从没有 g 来源的点出发，沿复合向前扩张',summary:'先确定哪些点必须使用 f，再封闭整个前向链。',blocks:[
  m(String.raw`A_0=A\setminus g(B),\qquad A_{n+1}=g(f(A_n))\quad(n\in\mathbb N_0),\qquad K=\bigcup_{n\in\mathbb N_0}A_n.`),
  p(String.raw`这里辅助指标 $\mathbb N_0=\{0,1,2,\ldots\}$，不改变课程正自然数的约定。A₀ 中的点不在 g 的像里，没有可用的 $g^{-1}$，因此必须选择 f。为了与其他点的反向配对不冲突，把经 $g\circ f$ 到达的所有后继也一起纳入 K。`),
@@ -177,14 +211,30 @@ export const cardinalityLessons:DeepLesson[]=[
 },
 {
  id:'enumeration',minutes:31,sourcePages:[16,18],sourceRefs:['Remark 2.27 · printed pp.16–17','Diagonal-list discussion · printed pp.17–18','Teaching expansion: first-occurrence indices, duplicate removal and fair traversal'],
- lead:"一份无限名单的完成方式，不是最后终于列完，而是任意指定成员都有一个有限编号。",
+ lead:"一张无限名单永远读不完，怎样仍能说它没有漏掉任何人？标准是每个指定成员都在有限位置出现，而不是终于读到最后一页。",
  sections:[
- {id:'list',title:'A list is a surjection, not necessarily a bijection',zh:'每个对象都出现，允许同一个对象多次出现',summary:'列表位置与不同成员数量应区分。',blocks:[
- {"type":"p","text":"若想先列完全部正整数，再开始列负整数，负整数永远等不到开始。改成交错列出正负两侧，就能让每个整数在有限步出现。"},
-        {"type":"p","text":"enumeration 要检查覆盖性；是否允许重复会决定列表对应满射还是双射。没有终点的列表仍必须给每个成员一个明确会到达的位置。"},
-        callout('Enumeration as a list',String.raw`For nonempty A, a sequence $s:\mathbb N\to A$ lists all elements when it is surjective. It may contain repetitions. A bijective enumeration additionally gives each member exactly one position.`),
- p(String.raw`列表 $a,b,a,b,\ldots$ 覆盖两元素集合，却不是双射；正自然数的恒等列表则无重复。有限非空集合也能用无限重复列表覆盖，所以“有自然数列表”对应至多可数，而非本课程只表示无限的 countable。`)
- ]},
+ {
+  "id": "list",
+  "title": "Never finished, yet nobody waits forever",
+  "zh": "无限名单的完整性，检查的是每个对象的等待",
+  "summary": "重复不等于遗漏；无限等待却真的失败。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "“先列全部正整数，再列负整数”听起来很整齐，却不给−1任何有限编号。改成0、1、−1、2、−2……，每个整数都能指出自己会在哪一步出现。列表可以没有最后一项，但不能让某个成员永远等不到。"
+    },
+    {
+      "type": "p",
+      "text": "同一个成员反复出现不妨碍覆盖；若要一一编号，还须另外排除重复。因此一般enumeration对应满射列表，双射列表更强。下面分别证明如何从列表取得编号，以及去重为什么不会把某个成员永久跳过。"
+    },
+    {
+      "type": "callout",
+      "title": "Enumeration as a list",
+      "text": "For nonempty A, a sequence $s:\\mathbb N\\to A$ lists all elements when it is surjective. It may contain repetitions. A bijective enumeration additionally gives each member exactly one position.",
+      "tone": "insight"
+    }
+  ]
+},
  {id:'from-injection',title:'From an injection to a complete list',zh:'有唯一编号后，空位置可以填入固定成员',summary:'一个非空见证就足以处理未使用的自然数。',blocks:[
  proof('At-most-countability gives a surjective list',String.raw`Let A be nonempty and let $j:A\to\mathbb N$ be injective. Fix one $a_0\in A$.`,String.raw`Construct a surjection $s:\mathbb N\to A$.`,[
  {title:'Define every position',body:String.raw`For n in j(A), let s(n) be the unique a with j(a)=n. For n outside j(A), set s(n)=a₀.`,why:'单射保证已使用位置的反向唯一；非空条件提供填补空位置的默认成员。'},
@@ -215,15 +265,28 @@ export const cardinalityLessons:DeepLesson[]=[
 },
 {
  id:'countable-products',minutes:34,sourcePages:[17,18],sourceRefs:['Diagonal enumeration underlying Remark 2.28 · printed pp.17–18','Teaching expansion: an explicit positive-integer pairing bijection and finite products','Boundary expansion: a countably infinite product of two-point sets is uncountable'],
- lead:"面对无限行和无限列，按行扫到底会把后面的行永远搁置。对角遍历用公平的先后次序避免这种遗漏。",
+ lead:"有无限位作者，每人又有无限篇文章，怎样安排阅读，才不会让第二位作者等到永远？二维的无限任务，需要一种真正公平的顺序。",
  sections:[
- {id:'diagonal',title:'Finite diagonals cover the whole grid',zh:'每条对角线有限，每个坐标都会到达',summary:'把无限二维网格组织成有限阶段。',blocks:[
- {"type":"p","text":"设想每位作者都有无限篇编号文章。若读完第一位作者再换下一位，其他人永远轮不到；先处理作者编号与文章编号之和较小的组合，就能逐步覆盖整个表格。"},
-        {"type":"p","text":"一对正整数是网格位置。每条对角线只有有限个位置，任一给定位置前面也只有有限条对角线，这才保证它获得有限编号。"},
-        p(String.raw`在正整数网格中，先走 (1,1)，再走 (1,2),(2,1)，接着走 (1,3),(2,2),(3,1)，依次按 m+n 增加。任意 (m,n) 都在第 m+n−2 条辅助对角线上，该线之前只有有限多个位置，所以它会获得有限自然数编号。`),
- m(String.raw`T_d=\frac{d(d+1)}2,\qquad\pi(m,n)=T_{m+n-2}+m\quad(m,n\ge1).`),
- p(String.raw`辅助 d 从零开始。对角线 d 有 d+1 个位置，之前总共 T_d 个，所以本线编号从 T_d+1 到 T_{d+1}。这个明确公式不仅说明有遍历直觉，也允许逐项验证不重复与不遗漏。`)
- ]},
+ {
+  "id": "diagonal",
+  "title": "An infinite queue needs a fair schedule",
+  "zh": "先读完第一行，会让后面的行永远等候",
+  "summary": "每一阶段有限，任意指定坐标前面的阶段也有限。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "把作者编号记为m，文章编号记为n。按行读取会永远停在第一位作者；改按m+n从小到大走，就先读(1,1)，再读(1,2)、(2,1)，再读下一条有限对角线。任意指定文章都能在有限步轮到。"
+    },
+    {
+      "type": "math",
+      "tex": "T_d=\\frac{d(d+1)}2,\\qquad\\pi(m,n)=T_{m+n-2}+m\\quad(m,n\\ge1)."
+    },
+    {
+      "type": "p",
+      "text": "对角线d=m+n−2之前共有T_d个位置，本线上m决定次序，因而得到明确编号。这个公式让“总会轮到”可以逐项验证。它覆盖的是有限长度坐标对；不能因此断言所有无限长记录也都可以编号。"
+    }
+  ]
+},
  {id:'pairing-proof',title:'A full pairing bijection',zh:'证明每个编号恰好对应一个配对',summary:'分离对角线编号与线内位置。',blocks:[
  proof('A bijection from N×N to N',String.raw`Use the positive-integer convention and the function π above, with $T_0=0$.`,String.raw`Prove π is bijective.`,[
  {title:'Ranges of diagonals are disjoint',body:String.raw`If $d=m+n-2$, then $1\le m\le d+1$, so π(m,n) runs through the integers from $T_d+1$ to $T_{d+1}$. These intervals of integers are successive and disjoint.`,why:'先用不重叠编号块区分不同对角线。'},

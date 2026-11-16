@@ -33,11 +33,28 @@ export const countabilityExtraLessons:DeepLesson[]=[
  id:'integer-countable',minutes:24,sourcePages:[16,18],sourceRefs:['Definition 2.24 · printed p.16','Exercise 2.29(2) · printed p.18','Teaching expansion: explicit bijection and inverse with the course N starting at 1'],
  lead:"向两个方向无限延伸，未必比向一个方向更难编号。关键是让两边都持续得到机会。",
  sections:[
- s('goal','A list must cover both directions','双向无界不等于更大的基数','先给明确的顺序，再证明完整对应。',
- {"type":"p","text":"把零放在开头，再依次安排 1、−1、2、−2……，每个指定整数都能指出自己出现的位置。负数不需要等到全部正数结束后才开始。"},
-        {"type":"p","text":"正负交错给出自然数与整数之间的完整对应。无限集合的大小由配对决定，不能因为整数轴看起来有两条无限尾巴就直接判它更大。"},
-        p(String.raw`采用 $0,1,-1,2,-2,\ldots$。正整数的先后位置和负整数的先后位置交错安排，使每个指定整数只需要等待有限步。若先走 $0,1,2,\ldots$ 再说“接着列负数”，负数永远没有有限开始位置。`),
- callout('Claim',String.raw`With $\mathbb N=\{1,2,\ldots\}$, there is a bijection $e:\mathbb N\to\mathbb Z$, hence Z is countable in the course's countably infinite sense.`)),
+ {
+  "id": "goal",
+  "title": "A list must cover both directions",
+  "zh": "双向无界不等于更大的基数",
+  "summary": "先给明确的顺序，再证明完整对应。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "把零放在开头，再依次安排 1、−1、2、−2……，每个指定整数都能指出自己出现的位置。负数不需要等到全部正数结束后才开始。"
+    },
+    {
+      "type": "p",
+      "text": "正负交错给出自然数与整数之间的完整对应。无限集合的大小由配对决定，不能因为整数轴看起来有两条无限尾巴就直接判它更大。"
+    },
+    {
+      "type": "callout",
+      "title": "Claim",
+      "text": "With $\\mathbb N=\\{1,2,\\ldots\\}$, there is a bijection $e:\\mathbb N\\to\\mathbb Z$, hence Z is countable in the course's countably infinite sense.",
+      "tone": "insight"
+    }
+  ]
+},
  s('formula','Separate even and odd positions','位置奇偶负责列表的两半','把省略号改成一个对所有指标定义的法则。',
  m(String.raw`e(1)=0,\qquad e(2k)=k,\qquad e(2k+1)=-k\quad(k\ge1).`),
  p(String.raw`一号位置单独给零；偶数位置二、四、六给正整数；其余奇数位置三、五、七给负整数。三个指标范围互不重叠并覆盖全部正整数，所以规则确实对每个输入给唯一输出。`)),

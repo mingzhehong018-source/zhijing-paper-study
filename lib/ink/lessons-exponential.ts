@@ -75,13 +75,28 @@ export const exponentialLessons:DeepLesson[]=[
 },
 {
  id:'exp-sequence',minutes:32,sourcePages:[87,88],sourceRefs:['Lemma 9.2 and Definition 9.3 · printed pp.87–88','Corrections: x=0 gives a constant sequence; use the valid fixed upper bound (1−x/M)^(−M), not the unsupported bound in the lemma heading','Teaching expansion: positive tail threshold and explicit lower bound'],
- lead:"把同一份增长拆成更多次细小更新，累计倍率会趋向什么？指数构造从有限次乘法开始回答这个问题。",
+ lead:"同样标着总参数1，分两次按当前数量更新，为什么会比一次更新得到更多？拆细的不只是步骤，还改变了后来每一步乘到的基数。",
  sections:[
- s('setup','Fix x before choosing a positive tail','参数固定，n 才是趋无穷的变量','早期异常不会改变极限。',
- {"type":"p","text":"设想总参数 x 被均分到 n 次更新，每次倍率为 1+x/n，总倍率是它的 n 次幂。改变更新次数时，有限模型逐步趋向连续累计的理想极限。"},
-        {"type":"p","text":"固定 x 后再让 n 增长；若 x 为负，需先进入底数为正的尾部。构造要证明单调、上下控制与极限存在，不能从熟悉的指数名字反推结论。"},
-        m(String.raw`u_n(x)=\left(1+\frac{x}{n}\right)^n,\qquad n\in\mathbb N.`),
- p(String.raw`取整数 $N>|x|$，则 $n\ge N$ 时 $1+x/n>0$。早期底数可能为负或零，但指数是正整数，项仍有定义；本构造只需要正尾部的次序。固定 x 的这个阈值不能自动当成同时服务所有实数 x 的统一阈值。`)),
+ {
+  "id": "setup",
+  "title": "Splitting an update changes what later steps act on",
+  "zh": "参数固定，不代表最终总涨幅已被固定",
+  "summary": "从有限次乘法出发，检查细分过程是否真的有极限。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "只讨论一个理想倍率规则：把参数1分成n份，每次让当前数量乘以1+1/n。初始100，一次更新得到200；分两次得到100×1.5²=225；分十二次约为261.30。总参数始终为1，后一次却会作用在前面已经增加的数量上。"
+    },
+    {
+      "type": "math",
+      "tex": "u_n(x)=\\left(1+\\frac{x}{n}\\right)^n,\\qquad n\\in\\mathbb N."
+    },
+    {
+      "type": "p",
+      "text": "当n继续增大，倍率会不会仍越来越大到无界？需要证明，不能由几次数值猜定。这里固定实参数x，对足够大的n先保证底数为正，再用AM–GM建立单调性与共同上界。只有这些有限模型的极限确实存在，后面才有资格把它定义为exp(x)。"
+    }
+  ]
+},
  s('monotonicity','AM–GM compares adjacent approximants','零参数只有等号','其他参数在正尾部严格递增。',
  proof('The positive tail is nondecreasing, strictly so when x is nonzero',String.raw`Fix $x\in\mathbb R$ and $n\ge N>|x|$.`,String.raw`Compare $u_n(x)$ and $u_{n+1}(x)$.`,[
  {title:'Build a list with the right average',body:String.raw`Apply AM–GM to $1$ and $n$ copies of $1+x/n$. Their product is $u_n(x)$ and their average is $1+x/(n+1)$.`,why:'列表项全部为正，且恰好有 n+1 个，分母不能仍写 n。'},
@@ -107,11 +122,24 @@ export const exponentialLessons:DeepLesson[]=[
  id:'exp-definition',minutes:25,sourcePages:[88,88],sourceRefs:['Definition 9.3 · printed p.88','Teaching expansion: positivity, pointwise construction, naming e and avoiding a circular power definition'],
  lead:"指数函数不必从一个神秘的常数开始。可以先证明细分增长的累计倍率有极限，再把这个极限命名为 exp。",
  sections:[
- s('definition','The exponential is the limit of its positive-tail approximants','存在性是前篇已经证明的条件','先定义函数，再命名记号。',
- {"type":"p","text":"将一次总参数 x 拆成 n 份，每份按 1+x/n 更新，所得倍率是有限乘积。只有这些倍率在 n 增长时确实趋向正的有限目标，定义才合法。"},
-        {"type":"p","text":"exp(x) 由已证明收敛的逼近序列给出。存在、正性与后续运算法则承担不同任务；“定义一个极限”不能替代“证明该极限存在”。"},
-        callout('Definition of exp',String.raw`For each $x\in\mathbb R$, define $\exp(x)=\lim_{n\to\infty}(1+x/n)^n$. The preceding construction proves this limit exists and belongs to $(0,\infty)$. Thus $\exp:\mathbb R\to(0,\infty)$ is well defined.`),
- p(String.raw`写下一个极限并不自动给定义合法性。前篇的正尾部、共同上界与固定正下界正是这个定义的许可；如果这些步骤还没完成，不能只用“熟悉的指数极限”作存在性说明。`)),
+ {
+  "id": "definition",
+  "title": "The exponential is the limit of its positive-tail approximants",
+  "zh": "存在性是前篇已经证明的条件",
+  "summary": "先定义函数，再命名记号。",
+  "blocks": [
+    {
+      "type": "callout",
+      "title": "Definition of exp",
+      "text": "For each $x\\in\\mathbb R$, define $\\exp(x)=\\lim_{n\\to\\infty}(1+x/n)^n$. The preceding construction proves this limit exists and belongs to $(0,\\infty)$. Thus $\\exp:\\mathbb R\\to(0,\\infty)$ is well defined.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "写下一个极限并不自动给定义合法性。前篇的正尾部、共同上界与固定正下界正是这个定义的许可；如果这些步骤还没完成，不能只用“熟悉的指数极限”作存在性说明。"
+    }
+  ]
+},
  s('normalisation','Zero and positive inputs give immediate checks','零输入精确为一','正输入的下界来自有限 Bernoulli。',
  proof('Initial values and a positive-input lower bound',String.raw`Use the approximant definition of exp.`,String.raw`Show $\exp(0)=1$ and $\exp(x)\ge1+x>1$ for $x>0$.`,[
  {title:'Evaluate zero exactly',body:String.raw`For every $n$, $(1+0/n)^n=1$, so the limit is one.`,why:'不需要另一个定理推导归一化。'},
@@ -393,13 +421,34 @@ export const exponentialLessons:DeepLesson[]=[
 },
 {
  id:'exp-bijection',minutes:35,sourcePages:[90,91],sourceRefs:['Theorem 9.7 and its four-step proof · printed pp.90–91','Teaching expansion: derive the near-zero upper bound by reciprocal Bernoulli and distinguish continuity from strict monotonicity'],
- lead:"指数增长能否反查参数，既取决于不重复输出，也取决于不遗漏正目标。严格增长与连续覆盖分别负责这两件事。",
+ lead:"一个函数严格增长，左端接近零、右端走向无穷，为什么仍可能漏掉某个正数？如果中途允许跳跃，“能夹住”就还没变成“能取到”。",
  sections:[
- s('statement','Exp is a continuous increasing bijection onto the positive reals','定义域为全体实数，值域恰是正数','零只在远端趋近，不在像中。',
- {"type":"p","text":"希望找到产生某个正倍率 y 的总参数，仅凭“参数越大倍率越大”只能保证至多一个答案，不能排除某个倍率被整个函数跳过。"},
-        {"type":"p","text":"exp 的严格单调给唯一性，两端趋势与连续性给每个正 y 的存在。合起来得到 R 到正实数的双射，为定义 log 提供完整许可。"},
-        callout('Order, continuity and range',String.raw`The function $\exp:\mathbb R\to(0,\infty)$ is continuous and strictly increasing. Moreover $\lim_{x\to-\infty}\exp(x)=0$ and $\lim_{x\to+\infty}\exp(x)=+\infty$. Its image is exactly $(0,\infty)$, so it is bijective.`),
- p(String.raw`严格递增负责单射；满射还需要排除正数区间里的空隙。两端极限使每个正目标能被上下夹住，连续性再用介值定理填满中间。`)),
+ {
+  "id": "statement",
+  "title": "Bracketing a target does not yet mean reaching it",
+  "zh": "严格增长管唯一，连续性管中途不遗漏",
+  "summary": "把存在性与唯一性分成两份证明。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "设一条正值递增规则在某处从小于1的输出突然跳到2，之后继续增长。即使它能在两端接近零与无穷，1.5仍可能被整个跳过。首尾范围与严格次序，没有自动补上中间输出。"
+    },
+    {
+      "type": "p",
+      "text": "指数函数的双射性因此要几层一起工作：严格递增保证每个目标至多一个来源；两端极限找到一低一高的有限输入；连续性再用介值定理把每个正目标真正取到。"
+    },
+    {
+      "type": "p",
+      "text": "当这三步完成后，才可对每个y>0唯一反查参数。零虽能无限接近，却从不被取到，所以它不能混入对数的定义域。下面逐步证明这些保证，不把“越长越大”当成完整的值域论证。"
+    },
+    {
+      "type": "callout",
+      "title": "Order, continuity and range",
+      "text": "The function $\\exp:\\mathbb R\\to(0,\\infty)$ is continuous and strictly increasing. Moreover $\\lim_{x\\to-\\infty}\\exp(x)=0$ and $\\lim_{x\\to+\\infty}\\exp(x)=+\\infty$. Its image is exactly $(0,\\infty)$, so it is bijective.",
+      "tone": "insight"
+    }
+  ]
+},
  s('order','A positive input gap gives an output ratio greater than one','先由 Bernoulli 得 exp(h)>1','再用加法法则传递次序。',
  proof('Strict monotonicity of exp',String.raw`Let $a<b$. We already know $\exp(t)\ge1+t>1$ for $t>0$.`,String.raw`Show $\exp(a)<\exp(b)$.`,[
  {title:'Use the positive input gap',body:String.raw`Put $h=b-a>0$. Then $\exp(h)>1$.`,why:'严格性来自正的输入差，而非仅知道函数值非负。'},

@@ -2,13 +2,34 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const topologySetLessons:DeepLesson[]=[
 {
  id:'open-sets',minutes:25,sourcePages:[38,40],sourceRefs:['Definition 4.5; Proposition 4.7(i); Proposition 4.9 · printed pp.38–40','Teaching expansion: union/intersection laws and relative openness'],
- lead:"若每个允许状态都留有一点双向调整余地，整个可行集合就是开的。不同位置可以拥有不同大小的余地。",
+ lead:"每个位置都有一点安全余量，为什么仍找不到一个供所有位置共用的安全半径？开集要求的是各自有余地，而不是整片区域离边缘一样远。",
  sections:[
- s('definition','Every member has a local buffer','逐点存在正半径','开集就是等于自己内部的集合。',
- {"type":"p","text":"温度只允许严格介于 10 与 20 度时，任何合法读数都能找到不越界的小容差。越靠近边缘容差越小，却不影响每个位置各自拥有正余量。"},
-        {"type":"p","text":"open set 要求所有成员都是内点，不要求统一半径。这个定义相对于环境 R；有限精度的实际仪器只是动机，严格对象是实数集合。"},
-        callout('Open set',String.raw`$A\subseteq \mathbb R$ is open if $\forall a\in A \exists r>0, B_r(a)\subseteq A$. Equivalently, A=$\operatorname{int} A$.`),
- p(String.raw`空集开，因为没有成员违反条件；R 开，因为每个实数的任意球都仍在 R 中。空集不是靠“找到一个半径”才开，而是全称条件在空域上自动成立。`)),
+ {
+  "id": "definition",
+  "title": "Everyone has room, but not the same amount",
+  "zh": "每点各有一个半径，不等于有一个共同半径",
+  "summary": "量词顺序决定开放性要求多强。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "在(0,1)里，x=1/2周围有很宽的余地，x=0.000001也有余地，只是小得多。对任意x∈(0,1)，取r=min{x,1−x}/2就能让整段(x−r,x+r)仍留在集合里。"
+    },
+    {
+      "type": "math",
+      "tex": "\\forall x\\in A\\ \\exists r_x>0:\\ B_{r_x}(x)\\subseteq A."
+    },
+    {
+      "type": "p",
+      "text": "如果先固定一个r>0，再要求它服务所有成员，靠近端点的位置就会失败；这没有否定(0,1)是开集，因为原定义允许半径依位置变化。下面的并交性质，都要追踪这份局部余量能否保住。"
+    },
+    {
+      "type": "callout",
+      "title": "Open set",
+      "text": "$A\\subseteq \\mathbb R$ is open if $\\forall a\\in A \\exists r>0, B_r(a)\\subseteq A$. Equivalently, A=$\\operatorname{int} A$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('intervals','An open set need not be one bounded interval','开区间是基本例子，而非全部开集','可有多块，也可向无限远延伸。',
  p(String.raw`对 $a\in (u,v)$，半径 min{a−u,v−a}/2 的球留在区间内；对 a∈(u,∞)，取 (a−u)/2 即可。因此有界开区间与开射线都是开集。`),
  p(String.raw`$(0,1)$∪(3,4) 也开：每个成员属于其中一段，从那一段取得半径即可。形状有空隙不妨碍局部完整；开性是逐点性质，不是连成一片的性质。`)),
@@ -33,13 +54,34 @@ export const topologySetLessons:DeepLesson[]=[
 },
 {
  id:'closed-sets',minutes:27,sourcePages:[38,40],sourceRefs:['Definition 4.5; Example 4.6; Proposition 4.7(ii); Proposition 4.9 · printed pp.38–40','Teaching expansion: arbitrary intersections, finite unions and degenerate intervals'],
- lead:"合法状态不断逼近一个位置时，这个位置会不会被规则排除？闭性要求集合把自己的聚点也留下。",
+ lead:"把左右端点都收进来，为什么集合仍可能不是闭集？遗漏的逼近目标不一定在两端，也可能藏在中间。",
  sections:[
- s('definition','A closed set contains every limit point','检查聚点是否落回集合','孤立成员也完全允许存在。',
- {"type":"p","text":"若允许位置是 [0,1]，一串合法位置可以逼近 1，规则仍接纳 1；若只允许 (0,1)，同样的逼近会指向一个被排除的端点。"},
-        {"type":"p","text":"closed 意味着 A 的每个 limit point 仍属于 A。并不要求每个成员都是聚点；有限集合虽全由孤立点组成，也可以是闭集。"},
-        callout('Closed set',String.raw`$A\subseteq \mathbb R$ is closed if $A'\subseteq A$. Since $\operatorname{cl} A=A\cup A'$, this is equivalent to $\operatorname{cl} A=A$.`),
- p(String.raw`这里要求包含聚点，不要求 A′=A。有限非空集合的聚点集为空，但仍然闭。Z 也是闭集，每个成员却都孤立：非整数 x 与相邻两个整数有正距离，从而有球避开 Z。`)),
+ {
+  "id": "definition",
+  "title": "Including the endpoints does not make every set closed",
+  "zh": "闭不是外形上“封了口”",
+  "summary": "必须留住全部聚点，而不只留住最左与最右。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "集合A=ℚ∩[0,1]包含端点0与1，却仍不是实轴中的闭集。区间内部的无理数√2/2不在A里，但可以被A里的有理数任意逼近；这个遗漏的聚点已经足以破坏闭性。"
+    },
+    {
+      "type": "p",
+      "text": "反过来，{0,1}在实轴中是闭集：没有需要补入的聚点，两个孤立成员也完全允许存在。因此闭集既不要求每个成员都被别的成员围绕，也不意味着集合是一整段。"
+    },
+    {
+      "type": "p",
+      "text": "精确要求是A′⊆A：所有能由别的集合点逼近的位置，都被原集合接住。下面分别检查闭区间、交并运算及有界性，避免把图形外观当成定义。"
+    },
+    {
+      "type": "callout",
+      "title": "Closed set",
+      "text": "$A\\subseteq \\mathbb R$ is closed if $A'\\subseteq A$. Since $\\operatorname{cl} A=A\\cup A'$, this is equivalent to $\\operatorname{cl} A=A$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('interval','Prove interval closedness by excluding outside points','不必先精确列出所有聚点','这种方法同时覆盖退化单点区间。',
  proof('Every bounded closed interval is closed',String.raw`Let a≤b and A=[a,b].`,String.raw`Show $A'\subseteq A$.`,[
  {title:'Exclude points to the left',body:String.raw`If x<a, choose $r=(a-x)/2>0$. Every y∈B_r(x) satisfies y<x+r<a, so $B_r(x)\cap A=\varnothing $. Hence $x\notin A'$.`,why:'集合外左侧点与端点之间有严格正间隔。'},
@@ -99,11 +141,28 @@ export const topologySetLessons:DeepLesson[]=[
  id:'closed-complement',minutes:27,sourcePages:[40,40],sourceRefs:['Proposition 4.9 · printed p.40','Teaching expansion: closure/interior duality and relative complements'],
  lead:"对某点“附近全部禁止”，与“它不可能是允许位置的聚点”描述同一局部事实。补集把包含问题翻成排除问题。",
  sections:[
- s('statement','The complement exchanges local inclusion and exclusion','先固定环境，再取补集','本节默认所有补集都在 R 中取。',
- {"type":"p","text":"将合法温度范围取为 [0,1]，外部任一温度都能留出小窗口完全避开合法范围；这正是非法温度集合在实轴上为开的原因。"},
-        {"type":"p","text":"在固定环境 R 中，A closed iff R minus A open。结论联系一个集合与它的补集，不表示集合自身只能在开、闭之间二选一。"},
-        callout('Open–closed duality',String.raw`For $A\subseteq \mathbb R$, A is closed if and only if $\mathbb R\setminus A$ is open. Equivalently, A is open if and only if $\mathbb R\setminus A$ is closed.`),
- p(String.raw`这是 A 与它的补集之间的关系，不是说 A 自己只能在开闭中二选一。R 与空集都是既开又闭，$[0,1)$ 则两者都不是。`)),
+ {
+  "id": "statement",
+  "title": "The complement exchanges local inclusion and exclusion",
+  "zh": "先固定环境，再取补集",
+  "summary": "本节默认所有补集都在 R 中取。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "将合法温度范围取为 [0,1]，外部任一温度都能留出小窗口完全避开合法范围；这正是非法温度集合在实轴上为开的原因。"
+    },
+    {
+      "type": "callout",
+      "title": "Open–closed duality",
+      "text": "For $A\\subseteq \\mathbb R$, A is closed if and only if $\\mathbb R\\setminus A$ is open. Equivalently, A is open if and only if $\\mathbb R\\setminus A$ is closed.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "这是 A 与它的补集之间的关系，不是说 A 自己只能在开闭中二选一。R 与空集都是既开又闭，$[0,1)$ 则两者都不是。"
+    }
+  ]
+},
  s('forward','Closedness gives a window inside the complement','外部点不是成员，也不是聚点','中心不属于 A 是把去心条件升级的关键。',
  proof('Closed implies open complement',String.raw`Assume A is closed and let x∈$\mathbb R\setminus A$.`,String.raw`Find $r>0$ such that $B_r(x)\subseteq \mathbb R\setminus A$.`,[
  {title:'Exclude the limit-point alternative',body:String.raw`If $x\in A'$, closedness would imply $x\in A$, contradicting the choice. Thus $x\notin A'$, so some $r>0$ has $B_r(x)\cap (A\setminus \{x\})=\varnothing $.`,why:'闭集外不能遗漏聚点，故聚点的全称条件失败。'},
@@ -128,13 +187,34 @@ export const topologySetLessons:DeepLesson[]=[
 },
 {
  id:'dense-sets',minutes:27,sourcePages:[40,40],sourceRefs:['Definition 4.11 · printed p.40','Teaching expansion: relative neighbourhoods, isolated points and cardinality'],
- lead:"一个集合可以漏掉很多位置，却不漏掉任何非空小窗口。稠密性描述的是可任意靠近，而非覆盖全部成员。",
+ lead:"一个集合可以不包含任何一小段区间，却仍出现在每个小窗口里。为什么“到处找得到”与“占满一片地方”完全不同？",
  sections:[
- s('definition','Every target point can be approached','先检查子集关系，再写逼近条件','稠密总要说明是相对于哪个环境。',
- {"type":"p","text":"用有理数作为可选近似值，任意实数附近都能找到一个候选；然而某些精确目标仍不在有理数中。近似能力与精确成员资格不能合并。"},
-        {"type":"p","text":"A dense in E 要求 E 的每个目标都可被 A 的成员任意靠近，并注意 $A\\subseteq E$。若 E 不闭，不能把实轴中的闭包直接写成 E。"},
-        callout('Dense subset',String.raw`For $A\subseteq E\subseteq \mathbb R$, A is dense in E if $\forall e\in E \forall r>0, B_r(e)\cap A\ne \varnothing $. Equivalently, $E\subseteq \operatorname{cl}_{\mathbb R} A$, or $\operatorname{cl}_{E} A=E$.`),
- p(String.raw`若 E=R，这就是 $\operatorname{cl} A$=R。若环境 E 不是闭集，不应要求 $\operatorname{cl}_{\mathbb R} A=E$；例如 A=E=$(0,1)$ 显然稠密于自己，但它在 R 中的闭包为 $[0,1]$。`)),
+ {
+  "id": "definition",
+  "title": "Everywhere nearby, nowhere a full interval",
+  "zh": "稠密提供近似，不提供精确覆盖",
+  "summary": "把“窗口一定遇到它”与“窗口全部属于它”分开。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "有理数在实轴中稠密：任意目标、任意正半径，都能找到有理数落进窗口。可同一个窗口也有无理数，所以有理数不包含任何非空开区间，内部为空。"
+    },
+    {
+      "type": "math",
+      "tex": "\\operatorname{cl}_{\\mathbb R}\\mathbb Q=\\mathbb R,\\qquad\\operatorname{int}_{\\mathbb R}\\mathbb Q=\\varnothing."
+    },
+    {
+      "type": "p",
+      "text": "看似冲突的两句，检查的量词不同：稠密说每个窗口里至少有一个合格点，内点说某个窗口里全部点都合格。还要注明环境：A稠密于E，只要求靠近E里的目标，不要求覆盖实轴的其他位置。"
+    },
+    {
+      "type": "callout",
+      "title": "Dense subset",
+      "text": "For $A\\subseteq E\\subseteq \\mathbb R$, A is dense in E if $\\forall e\\in E \\forall r>0, B_r(e)\\cap A\\ne \\varnothing $. Equivalently, $E\\subseteq \\operatorname{cl}_{\\mathbb R} A$, or $\\operatorname{cl}_{E} A=E$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('examples','Both rational and irrational points are dense','可数与不可数，都能填满每个观察窗口','点数和局部覆盖能力分属两类概念。',
  p(String.raw`Q 与 $\mathbb R\setminus \mathbb Q$ 都稠密于 R，来自前面每个开区间含有理数与无理数的构造。它们却都无内点。稠密不等于含一个完整区间，也不等于不可数。`),
  p(String.raw`N 不稠密于 R：以 1/2 为中心、半径 1/4 的球不含自然数。无界性不能保证每个局部窗口有成员。空集只稠密于空环境；任何非空环境都有位置找不到见证。`)),

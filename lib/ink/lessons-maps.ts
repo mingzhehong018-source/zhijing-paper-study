@@ -57,15 +57,30 @@ export const mapLessons:DeepLesson[]=[
 },
 {
  id:'function-definition',minutes:26,sourcePages:[11,12],sourceRefs:['Definitions 2.1–2.2 and Example 2.6 · printed pp.11–12','Teaching expansion: totality, uniqueness, graphs and empty domains'],
- lead:"函数的承诺是：给定一个允许的输入，就有且只有一个确定输出。它不要求不同输入产生不同结果。",
+ lead:"同一条“平方”公式，为什么一会儿能反查、一会儿不能，甚至连能否覆盖目标都变了？函数不只是一行计算规则，还包含允许问什么、承诺答到哪里。",
  sections:[
- {id:'three-data',title:'A map includes its domain and codomain',zh:'公式之外，还需要输入与输出范围',summary:'同一法则配不同范围，会得到性质不同的映射。',blocks:[
- {"type":"p","text":"假设按一种明确规则把每位学生映到其当前所属班级，每位学生有唯一班级，多位学生却可以同班。若有人同时被规则指定两个不同班级，这就不是同一意义下的函数。"},
-        {"type":"p","text":"学生集合是 domain，预先声明的班级集合是 codomain，规则给出 f(x)。输入是否全部处理、输出是否唯一，是定义的要求；一一对应则是后面的额外性质。"},
-        callout('Function as a map',String.raw`A function $f:A\to B$ assigns to each $a\in A$ exactly one element $f(a)\in B$. Its data include the domain A, the codomain B and the assignment rule.`),
- p(String.raw`$x\mapsto x^2$ 从实数到实数时既非单射也非满射；从实数到非负实数时是满射；从非负实数到非负实数时是双射。法则没有改变，但允许输入与目标范围改变了，因此不能只看到一个平方公式就宣布映射的全部性质。`),
- p(String.raw`日常把公式称为函数很方便，本课程做严谨判断时要把范围补齐。并非必须有一个初等公式才能定义函数：有限查表、分段规则或满足唯一性的抽象对应都可以。`)
- ]},
+ {
+  "id": "three-data",
+  "title": "The same formula can define different maps",
+  "zh": "公式一样，映射的性质为什么不一样？",
+  "summary": "先把定义域、陪域和每次输出写齐。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "平方从实数到实数，2与−2同样输出4，还永远输出不了−1。若把陪域改为非负实数，就不再遗漏任何声明目标；再把输入也限制为非负实数，每个输出才有唯一来源。公式始终是x²，改变的是两端的范围。"
+    },
+    {
+      "type": "p",
+      "text": "函数的最低承诺只是：每个允许输入都得到恰好一个合法输出。多个输入共用一个结果完全允许；能否反查、是否覆盖整个陪域，是更强的附加性质。有限查表或分段规则也能履行同一承诺，不必先有初等公式。"
+    },
+    {
+      "type": "callout",
+      "title": "Function as a map",
+      "text": "A function $f:A\\to B$ assigns to each $a\\in A$ exactly one element $f(a)\\in B$. Its data include the domain A, the codomain B and the assignment rule.",
+      "tone": "insight"
+    }
+  ]
+},
  {id:'graph',title:'The graph condition is an existence-and-uniqueness statement',zh:'图像作为积的子集，需要额外约束',summary:'任意一组配对不一定是函数。',blocks:[
  m(String.raw`G_f\subseteq A\times B,\qquad\forall a\in A\ \exists!b\in B:\ (a,b)\in G_f.`),
  p(String.raw`每个输入至少有一个配对是 totality，每个输入至多有一个输出是 uniqueness。图像 $\{(0,1)\}$ 对域 $\{0,1\}$ 缺少输入一的输出；图像 $\{(0,1),(0,2)\}$ 对域 $\{0\}$ 则给同一个输入两个不同输出。两者各违反一项要求。`),
@@ -97,15 +112,28 @@ export const mapLessons:DeepLesson[]=[
 },
 {
  id:'dirichlet',minutes:27,sourcePages:[11,11],sourceRefs:['Example 2.3 · printed p.11','Teaching expansion: density-based proof of discontinuity at every real point','Dependencies: rational and irrational density are identified, not silently assumed'],
- lead:"一个函数可以处处有精确规则，却完全没有平滑的变化。定义得清楚，与变化得连续，是两回事。",
+ lead:"规则可以精确到每一个实数，图像却在任何放大倍率下都无法变成一条局部平稳的线。定义明确，为什么完全不保证连续？",
  sections:[
- {id:'definition',title:'A rule based on rationality',zh:'每个实数按有理或无理分类',summary:'两个分支穷尽全部输入，且互不重叠。',blocks:[
- {"type":"p","text":"设想一盏理想化指示灯：输入有理数时亮，输入无理数时灭。任意细的实数区间内都能找到两类输入，所以不断提高输入精度仍不能固定灯的状态。"},
-        {"type":"p","text":"这只是精确数学规则，不是可据有限位读数实施的仪器。输出取 1 或 0，利用两类数都稠密的性质，可以严格分析 Dirichlet function 的极限与连续性。"},
-        m(String.raw`D:\mathbb R\to\{0,1\},\qquad D(x)=\begin{cases}1,&x\in\mathbb Q,\\0,&x\notin\mathbb Q.\end{cases}`),
- p(String.raw`例如 $D(0)=1$，$D(1/3)=1$，$D(\sqrt2)=0$。每个实数要么有理、要么无理，不会同时两者成立，所以规则对每个输入给出恰好一个合法输出。是否容易通过有限小数计算判断某个表示，不影响这个数学定义的明确性。`),
- p(String.raw`它是有理数集合的 indicator function，也写作 $\mathbf1_{\mathbb Q}$。一般集合的示性函数用一记录成员资格，用零记录不属于；这里的特殊性来自有理数和无理数在实数轴上的分布。`)
- ]},
+ {
+  "id": "definition",
+  "title": "A perfectly defined function that is nowhere continuous",
+  "zh": "再缩小输入窗口，也关不掉另一种输出",
+  "summary": "用有理与无理的稠密性，解释有限采样图为什么不够。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "规定有理输入输出1，无理输入输出0。每个精确实数都恰好属于其中一类，所以函数完全合法；但任何小区间内都同时存在这两类输入，两种相差1的输出永远混在一起。"
+    },
+    {
+      "type": "math",
+      "tex": "D:\\mathbb R\\to\\{0,1\\},\\qquad D(x)=\\begin{cases}1,&x\\in\\mathbb Q,\\\\0,&x\\notin\\mathbb Q.\\end{cases}"
+    },
+    {
+      "type": "p",
+      "text": "若程序只代入有限位小数，它们全是有理数，采样图甚至可能让你误以为函数恒为1。这不是原函数连续，而是采样方式漏掉了整个分支。下面用“每个窗口内都存在”的数学保证证明不连续，不把有限位测量当成有理性判定器。"
+    }
+  ]
+},
  {id:'image',title:'Two values, many inputs',zh:'像集很小，输入结构却很丰富',summary:'相同输出不意味着输入相近或相同。',blocks:[
  p(String.raw`像集恰好为 $\{0,1\}$，因为有理数与无理数都存在。映射到这个两点陪域是满射，却不是单射，例如零和一都映到一。若把陪域扩成实数，就不再满射；规则与实际像仍然相同。`),
  m(String.raw`D^{-1}(\{1\})=\mathbb Q,\qquad D^{-1}(\{0\})=\mathbb R\setminus\mathbb Q.`),
@@ -173,14 +201,34 @@ export const mapLessons:DeepLesson[]=[
 },
 {
  id:'preimage',minutes:29,sourcePages:[11,11],sourceRefs:['Definition 2.2(4) · printed p.11','Teaching expansion: inverse-image identities, direct-image inclusions and fibers'],
- lead:"有时我们关心的不是某个输入会产生什么，而是哪些输入能把结果送进指定范围。原像把筛选方向反过来。",
+ lead:"平方没有定义在整条实轴上的逆函数，为什么我们仍然可以写f⁻¹({4})={−2,2}？原像不是强行撤销一次计算，而是把所有合格来源一起找回来。",
  sections:[
- {id:'definition',title:'Definition: pull a target condition back',zh:'输出在 C 里，输入就被保留',summary:'原像集合位于定义域内，而不是陪域内。',blocks:[
- {"type":"p","text":"设想一个按小时数计算费用的明确函数，想找费用不超过预算的所有时长。可以有多个合格时长，甚至一个都没有；不需要先保证收费规则可逆。"},
-        {"type":"p","text":"对输出集合 B，preimage 收集所有满足 $f(x)\\in B$ 的合法 x。符号 f inverse(B) 在这里表示集合原像，不预设存在一个逆函数。"},
-        callout('Definition 2.2(4)',String.raw`For $f:A\to B$ and $C\subseteq B$, define $f^{-1}(C)=\{a\in A:f(a)\in C\}$. This inverse-image notation is defined for every function, whether or not an inverse function exists.`),
- p(String.raw`先固定输入 a，算出 f(a)，再检查输出是否落在 C。没有额外的“从输出唯一反算输入”的要求。若 C 含未被到达的目标，它们不会贡献成员；若某个目标有多个来源，则全部合法来源都留下。`)
- ]},
+ {
+  "id": "definition",
+  "title": "No inverse function, but a perfectly valid preimage",
+  "zh": "反查一个集合，不要求反查唯一输入",
+  "summary": "结果条件向前算，合格输入向后收集。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "对f(x)=x²，看到结果4无法唯一恢复输入；可“哪些输入会得到4”仍是明确的问题，答案就是−2与2。若把输出条件放宽为0≤f(x)≤4，所有合格输入就组成[−2,2]。"
+    },
+    {
+      "type": "math",
+      "tex": "f^{-1}(\\{4\\})=\\{-2,2\\},\\qquad f^{-1}([0,4])=[-2,2]\\qquad(f:\\mathbb R\\to\\mathbb R,\\ f(x)=x^2)."
+    },
+    {
+      "type": "p",
+      "text": "原像始终收集定义域里的输入，可以有多个、一个或没有。上标−1在这里不预设逆函数存在。先固定候选x，算f(x)，再检查它是否满足目标条件，这个方向会把输出端的逻辑条件完整拉回输入端。"
+    },
+    {
+      "type": "callout",
+      "title": "Definition 2.2(4)",
+      "text": "For $f:A\\to B$ and $C\\subseteq B$, define $f^{-1}(C)=\\{a\\in A:f(a)\\in C\\}$. This inverse-image notation is defined for every function, whether or not an inverse function exists.",
+      "tone": "insight"
+    }
+  ]
+},
  {id:'example',title:'Solve inequalities to compute a preimage',zh:'原像把目标区间翻译成输入条件',summary:'多分支要完整保留，端点按原不等式判断。',blocks:[
  table(['For f(x)=x² on R','Preimage'],[
  [String.raw`$f^{-1}([1,4])$`,String.raw`$[-2,-1]\cup[1,2]$`],

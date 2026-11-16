@@ -4,11 +4,28 @@ export const continuousExistenceLessons:DeepLesson[]=[
  id:'function-extrema',minutes:25,sourcePages:[62,62],sourceRefs:['Definitions 6.1–6.2 · printed p.62','Teaching expansion: attainment, strict extrema, multiple locations and the lecture interior-point convention'],
  lead:"最高输出出现在哪里，与最高输出能逼近多少不同。函数极值还要求一个真正实现它的输入。",
  sections:[
- s('definition','An extremum is attained at an actual domain point','位置在定义域，值在像集','最大值不是一个可以悬在域外的上界。',
- {"type":"p","text":"设想允许投入 x 在 (0,1) 内，收益规则为 f(x)=x。收益可以任意接近 1，却没有合法投入产生 1；若把端点加入域，问题才改变。"},
-        {"type":"p","text":"对 image f(A) 找 maximum 或 minimum，同时指出对应的 $x\\in A$。全局极值比较全部合法输入，局部极值只比较某个邻域，不能混用。"},
-        callout('Absolute extrema',String.raw`For $f:A\to \mathbb R$, an absolute maximum is attained at $a\in A$ if $f(x)\le f(a)$ for every x∈A. An absolute minimum uses $f(x)\ge f(a)$. The location is a; the extremal value is $f(a)$.`),
- p(String.raw`函数的最大值就是像集 $f(A)$ 的最大元。若 $f(x)=x$ 在 $(0,1)$ 上，则上确界为一，但没有输入能输出一，因而没有最大值。不能把 supremum 自动叫作 maximum。`)),
+ {
+  "id": "definition",
+  "title": "An extremum is attained at an actual domain point",
+  "zh": "位置在定义域，值在像集",
+  "summary": "最大值不是一个可以悬在域外的上界。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "对 image f(A) 找 maximum 或 minimum，同时指出对应的 $x\\in A$。全局极值比较全部合法输入，局部极值只比较某个邻域，不能混用。"
+    },
+    {
+      "type": "callout",
+      "title": "Absolute extrema",
+      "text": "For $f:A\\to \\mathbb R$, an absolute maximum is attained at $a\\in A$ if $f(x)\\le f(a)$ for every x∈A. An absolute minimum uses $f(x)\\ge f(a)$. The location is a; the extremal value is $f(a)$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "函数的最大值就是像集 $f(A)$ 的最大元。若 $f(x)=x$ 在 $(0,1)$ 上，则上确界为一，但没有输入能输出一，因而没有最大值。不能把 supremum 自动叫作 maximum。"
+    }
+  ]
+},
  s('local','The lecture requires a full interval for local extrema','当前课程把局部位置限制为内点','与其他教材的相对定义分清。',
  callout('Lecture convention for relative extrema',String.raw`A relative maximum at $a\in A$ means that some $r>0$ satisfies $(a-r,a+r)\subseteq A$ and $f(x)\le f(a)$ for all x∈(a−r,a+r). A relative minimum reverses the inequality.`),
  p(String.raw`很多教材只比较 A∩(a−r,a+r)，允许端点成为相对域内局部极值；讲义 Definition 6.2 更强，要求完整开区间在 A 内。本站在正式课程结论中沿用讲义，并明确区分另一约定。`)),
@@ -57,13 +74,34 @@ export const continuousExistenceLessons:DeepLesson[]=[
 },
 {
  id:'continuous-bounded',minutes:30,sourcePages:[62,62],sourceRefs:['Lemma 6.4 and Remark 6.5 · printed p.62','Correction: recursive selection explicitly forces distinct points and growing magnitudes','Teaching expansion: one argument handles upper and lower unboundedness'],
- lead:"每个位置都没有跳变，还不保证全局数值有上限。连续性需要与紧的输入范围配合，才能得到统一控制。",
+ lead:"每个位置附近都能控制住数值，为什么整个范围仍可能失控？把“每处各有一个界”变成“全域共用一个界”，还需要紧性。",
  sections:[
- s('statement','Continuous real functions on compact sets are bounded','界共同服务整个定义域','有界结论不直接等于取到极值。',
- {"type":"p","text":"f(x)=1/x 在 (0,1] 连续，靠近被排除的零时却能任意大。换成 [1,2]，输入不再接近这个缺口，才符合紧域上的有界保证。"},
-        {"type":"p","text":"定理以 compact domain K 和 f 在 K 连续为前提。局部各有一个界，还需借助紧性升级成覆盖全部 K 的共同界。"},
-        callout('Boundedness theorem',String.raw`If $K\subseteq \mathbb R$ is compact and $f:K\to \mathbb R$ is continuous, then there exists $M>0$ with |$f(x)$|≤M for every $x\in K$. If K is empty, the conclusion holds vacuously.`),
- p(String.raw`这里不要求 K 是区间，也不要求 f 单调。有限或由分离部分组成的紧集都适用。结论只保证像集有界，最大最小值是否实际取得还需下一篇证明。`)),
+ {
+  "id": "statement",
+  "title": "Local control does not automatically become global control",
+  "zh": "没有跳变，不代表存在共同天花板",
+  "summary": "连续性管附近，紧性负责把局部信息组织起来。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "f(x)=1/x在(0,1]的每个合法位置都连续，每个位置附近也都有自己的有限输出界；可输入不断靠近被排除的零，输出仍能超过任意有限数。每处可控，并没有给出同一个全域常数。"
+    },
+    {
+      "type": "p",
+      "text": "在紧集上，情况改变：若仍存在越来越大的输出，就能选出对应输入，再从紧性中找到一个留在域内的聚集位置；连续性却要求该位置附近输出有限且稳定，两份保证直接冲突。"
+    },
+    {
+      "type": "p",
+      "text": "因此结论是存在一个M同时控制所有x∈K，而不仅是每点各找一个Mₓ。下面会把选点、聚集和局部界三步接起来，也分别展示撤去紧性或连续性后哪里会断。"
+    },
+    {
+      "type": "callout",
+      "title": "Boundedness theorem",
+      "text": "If $K\\subseteq \\mathbb R$ is compact and $f:K\\to \\mathbb R$ is continuous, then there exists $M>0$ with |$f(x)$|≤M for every $x\\in K$. If K is empty, the conclusion holds vacuously.",
+      "tone": "insight"
+    }
+  ]
+},
  s('local','Continuity already gives a local bound at every member','把输出误差固定为一','局部半径可以随中心变化。',
  p(String.raw`在 $y\in K$ 处，连续性给 $r_y$>0，使 $x\in K$、|x−y|<$r_y$ 时 |$f(x)$−$f(y)$|<1。于是 |$f(x)$|<|$f(y)$|+1，得到当前窗口的固定界。`),
  p(String.raw`这还没有全局界：不同 y 的界与半径可能不同。不能直接对无限多个 |$f(y)$|+1 写 max，那个最大值恰是尚未证明的东西。`)),
@@ -220,13 +258,34 @@ export const continuousExistenceLessons:DeepLesson[]=[
 },
 {
  id:'bolzano',minutes:31,sourcePages:[63,64],sourceRefs:['Theorem 6.7 · printed pp.63–64','Teaching expansion: explicit endpoint exclusion and perturbations kept inside [a,b]'],
- lead:"一个连续响应从负值走到正值，中间不能绕开零。异号提供两侧夹持，连续性负责排除跳过去的可能。",
+ lead:"还不会解一个方程，能不能先确定它的解已经被关在某段区间里？异号加连续性，让“必有答案”先于“算出答案”成立。",
  sections:[
- s('statement','Opposite endpoint signs force an interior zero','结论是至少一个，不是唯一','闭区间上的连续性包括端点。',
- {"type":"p","text":"设想某参数区间两端的净收支一负一正，且净收支随参数连续。数学上便存在区间内部的收支平衡点；现实模型是否连续，需要独立验证。"},
-        {"type":"p","text":"将净收支写成 f，要求闭区间连续且端点严格异号。Bolzano theorem 只保证至少一个零点，唯一性还要严格单调等附加条件。"},
-        callout('Bolzano zero theorem',String.raw`Let $a<b$ and f:[a,b]→R be continuous. If $f(a)f(b)<0$, then there exists $c\in (a,b)$ with $f(c)=0$.`),
- p(String.raw`端点异号保证零点严格在内部，因为端点值都非零。若只有乘积≤0，可能零点正好在端点；若希望唯一，还需严格单调等额外信息。`)),
+ {
+  "id": "statement",
+  "title": "You can locate a root before knowing how to solve it",
+  "zh": "两端各站一边，中途能不能绕开零？",
+  "summary": "符号负责夹持，连续性排除直接跳过。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "例如f(x)=x³−x−1，在1处为−1，在2处为5。你还没给出精确根，却已经知道至少有一个c∈(1,2)满足f(c)=0，因为多项式连续，不能从负侧跳到正侧而完全避开零。"
+    },
+    {
+      "type": "math",
+      "tex": "f(1)=-1<0<5=f(2),\\qquad\\exists c\\in(1,2):\\ f(c)=0."
+    },
+    {
+      "type": "p",
+      "text": "这里既没声称根唯一，也没给出小数近似。若撤去连续性，阶梯函数可以直接从−1跳到1；若只见到同号，也不能据此排除零点。下面用负值输入集合的上确界，严谨构造那个无法跳过的位置。"
+    },
+    {
+      "type": "callout",
+      "title": "Bolzano zero theorem",
+      "text": "Let $a<b$ and f:[a,b]→R be continuous. If $f(a)f(b)<0$, then there exists $c\\in (a,b)$ with $f(c)=0$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('construction','Take the boundary of the negative-input set','集合由输入组成，不是负函数值组成','从一侧符号约定开始，避免分支重复。',
  p(String.raw`先设 $f(a)<0<f(b)$，反向情况对 −f 使用同一论证。令 $S=\{x\in [a,b]:f(x)<0\}$。因 $a\in S$，S 非空；因 $S\subseteq [a,b]$，它有上界。令 $\alpha =\sup  S$。`),
  p(String.raw`α 是输入位置。不能写 α=sup{$f(x)$:$f(x)$<0} 后又直接求 $f(\alpha )$ 来声称相同构造，那是另一个集合，失去了零点所在区间的控制。`)),
@@ -249,13 +308,34 @@ export const continuousExistenceLessons:DeepLesson[]=[
 },
 {
  id:'odd-polynomial',minutes:24,sourcePages:[64,64],sourceRefs:['Corollary 6.8 · printed p.64','Teaching expansion: explicit leading-term bounds and root existence versus formula'],
- lead:"奇次最高项让多项式在两端走向相反方向，而连续性迫使它途中经过零。这能先保证根存在，再考虑如何求根。",
+ lead:"五次方程的根可能很难算，但只要实际次数是奇数，实数解就躲不掉。为什么存在性可以比求解轻松得多？",
  sections:[
- s('statement','Every odd-degree real polynomial has a real zero','最高次系数必须非零','次数是整理同类项后的实际次数。',
- {"type":"p","text":"三次方程的系数再复杂，也不需要先猜中一个精确解，才知道至少有一个实根。找到足够远的一正一负两个函数值，就有了存在性入口。"},
-        {"type":"p","text":"实际次数必须为奇数、最高项系数非零。先比较最高项与其余项在远处的大小，再对有限区间使用异号定理，不能把“奇数个根”当作结论。"},
-        callout('Odd-degree root theorem',String.raw`Let $p(x)$=$a_dx$^d+⋯+a₀ with real coefficients, $a_d\ne 0$ and d a positive odd integer. There exists c∈R with $p(c)=0$.`),
- p(String.raw`不承诺全部根都为实数，也不提供根的闭式。若书面表达的最高项系数为零，应先重新确定实际次数，否则不能用一个虚假的奇数标签套定理。`)),
+ {
+  "id": "statement",
+  "title": "A hard-to-compute root may be easy to prove exists",
+  "zh": "先问有没有，再问在哪、多少、怎么算",
+  "summary": "最高次项控制两端，连续性连接中间。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "看p(x)=x⁵−3x+1。单凭外形未必猜得出根，但p(−2)=−25，p(2)=27，已经构成有限异号区间。更一般地，任何实系数奇次多项式，最高次项都会让足够远的两端符号相反。"
+    },
+    {
+      "type": "p",
+      "text": "较低次项也许在近处扭出许多弯，却无法在无穷远处压过固定的最高次项。因此先用尾部估计找到有限端点，再交给Bolzano定理，就能保证至少一个实根。"
+    },
+    {
+      "type": "p",
+      "text": "“至少一个”不是“恰好一个”，奇次也不要求每个系数为正。下面把最高次项的支配变成精确比值估计，并对比偶次为何没有同样的普遍保证。"
+    },
+    {
+      "type": "callout",
+      "title": "Odd-degree root theorem",
+      "text": "Let $p(x)$=$a_dx$^d+⋯+a₀ with real coefficients, $a_d\\ne 0$ and d a positive odd integer. There exists c∈R with $p(c)=0$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('leading-term','Factor out the highest power','剩余低阶项在两尾都趋零','符号由固定非零首项控制。',
  m(String.raw`p(x)=x^d\left(a_d+\sum_{k=0}^{d-1}\frac{a_k}{x^{d-k}}\right)\quad(x\ne0).`),
  p(String.raw`括号在 |x|→∞ 时趋于 $a_d$。因为 $a_d\ne 0$，足够远时它与 $a_d$ 同号，且绝对值至少 |$a_d$|/2。奇次幂 xᵈ 则在正负两尾有相反符号。`)),

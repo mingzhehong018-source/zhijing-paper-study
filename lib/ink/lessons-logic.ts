@@ -5,12 +5,22 @@ export const logicLessons:DeepLesson[]=[
  id:'statements',minutes:23,sourcePages:[2,2],sourceRefs:['Definition 1.1 · printed p.2','Teaching expansion: predicates, domains, free variables and proof obligations'],
  lead:"讨论一件事之前，先确认它究竟在断言什么。命题让一句话成为可以判断、否定和追问理由的对象。",
  sections:[
- {id:'why-statements',title:'Before a proof, a precise claim',zh:'证明之前，先有明确的断言',summary:'一句话听起来像数学，并不代表它已经是可以证明的完整命题。',blocks:[
- {"type":"p","text":"“我很喜欢这首歌”可以报告一个人的感受；“这首歌好听吗”却在提问。逻辑首先区分正在作出断言，还是在请求回答，并不把主观内容一概排除。"},
-        {"type":"p","text":"本节只处理真假确定的陈述。先固定说话者、时间和用词含义，再看陈述能否有真值；表达式中若还有未指定的变量，就要先说明它的范围。"},
-        p(String.raw`“这个函数很好”“这个数足够大”还没有给出确定条件。要把直觉交给别人检验，需要明确对象、范围与所断言的性质。例如 $f(x)=x^2$ 在 $[0,1]$ 上递增，是一个能讨论真假的断言；只说“$x^2$ 递增”则省略了区间，而在整个实数轴上它并不递增。`),
- p(String.raw`证明的作用是从给定前提说明结论必然成立。若结论中“它”“足够”“任意”指什么尚不明确，推导再长也可能是在证明另一件事。逻辑基础的价值，首先就是让所有读者检查同一个主张。`)
- ]},
+ {
+  "id": "why-statements",
+  "title": "Before a proof, a precise claim",
+  "zh": "证明之前，先有明确的断言",
+  "summary": "一句话听起来像数学，并不代表它已经是可以证明的完整命题。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "“这个函数很好”“这个数足够大”还没有给出确定条件。要把直觉交给别人检验，需要明确对象、范围与所断言的性质。例如 $f(x)=x^2$ 在 $[0,1]$ 上递增，是一个能讨论真假的断言；只说“$x^2$ 递增”则省略了区间，而在整个实数轴上它并不递增。"
+    },
+    {
+      "type": "p",
+      "text": "证明的作用是从给定前提说明结论必然成立。若结论中“它”“足够”“任意”指什么尚不明确，推导再长也可能是在证明另一件事。逻辑基础的价值，首先就是让所有读者检查同一个主张。"
+    }
+  ]
+},
  {id:'definition',title:'Definition: statements and truth values',zh:'真假确定，不等于已经知道真假',summary:'本课程使用经典逻辑；一个明确命题有真或假的真值。',blocks:[
  callout('Definition 1.1',String.raw`A statement is a declarative sentence that has a truth value: true or false, in a fixed interpretation and context.`),
  table(['Expression','Status','Reason'],[
@@ -54,12 +64,22 @@ export const logicLessons:DeepLesson[]=[
  id:'negation',minutes:24,sourcePages:[2,4],sourceRefs:['Definition 1.3 and Example 1.4 · printed p.2','Remark 1.9 · printed p.4','Teaching expansion: complements, boundary equality and negating estimates'],
  lead:"反驳一句话，只需要准确否定它原先承诺的内容；说出更强的相反意见，可能已经偏离了问题。",
  sections:[
- {id:'failure',title:'Describe exactly when a claim fails',zh:'否定要覆盖全部失败情形',summary:'一个足以推翻原句的强条件，不一定就是原句的否定。',blocks:[
- {"type":"p","text":"“今天所有排练都准时开始”不成立，只需有一场没有准时开始。改说“今天所有排练都迟到”却增加了原话没有要求的信息。"},
-        {"type":"p","text":"把原命题记为 P，否定只交换它的真假。这个例子还含有“所有”，其内部怎样逐层否定将在量词否定中展开；这里先把逻辑上的否定与情绪上的反对分开。"},
-        p(String.raw`“所有猫都是黑色”的否定是“至少有一只猫不是黑色”。若改成“所有猫都是白色”，就额外规定了颜色与数量范围；原句也可能因为一只灰猫而失败。精确否定只承担推翻原承诺所需的最小逻辑任务，不凭日常语言中的反义词猜测。`),
- p(String.raw`在证明里，这个差别会决定目标是否被错误加强。要否定“所有元素满足某性质”，找到一个失败者即可；若误写成“所有元素都失败”，就把本来容易完成的任务变成了完全不同的主张。`)
- ]},
+ {
+  "id": "failure",
+  "title": "Describe exactly when a claim fails",
+  "zh": "否定要覆盖全部失败情形",
+  "summary": "一个足以推翻原句的强条件，不一定就是原句的否定。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "“今天所有排练都准时开始”不成立，只需有一场没有准时开始。改说“今天所有排练都迟到”却增加了原话没有要求的信息。"
+    },
+    {
+      "type": "p",
+      "text": "在证明里，这个差别会决定目标是否被错误加强。要否定“所有元素满足某性质”，找到一个失败者即可；若误写成“所有元素都失败”，就把本来容易完成的任务变成了完全不同的主张。"
+    }
+  ]
+},
  {id:'definition',title:'Definition: negation',zh:'真假互换的运算',summary:'否定与原命题恰好一真一假。',blocks:[
  callout('Definition 1.3',String.raw`For a statement $P$, its negation $\neg P$ is the statement that $P$ is false. In classical logic, exactly one of $P$ and $\neg P$ is true.`),
  table([String.raw`$P$`,String.raw`$\neg P$`,String.raw`$\neg\neg P$`],[['T','F','T'],['F','T','F']]),
@@ -372,14 +392,34 @@ export const logicLessons:DeepLesson[]=[
  id:'quantifier-negation',minutes:28,sourcePages:[3,3],sourceRefs:['Negation of statements with quantifiers; Examples 1.7–1.8 · printed p.3','Teaching expansion: bounded domains, failed boundedness and sequence-limit negation'],
  lead:"一个全称承诺的破口，可以只是一个例外；一个存在承诺的彻底失败，却需要排除所有候选。",
  sections:[
- {id:'failure-mechanism',title:'One failure versus no witness',zh:'全都成立的失败，与存在见证的失败',summary:'两种不同承诺，自然对应两种不同否定。',blocks:[
- {"type":"p","text":"设想课程说明写着“每一章都有配图”。发现一章没有配图就足以推翻它；若原话是“至少一章有配图”，则需要确认所有章节都没有配图，才能否定。"},
-        {"type":"p","text":"以章节为范围，把“有配图”作为性质 P。否定时同时改变覆盖方式与内部性质，不能只把“有”改成“没有”而保留原来的量词。"},
-        m(String.raw`\neg(\forall x\in A:P(x))\Longleftrightarrow\exists x\in A:\neg P(x).`),
- m(String.raw`\neg(\exists x\in A:P(x))\Longleftrightarrow\forall x\in A:\neg P(x).`),
- p(String.raw`第一条说：只要找到一个成员不满足，就能击破“全都满足”。第二条说：要保证一个见证也不存在，必须说明每个候选都失败。两条规律保留了变量范围；不存在于 $A$ 的失败者，不能推翻关于 $A$ 的全称命题。`),
- p(String.raw`若 $A$ 为空，第一条两侧都假，第二条两侧都真，规律仍然适用。规则不是依赖“总能选一个对象”的口头直觉，而是精确的真假对应。`)
- ]},
+ {
+  "id": "failure-mechanism",
+  "title": "One failure versus no witness",
+  "zh": "全都成立的失败，与存在见证的失败",
+  "summary": "两种不同承诺，自然对应两种不同否定。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "设想课程说明写着“每一章都有配图”。发现一章没有配图就足以推翻它；若原话是“至少一章有配图”，则需要确认所有章节都没有配图，才能否定。"
+    },
+    {
+      "type": "math",
+      "tex": "\\neg(\\forall x\\in A:P(x))\\Longleftrightarrow\\exists x\\in A:\\neg P(x)."
+    },
+    {
+      "type": "math",
+      "tex": "\\neg(\\exists x\\in A:P(x))\\Longleftrightarrow\\forall x\\in A:\\neg P(x)."
+    },
+    {
+      "type": "p",
+      "text": "第一条说：只要找到一个成员不满足，就能击破“全都满足”。第二条说：要保证一个见证也不存在，必须说明每个候选都失败。两条规律保留了变量范围；不存在于 $A$ 的失败者，不能推翻关于 $A$ 的全称命题。"
+    },
+    {
+      "type": "p",
+      "text": "若 $A$ 为空，第一条两侧都假，第二条两侧都真，规律仍然适用。规则不是依赖“总能选一个对象”的口头直觉，而是精确的真假对应。"
+    }
+  ]
+},
  {id:'nested',title:'Move the negation inward, one layer at a time',zh:'逐层推进，不交换变量原有顺序',summary:'先否定外层任务，再处理里面的任务。',blocks:[
  m(String.raw`\begin{aligned}\neg(\forall a\in A\ \exists b\in B:P(a,b))&\Longleftrightarrow\exists a\in A:\neg(\exists b\in B:P(a,b))\\&\Longleftrightarrow\exists a\in A\ \forall b\in B:\neg P(a,b).\end{aligned}`),
  p(String.raw`原句允许每个 $a$ 各找自己的 $b$。失败不是说所有 $a$ 都找不到，而是存在一个特定的 $a$，无论怎样选 $b$ 都无效。外层先选出的这个失败者必须固定，不能随着 $b$ 重新换一个 $a$。`),
@@ -416,13 +456,32 @@ export const logicLessons:DeepLesson[]=[
  id:'connectives',minutes:24,sourcePages:[3,4],sourceRefs:['Definition 1.6 · printed p.3','Remark 1.9 · printed p.4','Teaching expansion: membership, distribution and the scope of conditions'],
  lead:"复杂条件的意义，来自它如何组合几个简单判断。一个“或”是否允许两者同时成立，就能改变整条规则。",
  sections:[
- {id:'combine',title:'Build a claim from smaller claims',zh:'复杂条件从小命题组合而来',summary:'连接词规定整个命题的真值如何依赖各部分。',blocks:[
- {"type":"p","text":"假设活动报名要求“社员或志愿者可以参加”。兼具两个身份的人通常仍符合规则；若要求“二者恰好一个”，那是另一条条件，必须另外说明。"},
-        {"type":"p","text":"将两个身份分别记为 P、Q，逐项检查“并且”“或者”“若……则……”的真值。这里的或采用 inclusive or；日常语言的额外暗示不能代替形式定义。"},
-        p(String.raw`“$x$ 在零与一之间”同时要求 $x>0$ 与 $x<1$；“$x$ 在区间外”则允许向左离开或向右离开。这些断言的计算对象仍是同一个 $x$，但组合方式不同。连接词告诉我们是必须同时满足要求，还是满足一个分支就足够。`),
- callout('Conjunction and disjunction',String.raw`For statements $P,Q$, their conjunction $P\land Q$ is true exactly when both are true. Their disjunction $P\lor Q$ is true exactly when at least one is true, including the case when both are true.`),
- p(String.raw`所有成分必须先具有明确意义。连接词不是让未定义表达式变得合法的工具。例如实数范围里使用 $1/x$，仍须先处理 $x=0$ 的定义域问题，不能依赖某个编程语言的短路求值习惯来省去数学上的定义。`)
- ]},
+ {
+  "id": "combine",
+  "title": "Build a claim from smaller claims",
+  "zh": "复杂条件从小命题组合而来",
+  "summary": "连接词规定整个命题的真值如何依赖各部分。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "假设活动报名要求“社员或志愿者可以参加”。兼具两个身份的人通常仍符合规则；若要求“二者恰好一个”，那是另一条条件，必须另外说明。"
+    },
+    {
+      "type": "p",
+      "text": "“$x$ 在零与一之间”同时要求 $x>0$ 与 $x<1$；“$x$ 在区间外”则允许向左离开或向右离开。这些断言的计算对象仍是同一个 $x$，但组合方式不同。连接词告诉我们是必须同时满足要求，还是满足一个分支就足够。"
+    },
+    {
+      "type": "callout",
+      "title": "Conjunction and disjunction",
+      "text": "For statements $P,Q$, their conjunction $P\\land Q$ is true exactly when both are true. Their disjunction $P\\lor Q$ is true exactly when at least one is true, including the case when both are true.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "所有成分必须先具有明确意义。连接词不是让未定义表达式变得合法的工具。例如实数范围里使用 $1/x$，仍须先处理 $x=0$ 的定义域问题，不能依赖某个编程语言的短路求值习惯来省去数学上的定义。"
+    }
+  ]
+},
  {id:'inclusive',title:'Mathematical “or” is inclusive',zh:'数学中的或允许两者同时成立',summary:'“至少一个”与“恰好一个”需要不同表达式。',blocks:[
  table([String.raw`$P$`,String.raw`$Q$`,String.raw`$P\land Q$`,String.raw`$P\lor Q$`],[['T','T','T','T'],['T','F','F','T'],['F','T','F','T'],['F','F','F','F']]),
  p(String.raw`令 $P$ 为 $x\ge0$，$Q$ 为 $x\le0$。当 $x=0$ 时两个条件同时成立，所以“非负或非正”也成立。日常的“茶或咖啡”有时暗示二选一，但这种额外限制不包含在数学符号 $\lor$ 里。`),
@@ -624,14 +683,32 @@ export const logicLessons:DeepLesson[]=[
  id:'equivalence',minutes:27,sourcePages:[4,5],sourceRefs:['Definition 1.12 · printed p.4','Equivalence truth table · printed p.5','Teaching expansion: solution sets, reversible operations and characterizations'],
  lead:"一个条件能推出结果，不代表结果能反过来识别这个条件。等价要求两条方向都走得通。",
  sections:[
- {id:'definition',title:'Definition: two conditional guarantees',zh:'两个方向合起来才是等价',summary:'一个方向成立，只说明信息能够向那一边传递。',blocks:[
- {"type":"p","text":"设想门禁制度明确规定：且仅当名单上有这个人时才允许通过。一旦允许其他例外，名单仍可能足以通行，却不再完整刻画谁能通行。"},
-        {"type":"p","text":"令 P 为在名单上、Q 为允许通行。P iff Q 同时要求 P implies Q 与 Q implies P；这里比较的是规则的逻辑结构，不从实际门禁系统推断数学结论。"},
-        callout('Definition 1.12',String.raw`Statements $P,Q$ are equivalent, written $P\Longleftrightarrow Q$, when both $P\Rightarrow Q$ and $Q\Rightarrow P$ hold. Equivalently, they have the same truth value.`),
- m(String.raw`(P\Longleftrightarrow Q)\Longleftrightarrow\bigl((P\Rightarrow Q)\land(Q\Rightarrow P)\bigr).`),
- p(String.raw`当这个记号用于带变量的数学条件时，通常是说对指定范围内每个对象，两个条件真值都相同。范围必须保持一致。两个句子在某个特例里碰巧都真，不足以证明它们作为条件对所有对象等价。`),
- p(String.raw`例如对实数 $x$，$x=2$ 蕴含 $x^2=4$；但 $x^2=4$ 也允许 $x=-2$。只有把后者写成 $x=2$ 或 $x=-2$，才完整保留两边的信息。等价的第二个方向正是在检查有没有多收或漏收对象。`)
- ]},
+ {
+  "id": "definition",
+  "title": "Definition: two conditional guarantees",
+  "zh": "两个方向合起来才是等价",
+  "summary": "一个方向成立，只说明信息能够向那一边传递。",
+  "blocks": [
+    {
+      "type": "callout",
+      "title": "Definition 1.12",
+      "text": "Statements $P,Q$ are equivalent, written $P\\Longleftrightarrow Q$, when both $P\\Rightarrow Q$ and $Q\\Rightarrow P$ hold. Equivalently, they have the same truth value.",
+      "tone": "insight"
+    },
+    {
+      "type": "math",
+      "tex": "(P\\Longleftrightarrow Q)\\Longleftrightarrow\\bigl((P\\Rightarrow Q)\\land(Q\\Rightarrow P)\\bigr)."
+    },
+    {
+      "type": "p",
+      "text": "当这个记号用于带变量的数学条件时，通常是说对指定范围内每个对象，两个条件真值都相同。范围必须保持一致。两个句子在某个特例里碰巧都真，不足以证明它们作为条件对所有对象等价。"
+    },
+    {
+      "type": "p",
+      "text": "例如对实数 $x$，$x=2$ 蕴含 $x^2=4$；但 $x^2=4$ 也允许 $x=-2$。只有把后者写成 $x=2$ 或 $x=-2$，才完整保留两边的信息。等价的第二个方向正是在检查有没有多收或漏收对象。"
+    }
+  ]
+},
  {id:'truth',title:'Matching truth is different from truth itself',zh:'等价不要求两边都为真',summary:'真值相同包括同时为假的一行。',blocks:[
  table([String.raw`$P$`,String.raw`$Q$`,String.raw`$P\Rightarrow Q$`,String.raw`$Q\Rightarrow P$`,String.raw`$P\Longleftrightarrow Q$`],[['T','T','T','T','T'],['T','F','F','T','F'],['F','T','T','F','F'],['F','F','T','T','T']]),
  p(String.raw`在一个已固定的真假情形里，等价只比较真值，不证明任一边独立成立。若已知 $P\Longleftrightarrow Q$，还需要知道 $P$ 或 $Q$ 中的一边为真，才能推出另一边真。两个都假的句子也满足等价，但不会凭空变成真结论。`),

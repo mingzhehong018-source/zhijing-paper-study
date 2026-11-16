@@ -116,13 +116,32 @@ export const proofLessons:DeepLesson[]=[
  id:'direct-proof',minutes:26,sourcePages:[5,6],sourceRefs:['Proofs and disproofs · printed p.5','Teaching expansion: definitions, witness construction and dependency-aware estimates'],
  lead:"证明不是把目标换一种说法重复一遍，而是从允许使用的信息出发，搭出一条能走到目标的路。",
  sections:[
- {id:'proof-task',title:'Separate what is given from what is required',zh:'先把已知与目标分开',summary:'目标的形式往往提示证明应该怎样结束。',blocks:[
- {"type":"p","text":"若两段排练时长都是十五分钟的整数倍，合并后为什么仍是十五分钟的整数倍？将两段写成 15m、15n，相加就得到 15(m+n)，关键结构直接露出来了。"},
-        {"type":"p","text":"把已知条件翻译成可操作的表示，再检查新对象仍满足目标定义。形式证明会说明 m、n 所属的数集，以及每一步采用了哪条运算规则。"},
-        callout('Direct proof',String.raw`To prove $P\Rightarrow Q$ directly, assume $P$ and derive $Q$ using definitions, established results and valid inference. For a universally quantified implication, take an arbitrary admissible object satisfying $P$.`),
- p(String.raw`“已知”是可以使用的资源，“目标”是仍然欠缺的结论。若目标是存在某个对象，最后需要见证及其验证；若目标是某个集合包含于另一个集合，就应从任意原集合元素开始。先认清证明欠什么，比先找一串看起来有关的等式有效。`),
- p(String.raw`可从目标向后分析寻找路线，但正式推导中的每个断言仍须有依据。草稿中“如果能找到这个常数就好了”是一种探索；成稿中必须真的构造常数并说明它为何合法。探索时倒推，不能变成证明时把目标当已知。`)
- ]},
+ {
+  "id": "proof-task",
+  "title": "Separate what is given from what is required",
+  "zh": "先把已知与目标分开",
+  "summary": "目标的形式往往提示证明应该怎样结束。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "若两段排练时长都是十五分钟的整数倍，合并后为什么仍是十五分钟的整数倍？将两段写成 15m、15n，相加就得到 15(m+n)，关键结构直接露出来了。"
+    },
+    {
+      "type": "callout",
+      "title": "Direct proof",
+      "text": "To prove $P\\Rightarrow Q$ directly, assume $P$ and derive $Q$ using definitions, established results and valid inference. For a universally quantified implication, take an arbitrary admissible object satisfying $P$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "“已知”是可以使用的资源，“目标”是仍然欠缺的结论。若目标是存在某个对象，最后需要见证及其验证；若目标是某个集合包含于另一个集合，就应从任意原集合元素开始。先认清证明欠什么，比先找一串看起来有关的等式有效。"
+    },
+    {
+      "type": "p",
+      "text": "可从目标向后分析寻找路线，但正式推导中的每个断言仍须有依据。草稿中“如果能找到这个常数就好了”是一种探索；成稿中必须真的构造常数并说明它为何合法。探索时倒推，不能变成证明时把目标当已知。"
+    }
+  ]
+},
  {id:'definitions',title:'Unpack the definition that creates a witness',zh:'展开定义，得到真正可使用的信息',summary:'一个性质的名字，通常隐藏着可构造的数或全称条件。',blocks:[
  p(String.raw`“$n$ 是偶数”展开为存在整数 $k$ 使 $n=2k$；“$A$ 有上界”展开为存在实数 $u$，对每个 $a\in A$ 都有 $a\le u$。证明需要操作的是这些具体见证与不等式，而不是反复重复“偶数”“有界”两个标签。`),
  proof('The sum of two even integers',String.raw`Let $a,b\in\mathbb Z$ be even.`,String.raw`Show that $a+b$ is even.`,[
@@ -160,16 +179,34 @@ export const proofLessons:DeepLesson[]=[
 },
 {
  id:'contrapositive',minutes:27,sourcePages:[5,6],sourceRefs:['Definition 1.15(ii), Theorem 1.16 and Example 1.17 · printed pp.5–6','Source terminology correction: contraposition is distinguished from contradiction','Teaching expansion: bounded quantifiers and domain-sensitive negation'],
- lead:"有时很难从条件向前追踪结果，却容易从结果失败反推出条件不可能成立。逆否证明利用的是同一条逻辑关系。",
+ lead:"“没触发警报”什么时候能说明“没有故障”？只有先握有“只要故障就必报警”的保证，反向排除才成立。逆否命题保留的正是这份方向。",
  sections:[
- {id:'definition',title:'Definition: the contrapositive',zh:'否定结论作起点，否定前提作目标',summary:'交换方向的同时，精确否定两端。',blocks:[
- {"type":"p","text":"假设一条规则保证“完成全部必修课的人满足课程要求”。看到某人不满足要求，便能排除“全部必修课都完成”的情况；不能据此断言具体缺了哪一门。"},
-        {"type":"p","text":"P implies Q 等价于 not Q implies not P。逆否改写同时交换方向并否定两端，不能只交换方向；接下来用数的性质展示怎样选择更易推进的入口。"},
-        callout('Definition 1.15(ii)',String.raw`The contrapositive of $P\Rightarrow Q$ is $\neg Q\Rightarrow\neg P$. In classical logic, these two implications are equivalent.`),
- m(String.raw`(P\Rightarrow Q)\Longleftrightarrow(\neg Q\Rightarrow\neg P).`),
- p(String.raw`“若是四的倍数，就是偶数”与“若不是偶数，就不是四的倍数”排除同一类对象：四的倍数却不是偶数。逆否没有要求“偶数一定是四的倍数”，因此不能与逆命题混淆。`),
- p(String.raw`证明时不必同时做两个方向的推导。已知这条逻辑等价后，只要在正确范围内证明逆否命题，就已经完成原蕴含。关键是原前提与结论的否定都必须写准。`)
- ]},
+ {
+  "id": "definition",
+  "title": "When can silence rule out a fault?",
+  "zh": "从结果没有发生，排除哪一种前提？",
+  "summary": "先写出保证，再倒过来检查；不把理想规则当现实事实。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "假设一个理想系统确实满足“有故障P，就报警Q”。若现在没有报警，却仍有故障，就会同时出现P与非Q，直接违反原保证。所以没有报警可推出没有故障。若系统可能漏报，原保证已经不成立，这种推断也就失去依据。"
+    },
+    {
+      "type": "math",
+      "tex": "(P\\Rightarrow Q)\\iff(\\neg Q\\Rightarrow\\neg P)."
+    },
+    {
+      "type": "p",
+      "text": "注意它没有说“报警就一定故障”：警报也可能由其他原因触发。逆否是同时否定两端并交换方向，不是简单把箭头倒过来。数学证明常利用这条等价，把难以正推的目标改成更容易反排的路线。"
+    },
+    {
+      "type": "callout",
+      "title": "Definition 1.15(ii)",
+      "text": "The contrapositive of $P\\Rightarrow Q$ is $\\neg Q\\Rightarrow\\neg P$. In classical logic, these two implications are equivalent.",
+      "tone": "insight"
+    }
+  ]
+},
  {id:'logic',title:'Both forms exclude the same failure',zh:'为什么逆否保留原来的信息',summary:'从失败情形看等价，比死记符号更可靠。',blocks:[
  m(String.raw`\neg(P\Rightarrow Q)\Longleftrightarrow P\land\neg Q,\qquad \neg(\neg Q\Rightarrow\neg P)\Longleftrightarrow\neg Q\land P.`),
  p(String.raw`两边的失败情形只是且的顺序不同，所以它们在每种真假组合下同真同假。也可从 $P\Rightarrow Q$ 等价于 $\neg P\lor Q$ 出发，把逆否形式化为 $Q\lor\neg P$，再用或的交换律。这里的双重否定使用了本课程的经典逻辑背景。`),
@@ -207,15 +244,34 @@ export const proofLessons:DeepLesson[]=[
 },
 {
  id:'contradiction',minutes:29,sourcePages:[5,6],sourceRefs:['Theorem 1.16 heading and Example 1.17 discussion · printed pp.5–6','Teaching expansion: classical reductio, no largest rational and the square-root argument','Formal irrational-root treatment is linked separately; existence is not proved here'],
- lead:"有些对象难以直接排除；先假设它存在，追踪它会迫使哪些条件同时成立，矛盾就能指出不可能的根源。",
+ lead:"如果真的有“最后一个素数”，为什么这份完整名单本身就能帮你造出名单外的素因子？反证法让假设提供材料，再让材料反过来击败假设。",
  sections:[
- {id:'structure',title:'Assume the exact failure of the goal',zh:'假设目标不成立，排除这一整类可能',summary:'反证的假设必须覆盖目标失败的全部情况。',blocks:[
- {"type":"p","text":"设想一个座位被要求同时位于分区 A 内、又位于 A 外。失败来自两项精确条件无法同时满足，不是因为这个安排看起来古怪。"},
-        {"type":"p","text":"反证法临时接受目标的否定，并与已知条件一起推导不相容的结论。每一步仍须合法；“不符合直觉”本身不是矛盾。"},
-        callout('Proof by contradiction',String.raw`To prove a statement $S$ from given assumptions $H$, suppose $\neg S$ in addition to $H$ and derive an impossibility. In classical logic, this establishes $S$. To prove $P\Rightarrow Q$, the added failure assumption is $P\land\neg Q$.`),
- p(String.raw`目标若是“存在一个对象”，否定就是所有候选都失败；目标若是“至多一个”，否定就是存在两个不同的合法候选。反证法先要完成这种精确翻译，否则可能只排除了一个过强的错误情形，仍没有排除目标失败的其他可能。`),
- p(String.raw`“假设目标的否定”是有标记的临时假设，不是把一个假命题加入所有后续数学。矛盾产生后，要结束这个临时分支，回到原来已知条件下说明否定不可能成立。`)
- ]},
+ {
+  "id": "structure",
+  "title": "A supposedly complete list defeats itself",
+  "zh": "先接受对方的假设，究竟能多拿到什么？",
+  "summary": "矛盾必须与明确的已知事实冲突，不能只凭结果出乎意料。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "假设素数只有p₁,…,pₖ。把它们全部相乘再加1，得到N=p₁⋯pₖ+1>1。每个名单中的素数去除N，余数都为1；可N又必有素因子，所以那位素因子不在声称完整的名单里。"
+    },
+    {
+      "type": "math",
+      "tex": "N=p_1\\cdots p_k+1,\\qquad p_i\\nmid N\\ \\ (1\\le i\\le k)."
+    },
+    {
+      "type": "p",
+      "text": "不需要声称N本身一定为素数；找到它的一个素因子就足够。原假设给出“所有素数已列全”，推导却迫出“存在名单外素数”，二者不能同时成立。这个例子使用初等整数事实N>1必有素因子，重点是反证的逻辑结构，而不是凭有限计算判断素性。"
+    },
+    {
+      "type": "callout",
+      "title": "Proof by contradiction",
+      "text": "To prove a statement $S$ from given assumptions $H$, suppose $\\neg S$ in addition to $H$ and derive an impossibility. In classical logic, this establishes $S$. To prove $P\\Rightarrow Q$, the added failure assumption is $P\\land\\neg Q$.",
+      "tone": "insight"
+    }
+  ]
+},
  {id:'real-contradiction',title:'Identify the incompatible pair',zh:'矛盾必须指出哪两项不能同时成立',summary:'违背定义、次序或已知定理，才是可核查的终点。',blocks:[
  table(['Valid endpoint','Why it is impossible'],[
  [String.raw`$r<r$ for a real r`,'Strict order is irreflexive.'],
@@ -700,14 +756,36 @@ export const proofLessons:DeepLesson[]=[
  id:'inclusion',minutes:28,sourcePages:[6,9],sourceRefs:['Definition 1.19 · printed p.6','Main rule for set equality · printed p.8','Remark 1.37 · printed p.9','Teaching expansion: order properties, strict inclusion and infinite cardinality'],
  lead:"证明一个集合包含于另一个集合，就是保证第一套筛选规则选中的每个对象，都能通过第二套规则。",
  sections:[
- {id:'definition',title:'Definition: every member is carried across',zh:'包含要求原集合的每个元素都能过去',summary:'包含比较的是成员范围，而非某个集合是否作为整体出现。',blocks:[
- {"type":"p","text":"假设 A 收录“完成全部六次排练的人”，B 收录“至少完成一次排练的人”。从 A 中任取一人，都能推出他在 B 中；从 B 出发则没有同样保证。"},
-        {"type":"p","text":"$A\\subseteq B$ 的标准路径是取任意 $x\\in A$，展开 A 的条件，再推出 $x\\in B$。没有必要把全部成员列出来，也不能只检查一个碰巧合格的人。"},
-        callout('Definition 1.19',String.raw`For sets $A,B$, write $A\subseteq B$ if every element of $A$ belongs to $B$. Proper inclusion $A\subsetneq B$ means $A\subseteq B$ and $A\ne B$.`),
- m(String.raw`A\subseteq B\Longleftrightarrow\forall x\,(x\in A\Rightarrow x\in B).`),
- p(String.raw`量词在共同讨论范围中理解，或者直接读作“for every $x\in A$”。包含不要求 $A$ 与 $B$ 不同，所以 $A\subseteq A$ 总成立。若要表达严格小的一侧，应使用 proper subset 并说明确有额外元素。`),
- p(String.raw`$A\in B$ 则表示整个集合 $A$ 是 $B$ 的一个元素，和上面的全称保证不是同一任务。不要只根据字母都是大写就判断关系，而应检查两个对象各自在定义中扮演的角色。`)
- ]},
+ {
+  "id": "definition",
+  "title": "Definition: every member is carried across",
+  "zh": "包含要求原集合的每个元素都能过去",
+  "summary": "包含比较的是成员范围，而非某个集合是否作为整体出现。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "假设 A 收录“完成全部六次排练的人”，B 收录“至少完成一次排练的人”。从 A 中任取一人，都能推出他在 B 中；从 B 出发则没有同样保证。"
+    },
+    {
+      "type": "p",
+      "text": "$A\\subseteq B$ 的标准路径是取任意 $x\\in A$，展开 A 的条件，再推出 $x\\in B$。没有必要把全部成员列出来，也不能只检查一个碰巧合格的人。"
+    },
+    {
+      "type": "callout",
+      "title": "Definition 1.19",
+      "text": "For sets $A,B$, write $A\\subseteq B$ if every element of $A$ belongs to $B$. Proper inclusion $A\\subsetneq B$ means $A\\subseteq B$ and $A\\ne B$.",
+      "tone": "insight"
+    },
+    {
+      "type": "math",
+      "tex": "A\\subseteq B\\Longleftrightarrow\\forall x\\,(x\\in A\\Rightarrow x\\in B)."
+    },
+    {
+      "type": "p",
+      "text": "量词在共同讨论范围中理解，或者直接读作“for every $x\\in A$”。包含不要求 $A$ 与 $B$ 不同，所以 $A\\subseteq A$ 总成立。若要表达严格小的一侧，应使用 proper subset 并说明确有额外元素。"
+    }
+  ]
+},
  {id:'element-chase',title:'Prove an inclusion by following an element',zh:'任取元素，展开条件，再验证去向',summary:'不必把所有元素列出来，也不应只检查一个特例。',blocks:[
  proof('An interval is included in a larger interval',String.raw`Let $A=[0,1]$ and $B=(-1,2)$.`,String.raw`Prove $A\subseteq B$.`,[
  {title:'Start with an arbitrary member',body:String.raw`Let $x\in A$ be arbitrary. Then $0\le x\le1$.`,why:'从原集合任意元素开始，得到定义提供的不等式信息。'},

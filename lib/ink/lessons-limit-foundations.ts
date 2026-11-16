@@ -187,13 +187,30 @@ export const limitFoundationLessons:DeepLesson[]=[
 },
 {
  id:'one-sided',minutes:26,sourcePages:[46,46],sourceRefs:['Definition 5.1(vi) · printed p.46','Teaching expansion: side-specific accumulation hypotheses and the two-sided theorem'],
- lead:"靠近同一个位置，也可能因来自不同方向而看到不同结果。单侧极限保留方向，双侧极限要求两边兼容。",
+ lead:"门槛左边总接近5，右边总接近8，把门槛本身写成6.5就能让两边接上吗？方向带来的分歧，不能靠改一个中心值解决。",
  sections:[
- s('definitions','Only the permitted side enters the test','接近方向属于输入条件','每一侧都要有自己的聚点前提。',
- {"type":"p","text":"设想收费在用量跨过某门槛时从 5 元切换到 8 元。由门槛左侧逼近与由右侧逼近，读数可以趋向不同目标；门槛处具体收多少另有规则。"},
-        {"type":"p","text":"left-hand 与 right-hand limit 分别只检查对应侧的合法输入。讨论双侧存在与两侧相等时，还要确认两侧都有足够近的定义域输入。"},
-        callout('One-sided limits',String.raw`For $a\in(A\cap(a,\infty))'$, the right limit is L when $\forall\varepsilon>0\ \exists\delta>0:\ x\in A,\ 0<x-a<\delta\Rightarrow|f(x)-L|<\varepsilon$. The left definition uses $0<a-x<\delta$ and left-side accumulation.`),
- p(String.raw`右极限不是 x 必须为正，而是 $x>a$；当 a=−3 时，−2.9 也是来自右侧。方向相对于中心决定，输出可以正、负或零。`)),
+ {
+  "id": "definitions",
+  "title": "Two approaches can disagree about one location",
+  "zh": "先固定从哪边来，再问靠近什么",
+  "summary": "单侧极限保留方向；双侧需要可用的两边达成一致。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "设规则在x<0时输出5，x>0时输出8。由左靠近零，所有读数都指向5；由右靠近零，则都指向8。中心无论填5、8、6.5，甚至留空，都不会改变这两种周围行为。"
+    },
+    {
+      "type": "p",
+      "text": "因此，单侧极限不是不完整的测量，而是在明确方向限制下的完整保证。若定义域两侧都能靠近，双侧有限极限存在恰好要求两侧存在且相等；若只有右侧可接近，就应只检验那份实际承诺，而不虚构左侧输入。"
+    },
+    {
+      "type": "callout",
+      "title": "One-sided limits",
+      "text": "For $a\\in(A\\cap(a,\\infty))'$, the right limit is L when $\\forall\\varepsilon>0\\ \\exists\\delta>0:\\ x\\in A,\\ 0<x-a<\\delta\\Rightarrow|f(x)-L|<\\varepsilon$. The left definition uses $0<a-x<\\delta$ and left-side accumulation.",
+      "tone": "insight"
+    }
+  ]
+},
  s('agreement','Two available sides recover the full limit','左右目标相同，而且两侧都确实能接近','存在性条件不能真空略去。',
  proof('Two-sided and matching one-sided limits',String.raw`Assume a is a limit point from both sides of A.`,String.raw`Show the full finite limit is L iff both one-sided limits are L.`,[
  {title:'Restrict a full limit',body:String.raw`A full limit controls every $x\in A$ with $0<|x-a|<\delta $, so it controls the left and right subsets separately with the same radius.`,why:'从全体到部分，原保证自动保留。'},
@@ -215,14 +232,32 @@ export const limitFoundationLessons:DeepLesson[]=[
 },
 {
  id:'infinite-limits',minutes:27,sourcePages:[45,46],sourceRefs:['Definition 5.1(ii)–(iii) · printed pp.45–46','Teaching expansion: threshold constructions, unsigned infinity and corrected sign conditions'],
- lead:"靠近一个有限位置时，输出可能不趋向有限目标，而是最终超过任何给定高度。这是另一种精确的极限行为。",
+ lead:"一次冲得极高，与此后无论怎样靠近都超过任意高度，是两种完全不同的“变大”。无穷极限要求的是后者。",
  sections:[
- s('definitions','Use arbitrary finite thresholds instead of error bands','阈值先给，窗口后选','无穷不是 R 中可以代入运算的数。',
- {"type":"p","text":"反平方模型在与源点距离趋零时数值持续增长。数学上让距离任意小，便得到无界趋势；现实装置在极小尺度上是否仍遵守模型，需要另行验证。"},
-        {"type":"p","text":"以 1/x² 在零附近为例，输入中心有限、输出阈值任意大。每一项实际函数值仍是实数，正无穷不是一个可直接代入普通运算的最终读数。"},
-        m(String.raw`f(x)\to+\infty\iff\forall M>0\ \exists\delta>0:\ x\in A,\ 0<|x-a|<\delta\Rightarrow f(x)>M.`),
- m(String.raw`f(x)\to-\infty\iff\forall M>0\ \exists\delta>0:\ x\in A,\ 0<|x-a|<\delta\Rightarrow f(x)<-M.`),
- p(String.raw`仍要求 $a\in A'$。写负阈值 m<0 或写 −M、$M>0$ 是等价表述。窗口中所有输入都须超过要求，仅找到某些很大的输出并不够。`)),
+ {
+  "id": "definitions",
+  "title": "A high spike is not an infinite limit",
+  "zh": "越过阈值以后，整个附近都要留在阈值外",
+  "summary": "输出不靠近一个有限数，仍可有严格的共同保证。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "对f(x)=1/x²，想让输出超过一百万，只需把非零输入限制在|x|<1/1000；想再提高目标M>0，改用|x|<1/√M即可。不是找一个特别高的点，而是窗口内每个合法点都高于M。"
+    },
+    {
+      "type": "math",
+      "tex": "f(x)\\to+\\infty\\iff\\forall M>0\\ \\exists\\delta>0:\\ x\\in A,\\ 0<|x-a|<\\delta\\Rightarrow f(x)>M."
+    },
+    {
+      "type": "math",
+      "tex": "f(x)\\to-\\infty\\iff\\forall M>0\\ \\exists\\delta>0:\\ x\\in A,\\ 0<|x-a|<\\delta\\Rightarrow f(x)<-M."
+    },
+    {
+      "type": "p",
+      "text": "这里默认a是定义域A的聚点，保证每个尺度确有输入可检验。符号∞不是被函数最终取到的实数；它把任意有限阈值交给你逐一回应。若任意近处仍反复出现低值，即使同时有很高的尖峰，也不能宣称趋于正无穷。"
+    }
+  ]
+},
  s('example','A reciprocal square exceeds every height','给出阈值对应的明确窗口','正性与二次增长一并核对。',
  proof('The reciprocal square tends to positive infinity',String.raw`Let $f(x)=1/x^2$ on $\mathbb R\setminus \{0\}$.`,String.raw`Prove $\lim_{x\to0}1/x^2=+\infty$.`,[
  {title:'Choose a small radius without solving a quadratic',body:String.raw`Given $M>0$, set $\delta =\min \{1,1/(M+1)\}$.`,why:'用一个容易核查的充分半径，避免不必要的最优解。'},
@@ -244,13 +279,34 @@ export const limitFoundationLessons:DeepLesson[]=[
 },
 {
  id:'limits-at-infinity',minutes:27,sourcePages:[45,46],sourceRefs:['Definition 5.1(iv)–(v) · printed pp.45–46','Teaching expansion: unbounded-domain hypotheses, signed tails and two-tail limits'],
- lead:"不再盯着某个附近位置，而是把输入推得越来越远，极限就变成对所有足够远输入的共同保证。",
+ lead:"横轴走得越来越远，纵轴却可以越来越接近一个有限数。输入趋于无穷，与输出也趋于无穷，从来不是同一份结论。",
  sections:[
- s('definitions','Replace a small radius by a large input threshold','输入位置与输出目标分开命名','定义域必须向相应方向无界。',
- {"type":"p","text":"在一个固定成本分摊模型中，每单位分摊额是 F/x，F 固定为正、x 为数量。数量持续增长时分摊额趋零；这不包含现实中总固定成本也随规模增长的情况。"},
-        {"type":"p","text":"输入阈值 R 控制“足够远”，输出误差 ε 控制“足够近”。$x\\to+\\infty$ 与 $x\\to-\\infty$ 需要分别处理，不能仅靠画图的一端推断另一端。"},
-        callout('Finite limits on tails',String.raw`If A is unbounded above, $\lim_{x\to+\infty}f(x)=L$ means $\forall\varepsilon>0\ \exists R>0:\ x\in A,\ x>R\Rightarrow|f(x)-L|<\varepsilon$. For $x\to-\infty$, assume A unbounded below and require $x<-R$.`),
- p(String.raw`若 A 有上界，选更大的 R 会使右尾没有输入，导致任意 L 真空成立。因此与有限点处的聚点条件一样，这里需要定义域相应方向无界，保证真正有输入可检查。`)),
+ {
+  "id": "definitions",
+  "title": "An infinite input can have a finite output target",
+  "zh": "“越来越远”在横轴，“越来越近”在纵轴",
+  "summary": "先区分输入阈值与输出误差。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "看f(x)=x/(x+1)，取x>0。x可以越走越大，输出却始终小于1，且与1的距离恰好为1/(x+1)。想让这份距离小于ε，只需把输入推过一个足够大的有限阈值。"
+    },
+    {
+      "type": "math",
+      "tex": "\\left|\\frac{x}{x+1}-1\\right|=\\frac1{x+1}\\to0\\qquad(x\\to+\\infty)."
+    },
+    {
+      "type": "p",
+      "text": "无穷远极限不要求某个输入“等于无穷”，也不要求输出最终真的等于目标。它保证全部足够远的合法输入都进入目标误差带。正尾、负尾是不同方向，是否有同一个目标，还要分别检查。"
+    },
+    {
+      "type": "callout",
+      "title": "Finite limits on tails",
+      "text": "If A is unbounded above, $\\lim_{x\\to+\\infty}f(x)=L$ means $\\forall\\varepsilon>0\\ \\exists R>0:\\ x\\in A,\\ x>R\\Rightarrow|f(x)-L|<\\varepsilon$. For $x\\to-\\infty$, assume A unbounded below and require $x<-R$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('reciprocal','The reciprocal tends to zero on both tails','远离原点控制倒数','正负输入用绝对值统一估计。',
  proof('The reciprocal has zero limit at infinity',String.raw`Let $f(x)=1/x$ on $\mathbb R\setminus \{0\}$.`,String.raw`Show $\lim_{x\to+\infty}1/x=\lim_{x\to-\infty}1/x=0$.`,[
  {title:'Choose the input threshold',body:String.raw`Given $\varepsilon >0$, set $R=1/\varepsilon >0$.`,why:'输出误差的倒数直接给输入尺度。'},

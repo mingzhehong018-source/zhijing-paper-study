@@ -4,14 +4,32 @@ export const boundsLessons: DeepLesson[] = [
   {
     id: "bounded-sets", minutes: 28, sourcePages: [24, 30],
     sourceRefs: ["Definition 3.4 · printed p.24", "Remark 3.16 · printed p.30", "Teaching expansion: uniform bounds and finite unions"],
-    lead: "逐个看，每次支出都有限；放在一起，却未必有一个共同上限。有界性问的是能否用同一范围约束所有可能值。",
+    lead: "每一个数都有限，为什么放在一起却可能没有边界？“逐个都管得住”与“有同一个范围管住全部”，差的正是一整个量词顺序。",
     sections: [
-      {id:"uniform-control",title:"One interval for the whole set",zh:"为什么要控制整个集合",summary:"从单个元素的大小转向一个共同适用的范围。",blocks:[
-        {"type":"p","text":"设想所有允许方案的成本都不超过一万元，这是一份统一保证。只知道每个方案都有某个有限成本，则允许方案成本越来越高，不能推出同样结论。"},
-        {"type":"p","text":"把全部可能成本收成集合 A，再找不随所选方案改变的界。这个模型只展示统一上界；实数集的有界性还需同时控制下方。"},
-        p(String.raw`研究一个集合时，逐个知道元素是实数并不能提供整体信息。即使每个元素都有限，元素仍可能不断向右或向左延伸。分析中真正需要的常常是一个统一范围：不论后来选到哪个元素，事先给出的两道边界都能把它夹住。这里的“事先”不是时间要求，而是逻辑上界不能依赖于正在检查的元素。`),
-        p(String.raw`例如 $A=\{1/n:n\in\mathbb N\}$ 有无穷多个不同元素，但全部落在 $[0,1]$ 中；无穷多不等于无界。相反，$[0,\infty)$ 中每个元素都是普通实数，却没有共同上界。集合的元素个数、是否包含端点与能否装入有限区间，是三个需要分开的判断。`),visual("bounds")
-      ]},
+      {
+  "id": "uniform-control",
+  "title": "Every value is finite; the collection need not be bounded",
+  "zh": "无穷多个，不等于无界；逐个有限，也不等于有界",
+  "summary": "看两组方向相反的例子，找到共同范围究竟保证什么。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "集合{1,2,3,…}中的每个数都有限，但无论给多大的有限天花板，总有成员穿过去。反过来，{1,1/2,1/3,…}有无限多个不同成员，却全部装得进[0,1]。元素个数与整体范围，并不是同一个问题。"
+    },
+    {
+      "type": "math",
+      "tex": "\\forall a\\in A\\ \\exists M_a>0:\\ |a|\\le M_a\\qquad\\text{versus}\\qquad\\exists M>0\\ \\forall a\\in A:\\ |a|\\le M."
+    },
+    {
+      "type": "p",
+      "text": "左边允许每遇到一个元素就换一把尺子，任何实数集合都能做到；右边要求一把有限尺子同时覆盖全部元素，这才是有界。这个共同M不必是最紧的，先有统一控制，才谈能否把边界收得更精确。"
+    },
+    {
+      "type": "visual",
+      "kind": "bounds"
+    }
+  ]
+},
       {id:"definition",title:"Definition: boundedness",zh:"用包含关系表达统一控制",summary:"两侧存在有限的共同边界，就得到有界性。",blocks:[
         callout("Definition 3.4",String.raw`Let $\varnothing\ne A\subseteq\mathbb R$. The set $A$ is bounded if there exist $l,u\in\mathbb R$ such that $A\subseteq[l,u]$. It is bounded above if some $u$ satisfies $a\le u$ for every $a\in A$, and bounded below if some $l$ satisfies $l\le a$ for every $a\in A$.`),
         m(String.raw`\exists l,u\in\mathbb R\ \forall a\in A:\quad l\le a\le u.`),
@@ -68,14 +86,28 @@ export const boundsLessons: DeepLesson[] = [
   {
     id:"upper-bound",minutes:27,sourcePages:[24,25],
     sourceRefs:["Definition 3.4(ii) · printed p.24","Definition 3.6 · printed p.25","Remark 3.7 · printed p.25","Teaching expansion: upward closure and inclusion reversal"],
-    lead:"预算线不必真的被花到，仍然可以约束全部方案。上界保证不超线，不保证这条线最贴近实际。",
+    lead:"一条从未被碰到的线，仍然可以是上界。上界先保证所有成员不越线，不负责选出实际赢家。",
     sections:[
-      {id:"why-a-bound",title:"A ceiling is a universal guarantee",zh:"上界为什么比大数更精确",summary:"一个数是否足够大，必须相对于整个集合判断。",blocks:[
-        {"type":"p","text":"假设所有可选方案的成本都小于一万元，一万元与两万元都能作预算上限；后者更宽松，却没有因此变成错误的上界。"},
-        {"type":"p","text":"A 收录允许的成本，u 是候选上界。必须对每个 $a\\in A$ 检查 a≤u；u 不必属于 A，最小的可用上界还要另外研究。"},
-        p(String.raw`“这个数很大”不是一个数学上界判断。对于 $A=(0,1)$，数 $2$ 足够大；对于 $B=(0,3)$，同一个 $2$ 就不够。上界不是数自身携带的标签，而是数与集合之间的一种关系。它表达一个可验证的承诺：无论从集合中挑哪个元素，都不会超过它。`),
-        p(String.raw`为什么要允许上界不在集合里？因为很多集合没有最右边的元素，却仍有清楚的右侧限制。例如 $(0,1)$ 永远到不了 $1$，但所有元素都在 $1$ 左侧。若定义先要求界属于集合，就会把“限制大小”和“取得最大值”混成同一件事，无法描述这种最常见的情形。`),visual("bounds")
-      ]},
+      {
+  "id": "why-a-bound",
+  "title": "A ceiling need not be reached",
+  "zh": "先问是否挡住全部，再问是否最紧",
+  "summary": "把上界、上确界与最大值的职责分开。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "对 $A=(0,1)$，1、2、100都能作上界，因为每个成员都不超过它们。1最贴近右侧边缘，但它也不属于A。若定义要求“上界必须是成员”，这个有明确范围的集合反而会失去上界。"
+    },
+    {
+      "type": "p",
+      "text": "因此，判断候选u时只先检查一件事：是否每个a∈A都满足a≤u。u是否最小、是否真的被某个成员达到，是随后两个不同的问题。下面从这份统一保证推出全部上界的结构。"
+    },
+    {
+      "type": "visual",
+      "kind": "bounds"
+    }
+  ]
+},
       {id:"formal-definition",title:"Definition: upper bounds and U.B.(A)",zh:"从一个候选数到所有候选数",summary:"集合描述法把无限多个不等式组织为一个对象。",blocks:[
         callout("Definitions 3.4 and 3.6",String.raw`Let $\varnothing\ne A\subseteq\mathbb R$. A real number $u$ is an upper bound of $A$ if $a\le u$ for every $a\in A$. Define $\operatorname{U.B.}(A)=\{u\in\mathbb R:\forall a\in A,\ a\le u\}$. The set $A$ is bounded above exactly when $\operatorname{U.B.}(A)\ne\varnothing$.`),
         m(String.raw`u\in\operatorname{U.B.}(A)\quad\Longleftrightarrow\quad\forall a\in A,\ a\le u.`),
@@ -125,14 +157,28 @@ export const boundsLessons: DeepLesson[] = [
   {
     id:"lower-bound",minutes:27,sourcePages:[24,25],
     sourceRefs:["Definition 3.4(iii) · printed p.24","Definition 3.6 · printed p.25","Remark 3.7 · printed p.25","Teaching expansion: reflection and reciprocal control"],
-    lead:"底线的作用，是保证所有可能值都不会落得更低；它不必是某个方案真正达到的数值。",
+    lead:"所有数都严格为正，倒数却可能越来越大。“从不等于零”为什么还不足以保住稳定？你需要的可能是一段共同的离零距离。",
     sections:[
-      {id:"why-floor",title:"A floor that every element respects",zh:"共同底线的作用",summary:"下界约束所有元素，不只是说明某个元素比较小。",blocks:[
-        {"type":"p","text":"设想一组生产方案的单位成本都大于两元。两元可以作为成本底线，一元也能提供较松的底线；仅凭这些信息不能说有方案恰好花两元。"},
-        {"type":"p","text":"把成本集合记为 A，l 是一个对所有成员都有效的 lower bound。这里先求共同控制，随后再区分最高的底线与实际最小值。"},
-        p(String.raw`当一个量可能变化时，我们常常需要保证它不会下降得太远。集合下界把这种要求精确化：同一个实数必须位于所有集合元素的左侧或与它们重合。这个底线可以很宽松，甚至远离实际元素；它的首要任务是统一控制，而不是最优估计。`),
-        p(String.raw`例如 $(0,1)$ 的所有元素都大于零，所以零是一个下界；$-10$ 也同样是下界。集合中没有最左边的元素，并不妨碍存在共同底线。另一方面，集合 $(-\infty,1]$ 虽然具有最大值，却没有下界。这说明左右两侧控制彼此独立，取得某一侧的极值不能自动解决另一侧的问题。`)
-      ]},
+      {
+  "id": "why-floor",
+  "title": "Positive does not mean uniformly away from zero",
+  "zh": "逐个有正距离，未必有共同正距离",
+  "summary": "下界可以是零；正下界则提供更强的安全余量。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "取A={1,1/2,1/3,…}。每个成员都正，零是共同下界；但任何正数c都挡不住全部成员向零靠近。于是倒数1、2、3……没有共同上界。逐个非零保证倒数有定义，却不保证它们不会放大。"
+    },
+    {
+      "type": "math",
+      "tex": "a\\ge c>0\\quad\\Longrightarrow\\quad0<\\frac1a\\le\\frac1c."
+    },
+    {
+      "type": "p",
+      "text": "若能找到对全部a同时有效的c>0，才得到统一的倒数控制。一般的lower bound只要求位于所有成员左侧，不要求为正、不要求最紧，也不要求被达到。后面会分别检查这些附加条件能带来什么。"
+    }
+  ]
+},
       {id:"formal",title:"Definition: lower bounds and L.B.(A)",zh:"向下封闭的候选集合",summary:"下界集合由所有通过全称检验的实数组成。",blocks:[
         callout("Definitions 3.4 and 3.6",String.raw`Let $\varnothing\ne A\subseteq\mathbb R$. A real number $l$ is a lower bound of $A$ if $l\le a$ for every $a\in A$. Define $\operatorname{L.B.}(A)=\{l\in\mathbb R:\forall a\in A,\ l\le a\}$. The set $A$ is bounded below exactly when $\operatorname{L.B.}(A)\ne\varnothing$.`),
         m(String.raw`l\in\operatorname{L.B.}(A),\quad t\le l\quad\Longrightarrow\quad t\in\operatorname{L.B.}(A).`),
@@ -474,14 +520,24 @@ export const boundsLessons: DeepLesson[] = [
   {
     id:"infimum",minutes:30,sourcePages:[25,27],
     sourceRefs:["Definition 3.5(ii) · printed p.25","Definition 3.6 · printed p.25","Exercise 3.10 · printed p.26","Supremum characterisation, Consequences (i) · printed p.27","Teaching expansion: reflection proof and infimum approximation"],
-    lead:"寻找最低成本时，可能不断接近一条底线，却永远没有哪个方案恰好达到它。下确界保留了这条精确边界。",
+    lead:"“成本可以压得任意接近2元”，与“存在一个2元方案”并不是同一句话。下确界留下精确底线，不替你承诺它能被实现。",
     sections:[
-      {id:"why-best-floor",title:"Raise the floor until no further rise is possible",zh:"为什么还需要最优的下界",summary:"下界很多，下确界记录集合的精确左侧边缘。",blocks:[
-        {"type":"p","text":"设想所有允许成本恰好组成开区间 (2,5)。可以把成本压到 2.1、2.01 等，却不能选到 2；将底线抬到任何大于 2 的位置，又都会漏掉某些允许方案。"},
-        {"type":"p","text":"A 是允许成本集合，i 是共同下界。infimum 还要求任何更高的候选都不再是下界；是否存在成本等于 i 的方案，要另查 minimum。"},
-        p(String.raw`对于 $(2,5)$，数 $0$、$1$ 与 $2$ 都是下界。它们都提供正确的底线，但只有 $2$ 紧贴集合的左侧边缘。若试图把底线抬到任何大于 $2$ 的位置，便会有集合元素落到它下面。下确界正是用精确的次序条件描述这种“已经抬到最高”的状态。`),
-        p(String.raw`这个边缘不必是实际元素。$(2,5)$ 的元素可以无限靠近 $2$，却没有任何一个恰好等于 $2$。因此最小值可能不存在，而对非空且有下界的实数集合，下确界仍然存在。它保留的是整个集合的位置结构，而不是强行选出一个最小成员。`)
-      ]},
+      {
+  "id": "why-best-floor",
+  "title": "An exact floor without a cheapest choice",
+  "zh": "底线可以精确，最便宜的方案却不存在",
+  "summary": "先把能逼近多少，与能选到什么分开。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "允许成本恰好为(2,5)。2.1元可以，2.01元也可以；选中任意一个成本a，都还能用(a+2)/2找到更便宜的合法方案。因此这里没有最低成本方案，却有明确的最高共同底线2。"
+    },
+    {
+      "type": "p",
+      "text": "0、1、2都在所有成本之下，但只有2不能再往上抬：任何大于2的候选底线，都会被某个更低的合法成本穿过。这就是“最大的下界”。成员资格还需另查；它决定infimum能否成为minimum。"
+    }
+  ]
+},
       {id:"definition",title:"Definition: the greatest lower bound",zh:"两条条件确定最大的下界",summary:"“是下界”与“最大”必须同时验证。",blocks:[
         callout("Definition 3.5(ii)",String.raw`Let $\varnothing\ne A\subseteq\mathbb R$. A real number $i$ is the infimum of $A$, written $i=\inf A$, if (1) $i\le a$ for every $a\in A$, and (2) $l\le i$ for every lower bound $l$ of $A$.`),
         m(String.raw`i\in\operatorname{L.B.}(A)\quad\text{and}\quad\forall l\in\operatorname{L.B.}(A),\ l\le i.`),
@@ -534,14 +590,28 @@ export const boundsLessons: DeepLesson[] = [
   {
     id:"maximum-minimum",minutes:32,sourcePages:[25,26],
     sourceRefs:["Definition 3.5 · printed p.25","Remark 3.7 · printed p.25","Example 3.8 · printed p.26","Teaching expansion: finite-set extrema and attainment"],
-    lead:"一个最优数值只有真正被允许方案实现，才是最大值或最小值。“任意接近”还没有完成这件事。",
+    lead:"给你一个选择，我总能给出更好的选择；这不等于存在一个最好的选择。无限优化中，改进的方法和赢家的存在是两件事。",
     sections:[
-      {id:"why-attainment",title:"A best value must actually occur",zh:"最优边缘与实际赢家是两种信息",summary:"最大值的关键额外条件是属于原集合。",blocks:[
-        {"type":"p","text":"设想允许的完成率是 [0,1)。再接近百分之百也能继续改善，百分之百却始终不被允许。若把它加入允许范围，最大值才在这个例子中出现。"},
-        {"type":"p","text":"极值必须同时满足两件事：属于集合，并且不小于或不大于其他所有成员。确界只刻画边界，成员资格决定最优值是否 attained。"},
-        p(String.raw`若允许的数是 $(0,1)$，我们可以选择 $0.9$，再选择 $0.99$，继续改进，却永远不能选到 $1$。上确界告诉我们最优边缘在哪里，但当问题要求“给出一个允许的最好选择”时，这还不够。最大值负责保证边缘本身就是可选择对象；最小值在左侧承担同样职责。`),
-        p(String.raw`因此，“数值上可以无限接近”和“某次真正达到”必须分开。即使允许任意精度，仍然可能没有一个选择同时达到精确边缘。优化、函数极值与存在性证明经常都卡在这一步：得到了最优值的界，还需要证明这个界能由原集合中的元素实现。`)
-      ]},
+      {
+  "id": "why-attainment",
+  "title": "Always improvable, never best",
+  "zh": "能继续改进，为什么选不出冠军？",
+  "summary": "用一次明确的改进，检查“最好”究竟在哪里失败。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "设允许的完成率为[0,1)。你报出任意合法x，我就给出(x+1)/2：它仍小于1，又严格大于x。无论你把小数写多长，这个改进都有效，所以集合里没有最大值。"
+    },
+    {
+      "type": "math",
+      "tex": "0\\le x<1\\quad\\Longrightarrow\\quad x<\\frac{x+1}{2}<1."
+    },
+    {
+      "type": "p",
+      "text": "上确界仍是1；把端点1加入后，它才成为实际赢家。最大值比“最紧上界”多了一个不可省略的要求：这个值本身必须在允许集合里。最小值在另一侧承担相同的职责。"
+    }
+  ]
+},
       {id:"definition",title:"Definitions: maximum and minimum",zh:"两个条件一起定义极值",summary:"成员资格与全局比较缺一不可。",blocks:[
         callout("Definitions consistent with Definition 3.5",String.raw`Let $\varnothing\ne A\subseteq\mathbb R$. A real number $M$ is the maximum of $A$ if $M\in A$ and $a\le M$ for every $a\in A$. A real number $m$ is the minimum of $A$ if $m\in A$ and $m\le a$ for every $a\in A$. Write $M=\max A$ and $m=\min A$.`),
         m(String.raw`\max A\in A\cap\operatorname{U.B.}(A),\qquad \min A\in A\cap\operatorname{L.B.}(A)\quad\text{when they exist}.`),

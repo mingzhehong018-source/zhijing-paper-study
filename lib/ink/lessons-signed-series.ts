@@ -224,14 +224,32 @@ export const signedSeriesLessons:DeepLesson[]=[
 },
 {
  id:'positive-negative-parts',minutes:29,sourcePages:[84,85],sourceRefs:['Positive and negative parts; equations (8.4)–(8.5) · printed pp.84–85','Corrections: a negative-part magnitude is (|a_n|−a_n)/2; magnitude partial sums require |a_n|','Teaching expansion: the two-divergent-contributions conclusion for conditional convergence'],
- lead:"把上涨与下跌分开记账，就能看出一个稳定净额究竟来自有限总量，还是来自两边不断抵消。",
+ lead:"净结果稳定，正向累计与负向累计却可能都无界。把两边分开记，才能看出稳定来自各自有限，还是来自持续抵消。",
  sections:[
- s('definition','Both positive and negative parts are nonnegative','负部分表示负贡献的大小','从定义核对符号，不能凭名称猜。',
- {"type":"p","text":"某期带符号变化为 −3，可记作正贡献 0、负贡献的大小 3，再用 0−3 还原。负部分的大小本身非负，减号由恢复公式承担。"},
-        {"type":"p","text":"定义 $a_n$ 的 positive part 与 negative part，分别满足 $a_n=a_n^+-a_n^-$、$|a_n|=a_n^++a_n^-$。符号约定固定后，再讨论两份非负总账。"},
-        m(String.raw`a_n^+=\max(a_n,0)=\frac{|a_n|+a_n}{2},\qquad a_n^-=\max(-a_n,0)=\frac{|a_n|-a_n}{2}.`),
- m(String.raw`a_n=a_n^+-a_n^-,\qquad |a_n|=a_n^++a_n^-,\qquad a_n^+a_n^-=0.`),
- p(String.raw`当 $a_n=-3$ 时，$a_n^+=0$、$a_n^-=3$，恢复原数要用 $0-3$。讲义这里有符号排印不一致；本篇统一采用非负的负部分大小，避免把减号重复或遗漏。`)),
+ {
+  "id": "definition",
+  "title": "A finite net result can hide two unbounded totals",
+  "zh": "负部分记录大小，所以它本身也非负",
+  "summary": "先拆有限项，再讨论两边累计的命运。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "变化−3拆成正贡献0、负贡献大小3，用0−3恢复；变化5则拆成5与0。两部分都非负，负号留到恢复净变化时再使用。对任意带符号项，统一公式是："
+    },
+    {
+      "type": "math",
+      "tex": "a_n^+=\\max(a_n,0)=\\frac{|a_n|+a_n}{2},\\qquad a_n^-=\\max(-a_n,0)=\\frac{|a_n|-a_n}{2}."
+    },
+    {
+      "type": "math",
+      "tex": "a_n=a_n^+-a_n^-,\\qquad|a_n|=a_n^++a_n^-,\\qquad a_n^+a_n^-=0."
+    },
+    {
+      "type": "p",
+      "text": "逐项与有限累计都可以这样拆。到了无限总量，若净级数条件收敛，正负两边的大小累计都会趋于正无穷；不能再把它们当成两个有限数来相减。下面保留有限截断，严格说明这份“靠抵消稳定”的结构。"
+    }
+  ]
+},
  s('partial-sums','Four partial sums are linked by finite identities','先逐项分解，再有限相加','不对未知的无限和提前运算。',
  m(String.raw`P_m=\sum_{n=1}^{m}a_n^+,\quad N_m=\sum_{n=1}^{m}a_n^-,\quad S_m=\sum_{n=1}^{m}a_n,\quad T_m=\sum_{n=1}^{m}|a_n|.`),
  m(String.raw`S_m=P_m-N_m,\quad T_m=P_m+N_m,\quad P_m=\frac{T_m+S_m}{2},\quad N_m=\frac{T_m-S_m}{2}.`),

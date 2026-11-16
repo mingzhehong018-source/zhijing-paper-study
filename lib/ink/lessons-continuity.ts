@@ -210,11 +210,22 @@ export const continuityLessons:DeepLesson[]=[
  id:'elementary-continuity',minutes:33,sourcePages:[57,59],sourceRefs:['§5.4 Continuity of elementary functions · printed pp.57–59','Correction: tangent is undefined, rather than a defined discontinuous value, at its poles','Teaching expansion: cosine proof and exponential continuity from ordered exponential laws, without assuming logarithmic continuity'],
  lead:"多项式看起来平滑，是因为它由有限次可靠的连续运算搭成。熟悉图像背后有可逐层检查的构造。",
  sections:[
- s('polynomials','Finite algebra builds polynomial continuity','常数与恒等函数是起点','不需要每个多项式重新猜 δ。',
- {"type":"p","text":"线性成本加上一个二次损耗项，会形成多项式模型；若用两个多项式之比表达效率，分母零点就成为必须单独处理的位置。"},
-        {"type":"p","text":"从常数与恒等函数出发，用有限和与乘积建立多项式连续性。有理函数只在其合法定义域连续，约去因子不自动把原来缺失的输入加回来。"},
-        p(String.raw`常数函数误差恒零，恒等函数用 $\delta =\varepsilon $ 连续。乘积归纳给每个非负整数幂连续，再由固定系数与有限求和得到 p(x)=Σa_kxᵏ 在 R 上连续。常数多项式也在范围内。`),
- p(String.raw`若 q(a)≠0，则 p/q 在 a 连续。它的自然域是 {x:q(x)≠0}；q 的零点不能因为代数约分后看起来能补上，就自动成为原有理函数的定义域成员。`)),
+ {
+  "id": "polynomials",
+  "title": "Finite algebra builds polynomial continuity",
+  "zh": "常数与恒等函数是起点",
+  "summary": "不需要每个多项式重新猜 δ。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "常数函数误差恒零，恒等函数用 $\\delta =\\varepsilon $ 连续。乘积归纳给每个非负整数幂连续，再由固定系数与有限求和得到 p(x)=Σa_kxᵏ 在 R 上连续。常数多项式也在范围内。"
+    },
+    {
+      "type": "p",
+      "text": "若 q(a)≠0，则 p/q 在 a 连续。它的自然域是 {x:q(x)≠0}；q 的零点不能因为代数约分后看起来能补上，就自动成为原有理函数的定义域成员。"
+    }
+  ]
+},
  s('trigonometric','A difference estimate proves sine and cosine continuity','几何弧长界先独立成立','不依赖 sin x/x 的极限。',
  proof('Sine and cosine are continuous on R',String.raw`Use trig difference identities, $|\cos  t|\le 1$ and the geometric estimate $|\sin  t|\le |t|$ in radians.`,String.raw`Give an ε–δ estimate at arbitrary a.`,[
  {title:'Estimate the sine difference',body:String.raw`The identity sin x−sin a=2sin((x−a)/2)$\cos ((x+a)/2)$ gives $|\sin  x-\sin  a|\le |x-a|$.`,why:'小角正弦受弧长控制，另一因子有固定界。'},
@@ -347,13 +358,34 @@ export const continuityLessons:DeepLesson[]=[
 },
 {
  id:'essential-discontinuity',minutes:28,sourcePages:[52,60],sourceRefs:['Example 5.6 · printed p.52; §5.5(II.b)–(II.c) · printed p.60','Correction: failure of a candidate limit needs a fixed positive error, not every positive error','Teaching expansion: direct oscillation proof and damped oscillations'],
- lead:"并非所有局部失败都只是缺一个点或跳一个档。读数也可能无限放大，或在任意细尺度上持续摆动。",
+ lead:"读数始终关在−1与1之间，为什么仍然完全无法靠近一个共同目标？不发散到远处，也可能在每个细小尺度里持续分裂。",
  sections:[
- s('classification','Describe the actual failure before naming it','无穷增长与振荡不是同一种行为','essential 一词在教材间范围不同。',
- {"type":"p","text":"把输入送进 sin(1/x)，越靠近零，振荡越密；选择不同逼近路径仍会看到不同值。中心填什么，都不能让周围读数统一趋向一个有限目标。"},
-        {"type":"p","text":"先准确描述无穷增长、振荡或单侧失败，再对照本课 essential 的术语范围。名称不能替代证明，尤其不要与已单列的有限跳跃混为一种机制。"},
-        p(String.raw`讲义把非有限双侧极限的大类称为 essential，包括有限跳跃、单侧无穷以及一侧本身不收敛。本站本节点聚焦后两类；有限跳跃已单列。`),
- callout('Precise descriptions',String.raw`A pole-type behaviour has a signed infinite one-sided limit. Persistent oscillation has no single finite target, and may also have no signed or unsigned infinite limit. Always state which side and which domain are involved.`)),
+ {
+  "id": "classification",
+  "title": "Bounded output can still refuse every target",
+  "zh": "范围没有失控，方向却从未统一",
+  "summary": "区分持续振荡、跳跃与无穷增长。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "看f(x)=cos(1/x)，x≠0。无论把零附近窗口缩得多小，总能找到输出恰为1的输入，也能找到输出恰为−1的输入。它不缺有界性，缺的是两种分离的行为会最终停止出现。"
+    },
+    {
+      "type": "p",
+      "text": "在零处填任何值，都改不了这些异点；而两个固定值始终相差2，也不可能共同进入任意窄的目标带。这个失败与1/x的无穷增长不同，更不是有界就能补好的小洞。"
+    },
+    {
+      "type": "p",
+      "text": "下面会用两条明确逼近路径排除所有有限候选，再检查它也不属于无穷极限。最后给振荡乘一个趋零幅度，比较究竟是哪一部分结构得到了修复。"
+    },
+    {
+      "type": "callout",
+      "title": "Precise descriptions",
+      "text": "A pole-type behaviour has a signed infinite one-sided limit. Persistent oscillation has no single finite target, and may also have no signed or unsigned infinite limit. Always state which side and which domain are involved.",
+      "tone": "insight"
+    }
+  ]
+},
  s('infinite','Poles fail by unbounded output','任意有限补值都挡不住增长','符号仍可因方向不同。',
  p(String.raw`1/x² 在零两侧都趋于 +∞。1/x 则右侧 +∞、左侧 −∞；讲义无符号记号下双侧绝对值趋无穷。这两种函数都不能通过有限中心补值变连续。`),
  p(String.raw`tan x 在 π/2 附近一侧趋正无穷、另一侧趋负无穷，原函数在极点未定义。研究的是单侧边界行为，不是给这个点任意填一个实数就能修复。`)),
@@ -375,13 +407,30 @@ export const continuityLessons:DeepLesson[]=[
 },
 {
  id:'endpoint-behaviour',minutes:31,sourcePages:[61,61],sourceRefs:['§5.6 Limits of elementary functions at domain endpoints · printed p.61','Teaching expansion: relative endpoint continuity, extension criterion and order proofs for exp/log tails'],
- lead:"边缘位置只接受来自允许范围的靠近。不能用定义域之外的输入，要求一个函数满足根本未承诺的条件。",
+ lead:"√x在零处没有左侧的实数读数，为什么我们仍说它连续？一个函数只需要对自己允许的输入负责。",
  sections:[
- s('domain','Use only the directions the domain supplies','端点可以属于域，也可以只在域外被接近','有限中心与无穷远都需具体标记。',
- {"type":"p","text":"若模型只适用于非负用量，在用量零处应从右侧检查响应；负用量不在模型中，缺少左侧读数不是一次测量故障。"},
-        {"type":"p","text":"对闭区间端点使用域内单侧输入；开区间端点则先没有函数值，只能问极限与延拓。无穷远也不是普通定义域成员，需使用相应极限语言。"},
-        p(String.raw`对 [a,b]，左端 a 的连续性只检查右侧域内输入，右端 b 只检查左侧。对 (a,b)，端点没有原函数值，可讨论单侧极限及能否延拓。对 R，正负无穷不是成员，不在那里讨论普通点处连续。`),
- callout('Relative endpoint continuity',String.raw`If f is defined on [a,b] with $a<b$, continuity at a is equivalent to the right-domain limit equalling $f(a)$; continuity at b is equivalent to the left-domain limit equalling f(b).`)),
+ {
+  "id": "domain",
+  "title": "A missing left side need not break continuity",
+  "zh": "端点只检查实际可接近的方向",
+  "summary": "别把“没有定义”误当成“定义之后表现不好”。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "平方根定义在[0,+∞)上。输入从右侧靠近零时，√x也趋零，且等于中心值；负数根本不是这个实函数的允许输入，所以不能拿缺少左侧读数来宣布它不连续。"
+    },
+    {
+      "type": "p",
+      "text": "但若一个函数只定义在(0,1)，内部处处连续，也不自动说明能补上端点：x、1/x、sin(1/x)在靠近零时分别指向有限值、无穷增长、持续振荡。端点延拓仍需单独判断。下面始终相对于实际定义域追踪这些边界命运。"
+    },
+    {
+      "type": "callout",
+      "title": "Relative endpoint continuity",
+      "text": "If f is defined on [a,b] with $a<b$, continuity at a is equivalent to the right-domain limit equalling $f(a)$; continuity at b is equivalent to the left-domain limit equalling f(b).",
+      "tone": "insight"
+    }
+  ]
+},
  s('extension','An interior-continuous function may have different boundary fates','有限目标、无穷与振荡都可能出现','开区间上连续不能自动补成闭区间连续。',
  table(['On (0,1)','At the missing endpoint 0','Finite continuous extension?'],[['sin x','Limit 0','Yes, fill 0'],['1/x','Right limit +∞','No'],['sin(1/x)','No finite right limit','No']]),
  p(String.raw`有限单侧极限 L 存在时，补 $f(0)$=L 的连续性证明与可去缺值相同，只需在扩大的域 [0,1) 内检查。若目标不是有限数，则没有实值连续补法。`)),

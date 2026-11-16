@@ -219,14 +219,34 @@ export const operationLessons:DeepLesson[]=[
 },
 {
  id:'composition',minutes:27,sourcePages:[14,14],sourceRefs:['Definition 2.14 and Examples 2.15–2.16 · printed p.14','Teaching clarification: image containment is the essential evaluation condition','Teaching expansion: typed chains, domains, noncommutativity and associativity'],
- lead:"一个过程的输出，可以成为下一个过程的输入；两步能否接起来，取决于中间结果是否被下一步接受。",
+ lead:"先打八折再减20元，与先减20元再打八折，为什么商家算出的账不同？复合记录的是处理顺序，交换步骤就已经换了规则。",
  sections:[
- {id:'definition',title:'Definition: apply the rightmost map first',zh:'g∘f 先做 f，再做 g',summary:'公式次序来自输入流向。',blocks:[
- {"type":"p","text":"先把摄氏温度换成华氏，再用华氏读数查某张标定表，第二步处理的是第一步的输出。反过来做通常不是同一个过程，也可能根本无法输入。"},
-        {"type":"p","text":"g composed with f 先算 f(x)，再算 g(f(x))。中间值必须落入 g 的 domain；运算顺序由这条输入输出链决定。"},
-        callout('Definition 2.14',String.raw`For maps $f:A\to B$ and $g:B\to C$, define $g\circ f:A\to C$ by $(g\circ f)(a)=g(f(a))$.`),
- p(String.raw`可以想象输入先被 f 转换，再把 f(a) 交给 g。箭头链是 $A\to B\to C$，复合记号则按外层函数写在左边。这不是随意约定到可以颠倒使用：写 $f\circ g$ 就提出了另一条可能根本不合法的流程。`)
- ]},
+ {
+  "id": "definition",
+  "title": "The order of two discounts changes the result",
+  "zh": "从同一个输入出发，检查哪一步先接手",
+  "summary": "顺序之外，还要检查中间结果是否被下一步接受。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "只在金额足够大、两种规则都合法的范围讨论：原价100，先乘0.8再减20得到60；先减20再乘0.8得到64。每一步本身都清楚，两个过程也都能执行，结果仍不同。"
+    },
+    {
+      "type": "math",
+      "tex": "f(x)=0.8x,\\quad g(x)=x-20:\\qquad(g\\circ f)(100)=60,\\qquad(f\\circ g)(100)=64."
+    },
+    {
+      "type": "p",
+      "text": "g∘f先做右边的f，再把f(x)交给g；记号从内向外读，流程从输入向输出走。若某步的结果不在下一步的定义域里，整个复合在该输入处就不合法。下面把顺序与范围分别检查。"
+    },
+    {
+      "type": "callout",
+      "title": "Definition 2.14",
+      "text": "For maps $f:A\\to B$ and $g:B\\to C$, define $g\\circ f:A\\to C$ by $(g\\circ f)(a)=g(f(a))$.",
+      "tone": "insight"
+    }
+  ]
+},
  {id:'domain',title:'Every intermediate value must be admissible',zh:'核心条件是实际像能进入下一层定义域',summary:'匹配的陪域是方便的充分条件，不是唯一情形。',blocks:[
  m(String.raw`\operatorname{Dom}(g\circ f)=\{x\in\operatorname{Dom}(f):f(x)\in\operatorname{Dom}(g)\}.`),
  p(String.raw`讲义用 f 的陪域包含在 g 的定义域内来保证整个原域都可复合。实际求值所需的最弱条件是 $f(A)\subseteq\operatorname{Dom}(g)$，即所有真正输出都合法；即使声明陪域更大，只要未实际到达非法点，逐点评价仍可进行，并可先调整中间陪域明确类型。`),

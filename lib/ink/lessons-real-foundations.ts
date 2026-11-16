@@ -75,11 +75,28 @@ export const realFoundationLessons:DeepLesson[]=[
  id:'well-ordering',minutes:27,sourcePages:[20,20],sourceRefs:['Well Ordering Principle · printed p.20','Teaching expansion: deduction from induction, bounded-below integer sets and minimal-counterexample method'],
  lead:"只要一批自然数中确实有成员，就能从中找到最早的一个。这个看似平常的事实，会把“存在失败”转成“第一次失败”。",
  sections:[
- s('definition','A minimum belongs to the set','每个非空自然数子集都有最小元','最小元与下界不能混为一谈。',
- {"type":"p","text":"假设某个按自然数编号的处理流程确实有出错步骤。即使不知道它发生得多晚，所有出错编号组成的非空集合仍有最小编号，因而可以讨论第一次出错。"},
-        {"type":"p","text":"well-ordering 适用于自然数的非空子集；不能原样推广到任意实数集合。实数区间 (0,1) 非空却没有最小成员，正好显示适用范围的重要性。"},
-        callout('Well-ordering of N',String.raw`If $\varnothing\ne M\subseteq\mathbb N$, then there exists $m\in M$ such that $m\le n$ for every $n\in M$.`),
- p(String.raw`最小元必须是集合成员。集合 $(0,1)$ 有下确界零，却没有最小元；这并不违反自然数良序，因为它不是自然数子集。原理并未要求 M 有限。`)),
+ {
+  "id": "definition",
+  "title": "A minimum belongs to the set",
+  "zh": "每个非空自然数子集都有最小元",
+  "summary": "最小元与下界不能混为一谈。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "假设某个按自然数编号的处理流程确实有出错步骤。即使不知道它发生得多晚，所有出错编号组成的非空集合仍有最小编号，因而可以讨论第一次出错。"
+    },
+    {
+      "type": "callout",
+      "title": "Well-ordering of N",
+      "text": "If $\\varnothing\\ne M\\subseteq\\mathbb N$, then there exists $m\\in M$ such that $m\\le n$ for every $n\\in M$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "最小元必须是集合成员。集合 $(0,1)$ 有下确界零，却没有最小元；这并不违反自然数良序，因为它不是自然数子集。原理并未要求 M 有限。"
+    }
+  ]
+},
  s('proof','Why induction rules out a nonempty set with no minimum','假设没有最小元，会逐个排除全部自然数','明确选择归纳作基础，避免循环证明。',
  proof('Well-ordering from the induction principle',String.raw`Use ordinary induction on N. Suppose $M\subseteq\mathbb N$ is nonempty and has no minimum.`,String.raw`Derive a contradiction.`,[
  {title:'Exclude the first index',body:String.raw`We cannot have $1\in M$, because 1 would be its minimum.`,why:'自然数没有小于一的成员。'},
@@ -131,13 +148,34 @@ export const realFoundationLessons:DeepLesson[]=[
 },
 {
  id:'absolute-value',minutes:29,sourcePages:[30,30],sourceRefs:['Consequence (vi), absolute value · printed p.30','Teaching expansion: full triangle and reverse-triangle proofs, distance estimates'],
- lead:"方向可以相反，偏离目标的程度却可能相同。绝对值把带符号的变化转成可以比较的距离。",
+ lead:"两次误差各不超过1，合起来为什么有时为零、有时却能到2？误差估计要管住最坏的同向叠加，不能把希望寄托在抵消上。",
  sections:[
- s('definition','Absolute value records magnitude, not sign','到原点的距离不保留左右方向','分段定义与最大值定义等价。',
- {"type":"p","text":"两次测量相对基准分别偏高 0.2 与偏低 0.2，方向不同、误差大小相同。若要给容许误差设上限，必须同时约束这两个方向。"},
-        {"type":"p","text":"以 x−a 记录相对基准的有向差，absolute value 记录距离。三角不等式则说明绕经中间点的两段距离足以控制直接距离，是后续误差估计的核心。"},
-        callout('Absolute value',String.raw`For real x, define $|x|=\max\{x,-x\}$. Equivalently, |x|=x for x≥0 and |x|=−x for $x<0$. Then |x|≥0, and |x|=0 iff $x=0$.`),
- p(String.raw`|−3|=3，但不能把 |x−y| 一律写成 x−y，除非已知 x≥y。绝对值内部可以是复杂表达式，先确定整体符号，才有资格按某一分支展开。`)),
+ {
+  "id": "definition",
+  "title": "Errors may cancel, but a guarantee cannot depend on it",
+  "zh": "方向参与相加，大小负责控制",
+  "summary": "从带符号变化转向双向都有效的距离。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "第一次偏高1，第二次偏低1，净变化为0；若两次都偏高1，净变化就为2。只知道各自误差大小，不能保证抵消，却能保证合计偏差的大小不超过两者大小之和。"
+    },
+    {
+      "type": "math",
+      "tex": "|1+(-1)|=0,\\qquad|1+1|=2,\\qquad|u+v|\\le|u|+|v|."
+    },
+    {
+      "type": "p",
+      "text": "绝对值把正负方向转成到零的距离；|x−a|则是到目标a的距离。它丢开方向来换取统一控制，三角不等式进一步让分段误差可以合并。后面的ε/2估计，正是把总误差预算先分给两段，再保证组合不超标。"
+    },
+    {
+      "type": "callout",
+      "title": "Absolute value",
+      "text": "For real x, define $|x|=\\max\\{x,-x\\}$. Equivalently, |x|=x for x≥0 and |x|=−x for $x<0$. Then |x|≥0, and |x|=0 iff $x=0$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('inequality','A distance bound is a two-sided interval','绝对值把两侧不等式合并','严格与非严格端点要同时保留。',
  m(String.raw`|x-a|<r\Longleftrightarrow a-r<x<a+r\quad(r>0).`),
  m(String.raw`|x-a|\le r\Longleftrightarrow a-r\le x\le a+r\quad(r\ge0).`),
@@ -163,13 +201,34 @@ export const realFoundationLessons:DeepLesson[]=[
 },
 {
  id:'irrational-root',minutes:28,sourcePages:[23,26],sourceRefs:['Theorem 3.3 (Pythagoras) · printed p.23','Theorem 3.12 context · printed pp.26–27','Teaching expansion: parity lemma, reduced fractions and separate existence'],
- lead:"一个长度能画出、能逼近，并不意味着能用整数之比精确表达。无理性的证明是在排除所有分数表示。",
+ lead:"一串小数可以写得越来越像答案，却始终无法告诉你答案是不是某个分数。证明无理性，要排除的不是你试过的分数，而是所有可能的分数。",
  sections:[
- s('claim','First state the nonexistence claim precisely','先排除有理数解，不提前假定实数存在','同一个方程在不同数系有不同问题。',
- {"type":"p","text":"面积为 2 的正方形边长提供直观目标，但画图无法判断它是不是某个复杂分数。即使测试很多分数都失败，也没有覆盖全部候选。"},
-        {"type":"p","text":"假设平方根可写成最简分数 p/q，再由平方关系推出 p、q 同时含有公因子，才与最简性冲突。证明排除有理表示，存在性需另外建立。"},
-        callout('Irrationality statement',String.raw`There is no rational r satisfying $r^2=2$. Once a positive real s with $s^2=2$ has been constructed, this statement implies s is irrational.`),
- p(String.raw`不能因为 Q 中找不到解就推断 R 中一定有解；也不能从熟悉根号记号直接替代存在性证明。本节先完成分数候选的排除，再指向下一篇的确界构造。`)),
+ {
+  "id": "claim",
+  "title": "No amount of decimal guessing proves irrationality",
+  "zh": "有限精度的相像，不能决定精确身份",
+  "summary": "先假设一个最简分数解，再看它会迫出什么。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "1.414与更长的小数，都能帮助猜测平方等于2的长度，却不能据此判定它有理还是无理：有限小数本身都是有理数，分数也可能有无限循环小数。数值近似与精确表示必须分开。"
+    },
+    {
+      "type": "p",
+      "text": "真正有力的假设是：若存在有理r且r²=2，就把r写成互素整数之比p/q。平方关系会迫使p为偶数，再迫使q也为偶数，直接撞上“互素”。这一次不是多试一个候选，而是让任何候选都无处可逃。"
+    },
+    {
+      "type": "p",
+      "text": "这里证明“没有有理数解”。“确实有一个实数解”仍是独立的存在性任务，下一篇会用实数完备性承担，不能把根号写出来就当作已经完成。"
+    },
+    {
+      "type": "callout",
+      "title": "Irrationality statement",
+      "text": "There is no rational r satisfying $r^2=2$. Once a positive real s with $s^2=2$ has been constructed, this statement implies s is irrational.",
+      "tone": "insight"
+    }
+  ]
+},
  s('parity','An integer with even square must be even','平方的奇偶性是核心桥梁','先证明这条依据，避免把它当成目标的一部分。',
  proof('Parity of a square',String.raw`Every odd integer has the form 2k+1 for k∈Z.`,String.raw`Show n² even implies n even.`,[
  {title:'Consider the contrapositive',body:String.raw`If n is odd, $n=2k+1$, so $n^2=4k^2+4k+1=2(2k^2+2k)+1$. The parenthesized number is an integer, so n² is odd.`,why:'用奇数定义给出明确整数见证。'},
@@ -194,13 +253,28 @@ export const realFoundationLessons:DeepLesson[]=[
 },
 {
  id:'root-existence',minutes:33,sourcePages:[26,27],sourceRefs:['Theorem 3.12 and supremum proof · printed pp.26–27','Teaching expansion: explicit perturbation sizes and uniqueness without prior continuity'],
- lead:"写下一个根号，只是给目标起了名字；要保证这个数真的存在，还需要数系的存在性原理。",
+ lead:"计算器能给出再多位近似，为什么数学还要证明√2存在？因为“误差还能缩小”没有自动给出一个精确满足方程的实数。",
  sections:[
- s('setup','Choose a set whose boundary should be the root','用满足平方限制的正方向候选集','定义集合不等于先假设目标已经存在。',
- {"type":"p","text":"希望边长的 n 次幂等于某个正实数 a，先猜小一点会偏低、大一点会偏高。直觉提示中间有合适值，却没有自行证明实数中不会漏掉目标。"},
-        {"type":"p","text":"本节从正候选集的上确界出发构造根，再用正数幂的严格次序证明唯一；不依赖尚未建立的连续性。不能把待证明的根当作已知量提前代入。"},
-        m(String.raw`S=\{x\in\mathbb R:x\ge0,\ x^2\le2\}.`),
- p(String.raw`一属于 S，所以非空。若 $x\in S$ 且 x>2，则 x²>4>2 矛盾，因此二是上界。由完备性，$s=\sup S$ 存在，且 $1\le s\le 2$。这里没有调用 √2、连续性或介值定理。`)),
+ {
+  "id": "setup",
+  "title": "A symbol for a root is not yet an existence proof",
+  "zh": "不先借用目标，怎样把目标构造出来？",
+  "summary": "先收集所有尚未越界的位置，再取它们的最紧边界。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "我们要找一个非负实数s，使s²恰好等于2。先把所有平方不超过2的非负实数收成S：0、1都在里面，所有成员又不超过2，因此可以用完备性取s=sup S。此时得到的是一个合法实数，而不是提前给未知对象命名。"
+    },
+    {
+      "type": "math",
+      "tex": "S=\\{x\\in\\mathbb R:x\\ge0,\\ x^2\\le2\\},\\qquad s=\\sup S."
+    },
+    {
+      "type": "p",
+      "text": "剩下最漂亮的一步是排除两边：若s²<2，还能往右挪一点而不越界，s就挡不住成员；若s²>2，又能把上界往左压一点，s就不是最小。两条严格不等式都失败，才迫出s²=2。下面分别给出允许移动的精确幅度。"
+    }
+  ]
+},
  s('plan','There are only three possible square comparisons','分别排除小于和大于，留下等于','每个扰动都须同时保证大小与候选合法。',
  p(String.raw`若 $s^2<2$，希望把 s 向右推一点，仍留在 S，就违反上界；若 $s^2>2$，希望把 s 向左退一点，仍是上界，就违反最小性。关键不只说“足够小”，而是给出具体正 h 并验证估计。`),
  callout('Target',String.raw`We will prove $s^2=2$ by trichotomy. All estimates use ordered-field algebra plus the existence of s from the completeness axiom.`)),

@@ -4,19 +4,31 @@ import { p, m, callout, table, proof, visual } from "./lesson-types";
 export const completenessLessons: DeepLesson[] = [
   {
     id: "approximation",
-    lead: "一条边界如果真是最紧的上界，集合中的值就不能与它隔着一段固定空白。近似性质把“最紧”变成可寻找的见证。",
+    lead: "你说天花板已经压到最低，我只要在它下面找到一条始终空着的缝，就能推翻你。上确界的逼近性质，其实是一种无法继续降低的证据。",
     minutes: 23,
     sourcePages: [25, 27],
     sourceRefs: ["Definition 3.5, printed p.25", "Consequences (i), printed p.27", "Worked examples and quantifier analysis: teaching expansion"],
     sections: [
-      { id: "why-approximation", title: "From leastness to proximity", zh: "把最小上界变成可以找到的点", summary: "上界限制整个集合，逼近条件排除所有更小的上界。", blocks: [
-        {"type":"p","text":"沿用效率只能取 (0,1) 的模型：无论把目标定在离 1 多近的位置，只要仍在 1 左侧，就能找到效率越过这个目标。若永远越不过 0.99，1 就不是最紧上界。"},
-        {"type":"p","text":"把任意正余量记为 ε，目标写成 s−ε。supremum 的最小性保证这个目标不是上界，因而能选到真正属于 A 且超过它的元素。"},
-        p(String.raw`设 $s$ 是集合 $A$ 的一个上界。仅知道所有 $a\in A$ 都满足 $a\le s$，还不能判断 $s$ 是否贴紧集合：例如 $2$ 和 $100$ 都是 $(0,1)$ 的上界，却都留出了多余空间。上确界要求删掉这段多余空间。定义的说法是：任何比 $s$ 小的数都不能继续做上界。`),
-        p(String.raw`现在把任意较小的数写成 $s-\varepsilon$，其中 $\varepsilon>0$。它不是上界，展开“不是所有元素都小于等于它”的否定，就得到存在 $a\in A$ 使 $s-\varepsilon<a$。原有的上界条件又给出 $a\le s$。这便是一个宽度由我们指定、一定能碰到集合的窄带 $(s-\varepsilon,s]$。`),
-        m(String.raw`s=\sup A\quad\Longleftrightarrow\quad \left[\forall a\in A,\ a\le s\right]\ \land\ \left[\forall\varepsilon>0\ \exists a_\varepsilon\in A:\ s-\varepsilon<a_\varepsilon\le s\right]`),
-        p(String.raw`直观上，上界像天花板，逼近条件保证天花板下面没有一整条完全空着的水平带。但这幅图包含两件独立的事实：不能有元素穿过天花板，并且不能把天花板整体降低。只记第二件事，会漏掉定理的一半。`),
-      ] },
+      {
+  "id": "why-approximation",
+  "title": "An empty gap would let the ceiling move down",
+  "zh": "为什么每个任意窄的顶端带都必须有人？",
+  "summary": "从“更小的数不再是上界”，推出一个属于集合的见证。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "若s是上界，但整段(s−0.01,s]都没有成员，那么s−0.01仍是上界，s显然还不够低。要证明s已是最小上界，就必须排除任何正宽度的这种空带。"
+    },
+    {
+      "type": "math",
+      "tex": "s=\\sup A\\iff\\left[\\forall a\\in A,\\ a\\le s\\right]\\land\\left[\\forall\\varepsilon>0\\ \\exists a_\\varepsilon\\in A:\\ s-\\varepsilon<a_\\varepsilon\\le s\\right]."
+    },
+    {
+      "type": "p",
+      "text": "这里同时需要两件事：所有成员不能穿过s；每条紧贴s下方的任意窄带又都要遇到成员。见证a可以随ε改变，不要求一个成员同时满足全部精度。只证明“附近总有点”，会漏掉第一份全局上界保证。"
+    }
+  ]
+},
       { id: "the-characterisation", title: "The epsilon characterisation", zh: "一个等价命题的两个方向", summary: "给定上界后，每个正误差都产生一个集合元素。", blocks: [
         callout("Theorem · Epsilon characterisation", String.raw`Let $\varnothing\ne A\subseteq\mathbb R$ and $s\in\mathbb R$. Then $s=\sup A$ if and only if (i) $s$ is an upper bound of $A$, and (ii) for every $\varepsilon>0$ there exists $a_\varepsilon\in A$ such that $s-\varepsilon<a_\varepsilon\le s$.`),
         proof("Proof · Both directions", String.raw`A nonempty set $A\subseteq\mathbb R$ and a candidate $s\in\mathbb R$.`, String.raw`Prove the equivalence between the supremum definition and conditions (i)–(ii).`, [
@@ -356,20 +368,41 @@ export const completenessLessons: DeepLesson[] = [
 },
   {
     id: "rational-gap",
-    lead: "越来越精细的近似，不一定把缺失的精确对象变成现有成员。有理数的缺口揭示了“稠密”仍然不够。",
+    lead: "有理数之间从不缺新的有理数，为什么它们仍然有“缺口”？缺的不是一段空白，而是一个本应把两边分开的精确边界。",
     minutes: 26,
     sourcePages: [23, 27],
     sourceRefs: ["Theorem 3.3, printed pp.23–24", "Example 3.11, printed p.26", "Rational perturbation proof and Dedekind-boundary interpretation: teaching expansion"],
     sections: [
-      { id: "define-without-root", title: "Describe the boundary without naming it", zh: "不先借用根号二", summary: "集合用平方不等式定义，所有输入都已经是有理数。", blocks: [
-        {"type":"p","text":"设想测量面积为 2 的正方形边长，只允许用分数记录。分数可以不断逼近边长，但“记录精度任意高”不等于某个分数恰好就是它。"},
-        {"type":"p","text":"证明时不先借用尚待建立的平方根对象，而从正有理数中平方小于 2 的集合出发。检查任何候选有理边界为何失败，才能在有理数内部看清缺口。"},
-        p(String.raw`如果要证明有理数缺少某个边界，直接写“这个集合的上确界就是 $\sqrt2$”会把关键问题藏起来：$\sqrt2$ 是否已经作为实数存在，又为什么恰好是这个边界。这里从一个只含整数与有理运算的集合开始，使论证不依赖尚未完成的实数构造。`),
-        m(String.raw`A=\{q\in\mathbb Q:q>0\ \text{and}\ q^2<2\}`),
-        p(String.raw`这个集合非空，因为 $1\in A$。它在 $\mathbb Q$ 中有上界，例如 $2$：如果正有理数 $q\ge2$，则 $q^2\ge4>2$，所以不可能属于 $A$。我们面对的不是空集，也不是无界集，完备性公理在有理数中的对应输入条件完全成立。剩下的问题只在于最小上界能否仍是有理数。`),
-        callout("Theorem · A rational set without a rational supremum", String.raw`The set $A=\{q\in\mathbb Q:q>0,\ q^2<2\}$ is nonempty and bounded above in $\mathbb Q$, but has no supremum in $\mathbb Q$.`),
-        visual("rational-gap"),
-      ] },
+      {
+  "id": "define-without-root",
+  "title": "No empty interval, yet a missing boundary",
+  "zh": "稠密不等于没有缺口",
+  "summary": "不先写根号二，直接让每个有理候选接受检查。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "从正有理数里，只收平方小于2的数。这个集合非空，1就在其中；它也有有理上界2。现在问：有没有一个有理数，既挡住全部成员，又是能做到这件事的最小者？"
+    },
+    {
+      "type": "math",
+      "tex": "A=\\{q\\in\\mathbb Q:q>0,\\ q^2<2\\}."
+    },
+    {
+      "type": "p",
+      "text": "不能开头就回答“边界是√2”，因为我们正要检查这个边界在原数系里是否存在。下面对每个有理候选按平方小于、等于、大于2分类：要么还挡不住，要么还能降低，等号则被无理性排除。缺口由候选全部失败来证明，不靠一幅画出来的空隙。"
+    },
+    {
+      "type": "callout",
+      "title": "Theorem · A rational set without a rational supremum",
+      "text": "The set $A=\\{q\\in\\mathbb Q:q>0,\\ q^2<2\\}$ is nonempty and bounded above in $\\mathbb Q$, but has no supremum in $\\mathbb Q$.",
+      "tone": "insight"
+    },
+    {
+      "type": "visual",
+      "kind": "rational-gap"
+    }
+  ]
+},
       { id: "candidate-trichotomy", title: "Every candidate faces three cases", zh: "让每个有理候选边界接受检查", summary: "平方小于、等于或大于二，穷尽所有候选。", blocks: [
         p(String.raw`假设某个 $s\in\mathbb Q$ 是 $A$ 的上确界。因为 $1\in A$，首先得到 $s\ge1$，这保证接下来所有分母为正，也保证比较平方时可以使用正数的次序。全序性给出恰好三种情形：$s^2<2$、$s^2=2$、$s^2>2$。证明会逐一排除它们。`),
         table(["Candidate", "Required contradiction", "Why it is enough"], [
@@ -423,13 +456,28 @@ export const completenessLessons: DeepLesson[] = [
     sourcePages: [30, 31],
     sourceRefs: ["Definition 3.17, printed p.31", "Degenerate intervals, order-convexity, and intersection proof: teaching expansion"],
     sections: [
-      { id: "between-points", title: "Intervals preserve everything in between", zh: "区间的本质是中间不漏点", summary: "用次序性质统一有界、无界和退化情形。", blocks: [
-        {"type":"p","text":"假设设备允许温度从 10 到 20 度连续调节，而不是只允许 10、15、20 三档。两种规则即使共享端点，允许状态的集合也完全不同。"},
-        {"type":"p","text":"将温度理想化为实数；interval 要求任意两个集合成员之间的所有实数也属于集合。端点是否允许由括号决定，中间不能漏点由区间性质决定。"},
-        p(String.raw`在实数轴上，区间表达连续的一段允许位置。如果两个允许的位置之间漏掉一个数，得到的集合便不再是一个区间。这个“中间不漏点”的性质比具体括号更根本，因为它同时描述有限区间、射线、整条实线和只有一个点的集合。`),
-        callout("Definition · Interval", String.raw`A set $I\subseteq\mathbb R$ is an interval if, whenever $x,y\in I$ and $x<z<y$, one has $z\in I$. This order-convexity condition also allows the empty set and singleton sets.`),
-        p(String.raw`例如 $[0,2]$ 包含 $0$ 和 $2$ 之间的每个实数，所以是区间；$[0,1]\cup[2,3]$ 不是，因为 $1,2$ 属于它，$3/2$ 却不属于它。$\mathbb Q$ 作为 $\mathbb R$ 的子集也不是区间：即使它稠密，两个有理数之间仍有不属于它的无理数。稠密只要求中间找得到点，区间要求中间每个点都在。`),
-      ] },
+      {
+  "id": "between-points",
+  "title": "Intervals preserve everything in between",
+  "zh": "区间的本质是中间不漏点",
+  "summary": "用次序性质统一有界、无界和退化情形。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "在实数轴上，区间表达连续的一段允许位置。如果两个允许的位置之间漏掉一个数，得到的集合便不再是一个区间。这个“中间不漏点”的性质比具体括号更根本，因为它同时描述有限区间、射线、整条实线和只有一个点的集合。"
+    },
+    {
+      "type": "callout",
+      "title": "Definition · Interval",
+      "text": "A set $I\\subseteq\\mathbb R$ is an interval if, whenever $x,y\\in I$ and $x<z<y$, one has $z\\in I$. This order-convexity condition also allows the empty set and singleton sets.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "例如 $[0,2]$ 包含 $0$ 和 $2$ 之间的每个实数，所以是区间；$[0,1]\\cup[2,3]$ 不是，因为 $1,2$ 属于它，$3/2$ 却不属于它。$\\mathbb Q$ 作为 $\\mathbb R$ 的子集也不是区间：即使它稠密，两个有理数之间仍有不属于它的无理数。稠密只要求中间找得到点，区间要求中间每个点都在。"
+    }
+  ]
+},
       { id: "four-bounded-forms", title: "Four ways to treat finite endpoints", zh: "四种有限端点约定", summary: "方括号包括端点，圆括号排除端点。", blocks: [
         callout("Definition · Bounded intervals", String.raw`For real numbers $a<b$, define $[a,b]=\{x\in\mathbb R:a\le x\le b\}$, $(a,b)=\{x\in\mathbb R:a<x<b\}$, $[a,b)=\{x\in\mathbb R:a\le x<b\}$, and $(a,b]=\{x\in\mathbb R:a<x\le b\}$.`),
         table(["Interval", "Left endpoint", "Right endpoint", "Extrema for a < b"], [
@@ -488,13 +536,28 @@ export const completenessLessons: DeepLesson[] = [
     sourcePages: [31, 32],
     sourceRefs: ["Nested family in Theorem 3.18, printed p.31", "Exercise 3.19, printed p.32", "Cross-index lemma and finite-intersection discussion: teaching expansion"],
     sections: [
-      { id: "nested-definition", title: "Successive constraints", zh: "每一层保留前面全部条件", summary: "递减指集合包含，不是元素值或集合长度的变化。", blocks: [
-        {"type":"p","text":"设想第一轮保留所有可用场地，第二轮剔除太远的，第三轮再剔除容量不足的。后轮候选都来自前轮，名单可以暂时不变，但不能换入此前已排除的场地。"},
-        {"type":"p","text":"把各轮剩余集合写成 E_n，方向是 $E_{n+1}\\subseteq E_n$。每轮都非空与最终存在一个通过全部轮次的候选，仍是不同的保证。"},
-        callout("Definition · Decreasing nested sets", String.raw`A sequence of sets $(E_n)_{n\in\mathbb N}$ is decreasing and nested if $E_{n+1}\subseteq E_n$ for every $n\in\mathbb N$. Equivalently, $E_m\subseteq E_n$ whenever $m\ge n$.`),
-        p(String.raw`如果 $E_n$ 表示第 $n$ 步仍然允许的候选对象，嵌套就是说后来只排除候选，不重新加入先前已经排除的候选。属于后面一层的对象会自动满足所有较早限制。符号方向尤其要注意：指标越来越大，集合却越来越小，写成 $E_1\supseteq E_2\supseteq E_3\supseteq\cdots$。`),
-        p(String.raw`集合相等也允许，所以嵌套不要求每一步都严格缩小。常数列 $E_n=[0,1]$ 是嵌套的。还有递增嵌套 $E_n\subseteq E_{n+1}$ 的约定，但闭区间套讨论的是递减方向；不说明方向，只说“越来越多层”容易掩盖真正的包含关系。`),
-      ] },
+      {
+  "id": "nested-definition",
+  "title": "Successive constraints",
+  "zh": "每一层保留前面全部条件",
+  "summary": "递减指集合包含，不是元素值或集合长度的变化。",
+  "blocks": [
+    {
+      "type": "callout",
+      "title": "Definition · Decreasing nested sets",
+      "text": "A sequence of sets $(E_n)_{n\\in\\mathbb N}$ is decreasing and nested if $E_{n+1}\\subseteq E_n$ for every $n\\in\\mathbb N$. Equivalently, $E_m\\subseteq E_n$ whenever $m\\ge n$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "如果 $E_n$ 表示第 $n$ 步仍然允许的候选对象，嵌套就是说后来只排除候选，不重新加入先前已经排除的候选。属于后面一层的对象会自动满足所有较早限制。符号方向尤其要注意：指标越来越大，集合却越来越小，写成 $E_1\\supseteq E_2\\supseteq E_3\\supseteq\\cdots$。"
+    },
+    {
+      "type": "p",
+      "text": "集合相等也允许，所以嵌套不要求每一步都严格缩小。常数列 $E_n=[0,1]$ 是嵌套的。还有递增嵌套 $E_n\\subseteq E_{n+1}$ 的约定，但闭区间套讨论的是递减方向；不说明方向，只说“越来越多层”容易掩盖真正的包含关系。"
+    }
+  ]
+},
       { id: "quantifiers-in-intersection", title: "One point for all stages", zh: "所有阶段各有点与有一个公共点", summary: "无限交集把逐项存在改成同一对象满足所有约束。", blocks: [
         m(String.raw`x\in\bigcap_{n\in\mathbb N}E_n\quad\Longleftrightarrow\quad\forall n\in\mathbb N,\ x\in E_n`),
         table(["Statement", "Meaning"], [

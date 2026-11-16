@@ -31,13 +31,34 @@ export const monotoneFunctionLessons:DeepLesson[]=[
 },
 {
  id:'monotone-jumps',minutes:31,sourcePages:[65,66],sourceRefs:['Theorem 6.11 · printed pp.65–66','Corrections: use f(x)≤left supremum in the left-limit proof; compare side limits with f(c), not a free f(x)','Teaching expansion: interior qualification and endpoint one-sided mismatch'],
- lead:"单调允许跳跃，却不允许任意来回摆动。左右次序把每个不连续点压缩成一道可比较的缺口。",
+ lead:"一条收费规则从不降价，却仍可能突然涨一档。单调没有保证连续，那它究竟替我们排除了什么混乱？",
  sections:[
- s('statement','Interior discontinuities of monotone functions are finite jumps','内点与端点的说法不同','闭区间上的实值性确保有限界。',
- {"type":"p","text":"阶梯收费会在门槛处向上跳，但从不下降。一个门槛两侧各有确定的单侧目标，二者之间的间隔刻画这次跳跃。"},
-        {"type":"p","text":"在区间内部，单调函数的单侧极限由相应值集的确界给出；若不连续则形成跳跃。不同跳跃之间的数值空隙可用于说明这类点至多可数。"},
-        callout('Monotone discontinuity theorem',String.raw`If f:[a,b]→R is monotone and a<c<b, both one-sided finite limits exist at c. For nondecreasing f, $L_-\le f(c)\le L_+$. Hence any discontinuity at an interior point is a finite jump.`),
- p(String.raw`端点只有一个合法接近方向，可能是端点值与单侧极限不匹配，不应硬称双侧跳跃。一般开区间的遗漏端点也可能有无穷侧极限，定理的内点限制很重要。`)),
+ {
+  "id": "statement",
+  "title": "Order allows jumps but rules out wild oscillation",
+  "zh": "只往一个方向，不等于没有断层",
+  "summary": "两侧的次序会各自锁定一个有限目标。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "阶梯收费在门槛处向上跳，完全可以非递减。与cos(1/x)那样的来回振荡不同，单调规则不允许更晚的输入又退回更低输出；左侧所有值都受右侧值限制，左右便各自积累出一个确定边缘。"
+    },
+    {
+      "type": "math",
+      "tex": "L_-\\le f(c)\\le L_+\\qquad\\text{for a nondecreasing }f\\text{ at an interior point }c."
+    },
+    {
+      "type": "p",
+      "text": "在闭区间内点，两侧目标都是有限的：左边由上确界描述，右边由下确界描述。二者相等时中心也被夹成同一个值；不等时就留下有限跳跃。下面证明这些边缘确是单侧极限，而不只给它们取一个名字。"
+    },
+    {
+      "type": "callout",
+      "title": "Monotone discontinuity theorem",
+      "text": "If f:[a,b]→R is monotone and a<c<b, both one-sided finite limits exist at c. For nondecreasing f, $L_-\\le f(c)\\le L_+$. Hence any discontinuity at an interior point is a finite jump.",
+      "tone": "insight"
+    }
+  ]
+},
  s('left-proof','The left limit is a supremum of left-side values','逼近一个见证，单调性控制后面整段','上界应是 L₋，不只是 f(c)。',
  proof('Construct the finite left limit',String.raw`Assume f is nondecreasing on [a,b] and a<c<b. Set $S=\{f(x):a\le x<c\}$.`,String.raw`Show $\lim_{x\to c^-}f(x)=L_-=\sup S$.`,[
  {title:'Verify existence of the supremum',body:String.raw`S is nonempty because a<c, and every value in S is at most $f(c)$. Completeness gives finite $L_-\le f(c)$.`,why:'非空与有限上界都验证后，才可以调用确界公理。'},
@@ -63,13 +84,34 @@ export const monotoneFunctionLessons:DeepLesson[]=[
 },
 {
  id:'continuous-inverse',minutes:34,sourcePages:[66,67],sourceRefs:['Theorem 6.12 and Example 6.13 · printed pp.66–67','Corrections: reversed endpoint order for decreasing maps; inverse order contradiction must be y₁≥y₂','Teaching expansion: direct relative ε–δ inverse proof on any interval, including endpoints and singleton domains'],
- lead:"要从结果稳定地找回输入，不能只要求来源唯一，还要确保反向过程没有被定义域的缺口打断。",
+ lead:"输出只差百万分之一，反查输入却可以差百分之一。可逆解决“找谁”，逆的连续性还要回答“找回来的结果会不会失控”。",
  sections:[
- s('theorem','A continuous strictly monotone interval map has a continuous inverse','逆的定义域是实际像 J=f(I)','递减时不要把像端点写反。',
- {"type":"p","text":"严格递增的连续校准规则把一个参数区间映到输出区间。想把输出调近某个读数时，反查得到的参数也应靠近对应参数；区间结构与连续性共同支撑这份保证。"},
-        {"type":"p","text":"原函数在区间上连续且严格单调，就在其 image 上有连续逆函数。先区分可逆的存在性与逆的连续性，两者由不同条件负责。"},
-        callout('Continuous inverse theorem',String.raw`Let I⊆R be a nonempty interval and $f:I\to \mathbb R$ continuous and strictly monotone. Then $J=f(I)$ is an interval, $f:I\to J$ is bijective, and $f^{-1}$:J→I is continuous and strictly monotone in the same direction.`),
- p(String.raw`若 I=[a,b] 且递增，则 $J=[f(a),f(b)]$；若递减，则 $J=[f(b),f(a)]$。一般开或无界区间的像要按端点行为另行识别，不能一律套闭区间端点公式。`)),
+ {
+  "id": "theorem",
+  "title": "A unique inverse still needs an error analysis",
+  "zh": "反查稳定，不等于误差原样传回",
+  "summary": "连续性保证能控制，不承诺相同精度自动沿用。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "对f(x)=x³，输出从0变成10⁻⁶，反查输入就从0变成10⁻²。误差被明显放大，但这并不否定立方根在零处连续：若要求输入误差小于ε，只需把输出误差限制在ε³以内。"
+    },
+    {
+      "type": "math",
+      "tex": "|y|<\\varepsilon^3\\quad\\Longrightarrow\\quad|\\sqrt[3]{y}|<\\varepsilon."
+    },
+    {
+      "type": "p",
+      "text": "这个例子把三层问题分开：来源存在、来源唯一、来源随输出连续变化。对于区间上连续且严格单调的函数，前两层在实际像上给出逆函数，区间次序进一步保证第三层。下面用附近参考点夹持反查结果，并处理端点只有一侧的情况。"
+    },
+    {
+      "type": "callout",
+      "title": "Continuous inverse theorem",
+      "text": "Let I⊆R be a nonempty interval and $f:I\\to \\mathbb R$ continuous and strictly monotone. Then $J=f(I)$ is an interval, $f:I\\to J$ is bijective, and $f^{-1}$:J→I is continuous and strictly monotone in the same direction.",
+      "tone": "insight"
+    }
+  ]
+},
  s('existence','Separate injectivity, image coverage and interval structure','定义逆不靠任意选择多个原像','严格性保证唯一，实际像保证存在。',
  p(String.raw`严格单调给单射；对每个 y∈J，按实际像定义至少存在一个 x∈I 使 $f(x)$=y，且单射让它唯一，于是定义 $f^{-1}(y)=x$。介值定理再说明 J 具有区间性质。`),
  p(String.raw`如果只要求非严格递增，可有平台，让一个输出对应多个输入，逆便不是函数。若去掉连续，严格单调虽仍能在实际像上取逆，像可能漏掉整段，不能声称 J 是完整区间。`)),
@@ -95,16 +137,52 @@ export const monotoneFunctionLessons:DeepLesson[]=[
 },
 {
  id:'inverse-elementary',minutes:30,sourcePages:[67,67],sourceRefs:['Example 6.13 · printed p.67','Corrections: sine principal branch includes both endpoints; open/unbounded examples use the interval extension of the inverse theorem','Teaching expansion: nth-root existence via IVT and branch identities'],
- lead:"反三角函数等“反向公式”并不是把原函数名字倒写。先限制到一段不会重复输出的区间，才有唯一反查。",
+ lead:"把−3先平方再开平方，为什么回来的却是3？“逆运算”只能撤销你事先选定的分支，不能自动找回丢掉的正负信息。",
  sections:[
- s('roots','Positive powers give well-defined nonnegative roots','存在性、唯一性、连续性分别建立','偶次方先限制到非负分支。',
- {"type":"p","text":"同一个正弦值可能对应多个角度。若事先将角度限定在一段正弦严格单调的区间，输出才可唯一恢复为这段中的角度。"},
-        {"type":"p","text":"为 elementary inverse functions 同时声明原函数的限制域、像与逆函数的值域。不同分支选择会改变反查结果，连续性结论应在所选分支上使用。"},
-        proof('Existence and continuity of the nonnegative nth root',String.raw`Fix $n\in \mathbb N$. Consider $P(x)=x^n$ on $[0,\infty )$.`,String.raw`Show P maps $[0,\infty )$ bijectively onto $[0,\infty )$ and its inverse is continuous.`,[
- {title:'Check continuity and strict order',body:String.raw`P is a polynomial. For $0\le u<v$, $v^n-u^n=(v-u)(v^{n-1}+v^{n-2}u+\cdots+u^{n-1})>0$; for $n=1$ the sum is 1.`,why:'严格正因子给单射，不能只因指数是正数就略去全域比较。'},
- {title:'Reach every positive target',body:String.raw`For t>0 choose $B=\max \{1,t+1\}$. Then 0=$P(0)$<t<$P(B)$, since $B^n\ge B>t$. IVT gives $x\in (0,B)$ with $x^n=t$. Target zero is attained only at zero.`,why:'用有限闭区间与介值定理保证根确实存在。'},
- {title:'Apply the interval inverse theorem',body:String.raw`Strict order gives uniqueness and the image is $[0,\infty )$. The inverse t↦$t^{1/n}$ is continuous there, including one-sided continuity at zero.`,why:'先确定像与单射，再建立逆，避免把根式存在当成前提。'}
- ],String.raw`The nonnegative nth-root function is uniquely defined and continuous.`)),
+ {
+  "id": "roots",
+  "title": "An inverse undoes a branch, not lost information",
+  "zh": "先限定来路，再谈完整恢复",
+  "summary": "根式与反三角函数都要把输入域、输出范围一起写出。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "平方把−3与3合成同一个9，非负平方根只能把9送回3。因此√(x²)=|x|，在x≥0时才等于x。选择非负分支不是符号游戏，而是让每个目标只剩一个来源。"
+    },
+    {
+      "type": "p",
+      "text": "同样，sin(π/3)=sin(2π/3)，但arcsin规定输出在[−π/2,π/2]里，所以arcsin(sin(2π/3))=π/3。反查没有算错，它恢复的是所选分支内的那个角。"
+    },
+    {
+      "type": "p",
+      "text": "下面先对非负整数幂证明来源存在、唯一且反查连续，再把同一套逻辑用于主值反三角函数。写下“逆”的名字之前，先把它究竟撤销哪段规则说清。"
+    },
+    {
+      "type": "proof",
+      "title": "Existence and continuity of the nonnegative nth root",
+      "given": "Fix $n\\in \\mathbb N$. Consider $P(x)=x^n$ on $[0,\\infty )$.",
+      "goal": "Show P maps $[0,\\infty )$ bijectively onto $[0,\\infty )$ and its inverse is continuous.",
+      "steps": [
+        {
+          "title": "Check continuity and strict order",
+          "body": "P is a polynomial. For $0\\le u<v$, $v^n-u^n=(v-u)(v^{n-1}+v^{n-2}u+\\cdots+u^{n-1})>0$; for $n=1$ the sum is 1.",
+          "why": "严格正因子给单射，不能只因指数是正数就略去全域比较。"
+        },
+        {
+          "title": "Reach every positive target",
+          "body": "For t>0 choose $B=\\max \\{1,t+1\\}$. Then 0=$P(0)$<t<$P(B)$, since $B^n\\ge B>t$. IVT gives $x\\in (0,B)$ with $x^n=t$. Target zero is attained only at zero.",
+          "why": "用有限闭区间与介值定理保证根确实存在。"
+        },
+        {
+          "title": "Apply the interval inverse theorem",
+          "body": "Strict order gives uniqueness and the image is $[0,\\infty )$. The inverse t↦$t^{1/n}$ is continuous there, including one-sided continuity at zero.",
+          "why": "先确定像与单射，再建立逆，避免把根式存在当成前提。"
+        }
+      ],
+      "conclusion": "The nonnegative nth-root function is uniquely defined and continuous."
+    }
+  ]
+},
  s('parity','Odd and even powers have different full-line behaviour','负输入是否允许由奇偶决定','平方根约定不同时选两个符号。',
  p(String.raw`奇数 n 时 xⁿ 在 R 上严格递增且两尾相反，像为 R，因此有连续实奇次根。偶数 n 时原函数不单射：x 与 −x 同值，必须选择 $[0,\infty )$ 分支得到通常非负根。`),
  p(String.raw`因此 $\sqrt{x^2}=|x|$，不能无条件写成 x；而实奇次根满足 $(x^n)^{1/n}=x$ 对全部实 x。逆恒等式的范围由所选分支决定。`)),

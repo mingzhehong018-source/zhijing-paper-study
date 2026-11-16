@@ -208,13 +208,34 @@ export const logarithmLessons:DeepLesson[]=[
 },
 {
  id:'real-powers',minutes:37,sourcePages:[93,93],sourceRefs:['Section 9.0.1 · printed p.93','Teaching expansion: rational consistency, complete positive-base laws, monotonicity and continuity','Boundary clarification: zero-power conventions and odd-denominator negative-base powers do not create a continuous all-real exponent extension'],
- lead:"整数次幂来自反复乘法，但“乘自己无理数次”不是操作步骤。实数幂需要一个与已有结构兼容的新定义。",
+ lead:"2的√2次方是什么意思？你不能执行“把2乘自己√2次”。从整数走到实数指数，需要定义一个兼容旧规则、又能连续变化的新对象。",
  sections:[
- s('definition','Use exp and log to define every real exponent for a positive base','底数先限制为正','指数可以为任意实数。',
- {"type":"p","text":"正倍率 a 经过整数个单位时段可以反复相乘；若时长是 √2 这样的实数，仍希望总倍率遵守时段相加、倍率相乘的规则，就要拓展定义。"},
-        {"type":"p","text":"对 a>0 用 $a^x=\\exp(x\\log a)$ 定义实数幂，再验证与整数、有理指数相容。零底数与负底数不能未经额外约定进入这份通用定义。"},
-        callout('Positive-base real powers',String.raw`For $x>0$ and $a\in\mathbb R$, define $x^a:=\exp(a\log x)$. This is a strictly positive real number. In particular $x^0=1$, $x^1=x$, and $1^a=1$.`),
- p(String.raw`底数为正使 log x 有定义，乘积 a log x 又是任意合法实数输入。这一步不需要挑选一个特定有理数逼近列，因此不存在先要证明“不同逼近会不会给不同结果”的定义歧义。`)),
+ {
+  "id": "definition",
+  "title": "What could multiplying a number an irrational number of times mean?",
+  "zh": "有理次幂已有根，实数次幂还要一座桥",
+  "summary": "用对数把底数变成参数，再由指数函数把参数送回倍率。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "2³能解释为三次相乘，2¹⁄²能由正平方根定义；指数换成√2，就没有相应次数的有限乘法。所需的新定义不是含糊地“乘一点多次”，而是借助已经建立的exp与log："
+    },
+    {
+      "type": "math",
+      "tex": "x^a:=\\exp(a\\log x)\\qquad(x>0,\\ a\\in\\mathbb R)."
+    },
+    {
+      "type": "p",
+      "text": "这让指数a先成为可以乘在log x上的实参数，再转回一个正倍率。定义之后还必须证明：对有理a，它与旧有根式一致；熟悉的指数法则也确实保留。正底数是这套统一定义的边界，零与负底数不能未经检查一起带进来。"
+    },
+    {
+      "type": "callout",
+      "title": "Positive-base real powers",
+      "text": "For $x>0$ and $a\\in\\mathbb R$, define $x^a:=\\exp(a\\log x)$. This is a strictly positive real number. In particular $x^0=1$, $x^1=x$, and $1^a=1$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('agreement','The definition recovers elementary rational powers','正根唯一性连接旧对象与新对象','一般定义必须证明与已知记号相容。',
  proof('Agreement with integer and rational powers',String.raw`Let $x>0$, $a=p/q$ with $p\in\mathbb Z$ and $q\in\mathbb N$. Put $v=\exp((p/q)\log x)>0$.`,String.raw`Show v equals the elementary positive qth root of $x^p$.`,[
  {title:'Raise the new value to an integer power',body:String.raw`By the integer exponential law, $v^q=\exp(p\log x)=(\exp(\log x))^p=x^p$, where the last power is the elementary integer power, including negative p by reciprocals.`,why:'只使用已经建立的整数指数规则，而非先调用一般实幂法则。'},

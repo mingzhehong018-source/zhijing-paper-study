@@ -4,11 +4,28 @@ export const topologyPointLessons:DeepLesson[]=[
  id:'neighbourhood',minutes:21,sourcePages:[37,37],sourceRefs:['Definition 4.1 · printed p.37','Teaching expansion: moving centres, punctured and relative neighbourhoods'],
  lead:"“附近”只有给出尺度才可检验。邻域把模糊的靠近变成一段能同时检查所有输入的范围。",
  sections:[
- s('definition','A radius makes nearby precise','先固定中心，再给正半径','开球是实线上最基本的局部观察窗口。',
- {"type":"p","text":"测量基准 a 时，允许误差小于 r，对应从 a−r 到 a+r 的开窗口。若误差恰好等于 r，严格小于的规则就不再接纳它。"},
-        {"type":"p","text":"用距离条件“与a的距离小于r”定义开球；再要求 x≠a 就得到 punctured neighbourhood。是否包含中心，会直接改变聚点与函数极限的定义。"},
-        callout('Open ball',String.raw`For $a\in\mathbb R$ and $r>0$, $B_r(a)=\{x\in\mathbb R:|x-a|<r\}=(a-r,a+r)$. The punctured ball is $B_r(a)\setminus\{a\}=\{x:0<|x-a|<r\}$.`),
- p(String.raw`中心 a 总在开球里，但不在去心球里；端点 a−r、a+r 不在开球里。闭球用 $|x-a|\le r$，不能与这里的严格不等式互换。一般“a 的邻域”也可指任何包含某个 B_r(a) 的集合，本课局部定义直接使用这些开球。`)),
+ {
+  "id": "definition",
+  "title": "A radius makes nearby precise",
+  "zh": "先固定中心，再给正半径",
+  "summary": "开球是实线上最基本的局部观察窗口。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "测量基准 a 时，允许误差小于 r，对应从 a−r 到 a+r 的开窗口。若误差恰好等于 r，严格小于的规则就不再接纳它。"
+    },
+    {
+      "type": "callout",
+      "title": "Open ball",
+      "text": "For $a\\in\\mathbb R$ and $r>0$, $B_r(a)=\\{x\\in\\mathbb R:|x-a|<r\\}=(a-r,a+r)$. The punctured ball is $B_r(a)\\setminus\\{a\\}=\\{x:0<|x-a|<r\\}$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "中心 a 总在开球里，但不在去心球里；端点 a−r、a+r 不在开球里。闭球用 $|x-a|\\le r$，不能与这里的严格不等式互换。一般“a 的邻域”也可指任何包含某个 B_r(a) 的集合，本课局部定义直接使用这些开球。"
+    }
+  ]
+},
  s('scales','Shrinking preserves local containment','只要小半径，不要零半径','缩小观察窗口可以保留已经获得的保证。',
  m(String.raw`0<deltale rquadLongrightarrowquad B_delta(a)subseteq B_r(a)`),
  p(String.raw`若 $B_r(a)\subseteq A$，则所有更小正半径的球也包含于 A；若 $B_r(a)\cap A=\varnothing $，更小球也避开 A。但大球遇到 A，并不保证小球仍遇到 A，这正是聚点定义需要“每个正半径”的原因。`),
@@ -33,11 +50,28 @@ export const topologyPointLessons:DeepLesson[]=[
  id:'interior-point',minutes:22,sourcePages:[37,38],sourceRefs:['Definitions 4.1–4.2; Example 4.3; Proposition 4.4 · printed pp.37–38','Teaching expansion: quantifier order and dense complements'],
  lead:"一个状态即使发生小幅双向扰动仍然可行，说明它周围有余地。内点把这种局部安全余量精确化。",
  sections:[
- s('definition','An interior point has a complete local buffer','存在半径，保证其中每个点','半径可以随中心改变。',
- {"type":"p","text":"若允许温度集合是 [0,1]，温度 0.5 有一段双向容差仍然合法；温度 0 本身合法，却向负方向稍动就离开范围。"},
-        {"type":"p","text":"将可行状态收成 A。a 是 interior point，要求某个正半径的整个开球都包含在 A 中；只看 a 属于 A 远远不够。"},
-        callout('Interior point',String.raw`A point $a\in \mathbb R$ is interior to $A\subseteq \mathbb R$ if there exists $r>0$ such that $B_r(a)\subseteq A$. Equivalently, $\exists r>0 \forall x\in \mathbb R, |x-a|<r \Rightarrow  x\in A$.`),
- p(String.raw`因为 $a\in B_r(a)$，内点必属于 A。只有成员关系还不够：0∈$[0,1)$，但任意以 0 为中心的正半径球都含负数，所以 0 不是这个集合在 R 中的内点。`)),
+ {
+  "id": "definition",
+  "title": "An interior point has a complete local buffer",
+  "zh": "存在半径，保证其中每个点",
+  "summary": "半径可以随中心改变。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "若允许温度集合是 [0,1]，温度 0.5 有一段双向容差仍然合法；温度 0 本身合法，却向负方向稍动就离开范围。"
+    },
+    {
+      "type": "p",
+      "text": "将可行状态收成 A。a 是 interior point，要求某个正半径的整个开球都包含在 A 中；只看 a 属于 A 远远不够。"
+    },
+    {
+      "type": "callout",
+      "title": "Interior point",
+      "text": "A point $a\\in \\mathbb R$ is interior to $A\\subseteq \\mathbb R$ if there exists $r>0$ such that $B_r(a)\\subseteq A$. Equivalently, $\\exists r>0 \\forall x\\in \\mathbb R, |x-a|<r \\Rightarrow  x\\in A$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('interval','Use the distance to each endpoint','左右余量都必须为正','同一个半径要同时满足两侧要求。',
  proof('Every point of an open interval is interior',String.raw`Let $u<a<v$.`,String.raw`Find $r>0$ with $B_r(a)\subseteq (u,v)$.`,[
  {title:'Choose a two-sided margin',body:String.raw`Set $r=\min\{a-u,v-a\}/2>0$.`,why:'左右到边缘的距离都为正，较小者控制两侧。'},
@@ -247,13 +281,34 @@ export const topologyPointLessons:DeepLesson[]=[
 },
 {
  id:'closure',minutes:28,sourcePages:[38,40],sourceRefs:['Definition 4.2; Proposition 4.4(ii); Definition 4.5; Proposition 4.9 · printed pp.38–40','Teaching expansion: closed hull, operation laws and boundary'],
- lead:"一个集合可能漏掉能被它任意逼近的位置。闭包只补上这些缺口，不把所有两点之间的空白一概填满。",
+ lead:"给集合“补上缺口”，为什么有时只补两个端点，有时补完整条实轴，有时却一个点也不补？闭包补的不是图上空着的地方，而是原集合能任意靠近的位置。",
  sections:[
- s('definition','Close the set under adherence','任意近处仍能遇到，就收进来','不是把集合强行变成一个区间。',
- {"type":"p","text":"允许位置 (0,1) 可以靠近两端，闭包会补入 0 和 1；若允许位置只有 0 与 2，靠近不了中间的 1，闭包就不会因为图上有空白而补上它。"},
-        {"type":"p","text":"closure 收集全部附着点，也可由集合与其聚点合成。决定是否加入某点的是任意小邻域都相遇的条件，而不是绘图时想把形状连接起来。"},
-        callout('Closure',String.raw`$\operatorname{cl} A=\{x\in \mathbb R:\forall r>0, B_r(x)\cap A\ne \varnothing \}=A\cup A'$. In particular, A⊆$\operatorname{cl} A$.`),
- p(String.raw`cl(0,1)=$[0,1]$，cl{0,2}={0,2}，不会补入 1。$\operatorname{cl} \mathbb Q=\mathbb R$，而 $\operatorname{cl} \mathbb Z=\mathbb Z$；对非整数 x，可用 x 所在两个相邻整数之间的正余量给出避开 Z 的球。`)),
+ {
+  "id": "definition",
+  "title": "Not every visible gap belongs in the closure",
+  "zh": "先问能否任意逼近，再决定补不补",
+  "summary": "闭包保留原成员，只加入所有无法与集合隔开的位置。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "对(0,1)，靠近得了0与1，所以闭包是[0,1]。对{0,2}，中间的1与两个成员都有正距离，取一个小窗口就能完全避开集合，所以闭包仍是{0,2}，不会变成整段[0,2]。"
+    },
+    {
+      "type": "p",
+      "text": "更反直觉的是有理数：任意实数附近都有有理数，因此它的闭包是整条实轴。是否填入一个点，不看它是不是两成员的中点，也不看集合能否精确选中它，而看每个半径的窗口是否都遇到集合。"
+    },
+    {
+      "type": "p",
+      "text": "因此闭包既不是“把两端连起来”，也不是删掉孤立成员。接下来的定义把这份任意靠近的关系收集成一个集合，并说明为什么补完之后无需再补一次。"
+    },
+    {
+      "type": "callout",
+      "title": "Closure",
+      "text": "$\\operatorname{cl} A=\\{x\\in \\mathbb R:\\forall r>0, B_r(x)\\cap A\\ne \\varnothing \\}=A\\cup A'$. In particular, A⊆$\\operatorname{cl} A$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('closed','The closure contains all of its own limit points','外部点与闭包也能留出正间隔','一次补齐后不会产生需要再补的新外部聚点。',
  proof('The closure is closed',String.raw`Let $x\notin \operatorname{cl} A$. Then some $r>0$ satisfies $B_r(x)\cap A=\varnothing $.`,String.raw`Show x is not a limit point of $\operatorname{cl} A$.`,[
  {title:'Keep nearby centres away from A',body:String.raw`For y∈$B_{r/2}(x)$, triangle inequality gives $B_{r/2}(y)\subseteq B_r(x)$. Thus $B_{r/2}(y)\cap A=\varnothing $ and $y\notin \operatorname{cl} A$.`,why:'同一个空窗口在中间一半区域内能给每个新中心提供空窗口。'},
@@ -280,11 +335,24 @@ export const topologyPointLessons:DeepLesson[]=[
  id:'isolated',minutes:24,sourcePages:[40,40],sourceRefs:['Definition 4.12 · printed p.40','Teaching expansion: reciprocal gaps and point-dependent separation'],
  lead:"一个位置可能确实合法，却在某个足够小的窗口内没有其他合法邻居。孤立点描述这种独处状态。",
  sections:[
- s('definition','An isolated point is a member with a private window','先是成员，再有局部独处','集合外远离的位置不叫孤立点。',
- {"type":"p","text":"在整数温度档位组成的集合中，档位 3 附近半径小于 1 的窗口只遇到 3 自己。温度 3.5 附近也可能没有整数，却不能因此称它为整数集合的孤立点。"},
-        {"type":"p","text":"isolated point 必须先属于 A，再存在一个邻域与 A 的交恰为自身。不是成员的位置，不能仅凭附近空荡就获得这个名称。"},
-        callout('Isolated point',String.raw`A point a is isolated in A if $a\in A$ and ∃$r>0$, $B_r(a)\cap A=\{a\}$. Equivalently, the isolated points are $A\setminus A'$.`),
- p(String.raw`对成员 a，不是聚点等价于存在去心球不遇到 A，再加回中心就得到交集 $\{a\}$。但若 $a\notin A$，即使附近完全没有 A，也不能叫 A 的孤立点。`)),
+ {
+  "id": "definition",
+  "title": "An isolated point is a member with a private window",
+  "zh": "先是成员，再有局部独处",
+  "summary": "集合外远离的位置不叫孤立点。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "在整数温度档位组成的集合中，档位 3 附近半径小于 1 的窗口只遇到 3 自己。温度 3.5 附近也可能没有整数，却不能因此称它为整数集合的孤立点。"
+    },
+    {
+      "type": "callout",
+      "title": "Isolated point",
+      "text": "A point a is isolated in A if $a\\in A$ and ∃$r>0$, $B_r(a)\\cap A=\\{a\\}$. Equivalently, the isolated points are $A\\setminus A'$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('roles','Every member is isolated or a limit point','两类对成员互斥且穷尽','附着点比这两类成员覆盖得更广。',
  p(String.raw`集合中的点总是附着点。若它还有别的成员可任意靠近，就是聚点；若没有，就存在隔离半径而成为孤立点。中心若不属于集合，还可能是外部聚点，或者完全不附着。`),
  table(['Position','Member','Adherence','Limit'],[['Isolated member','Yes','Yes','No'],['Accumulating member','Yes','Yes','Yes'],['External limit point','No','Yes','Yes'],['Outside closure','No','No','No']])),

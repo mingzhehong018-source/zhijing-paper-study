@@ -224,13 +224,34 @@ export const subsequenceLessons:DeepLesson[]=[
 },
 {
  id:'monotone-subsequence',minutes:26,sourcePages:[75,76],sourceRefs:['Proposition 7.20 and proof · printed pp.75–76','Teaching expansion: no-floor-index case and deterministic least-index selections'],
- lead:"整体可以上下杂乱，内部却总能选出一条不再来回的无限次序链。子列选择揭示了隐藏的有序结构。",
+ lead:"无论一串实数怎样上下乱跳，为什么总能只向后挑出一条不再来回的无限路线？证明的关键，是找出哪些位置此后再也不会被跌破。",
  sections:[
- s('statement','Every real sequence contains a monotone subsequence','不要求原列有界','结论单调不等于有限收敛。',
- {"type":"p","text":"面对任意无限实数记录，标记那些不低于所有后来项的位置。若这种位置无限多，可依次取出一条不增链；否则就能不断找到更高的后项。"},
-        {"type":"p","text":"这个二分构造建立 monotone subsequence，但并未保证有界或有限收敛。后续 BW 定理还要用范围控制，才能把单调链收住。"},
-        callout('Monotone subsequence theorem',String.raw`Every real sequence has a nondecreasing or nonincreasing subsequence. No boundedness assumption is required.`),
- p(String.raw`例如 $a_n=n$ 的所有子列都向后增大，可有单调子列却无有限收敛子列。后续 BW 还需有界性，把这条有序子列压在有限范围内。`)),
+ {
+  "id": "statement",
+  "title": "Every chaotic sequence contains an ordered route",
+  "zh": "留在某些位置，或不断找到更低的后来项",
+  "summary": "先按未来比较分类，不凭有限图形猜趋势。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "把满足aₙ≤所有后来项的位置叫作“地板指标”。如果这种位置无限多，按指标顺序把它们取出，数值自然非递减：前一个地板不高于后一个地板。"
+    },
+    {
+      "type": "p",
+      "text": "如果地板指标只有有限个，就选一个起点，使它之后不再有地板指标；若一个地板指标也没有，直接从开头选。此后每个位置后面都还能找到一个严格更低的项，于是可以一直向后、向下选择，得到严格递减子列。这两种情况覆盖全部可能。"
+    },
+    {
+      "type": "p",
+      "text": "因此总有非严格单调子列，不需要先假设有界。要进一步得到收敛，才须添加有界性；常数数列也提醒我们，不能把普遍结论擅自加强为“严格单调”。下面逐步写清每次选择为何还能继续。"
+    },
+    {
+      "type": "callout",
+      "title": "Monotone subsequence theorem",
+      "text": "Every real sequence has a nondecreasing or nonincreasing subsequence. No boundedness assumption is required.",
+      "tone": "insight"
+    }
+  ]
+},
  s('floor','A floor index is no larger than every future term','名称描述相对后段的位置','不是向下取整函数 floor。',
  m(String.raw`F=\{k\in\mathbb N:\ a_k\le a_m\text{ for every }m\ge k\}.`),
  p(String.raw`某个 k 属于 F，意味着从 k 往后没有更低的项。若 k 不在 F，则存在更晚 $m>k$ 满足 $a_m<a_k$；不能只说“还有更低项”却不保证指标确实更晚。`)),

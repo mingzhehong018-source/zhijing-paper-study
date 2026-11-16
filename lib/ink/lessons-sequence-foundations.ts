@@ -2,13 +2,30 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const sequenceFoundationLessons:DeepLesson[]=[
 {
  id:'sequence-definition',minutes:22,sourcePages:[68,68],sourceRefs:['Definition 7.1; Example 7.2 · printed p.68','Teaching expansion: index/value distinction, repeated terms and finite initial changes'],
- lead:"把数据按先后放好，顺序本身就成为信息。数列不只收集出现过哪些值，还记录每个位置究竟出现什么。",
+ lead:"两条记录出现过的数完全一样，为什么一条收敛，另一条却一直摇摆？数列保存的不只是“有什么”，还有“在哪一次出现”。",
  sections:[
- s('definition','A sequence is a function on the natural indices','本课程正指标从一开始','零指标递推需单独注明。',
- {"type":"p","text":"一次次记录排练后的误差，即使只反复出现两个读数，按不同顺序排列也可能有不同的长期行为。单看读数集合，会丢掉重复次数和先后关系。"},
-        {"type":"p","text":"sequence 是从自然数指标到数值的函数。n 表示位置，$a_n$ 表示该位置的值；指标不同允许数值相同，起点从零或一开始要事先声明。"},
-        callout('Real sequence',String.raw`A real sequence is a function $a:\mathbb N\to \mathbb R$, n↦$a_n$. We write $(a_n)_{n\in\mathbb N}$. The index n is an input position; $a_n$ is the value at that position. The range {$a_n$:$n\in \mathbb N$} is a set and forgets order and multiplicity.`),
- p(String.raw`若递推从 x₀ 开始，使用 N₀ 或明确 $n\ge 0$ 即可，不改变尾部极限结构。起点约定却会影响前几项公式与均值、乘积的写法，不能混用。`)),
+ {
+  "id": "definition",
+  "title": "The same values can tell different long-term stories",
+  "zh": "把记录变成集合，会丢掉哪些信息？",
+  "summary": "指标是位置，项是该位置上的值。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "比较1、0、0、0……与1、0、1、0……。两条记录的值域都是{0,1}，第一条却趋零，第二条始终来回。把它们都压成集合{0,1}以后，重复次数与先后位置消失了，长期行为也就无法恢复。"
+    },
+    {
+      "type": "p",
+      "text": "数列因此定义为从自然数位置到数值的函数：第n次输入是n，输出是aₙ。即使两项的数值相同，它们也可以位于不同位置。下面分别检查显式规则、递推规则与尾部，始终不把指标和数值混在一起。"
+    },
+    {
+      "type": "callout",
+      "title": "Real sequence",
+      "text": "A real sequence is a function $a:\\mathbb N\\to \\mathbb R$, n↦$a_n$. We write $(a_n)_{n\\in\\mathbb N}$. The index n is an input position; $a_n$ is the value at that position. The range {$a_n$:$n\\in \\mathbb N$} is a set and forgets order and multiplicity.",
+      "tone": "insight"
+    }
+  ]
+},
  s('repetition','Repeated values are still different terms','无限个指标可以只有一个值','集合版 BW 不能直接用于有限值域。',
  p(String.raw`常数列 $a_n$=1 有无限多个项，但值域为 $\{1\}$。交替列 $(-1)^n$ 的值域只有 $\{-1,1\}$，同样有无限多个项。数列长度由指标决定，不等于不同值的数量。`),
  p(String.raw`同一值域也可能有不同极限行为：$b_n=1/n$ 与把每个 $1/n$ 后面插入一个一的数列，值域都为 $\{1/n:n\in \mathbb N\}$，前者趋零，后者有无限多个一而不趋零。`)),
@@ -270,14 +287,32 @@ export const sequenceFoundationLessons:DeepLesson[]=[
 },
 {
  id:'sequence-infinity',minutes:25,sourcePages:[68,69],sourceRefs:['Definition 7.3(ii)–(iv); Example 7.5(2) · printed pp.68–69','Teaching expansion: unboundedness versus tail escape and signed versus unsigned infinity'],
- lead:"越过一次高位与最终一直待在任意高位之上不同。趋于无穷对整段尾部作出后者的保证。",
+ lead:"记录会超过任何高度，却仍可能不趋于无穷。区别不在最高冲过哪里，而在后来还会不会回来。",
  sections:[
- s('definitions','Replace error bands by arbitrary height thresholds','高度先给，尾部起点后给','无穷不是某一项的值。',
- {"type":"p","text":"设想读数依次为 1、0、2、0、3、0……。它会超过任意高度，却总回到零，所以无上界并不等于趋于正无穷。"},
-        {"type":"p","text":"$a_n\\to+\\infty$ 要求给定任意阈值后，全部足够晚的项都超过它。负无穷与绝对值趋于无穷也要分别表达，不把三种行为混成一个标签。"},
-        m(String.raw`a_n\to+\infty\iff\forall H>0\ \exists N\ \forall n\ge N:\ a_n>H.`),
- m(String.raw`a_n\to-\infty\iff\forall H>0\ \exists N\ \forall n\ge N:\ a_n<-H.`),
- p(String.raw`讲义另用 |$a_n$|→+∞ 表示无符号无穷或狭义 divergent。每一项仍是普通实数，指标 $n=\infty $ 不是允许代入的位置。`)),
+ {
+  "id": "definitions",
+  "title": "Arbitrarily high does not mean eventually high",
+  "zh": "无界只保证能超过，趋无穷还保证最终不再落回",
+  "summary": "把“存在一个大项”与“全部足够晚的项都大”分开。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "看1、0、2、0、3、0……。给再高的阈值，总能找到超过它的项，所以数列无上界；但无论从哪一天开始看，后来总还有零。它没能最终留在任意高阈值之上。"
+    },
+    {
+      "type": "math",
+      "tex": "a_n\\to+\\infty\\iff\\forall H>0\\ \\exists N\\ \\forall n\\ge N:\\ a_n>H."
+    },
+    {
+      "type": "math",
+      "tex": "a_n\\to-\\infty\\iff\\forall H>0\\ \\exists N\\ \\forall n\\ge N:\\ a_n<-H."
+    },
+    {
+      "type": "p",
+      "text": "作为对比，1、2、3……才对每个H都有一个从此以后全部合格的N。∞不是另一个实数终点，这份定义记录的是整段尾部跨过每个有限阈值的方式。绝对值趋无穷还可能正负交替，符号要另行检查。"
+    }
+  ]
+},
  s('proof','The natural sequence escapes every finite height','AP 再配合尾部顺序','只证明无上界还差整个尾部。',
  proof('The natural numbers tend to positive infinity',String.raw`Let $a_n=n$.`,String.raw`Prove $a_n\to+\infty$.`,[
  {title:'Choose the threshold index',body:String.raw`Given H>0, AP gives $N\in \mathbb N$ with $N>H$.`,why:'先击败指定高度，而非要求一个自然数超过所有实数。'},
@@ -327,13 +362,34 @@ export const sequenceFoundationLessons:DeepLesson[]=[
 },
 {
  id:'convergent-bounded',minutes:23,sourcePages:[70,70],sourceRefs:['Property (iv); Remark 7.6 · printed p.70','Teaching expansion: empty finite heads, finite versus local control and counterexamples'],
- lead:"如果长期稳定在有限目标附近，尾部就受到控制；前面再夸张，只要只有有限项，也还能装进一个共同范围。",
+ lead:"第一项突然大到一百万，为什么数列仍可以收敛到零？极限允许有限次离谱，但有界性必须把这些离谱也一起装进去。",
  sections:[
- s('statement','Finite convergence gives a bound for every term','结论不只是最终有界','界可以依赖整条固定数列。',
- {"type":"p","text":"设想第一条读数为一百万，之后逐渐趋向 2。整个数列仍可有界，因为那一次大读数只是一个有限值；收敛并不意味着所有项一开始就接近目标。"},
-        {"type":"p","text":"先用固定误差控制 tail，再对有限 prefix 取最大绝对值，与尾部的界合并。共同界可以依赖整条数列，却不能随当前指标改变。"},
-        callout('Convergent implies bounded',String.raw`If $a_n\to L$∈R, then there exists $M>0$ with $|a_n|\le M$ for every $n\in \mathbb N$.`),
- p(String.raw`这不是说所有收敛数列共享一个共同界。不同数列可有不同前项和目标，M 可以随固定数列改变；它只不能随当前要检查的指标 n 改变。`)),
+ {
+  "id": "statement",
+  "title": "One enormous early value does not prevent convergence",
+  "zh": "尾部稳定以后，怎样接住前面的例外？",
+  "summary": "有限前段可以夸张，却仍只有有限多个有限值。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "令a₁=10⁶，n≥2时aₙ=1/n。这一列趋零，第一项并未被删掉；收敛只要求从某个位置以后都进入目标误差带。整个数列也仍有界，一百万就足以控制全部项。"
+    },
+    {
+      "type": "p",
+      "text": "一般证明也分两段：先用收敛把尾部放进(L−1,L+1)，再把前面有限项的绝对值与|L|+1一起取最大值。有限前段可能提高共同上界，却不会让它变成无穷。"
+    },
+    {
+      "type": "p",
+      "text": "这不是声称前段无关紧要，而是区分它影响什么：有限改项可以改变全局界，却不改变已有的极限。反过来，只知道有界仍无法排除持续振荡。"
+    },
+    {
+      "type": "callout",
+      "title": "Convergent implies bounded",
+      "text": "If $a_n\\to L$∈R, then there exists $M>0$ with $|a_n|\\le M$ for every $n\\in \\mathbb N$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('proof','Bound the tail and absorb the finite head','ε取一，最大值只对有限候选取','N=1 的空前段也自然覆盖。',
  proof('A global bound from convergence',String.raw`Assume $a_n\to L$.`,String.raw`Construct one M bounding all terms.`,[
  {title:'Control the tail with one tolerance',body:String.raw`Choose N such that $n\ge N$ implies $|a_n-L|<1$. Then |$a_n$|<|L|+1 for all $n\ge N$.`,why:'有界性只需一个固定精度，不必处理所有 ε。'},
@@ -388,13 +444,34 @@ export const sequenceFoundationLessons:DeepLesson[]=[
 },
 {
  id:'transference',minutes:30,sourcePages:[71,72],sourceRefs:['Theorem 7.7; Remark 7.8; Example 7.9 · printed pp.71–72','Teaching expansion: all versus one test sequence, accumulation requirement and continuity variant'],
- lead:"一个函数如果在附近确有共同趋势，就应经得起每一种合法逼近路径。只挑一条顺眼路径，可能把其他行为漏掉。",
+ lead:"试了一条逼近路线，函数表现很好；试一千条也都很好，为什么仍不能直接宣布极限存在？你要排除的，是所有可能藏在窗口里的坏路线。",
  sections:[
- s('theorem','Every approaching sequence must preserve the same target','输入在域内，而且必须避开中心','聚点保证这种测试不是空话。',
- {"type":"p","text":"对零附近的模型，沿正输入趋近看到一种结果，沿负输入却可能看到另一种。有限几条抽样路径只能提示结论，不能替代“所有逼近数列”的要求。"},
-        {"type":"p","text":"sequential criterion 用所有位于定义域、避开中心并趋向 a 的 $x_n$ 检验 f($x_n$)。一个坏路径就能否定极限，所有路径同目标才给完整刻画。"},
-        callout('Transference principle',String.raw`Let $f:A\to \mathbb R$, $a\in A'$ and L∈R. Then $\lim_{x\to a}f(x)=L$ iff for every sequence $x_n\in A\setminus \{a\}$ with $x_n\to a$, one has $f(x_n)\to L$.`),
- p(String.raw`输入测试数列可以依赖 f 与目标，但必须逐项合法。若允许 $x_n$=a，原函数可能没定义中心，或中心值与去心目标不同，就会错误加强命题。`)),
+ {
+  "id": "theorem",
+  "title": "Many successful paths are still not every path",
+  "zh": "一条坏路径足以推翻，一批好路径未必证明",
+  "summary": "数列判别法翻译的是全称保证，不是采样经验。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "对Dirichlet函数，若只沿1/n这类有理数靠近零，输出始终为1；沿√2/n这类无理数靠近零，输出却始终为0。同一个目标位置，两条合法路线已经足以暴露分裂。"
+    },
+    {
+      "type": "p",
+      "text": "但只找到一条好路线并不能确定函数极限。Transference principle要求每一条定义域内、避开中心且趋向a的数列，都让输出趋向同一个L。"
+    },
+    {
+      "type": "p",
+      "text": "为什么检验所有数列就够？若函数的窗口保证失败，就有一个固定坏精度，在每个1/n窗口里都能选出坏输入；这些坏输入本身组成一条打破结论的路线。下面证明两个方向，让“所有路线”与ε–δ真正等价。"
+    },
+    {
+      "type": "callout",
+      "title": "Transference principle",
+      "text": "Let $f:A\\to \\mathbb R$, $a\\in A'$ and L∈R. Then $\\lim_{x\\to a}f(x)=L$ iff for every sequence $x_n\\in A\\setminus \\{a\\}$ with $x_n\\to a$, one has $f(x_n)\\to L$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('forward','Feed the function radius into the sequence tolerance','ε→δ→N 是完整依赖','不能漏掉去心条件。',
  proof('Function limit implies all sequential tests',String.raw`Assume $f(x)$→L as x→a and let $x_n\in A\setminus \{a\}$, $x_n\to a$.`,String.raw`Show $f(x_n)\to L$.`,[
  {title:'Obtain a function window',body:String.raw`For $\varepsilon >0$ choose δ>0 such that x∈A and 0<|x−a|<δ imply |$f(x)$−L|<ε.`,why:'先把所需输出精度换成输入距离要求。'},
@@ -449,13 +526,34 @@ export const sequenceFoundationLessons:DeepLesson[]=[
 },
 {
  id:'sequence-powers',minutes:28,sourcePages:[72,73],sourceRefs:['§7.1 Powers; Example 7.10 · printed pp.72–73','Teaching expansion: explicit real-power construction dependency, zero/negative bases and elementary contrasting 1^∞ examples'],
- lead:"底数与指数都在变化时，分别稳定还不够随意代入。正底数让变化能够通过对数被拆成可控制的乘积。",
+ lead:"底数越来越接近1，为什么重复乘很多次之后，结果仍不接近1？先看指数有没有也跑向无穷，才能判断能不能直接代入。",
  sections:[
- s('statement','Positive bases and finite limits allow continuous powers','一般实数幂先定义为 exp(y log x)','不能默默把负底数带入。',
- {"type":"p","text":"设想增长模型每期采用不同的正倍率与不同累计时长。总倍率可写成 $a_n$ 的 $b_n$ 次幂，但若底数逼近零或允许负数，就不能沿用同一套实数幂连续性结论。"},
-        {"type":"p","text":"在底数趋向正实数、指数趋向有限值等既定条件下，用 exp($b_n$ log $a_n$) 组织极限。此处调用已建立的幂结构，不把未定式直接当成普通幂计算。"},
-        callout('Finite power rule',String.raw`Assume the standard exp and log construction and their continuity have been established. If $a_n>0$, $a_n\to A>0$ and $b_n\to B$∈R, then $a_n^{b_n}$→A^B, where x^y=$\exp (y \log  x)$ for x>0.`),
- p(String.raw`此结论调用标准实指数幂结构，完整构造在本站后面的指数与对数专章展开。它不是用幂法则来反过来证明尚未存在的 log，也不包含零底数或任意负底数。`)),
+ {
+  "id": "statement",
+  "title": "A base approaching one does not settle a growing power",
+  "zh": "单次变化小，不等于重复之后的变化小",
+  "summary": "有限指数规则与1的无穷次幂，是不同的问题。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "经典例子是(1+1/n)ⁿ：每个因子趋近1，重复次数却同时增加，整个倍率趋向exp(1)，并非1。错误不在幂运算本身，而在套用了一个要求指数也有有限极限的定理。"
+    },
+    {
+      "type": "math",
+      "tex": "a_n^{b_n}=\\exp(b_n\\log a_n)\\qquad(a_n>0)."
+    },
+    {
+      "type": "p",
+      "text": "这份改写把问题变成看得见的竞争：log aₙ有多小，bₙ有多大，它们的乘积最终怎样。若aₙ→A>0且bₙ→B为有限实数，连续性允许直接得到Aᴮ；若指数无界，或底数逼近零，就要另外估计，不能靠1^∞之类标签决定结局。"
+    },
+    {
+      "type": "callout",
+      "title": "Finite power rule",
+      "text": "Assume the standard exp and log construction and their continuity have been established. If $a_n>0$, $a_n\\to A>0$ and $b_n\\to B$∈R, then $a_n^{b_n}$→A^B, where x^y=$\\exp (y \\log  x)$ for x>0.",
+      "tone": "insight"
+    }
+  ]
+},
  s('proof','Convert the varying exponent into an ordinary product','log、乘积、exp 三步传递','每次调用都有独立连续性前提。',
  proof('Finite real-power limits',String.raw`Use $a_n>0$, $a_n\to A>0$, $b_n\to B$ and the established standard exp/log properties.`,String.raw`Show $a_n^{b_n}$→A^B.`,[
  {title:'Take logarithms on the legal positive domain',body:String.raw`Continuity of log at A gives $\log  a_n\to \log  A$.`,why:'正底数保证逐项有定义，A>0 保证目标不在对数域外。'},

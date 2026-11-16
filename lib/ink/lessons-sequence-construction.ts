@@ -401,13 +401,34 @@ export const sequenceConstructionLessons:DeepLesson[]=[
 },
 {
  id:'ratio-root',minutes:26,sourcePages:[73,73],sourceRefs:['Corollary 7.14 · printed p.73 (proof supplied as teaching expansion)','Teaching expansion: exact initial-factor encoding, zero limit and converse counterexample'],
- lead:"相邻两步的倍率描述局部增长，而 n 次根描述从起点算起的平均增长。适当条件下，局部倍率的极限决定长期平均。",
+ lead:"一个模型比另一个始终大一千倍，为什么它们的长期“每步增长尺度”却可以完全相同？固定的起点优势，会在开n次根时逐渐淡去。",
  sections:[
- s('statement','A convergent positive ratio determines the root scale','根指数与当前项指标相同','允许有限比值极限为零。',
- {"type":"p","text":"若正数量连续乘以越来越接近 2 的倍率，前面少数特殊倍率只构成固定因子；开 n 次根后，这个固定因子的影响逐渐淡去。"},
-        {"type":"p","text":"先明确 $a_n$>0 及相邻比的有限极限，再把比值连乘还原为原项，通过几何平均建立 root limit。反方向不能仅凭相似外形断言，因为平均可能掩盖局部摆动。"},
-        callout('Ratio-to-root criterion',String.raw`If $a_n>0$ and $a_{n+1}/a_n\to L$∈$[0,\infty )$, then $a_n^{1/n}\to L$. This is a statement about a sequence's root scale, not by itself a series-convergence test.`),
- p(String.raw`正项保证比值与根都在合法实域内。若 $L=0$，仍可使用前篇已单独建立的零极限几何平均，不能以 log L 作证明。`)),
+ {
+  "id": "statement",
+  "title": "A thousand-fold head start can share the same root scale",
+  "zh": "相邻倍率，与从起点累计的平均倍率如何接上？",
+  "summary": "把每一步的比值乘回原来的总量。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "取aₙ=1000·2ⁿ。它比2ⁿ始终大1000倍，前者每步倍率却同样是2；开n次根得到 $2\\cdot1000^{1/n}$，最后也趋向2。大小优势没有消失，被平均到越来越多步后的影响却消失了。"
+    },
+    {
+      "type": "math",
+      "tex": "a_n=a_1\\prod_{k=1}^{n-1}\\frac{a_{k+1}}{a_k},\\qquad a_n^{1/n}=\\left(a_1\\prod_{k=1}^{n-1}\\frac{a_{k+1}}{a_k}\\right)^{1/n}."
+    },
+    {
+      "type": "p",
+      "text": "这个精确乘积有n个正因子：首项加n−1个相邻比值。若这些比值趋向L，几何平均定理便把局部倍率的目标传给总量的根尺度。下面同时处理L=0，并说明反过来从根尺度稳定推比值稳定，为什么未必成立。"
+    },
+    {
+      "type": "callout",
+      "title": "Ratio-to-root criterion",
+      "text": "If $a_n>0$ and $a_{n+1}/a_n\\to L$∈$[0,\\infty )$, then $a_n^{1/n}\\to L$. This is a statement about a sequence's root scale, not by itself a series-convergence test.",
+      "tone": "insight"
+    }
+  ]
+},
  s('encoding','Encode the first term and all later ratios','不要把初始因子无故删掉','用 n 个因子恢复第 n 项。',
  m(String.raw`b_1=a_1,\qquad b_n=\frac{a_n}{a_{n-1}}\ (n\ge2),\qquad\prod_{k=1}^n b_k=a_n.`),
  p(String.raw`对 $n\ge 2$，$b_n$ 是原相邻比值数列平移一个指标，因此 $b_n\to L$。有限首项 b₁ 不影响这个极限，却在精确乘积里不可省，否则恢复的是 $a_n$/a₁。`)),

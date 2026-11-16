@@ -213,13 +213,34 @@ export const seriesFoundationLessons:DeepLesson[]=[
 },
 {
  id:'geometric-series',minutes:26,sourcePages:[80,81],sourceRefs:['Example 8.4 · printed pp.80–81','Teaching expansion: negative ratios, zero ratio and boundary classification'],
- lead:"每次都只取上一次的固定比例，累计量可能被一个有限目标收住。关键在于倍率的绝对值，而不是有没有无限多次。",
+ lead:"每次只走剩余距离的一半，任何有限一步都没到终点，为什么无穷和仍等于整段距离？极限不是偷偷把某一步改成了“到达”。",
  sections:[
- s('statement','A real geometric series converges exactly when |r|<1','负公比同样包含在内','从零开始时首项规定为一。',
- {"type":"p","text":"设想第一笔支出为 1，之后每笔减半，有限累计依次为 1、1.5、1.75……。持续相加仍会趋向 2；若每次反号，累计则可能在目标两侧交替靠近。"},
-        {"type":"p","text":"先对有限和乘公比并相减，求出精确公式，再研究余项。非零首项时，公比的绝对值小于 1 才保证收敛；全零首项与 r=±1 等边界另行说明。"},
-        callout('Geometric series',String.raw`For real r, set the zeroth term to 1 and later terms to $r^{n}$. Then $\sum_{n=0}^{\infty}r^n$ converges iff $|r|<1$, and its sum is 1/(1−r). At $r=0$ the series is 1+0+0+⋯; no separate arithmetic meaning of $0^{0}$ is needed.`),
- p(String.raw`讲义主要展示 $0<r<1$。本篇把负公比、零与 ±1 的边界完整展开，避免将“$r<1$”错误地省成没有绝对值的普遍条件。`)),
+ {
+  "id": "statement",
+  "title": "Never reached in finitely many steps, exact in the limit",
+  "zh": "有限阶段留下尾巴，极限检查尾巴能否消失",
+  "summary": "先算清截断，再谈无限累计。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "从0走向1，依次走1/2、1/4、1/8……。前N步位置精确为1−2⁻ᴺ，始终小于1；剩余距离2⁻ᴺ却能小于任意给定正误差。这就是累计趋向1，并不要求存在一个有限编号的最后一步踩到1。"
+    },
+    {
+      "type": "math",
+      "tex": "\\sum_{n=1}^{N}\\frac1{2^n}=1-2^{-N}\\to1."
+    },
+    {
+      "type": "p",
+      "text": "一般的等比级数从第0项1开始时，和在|r|<1下为1/(1−r)。起点换掉，数值也要调整；公比为负还会改变接近方向。下面先推有限恒等式，再按r的范围检查尾项是否真的趋零。"
+    },
+    {
+      "type": "callout",
+      "title": "Geometric series",
+      "text": "For real r, set the zeroth term to 1 and later terms to $r^{n}$. Then $\\sum_{n=0}^{\\infty}r^n$ converges iff $|r|<1$, and its sum is 1/(1−r). At $r=0$ the series is 1+0+0+⋯; no separate arithmetic meaning of $0^{0}$ is needed.",
+      "tone": "insight"
+    }
+  ]
+},
  s('finite','Derive the finite identity before using an infinite sum','只在有限项之间相减','r=1 的分母例外先保留。',
  proof('Finite geometric sum',String.raw`Let $S_m=1+r+\cdots +r^m$ for $m\ge 0$.`,String.raw`Derive $S_m=(1-r^{m+1})/(1-r)$ when $r\ne 1$.`,[
  {title:'Shift by multiplication',body:String.raw`rS_m=r+r²+⋯+r^{m+1}.`,why:'这是两个有限和，逐项相减无需收敛前提。'},
@@ -242,13 +263,34 @@ export const seriesFoundationLessons:DeepLesson[]=[
 },
 {
  id:'harmonic-series',minutes:25,sourcePages:[81,81],sourceRefs:['Example 8.5; Remark 8.9 · printed p.81','Teaching expansion: weak block inequalities, full-tail escape and fixed-length versus variable-length tails'],
- lead:"每次增加都比上次少，仍可能无止境积累。调和级数让“单次趋零”与“总量有限”的差距显露出来。",
+ lead:"到第百万项，每一项已经小得几乎看不见，为什么后面仍能继续攒出任意大的总量？单项缩小了，参与相加的数量却还能跟着增加。",
  sections:[
- s('statement','Vanishing increments can accumulate without bound','通项与部分和重新分清','这是必要条件逆命题失败的基础反例。',
- {"type":"p","text":"设想理想化费用依次为 1、1/2、1/3……，忽略货币最小单位。把第 2 项、第 3 到 4 项、第 5 到 8 项逐块看，每块都有至少半个单位的贡献。"},
-        {"type":"p","text":"各块长度翻倍，单项虽然下降，整块贡献却不消失。无限多个固定正贡献让部分和无界；再用正项带来的单调性得到趋向正无穷。"},
-        callout('Harmonic divergence',String.raw`The harmonic series $\sum_{n=1}^{\infty}1/n$ has partial sums $H_n\to +\infty $, although $1/n\to 0$.`),
- p(String.raw`单项小只说明后续每次增加得少，不说明无限多个小增量的总量有限。需要比较整段尾和，而不是只看相邻部分和之差。`)),
+ {
+  "id": "statement",
+  "title": "Tiny terms can retain a fixed amount per block",
+  "zh": "越往后看，每一整块仍有不可忽略的贡献",
+  "summary": "别把固定几个小项，误当成任意长尾巴都小。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "对1+1/2+1/3+⋯，从第n+1项加到第2n项：这里有n项，每项都至少为1/(2n)，整段就至少为1/2。即使n是一百万，甚至再大，这个下界仍不改变。"
+    },
+    {
+      "type": "math",
+      "tex": "\\sum_{k=n+1}^{2n}\\frac1k\\ge n\\cdot\\frac1{2n}=\\frac12."
+    },
+    {
+      "type": "p",
+      "text": "继续按倍增位置分块，每一新块都至少再加半个单位，无限多块便无法被一个有限总额挡住。通项趋零没有失败；失败的是把通项信息直接升级成总和信息。下面把分块下界传给全部足够晚的部分和，而不只证明某几个特殊位置很大。"
+    },
+    {
+      "type": "callout",
+      "title": "Harmonic divergence",
+      "text": "The harmonic series $\\sum_{n=1}^{\\infty}1/n$ has partial sums $H_n\\to +\\infty $, although $1/n\\to 0$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('blocks','A dyadic block contains enough small terms to retain fixed mass','第 k 块的项数与最小项相配','使用≥而非对每块强写严格大于。',
  m(String.raw`\sum_{n=2^{k-1}+1}^{2^k}\frac1n\ \ge\ 2^{k-1}\frac1{2^k}=\frac12\qquad(k\ge1).`),
  p(String.raw`这一块有 $2^{k-1}$ 项，每项至少 $1/2^k$。第一块可能恰好等于一半，非严格不等式已经足够给无界结论，不必为了“增长”强求每块严格超过。`)),
@@ -339,13 +381,34 @@ export const seriesFoundationLessons:DeepLesson[]=[
 },
 {
  id:'series-cauchy',minutes:25,sourcePages:[81,81],sourceRefs:['Proposition 8.6; Remark 8.7 · printed p.81','Teaching expansion: all tail lengths, exact index shift and the empty tail'],
- lead:"判断累计总量是否稳定，不能只看下一笔有多小；必须控制从任意晚的起点出发，任意长一段的总变化。",
+ lead:"后面任意固定100项都已经很小，为什么整个尾部仍可能积不住？你控制了长度100，却还没有控制所有可能的长度。",
  sections:[
- s('statement','Every sufficiently late finite tail must be uniformly small','起点与终点都可独立后移','不是只检查几个相邻项。',
- {"type":"p","text":"理想化支出 1/n 每笔趋零，但从第 n+1 笔到第 2n 笔，总支出至少为 1/2。起点再晚，仍有一整段产生不可忽略的变化。"},
-        {"type":"p","text":"series Cauchy condition 检查所有足够晚的有限尾和，共用同一个 N。尾部长度可以任意大，N 不能看过长度后再另选。"},
-        callout('Cauchy criterion for series in R',String.raw`The series $\sum a_n$ converges iff $\forall\varepsilon>0\ \exists N\ \forall m\ge n\ge N:\ |\sum_{k=n+1}^{m}a_k|<\varepsilon$. When $m=n$ the empty sum is 0.`),
- p(String.raw`同一个 N 需要对所有 $m\ge n\ge N$ 有效。m−n 可以很大，不能让 N 再依赖选出的尾部长度。`)),
+ {
+  "id": "statement",
+  "title": "A small fixed window is not a small entire tail",
+  "zh": "起点任意晚，终点也必须任意远",
+  "summary": "Cauchy条件把整段累计的误差一次管住。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "在调和级数中，第n项之后固定100项的和不超过100/(n+1)，会趋零。可把长度换成n，从n+1加到2n，又至少得到1/2。局部小窗口越来越平静，不能阻止更长的一段留下固定变化。"
+    },
+    {
+      "type": "math",
+      "tex": "\\sum_{k=n+1}^{n+100}\\frac1k\\le\\frac{100}{n+1}\\to0,\\qquad\\sum_{k=n+1}^{2n}\\frac1k\\ge\\frac12."
+    },
+    {
+      "type": "p",
+      "text": "正确保证要求：给定ε后，先选一个N，随后任何m≥n≥N的有限尾和都小于ε，终点m可以离起点多远都行。把尾和写成部分和之差，就得到数列Cauchy条件；在实数中，它足以保证存在一个有限总和。"
+    },
+    {
+      "type": "callout",
+      "title": "Cauchy criterion for series in R",
+      "text": "The series $\\sum a_n$ converges iff $\\forall\\varepsilon>0\\ \\exists N\\ \\forall m\\ge n\\ge N:\\ |\\sum_{k=n+1}^{m}a_k|<\\varepsilon$. When $m=n$ the empty sum is 0.",
+      "tone": "insight"
+    }
+  ]
+},
  s('proof','A finite tail is exactly a difference of partial sums','应用的是实数 Cauchy 收敛准则','没有新的神秘无穷运算。',
  proof('Equivalence with partial-sum convergence',String.raw`Let $s_n=\sum _{k=1}^n$ $a_k$.`,String.raw`Prove the displayed series criterion.`,[
  {title:'Identify the finite difference',body:String.raw`For $m\ge n$, $s_m-s_n=\sum _{k=n+1}^{m}a_k$. Thus the displayed condition controls every ordered pair of late partial sums.`,why:'先得到精确有限等式，再转成距离条件。'},
@@ -368,13 +431,30 @@ export const seriesFoundationLessons:DeepLesson[]=[
 },
 {
  id:'term-test',minutes:23,sourcePages:[81,82],sourceRefs:['Corollary 8.8; Remarks 8.9–8.10 · printed pp.81–82','Teaching expansion: partial-sum difference proof and divergence classification'],
- lead:"总账若真的稳定，新增的一笔必须趋零；但每笔趋零，只完成了必要检查，还没有证明总账稳定。",
+ lead:"通项不趋零，可以立即排除收敛；通项趋零，却还不能批准收敛。必要条件像一道否决检查，过关并不等于事情已经完成。",
  sections:[
- s('statement','Convergent series must have vanishing terms','单向必要条件','不是“小项就能加成有限数”。',
- {"type":"p","text":"账户累计额若相邻两期都趋向同一个有限数，两期之差自然趋零。反过来，调和费用每笔趋零，累计额却仍无界。"},
-        {"type":"p","text":"用 $a_n=s_n-s_{n-1}$ 从部分和极限推出通项极限。term test 可以凭不趋零直接否定收敛，却不能凭趋零直接宣布收敛。"},
-        callout('Necessary term condition',String.raw`If $\sum a_n$ converges, then $a_n\to 0$. Equivalently, if $a_n$ does not tend to 0, the series does not converge to a finite sum.`),
- p(String.raw`若通项没有极限、趋非零常数或趋无穷，都会违反必要条件。若通项恰好趋零，这条判别不提供正向结论。`)),
+ {
+  "id": "statement",
+  "title": "A failed term test decides; a passed one does not",
+  "zh": "先做便宜的排除，再寻找足够的收敛理由",
+  "summary": "把项aₙ与累计部分和Sₙ分清。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "若部分和 $S_n\\to S\\in\\mathbb R$，则相邻部分和也趋向同一个S，所以 $a_n=S_n-S_{n-1}\\to0$。这证明收敛必须满足通项趋零，没有证明反向。"
+    },
+    {
+      "type": "p",
+      "text": "1/n与1/n²都通过了通项检查，两个级数却一发散、一收敛。因此检验未通过时可以结束“是否有限收敛”的判断；通过时应继续检查尾部累计结构，而不是把必要条件当成最终答案。"
+    },
+    {
+      "type": "callout",
+      "title": "Necessary term condition",
+      "text": "If $\\sum a_n$ converges, then $a_n\\to 0$. Equivalently, if $a_n$ does not tend to 0, the series does not converge to a finite sum.",
+      "tone": "insight"
+    }
+  ]
+},
  s('proof','Successive partial sums have the same target','两项之差就是原增量','有限前项不影响极限。',
  proof('Convergence forces a_n→0',String.raw`Assume $s_n=\sum _{k=1}^n$ $a_k\to S\in R$.`,String.raw`Show $a_n\to 0$.`,[
  {title:'Shift the partial-sum index',body:String.raw`For $n\ge 2$, $s_{n-1}\to S$ as well, because a finite index shift preserves the limit.`,why:'相邻部分和是同一条收敛列的平移尾部。'},
@@ -396,13 +476,30 @@ export const seriesFoundationLessons:DeepLesson[]=[
 },
 {
  id:'series-algebra',minutes:25,sourcePages:[80,80],sourceRefs:['Definition 8.1 and Remark 8.2 · printed p.80','Teaching expansion: complete linearity and finite-change proofs; grouping and product boundaries'],
- lead:"两份已经有有限总额的无限账目，可以按固定比例合并；尚未存在的总额，不能先当普通数字加减。",
+ lead:"两列发散的项逐项抵消后可以全变成零，为什么仍不能说“两个无穷相减等于零”？合法的是每次有限截断的抵消，不是给不存在的总和补一个数。",
  sections:[
- s('linearity','Convergent series can be combined linearly','同一指标先逐项组合','两个有限和目标都要先存在。',
- {"type":"p","text":"若两列可累计支出分别收敛到 A、B，每期支出相加的累计就趋向 A+B。若两份总账各自发散，写出“无穷减无穷”并不等于得到了零。"},
-        {"type":"p","text":"先在每个有限截断处使用线性恒等式，再对部分和取极限。逐项相加保持配对顺序，不等于任意重排，也不包括未经证明的无限乘法规则。"},
-        callout('Linearity',String.raw`If $\sum a_n=A$ and $\sum b_n=B$ converge in R, then for $α,β\in R$ the series $\sum (αa_n+βb_n)$ converges to αA+βB.`),
- p(String.raw`固定系数可以为零或负数。这里的结论不包括将任意两个发散级数的“和”按普通数相加减，因为那两个有限目标还没有定义。`)),
+ {
+  "id": "linearity",
+  "title": "Termwise cancellation does not assign missing sums",
+  "zh": "先有有限等式，再传递已存在的极限",
+  "summary": "线性规则的前提，是两份总和已经各自存在。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "取aₙ=1、bₙ=−1，逐项相加确实恒为零；前N项也确实满足N+(−N)=0。但Σaₙ与Σbₙ没有有限实数和，不能把这条逐项事实写成两个有限总和之间的减法。"
+    },
+    {
+      "type": "p",
+      "text": "若两份级数原本分别收敛到A、B，情况才不同：先在每个有限截断上相加，再对已知存在的部分和极限用代数法则，就能得到A+B。下面沿这个次序证明线性，同时检查有限改项、分组和逐项乘法的边界。"
+    },
+    {
+      "type": "callout",
+      "title": "Linearity",
+      "text": "If $\\sum a_n=A$ and $\\sum b_n=B$ converge in R, then for $α,β\\in R$ the series $\\sum (αa_n+βb_n)$ converges to αA+βB.",
+      "tone": "insight"
+    }
+  ]
+},
  s('proof','Prove the finite identity and pass to known limits','没有交换无穷次操作','只有固定两个部分和数列。',
  proof('Linearity through partial sums',String.raw`Let $s_m=\sum _{n=1}^m$ $a_n\to A$ and $t_m=\sum _{n=1}^m$ $b_n\to B$.`,String.raw`Show $\sum (αa_n+βb_n)=αA+βB$.`,[
  {title:'Use finite distributivity',body:String.raw`The mth partial sum of the combined series is exactly $αs_m+βt_m$.`,why:'有限加法里分配与合并都合法。'},

@@ -31,13 +31,34 @@ export const positiveSeriesLessons:DeepLesson[]=[
 },
 {
  id:'comparison-test',minutes:26,sourcePages:[82,82],sourceRefs:['Theorem 8.12; Remark 8.13; Example 8.14 · printed p.82','Teaching expansion: both valid directions, eventual inequalities and signed failure'],
- lead:"当一个未知总量逐项不超过已知可控总量时，可以借来它的上界。比较法传递的是有方向的控制。",
+ lead:"一个小于发散级数的正项级数，为什么仍可能收敛？比较法不是看谁大就宣布结局，方向必须与已知信息对得上。",
  sections:[
- s('statement','Use an upper comparison for convergence and a lower one for divergence','前提是最终非负并同指标比较','两条方向不是任意互换。',
- {"type":"p","text":"假设每期成本 $a_n$ 都不超过一份已证明总额有限的预算分配 $b_n$，那么每个有限累计也不超过对应预算累计，最终总成本便受共同控制。"},
-        {"type":"p","text":"正项比较要求最终 0≤$a_n$≤$b_n$。用大者收敛控制小者，或用小者发散推动大者；把这两条箭头倒过来就会失去结论。"},
-        callout('Comparison test',String.raw`If $0\le a_n\le b_n$ for all sufficiently large n, then convergence of $\sum b_n$ implies convergence of $\sum a_n$. Divergence of $\sum a_n$ implies divergence of $\sum b_n$. In the nonnegative tails, divergence means partial sums tending to $+\infty $.`),
- p(String.raw`有限个早期项不影响收敛性，故只需最终比较。若没有非负下界，$a_n\le b_n$ 不能按同一方式约束小级数的大小。`)),
+ {
+  "id": "statement",
+  "title": "Being below a divergent series proves too little",
+  "zh": "收敛从大者往下传，发散从小者往上传",
+  "summary": "先知道哪边的结局，再看不等式能保证哪边。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "1/n²≤1/n，而左边级数收敛、右边发散。这一个例子已经否定两种偷步：小者收敛不能推出大者收敛，大者发散也不能推出小者发散。"
+    },
+    {
+      "type": "p",
+      "text": "对最终满足0≤aₙ≤bₙ的两列，真正可传递的是：大者的累计若有有限上界，小者也被罩住；小者累计若能超过任意高度，大者就更拦不住。这两条其实是同一保证的正向与逆否。"
+    },
+    {
+      "type": "p",
+      "text": "所以选择参照物之前，先明确你要证明收敛还是发散。下面把项的比较加到有限部分和上，依靠非负尾部的单调性完成论证；变号项不能只凭同一有符号不等式照搬。"
+    },
+    {
+      "type": "callout",
+      "title": "Comparison test",
+      "text": "If $0\\le a_n\\le b_n$ for all sufficiently large n, then convergence of $\\sum b_n$ implies convergence of $\\sum a_n$. Divergence of $\\sum a_n$ implies divergence of $\\sum b_n$. In the nonnegative tails, divergence means partial sums tending to $+\\infty $.",
+      "tone": "insight"
+    }
+  ]
+},
  s('proof','Transfer a bounded tail partial sum','先删有限前段，所有累计保持非负','再用前篇有界部分和判据。',
  proof('Convergence by an upper majorant',String.raw`Assume $0\le a_n\le b_n$ for $n\ge N$ and $\sum b_n$ converges.`,String.raw`Show $\sum a_n$ converges.`,[
  {title:'Compare the finite tail sums',body:String.raw`For $m\ge N$, $0\le \sum _{n=N}^m$ $a_n\le \sum _{n=N}^m$ $b_n$. The right tail partial sums converge and are bounded above by some C.`,why:'同指标有限和保留逐项次序，前段已被明确剔除。'},
@@ -132,13 +153,34 @@ export const positiveSeriesLessons:DeepLesson[]=[
 },
 {
  id:'limit-comparison',minutes:27,sourcePages:[83,83],sourceRefs:['Theorem 8.16 · printed p.83','Teaching expansion: explicit two-sided constants, zero/infinite-ratio implications and positivity checks'],
- lead:"两份支出的逐项比例若最终稳定在一个正有限数，长期尾部就只差有限倍数，收敛行为因此相同。",
+ lead:"一串复杂分数看不出怎么求和，为什么只算一个比值，就能把它的收敛性交给熟悉的级数？你不必知道每一项有多精确，只需知道尾部始终差不了几个倍数。",
  sections:[
- s('statement','A finite positive ratio gives the same convergence character','非零且有限两条件都不可省','逐项最终正保证比值有定义。',
- {"type":"p","text":"假设某项复杂成本与 1/n² 的比值趋向 3，那么足够晚时它能夹在两个固定正倍的 1/n² 之间。无需知道每期精确成本，就能借用参照级数。"},
-        {"type":"p","text":"positive finite ratio limit 给出双向比较。比例趋零或正无穷时不再自动得到同等结论，要按能够建立的那一侧不等式判断。"},
-        callout('Limit comparison test',String.raw`Let $a_n,b_n$ be eventually positive and $a_n/b_n\to c$ with $0<c<\infty $. Then $\sum a_n$ converges iff $\sum b_n$ converges.`),
- p(String.raw`因比值非负，若它有非零有限目标就必为正。写 $c\ne 0$ 时仍应说明是有限实数极限，不能把 $c=\infty $ 混进该等价结论。`)),
+ {
+  "id": "statement",
+  "title": "An awkward formula can share a simple convergence scale",
+  "zh": "比值趋向正有限常数，产生两边都有效的控制",
+  "summary": "等价的是收敛行为，不是总和数值。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "例如aₙ=(3n+1)/(n³+5)，直接求和并不明显；拿bₙ=1/n²作参照，比值却很干净："
+    },
+    {
+      "type": "math",
+      "tex": "\\frac{a_n}{b_n}=\\frac{3n^3+n^2}{n^3+5}\\to3."
+    },
+    {
+      "type": "p",
+      "text": "于是足够晚时，aₙ既不超过bₙ的某个固定倍数，也不低于另一个正倍数；两个方向的比较把收敛性绑定起来。这里得到a的级数收敛，不是得到它的和等于参照和的3倍。若比例极限为0或无穷，其中一边的控制会消失，必须另看可用方向。"
+    },
+    {
+      "type": "callout",
+      "title": "Limit comparison test",
+      "text": "Let $a_n,b_n$ be eventually positive and $a_n/b_n\\to c$ with $0<c<\\infty $. Then $\\sum a_n$ converges iff $\\sum b_n$ converges.",
+      "tone": "insight"
+    }
+  ]
+},
  s('proof','Convert ratio convergence into two fixed comparisons','误差取 c/2 留出正下界','再分别传递两个方向。',
  proof('Two-sided comparison from a positive ratio limit',String.raw`Assume $a_n/b_n\to c\in (0,\infty )$ with positive tails.`,String.raw`Prove the two series are simultaneously convergent or divergent.`,[
  {title:'Find fixed multiplicative bounds',body:String.raw`Eventually $|a_n/b_n-c|<c/2$, hence (c/2)b_n<a_n<(3c/2)b_n≤2cb_n.`,why:'正比值目标提供两侧严格正的比较常数。'},

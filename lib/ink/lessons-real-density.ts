@@ -2,13 +2,34 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const realDensityLessons:DeepLesson[]=[
 {
  id:'archimedean',minutes:27,sourcePages:[28,28],sourceRefs:['Consequence (iii), Archimedean property · printed p.28','Teaching expansion: equivalent quantifier forms, small scales and completeness boundary'],
- lead:"任意小的正步长，只要允许足够多次累积，都能跨过任意给定的有限距离。阿基米德性质连接微小尺度与整数计数。",
+ lead:"一步再小，只要每次都走同样长，就能在有限步后超过任意给定的有限距离。为什么换成“每步都正”以后，这个保证就不成立了？",
  sections:[
- s('forms','Large indices and small scales express the same property','大自然数与小倒数是两种视角','每个给定目标可用自己的指标回应。',
- {"type":"p","text":"设想每一步都走固定的正距离 h，无论 h 多小，要超过有限距离 d，总能找到某个有限步数 n 使 nh>d。若步长每次变化，这就已不是同一条命题。"},
-        {"type":"p","text":"先固定 h>0 与 d，再选依赖它们的自然数 n。这条性质也允许用 1/n 压到任意正误差之下，为密度和极限中的整数选择提供依据。"},
-        callout('Archimedean property',String.raw`For every M∈R there exists $n\in \mathbb N$ with $n>M$. Equivalent forms are: for $a>0$ and $b>0$ some n satisfies $na>b$; and for every $\varepsilon >0$ some n satisfies $0<1/n<\varepsilon $.`),
- p(String.raw`这里没有一个固定 n 适用于全部 M 或全部正 ε。将量词交换成存在 n 对每个 ε 都满足，就会要求一个严格正的 1/n 小于自己一半，不可能。`)),
+ {
+  "id": "forms",
+  "title": "A tiny fixed step can cross any finite distance",
+  "zh": "固定正步长，与不断缩小的步长不同",
+  "summary": "小尺度如何与足够大的自然数接起来。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "固定h>0，要超过距离d>0，只需求一个自然数n>d/h。h可以极小，所需n也许极大，但仍是有限编号。阿基米德性质保证这样的n总存在，而不是只对常见大小的阈值有效。"
+    },
+    {
+      "type": "math",
+      "tex": "\\forall h>0\\ \\forall d>0\\ \\exists n\\in\\mathbb N:\\ nh>d."
+    },
+    {
+      "type": "p",
+      "text": "若步长改成1/2、1/4、1/8……，前N步的总长度是1−2⁻ᴺ，始终不到1；每步都正，已经不足以越过2。定理里的“同一个h”因此是实质条件。把阈值换成1/ε，又得到另一个常用面孔：能找到小于任意正精度的1/n。"
+    },
+    {
+      "type": "callout",
+      "title": "Archimedean property",
+      "text": "For every M∈R there exists $n\\in \\mathbb N$ with $n>M$. Equivalent forms are: for $a>0$ and $b>0$ some n satisfies $na>b$; and for every $\\varepsilon >0$ some n satisfies $0<1/n<\\varepsilon $.",
+      "tone": "insight"
+    }
+  ]
+},
  s('equivalence','Derive the different forms','用正数除法和倒数联系量词','每个分母与不等号方向都要合法。',
  proof('Equivalent Archimedean formulations',String.raw`Work in an ordered field with its embedded positive integers.`,String.raw`Relate unbounded naturals, positive-step domination and arbitrarily small reciprocals.`,[
  {title:'Unbounded indices give domination',body:String.raw`Given a,$b>0$, choose $n>b/a$. Multiplication by the positive a gives $na>b$.`,why:'先除出所需次数，再用正因子保留方向。'},
@@ -139,13 +160,34 @@ export const realDensityLessons:DeepLesson[]=[
 },
 {
  id:'irrational-density',minutes:26,sourcePages:[29,30],sourceRefs:['Lemma 3.14 and Corollary 3.15 · printed pp.29–30','Correction: rational shifts preserve irrationality even when the rational shift is zero','Teaching expansion: a translated-interval construction and local supply'],
- lead:"无理数不是数轴上的稀有例外。无论把窗口缩得多细，都不能把它们完全隔在外面。",
+ lead:"你把一个数测得再精细，仍无法只凭那段误差区间决定它有理还是无理。两类数不是各占一段地盘，而是在每个小窗口里都同时出现。",
  sections:[
- s('statement','Every open interval also meets the irrationals','两种互不相交的集合都能稠密','稠密不代表某点同时属于两边。',
- {"type":"p","text":"仪器的一段有限精度读数，既可能覆盖有理真值，也可能覆盖无理真值。读数的小数位数本身，不能替一个精确量决定属于哪类数。"},
-        {"type":"p","text":"目标仍是任意 a<b 之间存在无理数。用已知无理数与适当有理平移或缩放构造候选，同时证明它在区间内、且仍然无理。"},
-        callout('Corollary 3.15',String.raw`For all real a<b, there is z∈$\mathbb R\setminus \mathbb Q$ with $a<z<b$.`),
- p(String.raw`有理数与无理数互不相交，却都能出现在每个开区间里。这个现象并不矛盾，因为“每个邻域相遇”比“每个点属于”弱得多。后面闭包会精确记录这个区别。`)),
+ {
+  "id": "statement",
+  "title": "No interval can certify rationality",
+  "zh": "无限精细的窗口，仍容得下两类数",
+  "summary": "用一个有理近似，再加一个足够小的无理偏移。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "例如窗口(0.5,0.50001)里既有有理数，也有无理数。1/2+√2/10⁶就落在其中，而且不可能是有理数：减去有理数1/2，再乘整数10⁶，若仍有理就会让√2有理。"
+    },
+    {
+      "type": "p",
+      "text": "这不是这个小区间的巧合。给任意a<b，先把区间平移一个无理量，在平移后的区间选一个有理数，再平移回来，就能构造一个仍在原窗口内的无理数。下面把这套构造写清楚。"
+    },
+    {
+      "type": "p",
+      "text": "定理讲的是每个开窗口都遇到无理数，不是凭有限位读数判定某个精确输入。稠密性也不等于不可数；后者还需要另一种关于编号的论证。"
+    },
+    {
+      "type": "callout",
+      "title": "Corollary 3.15",
+      "text": "For all real a<b, there is z∈$\\mathbb R\\setminus \\mathbb Q$ with $a<z<b$.",
+      "tone": "insight"
+    }
+  ]
+},
  s('shift-lemma','A rational shift cannot make an irrational rational','允许零平移，缩放则另需非零','先把所需代数事实写准。',
  proof('Rational translation preserves irrationality',String.raw`Let $r\in \mathbb Q$ and $\alpha \in \mathbb R\setminus \mathbb Q$.`,String.raw`Show r+α is irrational.`,[
  {title:'Assume a rational output',body:String.raw`If $r+\alpha \in \mathbb Q$, closure of Q under subtraction gives $\alpha =(r+\alpha )-r\in \mathbb Q$.`,why:'把固定无理部分恢复成两个有理数之差。'},

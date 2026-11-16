@@ -49,13 +49,34 @@ export const limitCalculusLessons:DeepLesson[]=[
 },
 {
  id:'composition-limits',minutes:29,sourcePages:[55,55],sourceRefs:['Limits and composition with proof · printed p.55','Teaching expansion: inner hits of the target and the punctured-avoidance alternative'],
- lead:"中间结果稳定，并不自动保证最后结果稳定；下一道处理规则还必须在中间目标附近可靠地响应。",
+ lead:"两个函数各自都有极限，接起来却可能算错。漏洞就在中间：内层可能真的碰到那个被外层去心极限排除的点。",
  sections:[
- s('theorem','Continuity of the outer function safely transfers limits','像落在外层定义域中，复合才合法','外层必须能处理内层恰好达到目标的情形。',
- {"type":"p","text":"先由温度模型输出读数，再交给一个过门槛就跳档的报警规则。读数可趋近门槛，报警输出却可能来回切换，第一步的极限不能独自决定整体极限。"},
-        {"type":"p","text":"若内层 f(x)→b，外层 g 在 b 连续，就能把趋势传给 g(f(x))。外层仅有去心极限时，要额外处理内层恰好等于 b 的情况。"},
-        callout('Safe composition law',String.raw`Let $f:A\to B$⊆R, $a\in A'$, f(x)→$b\in B$, and let g:B→R be continuous at b. Then $\lim_{x\to a}g(f(x))=g(b)$. Continuity is relative to B and allows b isolated in B.`),
- p(String.raw`讲义在 b 也是 B 聚点时写 lim g=g(b)，这正是外层连续性。用直接连续定义能统一处理孤立 b，也能直接覆盖 $f(x)=b$ 的输入。`)),
+ {
+  "id": "theorem",
+  "title": "Two punctured limits may fail to compose",
+  "zh": "中间目标会不会被真的命中？",
+  "summary": "连续性把中心接住，才给出安全的复合保证。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "设内层f(x)恒为0，外层g(t)在t≠0时恒为1，唯独g(0)=7。内层趋零，外层在t趋零的去心极限为1；可实际复合每次都把0送给g，输出始终为7。"
+    },
+    {
+      "type": "math",
+      "tex": "\\lim_{x\\to0}f(x)=0,\\quad\\lim_{t\\to0}g(t)=1,\\qquad g(f(x))=7."
+    },
+    {
+      "type": "p",
+      "text": "问题不在乘错了数字，而在用去心规则处理了一个恰好位于中心的输入。若外层在中间目标b连续，就同时控制接近b与命中b两种情况，得到g(f(x))→g(b)。下面先证明这条安全版本，再说明何时可用避免命中的条件代替连续性。"
+    },
+    {
+      "type": "callout",
+      "title": "Safe composition law",
+      "text": "Let $f:A\\to B$⊆R, $a\\in A'$, f(x)→$b\\in B$, and let g:B→R be continuous at b. Then $\\lim_{x\\to a}g(f(x))=g(b)$. Continuity is relative to B and allows b isolated in B.",
+      "tone": "insight"
+    }
+  ]
+},
  s('proof','Choose the outer tolerance before the inner radius','ε→ρ→δ 是依赖链','不能反过来先给内层一个与目标无关的窗口。',
  proof('Composition through outer continuity',String.raw`Use the hypotheses above.`,String.raw`Prove g∘f→g(b).`,[
  {title:'Ask the outer function for an input tolerance',body:String.raw`Given $\varepsilon >0$, continuity of g at b gives $\rho >0$ such that $y\in B$ and $|y-b|<\rho $ imply $|g(y)-g(b)|<\varepsilon $.`,why:'外层误差先决定中间变量允许的范围，而且包含 y=b。'},
@@ -313,13 +334,34 @@ export const limitCalculusLessons:DeepLesson[]=[
 },
 {
  id:'indeterminate',minutes:27,sourcePages:[53,55],sourceRefs:['Indeterminate forms in §5.1 · printed pp.53–55','Teaching expansion: explicit contrasting examples and valid punctured cancellation'],
- lead:"“一个变大、一个变小”还不足以决定组合结果。未定式提醒我们，真正决定结果的是相对速度。",
+ lead:"分子分母都趋零，结果为什么能是0、1、无穷，甚至根本不稳定？“0/0”并没有给出答案，它是在提醒你还没比较速度。",
  sections:[
- s('meaning','A form records incomplete limiting information','0/0 不等于一个数','它说明哪条直接法则暂时不能用。',
- {"type":"p","text":"两项都趋向零时，它们的比值可以趋向 0、1，或不断增大。例如同样用 1/n 作分母，分子选 1/n²、1/n、1/√n，就产生不同结果。"},
-        {"type":"p","text":"这些零与无穷符号描述趋势，不是可以直接代入的实数。先检查哪些极限运算法则失去条件，再通过恒等变形、比较或估计恢复控制。"},
-        callout('Indeterminate form',String.raw`A label such as $0/0$ describes the separate limiting behaviour of numerator and denominator. It is not arithmetic performed on their limits, and it does not determine the quotient limit.`),
- p(String.raw`商法则要求分母极限非零。分母极限为零时，法则不适用，不代表原商必无极限；这时要检查具体结构、定义域与相对速率。`)),
+ {
+  "id": "meaning",
+  "title": "The same zero-over-zero label hides different outcomes",
+  "zh": "相同的单独目标，不同的相对变化",
+  "summary": "在非零输入处算清比值，再对比值取极限。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "让x趋零，下面每个分子、分母都趋零；但在x≠0处先作合法化简，就立即看到不同结局："
+    },
+    {
+      "type": "math",
+      "tex": "\\frac{x^4}{x^2}=x^2\\to0,\\qquad\\frac{x^2}{x^2}=1,\\qquad\\frac{x^2}{x^4}=\\frac1{x^2}\\to+\\infty."
+    },
+    {
+      "type": "p",
+      "text": "再换成|x|/x，正侧为1、负侧为−1，连双侧极限都不存在。因此0/0不是“等于某个特殊数”的运算，也不是“必定无极限”；它只概括各自的趋势，丢掉了决定比值的相对速度。真正的工作是保留去心定义域，找出能控制组合误差的结构。"
+    },
+    {
+      "type": "callout",
+      "title": "Indeterminate form",
+      "text": "A label such as $0/0$ describes the separate limiting behaviour of numerator and denominator. It is not arithmetic performed on their limits, and it does not determine the quotient limit.",
+      "tone": "insight"
+    }
+  ]
+},
  s('zero-over-zero','Identical form, incompatible outcomes','逐个比较合法去心函数','只在分母非零处计算。',
  table(['As x→0','Separate limits','Actual quotient behaviour'],[['x²/x','0/0','x→0'],['2x/x','0/0','Constant 2'],['x/x²','0/0','1/x: opposite signed sides'],['x·sin(1/x)/x','0/0','sin(1/x): no finite limit']]),
  p(String.raw`最后一行分子由夹逼趋零，分母趋零，商却保留全部振荡。这些例子已经反驳任何仅由“$0/0$”就固定断言结果的规则。`)),
@@ -370,13 +412,34 @@ export const limitCalculusLessons:DeepLesson[]=[
 },
 {
  id:'sine-limit',minutes:31,sourcePages:[59,60],sourceRefs:['Example 5.14 · printed pp.59–60','Teaching expansion: independent cosine estimate, radian units and punctured substitutions'],
- lead:"弧长与投影在极小角度下越来越接近，但“看起来差不多”需要一个能把误差压住的几何理由。",
+ lead:"记住sin x除以x的极限是1，还可能在换一个角度单位后答错。为什么一条几何极限，竟然把“用什么单位”写进了答案？",
  sections:[
- s('statement','The limit uses radians and excludes x=0','比例趋近，不是函数处处相等','单位改变会改变常数。',
- {"type":"p","text":"单位圆上先取正的小弧度角 t，弧长为 t，竖直投影为 sin t。换成角度制时比例常数会改变；负角的极限再由对称性处理。"},
-        {"type":"p","text":"利用扇形与内外三角形的面积比较，把 sin(t)/t 夹在趋向 1 的两道界之间。几何给不等式，夹逼给极限，不能先用待证极限解释几何。"},
-        callout('Sine quotient limit',String.raw`With angles measured in radians, $\lim_{x\to0}\sin x/x=1$. The quotient is defined only for $x\ne 0$ before extension.`),
- p(String.raw`若变量用角度数 t 表示，sin(t°)=sin(πt/180)，对应商极限为 π/180。弧度把单位圆弧长直接与角度变量一致，几何面积估计因此给出常数一。`)),
+ {
+  "id": "statement",
+  "title": "Changing the unit changes the remembered limit",
+  "zh": "1来自弧度中的弧长，不是正弦记号自带的常数",
+  "summary": "先把角度与单位圆上的长度放在同一尺度。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "在单位圆上，用弧度t表示小角，弧长就是t，竖直投影是sin t。极小角度下，两种长度的比值趋近1，几何夹逼负责把“看起来几乎一样”变成可控制的误差。"
+    },
+    {
+      "type": "math",
+      "tex": "\\lim_{t\\to0}\\frac{\\sin t}{t}=1\\quad\\text{(radians)},\\qquad\\lim_{\\theta\\to0}\\frac{\\sin(\\pi\\theta/180)}{\\theta}=\\frac\\pi{180}."
+    },
+    {
+      "type": "p",
+      "text": "若θ记录角度数，真正送进弧度制正弦的是πθ/180，比例常数就不能消失。这个例子提醒我们：复用极限之前，先确认变量的含义和缩放。下面从独立的几何不等式出发证明弧度版本，再检查左右方向和缩放参数。"
+    },
+    {
+      "type": "callout",
+      "title": "Sine quotient limit",
+      "text": "With angles measured in radians, $\\lim_{x\\to0}\\sin x/x=1$. The quotient is defined only for $x\\ne 0$ before extension.",
+      "tone": "insight"
+    }
+  ]
+},
  s('geometry','Compare triangle, sector and tangent triangle','面积包含导出函数不等式','先只看第一象限正小角。',
  p(String.raw`当 $0<x<\pi /2$，单位圆内三角形面积为 sin x/2，扇形面积为 x/2，外切三角形面积为 tan x/2。几何包含给 $0<\sin  x<x<\tan  x$。`),
  m(String.raw`0<x<\pi/2\quad\Longrightarrow\quad\cos x<\frac{\sin x}{x}<1.`),

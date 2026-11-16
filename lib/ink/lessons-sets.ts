@@ -5,12 +5,22 @@ export const setLessons:DeepLesson[]=[
  id:'set-builder',minutes:25,sourcePages:[7,9],sourceRefs:['Examples 1.24–1.25 · printed p.7','Definitions 1.35 and Remark 1.37 · printed p.9','Teaching expansion: restricted predicates, parametrized sets and domain changes'],
  lead:"集合的关键不在于把成员写了多少个，而在于是否给出一条能判断任意候选的清楚规则。",
  sections:[
- {id:'why',title:'A rule instead of an endless list',zh:'用筛选规则代替无限列举',summary:'成员条件说明对象为何在集合里，而不只是给出几个样本。',blocks:[
- {"type":"p","text":"假设要找参加过至少三次活动的社员。名单可能不断增长，但只要先固定本学期的社员范围和出席记录，“至少三次”就提供了可重复检查的筛选条件。"},
-        {"type":"p","text":"用 x 表示候选，先指定 x 的范围，再写条件 P(x)。同一句条件换一个范围可能得到不同集合；本节把这两部分组成 set-builder notation。"},
-        p(String.raw`正奇数可以写成 $\{1,3,5,\ldots\}$，但省略号本身没有唯一含义。若约定从正整数中选择不能被二整除的数，规则就清楚了；别人可以据此判断任意一个整数是否属于这个集合，不必等待我们把它列到足够远。`),
- p(String.raw`一个可靠的集合描述需要两个部分：允许考虑的对象范围，以及这些对象必须满足的性质。范围是原材料，条件是筛选。相同条件在不同范围里可能筛出不同集合，条件中还不能出现对某些候选根本未定义的运算。`)
- ]},
+ {
+  "id": "why",
+  "title": "A rule instead of an endless list",
+  "zh": "用筛选规则代替无限列举",
+  "summary": "成员条件说明对象为何在集合里，而不只是给出几个样本。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "正奇数可以写成 $\\{1,3,5,\\ldots\\}$，但省略号本身没有唯一含义。若约定从正整数中选择不能被二整除的数，规则就清楚了；别人可以据此判断任意一个整数是否属于这个集合，不必等待我们把它列到足够远。"
+    },
+    {
+      "type": "p",
+      "text": "一个可靠的集合描述需要两个部分：允许考虑的对象范围，以及这些对象必须满足的性质。范围是原材料，条件是筛选。相同条件在不同范围里可能筛出不同集合，条件中还不能出现对某些候选根本未定义的运算。"
+    }
+  ]
+},
  {id:'definition',title:'Definition: a restricted predicate',zh:'冒号右边是条件，左边是候选范围',summary:'such that 表示满足后面性质的对象才被保留。',blocks:[
  callout('Set-builder notation',String.raw`Given a set $U$ and a property $P(x)$ defined for every $x\in U$, the notation $A=\{x\in U:P(x)\}$ denotes the subset of $U$ consisting exactly of the elements satisfying $P$.`),
  m(String.raw`x\in A\Longleftrightarrow\bigl(x\in U\land P(x)\bigr).`),
@@ -111,13 +121,32 @@ export const setLessons:DeepLesson[]=[
  id:'union',minutes:25,sourcePages:[7,7],sourceRefs:['Definitions 1.27–1.29 · printed p.7','Teaching expansion: least upper set, overlap, disjointness and interval endpoints'],
  lead:"把两个来源合并，不意味着把重叠的人算成两个人。并集保留的是至少来自一边的对象。",
  sections:[
- {id:'definition',title:'Definition: at least one membership',zh:'至少通过一个成员条件',summary:'并集对应包含式的或，而非排他的二选一。',blocks:[
- {"type":"p","text":"假设活动接受吉他社与摄影社报名。一个同时加入两社的人当然在联合名单里，却仍是同一个人；若要计算报名人次，则需要另一种允许重复的记录方式。"},
-        {"type":"p","text":"令 A、B 为两个成员集合，A union B 检查“在 A 或在 B”。这里的或允许同时成立，集合只记录成员身份，不记录这个身份出现了几次。"},
-        callout('Definition 1.27',String.raw`For sets $A,B\subseteq U$, their union is $A\cup B=\{x\in U:x\in A\lor x\in B\}$.`),
- p(String.raw`若 $A=\{1,2\}$、$B=\{2,3\}$，则 $A\cup B=\{1,2,3\}$。二同时属于两边，仍属于并集，并且只作为同一个元素出现一次。数学中的或允许两个条件同时成立，这决定了并集怎样处理重叠。`),
- m(String.raw`x\in A\cup B\Longleftrightarrow(x\in A\lor x\in B).`)
- ]},
+ {
+  "id": "definition",
+  "title": "Definition: at least one membership",
+  "zh": "至少通过一个成员条件",
+  "summary": "并集对应包含式的或，而非排他的二选一。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "假设活动接受吉他社与摄影社报名。一个同时加入两社的人当然在联合名单里，却仍是同一个人；若要计算报名人次，则需要另一种允许重复的记录方式。"
+    },
+    {
+      "type": "callout",
+      "title": "Definition 1.27",
+      "text": "For sets $A,B\\subseteq U$, their union is $A\\cup B=\\{x\\in U:x\\in A\\lor x\\in B\\}$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "若 $A=\\{1,2\\}$、$B=\\{2,3\\}$，则 $A\\cup B=\\{1,2,3\\}$。二同时属于两边，仍属于并集，并且只作为同一个元素出现一次。数学中的或允许两个条件同时成立，这决定了并集怎样处理重叠。"
+    },
+    {
+      "type": "math",
+      "tex": "x\\in A\\cup B\\Longleftrightarrow(x\\in A\\lor x\\in B)."
+    }
+  ]
+},
  {id:'cases',title:'Different directions need different evidence',zh:'进入并集与从并集出发的证明不同',summary:'进入只需一个分支，离开时必须考虑可能来自哪边。',blocks:[
  p(String.raw`要证明某个 $x$ 属于 $A\cup B$，证明 $x\in A$ 就足够，不必再决定是否也在 $B$。但若已知 $x\in A\cup B$，不能擅自选择 $x\in A$ 当成已知；它也可能仅来自 $B$。此时常需分两种可能分别推导共同目标。`),
  proof('The union fits inside every common containing set',String.raw`Let $A\subseteq C$ and $B\subseteq C$.`,String.raw`Prove $A\cup B\subseteq C$.`,[
@@ -153,13 +182,32 @@ export const setLessons:DeepLesson[]=[
  id:'intersection',minutes:26,sourcePages:[7,8],sourceRefs:['Definition 1.27 · printed p.7','Set equality rule and Theorem 1.31 · printed p.8','Teaching expansion: greatest common restriction, common witnesses and distributivity'],
  lead:"多个条件同时成立时，必须是同一个对象通过所有条件。分别找到几位合格者，并不能保证有人同时合格。",
  sections:[
- {id:'definition',title:'Definition: simultaneous membership',zh:'同一个元素必须同时属于两边',summary:'交集保留共同成员，不是保留彼此相似的元素。',blocks:[
- {"type":"p","text":"排练需要既会指弹又能在周五到场的人。有人会指弹、另一个人周五有空，还不足以组成符合要求的单人候选；要看两张名单有没有共同成员。"},
-        {"type":"p","text":"把两张名单记为 A、B，交集要求 x 同时属于两者。这个“同一个 x”会贯穿定义和证明，避免把不同见证误拼成一个对象。"},
-        callout('Definition 1.27',String.raw`For sets $A,B\subseteq U$, their intersection is $A\cap B=\{x\in U:x\in A\land x\in B\}$.`),
- p(String.raw`若 $A=\{1,2\}$、$B=\{2,3\}$，唯一共同成员是二，所以 $A\cap B=\{2\}$。证明一个对象在交集中，需要对同一个对象分别验证两项条件；已知它在交集中，则可以取出任一项条件继续使用。`),
- m(String.raw`x\in A\cap B\Longleftrightarrow(x\in A\land x\in B).`)
- ]},
+ {
+  "id": "definition",
+  "title": "Definition: simultaneous membership",
+  "zh": "同一个元素必须同时属于两边",
+  "summary": "交集保留共同成员，不是保留彼此相似的元素。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "排练需要既会指弹又能在周五到场的人。有人会指弹、另一个人周五有空，还不足以组成符合要求的单人候选；要看两张名单有没有共同成员。"
+    },
+    {
+      "type": "callout",
+      "title": "Definition 1.27",
+      "text": "For sets $A,B\\subseteq U$, their intersection is $A\\cap B=\\{x\\in U:x\\in A\\land x\\in B\\}$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "若 $A=\\{1,2\\}$、$B=\\{2,3\\}$，唯一共同成员是二，所以 $A\\cap B=\\{2\\}$。证明一个对象在交集中，需要对同一个对象分别验证两项条件；已知它在交集中，则可以取出任一项条件继续使用。"
+    },
+    {
+      "type": "math",
+      "tex": "x\\in A\\cap B\\Longleftrightarrow(x\\in A\\land x\\in B)."
+    }
+  ]
+},
  {id:'nonempty',title:'Two nonempty sets need not meet',zh:'各自非空，不等于有共同元素',summary:'两个存在见证可能不是同一个对象。',blocks:[
  p(String.raw`$A=\{0\}$ 与 $B=\{1\}$ 都非空，交集却为空。分别有 $a\in A$ 和 $b\in B$，并没有给出一个同时属于两边的 $x$。同样，“有学生会吉他”和“有学生会钢琴”并不保证有同一个学生两者都会。`),
  m(String.raw`A\cap B\ne\varnothing\Longleftrightarrow\exists x\in U\,(x\in A\land x\in B).`),
@@ -197,13 +245,32 @@ export const setLessons:DeepLesson[]=[
  id:'indexed-sets',minutes:32,sourcePages:[7,8],sourceRefs:['Definition 1.29 · printed p.7','Remark 1.32 · printed p.8, interpreted relative to a fixed ambient set','Teaching expansion: arbitrary index sets, empty families, shrinking intervals and quantifier dependence'],
  lead:"反复变化的名单，需要把“第几份名单”与“名单中的谁”分开。指标让一整族集合可以被统一讨论。",
  sections:[
- {id:'family',title:'A family has indices and sets',zh:'指标用来选集合，不是自动成为集合元素',summary:'分清指标 i、集合 Aᵢ 和被检查的对象 x。',blocks:[
- {"type":"p","text":"假设 A_n 是第 n 周能来排练的人。至少能来一周的人属于这些名单的并；每一周都能来的人属于它们的交。周数与人员承担不同角色。"},
-        {"type":"p","text":"n 是 index，A_n 是集合，x 才是被判断的成员。将每周各有一个人，与存在同一个人覆盖所有周区分开，就能看懂无限并交中的量词。"},
-        callout('Indexed family',String.raw`Let $I$ be a set of indices and let $A_i\subseteq U$ for each $i\in I$. The family $(A_i)_{i\in I}$ assigns a set to every index. Different indices may designate the same set.`),
- p(String.raw`例如 $A_n=(0,1/n)$，指标 $n$ 是正整数，集合 $A_n$ 是实数区间，被检查的元素 $x$ 则是一个实数。$n\in I$、$x\in A_n$ 及 $A_n\subseteq U$ 是三种不同层次的判断，不能互换。`),
- p(String.raw`本节先包含讲义的自然数指标情形，再明确推广到任意给定指标集。重复指定同一个集合不会改变并交结果，因为并交只关心成员条件，不计重复次数；但保留指标有助于追踪每一项约束的来源。`)
- ]},
+ {
+  "id": "family",
+  "title": "A family has indices and sets",
+  "zh": "指标用来选集合，不是自动成为集合元素",
+  "summary": "分清指标 i、集合 Aᵢ 和被检查的对象 x。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "假设 A_n 是第 n 周能来排练的人。至少能来一周的人属于这些名单的并；每一周都能来的人属于它们的交。周数与人员承担不同角色。"
+    },
+    {
+      "type": "callout",
+      "title": "Indexed family",
+      "text": "Let $I$ be a set of indices and let $A_i\\subseteq U$ for each $i\\in I$. The family $(A_i)_{i\\in I}$ assigns a set to every index. Different indices may designate the same set.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "例如 $A_n=(0,1/n)$，指标 $n$ 是正整数，集合 $A_n$ 是实数区间，被检查的元素 $x$ 则是一个实数。$n\\in I$、$x\\in A_n$ 及 $A_n\\subseteq U$ 是三种不同层次的判断，不能互换。"
+    },
+    {
+      "type": "p",
+      "text": "本节先包含讲义的自然数指标情形，再明确推广到任意给定指标集。重复指定同一个集合不会改变并交结果，因为并交只关心成员条件，不计重复次数；但保留指标有助于追踪每一项约束的来源。"
+    }
+  ]
+},
  {id:'definitions',title:'Union is existential; intersection is universal',zh:'并对应存在一个，交对应每一个',summary:'先固定被检查的 x，再让指标变化。',blocks:[
  m(String.raw`\bigcup_{i\in I}A_i=\{x\in U:\exists i\in I,\ x\in A_i\},\qquad\bigcap_{i\in I}A_i=\{x\in U:\forall i\in I,\ x\in A_i\}.`),
  p(String.raw`证明 $x$ 在族并中，只需给出一个合法指标；证明它在族交中，必须让任意指标都通过。反过来，从族交中已知成员资格，可以固定任何一个指标取出对应条件；从族并中已知成员资格，只能知道存在某个指标，不能预先指定它是一。`),
@@ -244,14 +311,36 @@ export const setLessons:DeepLesson[]=[
  id:'complement',minutes:28,sourcePages:[8,8],sourceRefs:['Definition 1.30 · printed p.8','Teaching expansion: ambient dependence, order reversal, difference identities and symmetric difference'],
  lead:"说一个对象“不符合条件”，必须先说它原本属于哪一批候选。补集的范围不是可有可无的背景。",
  sections:[
- {id:'difference',title:'Definition: retain the first set and exclude the second',zh:'从左边出发，删除也在右边的成员',summary:'差集的两个条件都要保留。',blocks:[
- {"type":"p","text":"从本班名单中去掉已经签到的人，剩下的是本班未签到者；不能把全校所有未签到的人都放进来。改变原始名单，差集也随之改变。"},
-        {"type":"p","text":"A minus B 同时要求属于 A、且不属于 B；相对补集 U minus B 还要固定 universe U。这里处理成员条件，不按名单人数直接做算术减法。"},
-        callout('Definition 1.30',String.raw`For sets $A,B$, define $A\setminus B=\{x\in A:x\notin B\}$. Thus $x\in A\setminus B$ exactly when $x\in A$ and $x\notin B$.`),
- p(String.raw`若 $A=\{1,2,3\}$、$B=\{2,4\}$，则 $A\setminus B=\{1,3\}$。四不在结果中，因为它本来就不属于被保留的左侧范围；删除操作不会把右边独有元素加入左边。`),
- m(String.raw`x\in A\setminus B\Longleftrightarrow(x\in A\land x\notin B).`),
- p(String.raw`取补或取差都不是算术减法。差集一般不交换，$B\setminus A=\{4\}$ 与原结果不同。集合也没有按元素个数“做减法”的含义：若有重叠，需要知道删掉的具体成员，而不是只知道两边分别有几个。`)
- ]},
+ {
+  "id": "difference",
+  "title": "Definition: retain the first set and exclude the second",
+  "zh": "从左边出发，删除也在右边的成员",
+  "summary": "差集的两个条件都要保留。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "从本班名单中去掉已经签到的人，剩下的是本班未签到者；不能把全校所有未签到的人都放进来。改变原始名单，差集也随之改变。"
+    },
+    {
+      "type": "callout",
+      "title": "Definition 1.30",
+      "text": "For sets $A,B$, define $A\\setminus B=\\{x\\in A:x\\notin B\\}$. Thus $x\\in A\\setminus B$ exactly when $x\\in A$ and $x\\notin B$.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "若 $A=\\{1,2,3\\}$、$B=\\{2,4\\}$，则 $A\\setminus B=\\{1,3\\}$。四不在结果中，因为它本来就不属于被保留的左侧范围；删除操作不会把右边独有元素加入左边。"
+    },
+    {
+      "type": "math",
+      "tex": "x\\in A\\setminus B\\Longleftrightarrow(x\\in A\\land x\\notin B)."
+    },
+    {
+      "type": "p",
+      "text": "取补或取差都不是算术减法。差集一般不交换，$B\\setminus A=\\{4\\}$ 与原结果不同。集合也没有按元素个数“做减法”的含义：若有重叠，需要知道删掉的具体成员，而不是只知道两边分别有几个。"
+    }
+  ]
+},
  {id:'ambient',title:'Complement is difference from a fixed universe',zh:'补集必须写清相对于哪里',summary:'同一个 A，在不同环境里有不同补集。',blocks:[
  callout('Complement relative to U',String.raw`For $A\subseteq U$, its complement in $U$ is $A^c=U\setminus A$. In particular, a complement member must lie in $U$.`),
  table(['A','Ambient set U','Complement'],[
@@ -291,15 +380,34 @@ export const setLessons:DeepLesson[]=[
 },
 {
  id:'de-morgan',minutes:29,sourcePages:[8,8],sourceRefs:['Theorem 1.31 · printed p.8','Logical negation laws from Remark 1.9 · printed p.4','Teaching expansion: indexed versions, relative complements and scope checks'],
- lead:"否定一组条件，会改变它们的组合方式。“没有任何一项满足”与“没有全部满足”需要两种不同的筛选。",
+ lead:"“不是两项都满足”，为什么不等于“两项都不满足”？一个否定放在括号外，会改变整套筛选规则。",
  sections:[
- {id:'statement',title:'Two laws in one fixed universe',zh:'补集下，并交互换',summary:'先明确共同环境，再读取两条恒等式。',blocks:[
- {"type":"p","text":"假设奖学金要求同时满足成绩与出勤两项条件。未满足整体要求的人，可能只缺一项，也可能两项都缺；并不必然两项全部失败。"},
-        {"type":"p","text":"把合格名单写成交集，取补后就变成至少在一个条件的补集中。另一条规律从并集出发：一项也不满足，需要同时避开两边。"},
-        callout('Theorem 1.31',String.raw`For $A,B\subseteq U$, with all complements taken in $U$, $(A\cup B)^c=A^c\cap B^c$ and $(A\cap B)^c=A^c\cup B^c$.`),
- m(String.raw`(A\cup B)^c=A^c\cap B^c,\qquad(A\cap B)^c=A^c\cup B^c.`),
- p(String.raw`第一条说“不在任一边”就是“两边都不在”；第二条说“并非两边都在”就是“至少一边不在”。第二条的至少一个允许两边都失败，不是只允许恰好一个失败。和前面连接词的否定保持一致，集合版本才会准确。`)
- ]},
+ {
+  "id": "statement",
+  "title": "Failing both requirements is not failing each one",
+  "zh": "否定整体之前，先看整体要求什么",
+  "summary": "用一个只缺一项的对象，检验两句话是否相同。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "奖学金要求成绩达标且出勤达标。成绩达标、出勤未达标的同学已经不符合整体要求，却不能说他两项都不达标。因此“并且”的整体否定，是“至少一项不满足”。反过来，否定“至少一项满足”，才要求两项都不满足。"
+    },
+    {
+      "type": "math",
+      "tex": "\\neg(P\\land Q)\\iff(\\neg P\\lor\\neg Q),\\qquad\\neg(P\\lor Q)\\iff(\\neg P\\land\\neg Q)."
+    },
+    {
+      "type": "p",
+      "text": "把符合P、Q的人分别收成集合，就得到补集下交与并互换的De Morgan laws。所有补集必须相对于同一个讨论范围；接下来用任取一个成员的方式验证，而不靠图里的有限几个点。"
+    },
+    {
+      "type": "callout",
+      "title": "Theorem 1.31",
+      "text": "For $A,B\\subseteq U$, with all complements taken in $U$, $(A\\cup B)^c=A^c\\cap B^c$ and $(A\\cap B)^c=A^c\\cup B^c$.",
+      "tone": "insight"
+    }
+  ]
+},
  {id:'union-proof',title:'Prove the complement of a union',zh:'没有任何进入途径，所以两边都失败',summary:'对同一个环境元素逐步展开，得到双向等价。',blocks:[
  proof('The complement of a union',String.raw`Let $A,B\subseteq U$, and fix arbitrary $x\in U$.`,String.raw`Prove $(A\cup B)^c=A^c\cap B^c$.`,[
  {title:'Unpack complement and union',body:String.raw`We have $x\in(A\cup B)^c$ if and only if $x\notin A\cup B$, equivalently $\neg(x\in A\lor x\in B)$.`,why:'已固定 x 在 U 内，所以相对补集中的环境条件被明确满足。'},
@@ -337,13 +445,32 @@ export const setLessons:DeepLesson[]=[
  id:'logic-sets',minutes:29,sourcePages:[9,10],sourceRefs:['Definitions 1.35, Remark 1.37 and Exercise 1.38 · printed p.9','§1.2.3 Summary · printed p.10','Teaching expansion: truth sets, universal implications and the limits of arbitrary intersections'],
  lead:"一句条件可以看成一道筛选器；把所有使它成立的对象收在一起，逻辑运算就变成集合运算。",
  sections:[
- {id:'truth-set',title:'A predicate selects its truth set',zh:'把性质成立的范围收集起来',summary:'必须先有共同环境，性质也要对每个候选有意义。',blocks:[
- {"type":"p","text":"固定本学期社员范围后，“会指弹”选出一张名单，“周五有空”选出另一张。将两句条件用“并且”连接，恰好筛出两份名单的共同成员。"},
-        {"type":"p","text":"P(x) 对应它的 truth set。范围相同且条件逐点等价时，筛出的集合相等；离开共同范围，不能只凭句子相似就比较集合。"},
-        callout('Truth set in a fixed domain',String.raw`Let $P,Q$ be predicates defined on $U$. Put $S=\{x\in U:P(x)\}$ and $T=\{x\in U:Q(x)\}$. For $x\in U$, membership in S records that P(x) is true, and membership in T records that Q(x) is true.`),
- p(String.raw`例如在实数环境中，$P(x)$ 为 $x>0$，它的真值集合是 $(0,\infty)$。换成整数环境，真值集合成为正整数。性质的公式相同，不代表真值集合脱离环境后仍相同；范围是对应关系的一部分。`),
- p(String.raw`这里的对应聚焦于性质的真假，不保证不同性质有不同真值集合。“x 是正数”与“x 的相反数是负数”是不同句式，却在实数范围内选出同一个集合，因为两者逐点等价。`)
- ]},
+ {
+  "id": "truth-set",
+  "title": "A predicate selects its truth set",
+  "zh": "把性质成立的范围收集起来",
+  "summary": "必须先有共同环境，性质也要对每个候选有意义。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "固定本学期社员范围后，“会指弹”选出一张名单，“周五有空”选出另一张。将两句条件用“并且”连接，恰好筛出两份名单的共同成员。"
+    },
+    {
+      "type": "callout",
+      "title": "Truth set in a fixed domain",
+      "text": "Let $P,Q$ be predicates defined on $U$. Put $S=\\{x\\in U:P(x)\\}$ and $T=\\{x\\in U:Q(x)\\}$. For $x\\in U$, membership in S records that P(x) is true, and membership in T records that Q(x) is true.",
+      "tone": "insight"
+    },
+    {
+      "type": "p",
+      "text": "例如在实数环境中，$P(x)$ 为 $x>0$，它的真值集合是 $(0,\\infty)$。换成整数环境，真值集合成为正整数。性质的公式相同，不代表真值集合脱离环境后仍相同；范围是对应关系的一部分。"
+    },
+    {
+      "type": "p",
+      "text": "这里的对应聚焦于性质的真假，不保证不同性质有不同真值集合。“x 是正数”与“x 的相反数是负数”是不同句式，却在实数范围内选出同一个集合，因为两者逐点等价。"
+    }
+  ]
+},
  {id:'dictionary',title:'A dictionary of pointwise conditions',zh:'从逻辑到集合的精确对照',summary:'先固定同一个 x，再组合它的真假条件。',blocks:[
  table(['Predicate on U','Its truth set','Reason'],[
  [String.raw`$P(x)\land Q(x)$`,String.raw`$S\cap T$`,'The same x meets both conditions.'],

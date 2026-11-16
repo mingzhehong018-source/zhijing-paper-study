@@ -2,13 +2,34 @@ import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-typ
 export const topologyResultLessons:DeepLesson[]=[
 {
  id:'connected',minutes:30,sourcePages:[40,40],sourceRefs:['Definition 4.13 and Remark 4.14 · printed p.40','Teaching expansion: complete interval characterisation using the supremum property'],
- lead:"两个允许状态之间如果存在真正的断层，集合就能被分成互不接触的两块。连通性排除这种分离。",
+ lead:"从实轴上只删掉一个点，为什么就能把整条线分成两半？在一维里，连通性关心的不是点多不多，而是中途有没有真正无法跨过的缺口。",
  sections:[
- s('definition','A separation must split the whole set','两部分都非空，而且必须覆盖全部','只画两块不相交区域，并不自动形成分离。',
- {"type":"p","text":"设备允许温度在 [0,1] 或 [2,3]，中间有不可用温区；若允许全部 [0,3]，就不再能用这段缺口分开。这里讨论允许状态的结构，不是设备实际怎样移动。"},
-        {"type":"p","text":"在 R 中，非空连通集合恰好是区间。正式分离需覆盖整个集合，且两部分都非空；只在图上挑出左右两片还不构成证明。"},
-        callout('Connectedness',String.raw`A separation of $A\subseteq\mathbb R$ is a pair of disjoint, nonempty subsets $P,Q$ open relative to $A$, with $A=P\cup Q$. The set is connected if it has no separation.`),
- p(String.raw`讲义用两个互不相交的实开集 U、V，要求 A⊆U∪V 且 A 同时遇到两边。本节在 R 中用等价的相对开集表述，并通过区间刻画建立它们的一致性。若没有覆盖 A，中间还可有点把两边连起来，不能算分离。空集和单点集没有这样的分离，因而连通。`)),
+ {
+  "id": "definition",
+  "title": "One missing point can split a line",
+  "zh": "数量几乎不变，连接关系却改变了",
+  "summary": "先把“没有中间点”变成一份合法的分离。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "取A=ℝ∖{0}。负数与正数各自形成一块，两块非空、不交，合起来是A，而且在A里各自都是相对开的。零这个位置一旦被排除，便有了严格意义的分离。"
+    },
+    {
+      "type": "p",
+      "text": "若把零补回成整条实轴，就不能继续用同一刀切：不论把零交给哪边，包含零的那边都无法在零周围保住自己的局部窗口。更多一般情况里，任意两个成员之间若缺一个中间实数，也能由那道缺口制造分离。"
+    },
+    {
+      "type": "p",
+      "text": "这解释了为什么实轴里的非空连通集恰好是区间。正式定义不凭“看起来挨着”，而要求分离的两部分同时满足非空、相对开、不交与覆盖。"
+    },
+    {
+      "type": "callout",
+      "title": "Connectedness",
+      "text": "A separation of $A\\subseteq\\mathbb R$ is a pair of disjoint, nonempty subsets $P,Q$ open relative to $A$, with $A=P\\cup Q$. The set is connected if it has no separation.",
+      "tone": "insight"
+    }
+  ]
+},
  s('gap','A missing intermediate point creates a separation','实数的线性次序让缺口可直接切开','集合是否含端点，不决定是否有内部缺口。',
  proof('Connected subsets of R have the interval property',String.raw`Let A be connected and let u,v∈A with $u<v$.`,String.raw`Show every c with $u<c<v$ lies in A.`,[
  {title:'Suppose an intermediate point is missing',body:String.raw`If $c\notin A$, define P=A∩(−∞,c) and Q=A∩(c,∞). They are relatively open and disjoint.`,why:'被遗漏的切割点不会留在两部分之外成为未覆盖成员。'},
@@ -33,13 +54,34 @@ export const topologyResultLessons:DeepLesson[]=[
 },
 {
  id:'bw-sets',minutes:32,sourcePages:[41,42],sourceRefs:['Theorems 4.15–4.16 · printed pp.41–42','Teaching expansion: deterministic bisection, punctured witnesses and exact Archimedean dependence'],
- lead:"无限多个不同位置被压在有限范围内，不能始终保持彼此完全疏离。至少有一个位置附近会不断聚集成员。",
+ lead:"无限多个不同位置，被压进一段有限长度里，为什么必然在某处越聚越密？注意它们聚向的地方，甚至可以不在原名单上。",
  sections:[
- s('statement','Infinite and bounded forces a limit point','结论在 R 中，不保证在原集合中','无限性与有界性各有不可删除的职责。',
- {"type":"p","text":"设想在有限长度的刻度线上放下无限多个不同标记。若每一小段都只有有限标记，就难以容纳整份无限集合；逐层二分能追踪到持续聚集的区域。"},
-        {"type":"p","text":"Bolzano–Weierstrass 对无限有界实数集保证聚点，但聚点未必属于原集合。将它留在集合内部，还需要闭性。"},
-        callout('Bolzano–Weierstrass for sets',String.raw`Every infinite bounded set $A\subseteq\mathbb R$ has a limit point: $A'\ne\varnothing$. The point need not belong to A.`),
- p(String.raw`有限集 $\{0,1\}$ 没有聚点；无限但无界的 N 也没有聚点。倒数集合 $\{1/n:n\in \mathbb N\}$ 的聚点 0 不在集合内，说明定理没有自动证明 A 闭。若 A 另有闭性，才可把聚点收回 A。`)),
+ {
+  "id": "statement",
+  "title": "Infinitely many distinct points cannot avoid every cluster",
+  "zh": "重复放同一个标记，不算无限集合",
+  "summary": "有界留住范围，无限提供持续筛选的成员。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "先看A={1,1/2,1/3,…}：零不在名单里，却是聚点，任意小的零附近都能遇到其他成员。这个例子提示“聚向哪里”与“那里是不是成员”必须分开。BW更进一步保证：任何无限有界实数集合都至少有这样的聚点。"
+    },
+    {
+      "type": "p",
+      "text": "寻找时不断二分容纳A的闭区间，至少一半仍含无限多个不同成员，否则两半相加也只有有限个。每轮留住这种半边，就得到长度缩小而成员始终无限的区间套。"
+    },
+    {
+      "type": "p",
+      "text": "实数完备性负责让这些闭区间留下共同位置，长度趋零则让每个小窗口都抓到成员。下面还要排除用中心自己冒充见证，真正证明这是聚点。这里的“无限”说的是不同成员无限，不是把一个点重复记录无限次。"
+    },
+    {
+      "type": "callout",
+      "title": "Bolzano–Weierstrass for sets",
+      "text": "Every infinite bounded set $A\\subseteq\\mathbb R$ has a limit point: $A'\\ne\\varnothing$. The point need not belong to A.",
+      "tone": "insight"
+    }
+  ]
+},
  s('construction','Keep an infinite half at every stage','有限并若无限，至少一部分必须无限','共享中点不会破坏这个逻辑。',
  p(String.raw`先把 A 放进非退化闭区间 $I_0=[a,b]$。用中点把当前闭区间分成两个闭半区间；若两边与 A 的交都有限，它们的并就有限，与当前交无限矛盾。因此至少一半含无限多个 A 点。`),
  p(String.raw`可固定规则：左半若含无限点就选左半，否则选右半。这样每步都明确。半区间共用中点最多重复一个点，不影响有限并的论证；此处不像不可数列表证明，不需要两半完全不相交。`)),
@@ -65,13 +107,34 @@ export const topologyResultLessons:DeepLesson[]=[
 },
 {
  id:'compact-characterisation',minutes:36,sourcePages:[44,44],sourceRefs:['Theorem 4.18 and Remark 4.19 · printed p.44','Corrections: both directions of unboundedness; only sufficiently short intervals contain at most one separated point','Teaching expansion: distinct witness selection and exclusion of all other cluster points'],
- lead:"一个集合自己有聚点还不够，真正的紧性要求它内部任意无限子集都不能逃掉内部的聚集位置。",
+ lead:"集合里已经有聚点，为什么仍可能远远不够紧？一片拥挤区域，可以掩盖另一群正在逃走的成员。紧性要求每个无限子群都经得起检查。",
  sections:[
- s('criterion','Every infinite subset must accumulate inside A','聚点属于 A，而非必须属于子集 B','这是比 BW 更强的保留要求。',
- {"type":"p","text":"集合 [0,1] 与全部正整数的并，既有聚点也包含一条向外逃的整数尾巴。只观察前一部分，会误以为整个集合受到良好控制。"},
-        {"type":"p","text":"刻画中的 every infinite subset 是全称条件，聚点还必须落在原集合 A 中。它同时检验无界逃逸和遗漏极限两种故障。"},
-        callout('Compactness criterion in R',String.raw`$A\subseteq \mathbb R$ is compact iff every infinite subset $B\subseteq A$ has a limit point $x\in A$. Finite A satisfy the condition vacuously and are compact.`),
- p(String.raw`“每个无限子集”是全称要求，不能只展示 A 自己有一个聚点。例如 $[0,1]$∪N 有聚点，却因包含 N 这个无聚点的无限子集而不满足刻画。空集与有限集的真空情况也必须保留。`)),
+ {
+  "id": "criterion",
+  "title": "One crowded region cannot certify compactness",
+  "zh": "从“某处会聚集”升级到“每个无限子集都有内部聚点”",
+  "summary": "全称量词会把藏在局部好表现背后的坏子集找出来。",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "取A=[0,1]∪ℕ。它当然有聚点，[0,1]里就有很多；可只挑出自然数这部分，便得到一个没有有限聚点的无限子集。只证明A自己有聚点，完全没管住这条外逃路线。"
+    },
+    {
+      "type": "p",
+      "text": "紧性的刻画要求更强：任取无限B⊆A，都能找到一个聚点仍属于A。有界性先让B在实轴里聚集，闭性再保证聚点不被A排除；缺少哪一层，都可以挑出暴露问题的B。"
+    },
+    {
+      "type": "p",
+      "text": "有限集和空集没有无限子集，这个全称条件自然成立，也与它们是紧集一致。下面沿两个方向证明刻画，检查每个量词究竟承担哪一项工作。"
+    },
+    {
+      "type": "callout",
+      "title": "Compactness criterion in R",
+      "text": "$A\\subseteq \\mathbb R$ is compact iff every infinite subset $B\\subseteq A$ has a limit point $x\\in A$. Finite A satisfy the condition vacuously and are compact.",
+      "tone": "insight"
+    }
+  ]
+},
  s('forward','Boundedness produces a point and closedness retains it','两个假设各完成一步','聚点沿包含关系向大集合传递。',
  proof('Compactness implies the infinite-subset property',String.raw`Let A be closed and bounded, and let $B\subseteq A$ be infinite.`,String.raw`Find $x\in A\cap B'$.`,[
  {title:'Apply BW to the subset',body:String.raw`B inherits a bound from A, so BW gives $x\in B'$.`,why:'BW 应用于实际的无限子集，而不是仅对 A 本身。'},
