@@ -144,3 +144,6 @@
 .understanding-pause .pause-label{font-size:.75rem;letter-spacing:.06em;color:#736b54;margin:0 0 .6rem}
 .understanding-pause details{margin-top:.8rem}.understanding-pause summary{cursor:pointer;color:#626e55;font-size:.9rem;padding:.35rem 0}.understanding-pause details p{margin-bottom:0}
 .learning-visual svg{width:100%;height:auto;display:block}.learning-visual svg text{font-size:11px;fill:#625e4e}.learning-visual .visual-scope{font-size:.78rem;line-height:1.8;color:#7b7565;margin:.8rem 0 0}.learning-visual .visual-range{flex-wrap:wrap}.learning-visual .visual-range input{min-width:100px}
+.learning-visual .visual-prompt{font-size:.88rem;line-height:1.85;margin:.7rem 0 1rem;color:#595d4c}
+.learning-visual .visual-switch button:focus-visible,.learning-visual input:focus-visible{outline:2px solid #697b5b;outline-offset:4px}
+@media(max-width:480px){.learning-visual svg text{font-size:17px}.learning-visual .visual-range{gap:10px}.learning-visual .visual-range input{flex:1 1 100%;min-height:24px}.learning-visual .visual-scope{font-size:.8rem}}

@@ -1,98 +1,194 @@
 import {type DeepLesson,section as s,p,m,callout,table,proof} from './lesson-types';
 export const seriesFoundationLessons:DeepLesson[]=[
 {
- id:'series-definition',minutes:30,sourcePages:[80,80],sourceRefs:['Definition 8.1; Remark 8.2; Example 8.3 · printed p.80','Teaching expansion: term/partial-sum distinction and empty initial sum'],
- lead:'无穷级数先是一个形式记号，真正定义它是否有和的是有限部分和的数列。必须区分通项 a_n、累加后的 s_n 和最后可能存在的极限，否则很容易把“项趋零”误当成“和有限”。',
- sections:[
-{
-  "id": "start-here",
-  "title": "Start here: increments and accumulated totals",
-  "zh": "先区分：这一项，加到现在，以及最终的和",
-  "summary": "每个有限阶段都能计算，再研究这些阶段是否趋向同一个有限值。",
-  "blocks": [
+  "id": "series-definition",
+  "minutes": 30,
+  "sourcePages": [
+    80,
+    80
+  ],
+  "sourceRefs": [
+    "Definition 8.1; Remark 8.2; Example 8.3 · printed p.80",
+    "Teaching expansion: term/partial-sum distinction and empty initial sum"
+  ],
+  "lead": "级数是否收敛，由有限部分和是否趋向一个有限值决定。通项是单次增量，部分和是累计结果。",
+  "sections": [
     {
-      "type": "p",
-      "text": "设每天加入一笔数量。第 n 笔是通项 a_n，前 n 笔累计是部分和 s_n。每笔越来越小，只说明增量变小；累计量是否接近一个有限目标，还需要另外判断。数学上先定义有限部分和，再把它们组成一个数列研究。"
-    },
-    {
-      "type": "math",
-      "tex": "a_n\\quad\\xrightarrow{\\text{finite accumulation}}\\quad s_n=\\sum_{k=1}^n a_k\\quad\\xrightarrow{n\\to\\infty}\\quad S\\ \text{(if a finite limit exists)}"
-    },
-    {
-      "type": "p",
-      "text": "本篇先观察通项与累计量的区别，再阅读级数的正式定义。具体收敛论证会调用数列极限与单调收敛；如果暂时不熟悉这些工具，可先理解对象之间的关系，再沿文末链接补齐证明前置。"
-    },
-    {
-      "type": "visual",
-      "kind": "series-sums"
-    }
-  ]
-},
-s('definition','An infinite series is defined through finite partial sums','从有限和出发，再谈极限','无穷不是可以做完的最后一次加法。',
- callout('Series and convergence',String.raw`For a real sequence $(a_n)$, define $s_0=0$ and $s_n=\sum_{k=1}^n a_k$. The series $\sum_{n=1}^{\infty}a_n$ converges if $s_n\to S\in R$. Its sum is then S. If no finite limit exists, the series is not convergent.`),
- p(String.raw`每个 $s_n$ 只包含有限次合法加法，因此普通代数可以先在它上面进行。无穷和的等式必须由部分和极限证明，不能因为形式像有限和就自动重排或约去项。`)),
-s('levels','Terms, partial sums and the sum are different objects','输入位置相同不代表数值角色相同','级数收敛不是通项数列收敛。',
- table(['Object','Meaning','Example for a_n=1/n'],[['a_n','The next increment','1, 1/2, 1/3, …'],['s_n','Accumulated total up to n','1, 3/2, 11/6, …'],['S, if it exists','Finite limit of all partial sums','Does not exist as a finite number here']]),
- p(String.raw`调和级数的通项趋零，部分和却趋正无穷。相反，裂项 1/[n(n+1)] 的部分和趋一。两者的通项都很小，区别在于累计误差是否有限。`)),
-{
-  "id": "compare-the-tails",
-  "title": "Compare small terms with small total tails",
-  "zh": "变小的单项，为什么仍可能累积很多",
-  "summary": "要控制剩余总量，需要看一整段的贡献。",
-  "blocks": [
-    {
-      "type": "table",
-      "headers": [
-        "Terms",
-        "Partial sums",
-        "Conclusion"
-      ],
-      "rows": [
-        [
-          "$a_n=2^{-n}$",
-          "$s_n=1-2^{-n}\\to1$",
-          "通项趋零，累计量趋向有限值。"
-        ],
-        [
-          "$a_n=1/n$",
-          "$s_n$ 持续增长，并趋于正无穷。",
-          "通项趋零，累计量仍可能无界。"
-        ],
-        [
-          "$a_n=(-1)^n$",
-          "$s_n$ 在 -1 与0之间交替。",
-          "累计量有界，也可能没有有限极限。"
-        ]
+      "id": "start-here",
+      "title": "From one increment to an accumulated total",
+      "zh": "先分清正在研究的对象",
+      "summary": "本篇目标：把级数问题准确转成部分和数列的问题。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "先会读：a_n 是第 n 项，s_n 是前 n 项的累计量，S 是累计量可能趋向的有限目标。求和号 ∑ 表示把指定指标范围内的项相加；这里先从 n=1 开始。"
+        },
+        {
+          "type": "p",
+          "text": "每笔加入的量逐渐变小，累计量也许稳定，也许持续增长。观察图中同色的两处：同一项 a_n，正是部分和从 s_(n−1) 到 s_n 增加的那一段。"
+        },
+        {
+          "type": "visual",
+          "kind": "series-sums"
+        }
       ]
     },
     {
-      "type": "p",
-      "text": "调和级数里，第 n+1 项到第 2n 项共有 n 项，每项至少 1/(2n)，整段贡献至少1/2。这些段可以出现得任意晚，所以“后面的单项都很小”不足以让整段余量很小。"
+      "id": "definition",
+      "title": "An infinite series is defined through finite partial sums",
+      "zh": "从有限和出发，再谈极限",
+      "summary": "无穷不是可以做完的最后一次加法。",
+      "blocks": [
+        {
+          "type": "callout",
+          "title": "Series and convergence",
+          "text": "For a real sequence $(a_n)$, define $s_0=0$ and $s_n=\\sum_{k=1}^n a_k$. The series $\\sum_{n=1}^{\\infty}a_n$ converges if $s_n\\to S\\in R$. Its sum is then S. If no finite limit exists, the series is not convergent.",
+          "tone": "insight"
+        },
+        {
+          "type": "p",
+          "text": "每个 $s_n$ 只包含有限次合法加法，因此普通代数可以先在它上面进行。无穷和的等式必须由部分和极限证明，不能因为形式像有限和就自动重排或约去项。"
+        }
+      ]
     },
     {
-      "type": "math",
-      "tex": "\\sum_{k=n+1}^{2n}\\frac1k\\ge n\\cdot\\frac1{2n}=\\frac12."
+      "id": "mechanism",
+      "title": "Derive the finite identity before taking a limit",
+      "zh": "先算有限部分和，再讨论无限过程",
+      "summary": "几何例子的结论来自一个对每个 n 都成立的等式。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "令 s_n=1/2+1/4+⋯+2^(−n)。将它乘1/2后与原式相减，中间项抵消，得到 s_n/2=1/2−2^(−n−1)。"
+        },
+        {
+          "type": "math",
+          "tex": "s_n=1-2^{-n},\\qquad 2^{-n}\\to0\\quad\\Longrightarrow\\quad s_n\\to1."
+        },
+        {
+          "type": "p",
+          "text": "有限和恒等式负责描述所有阶段，数列极限负责保证这些阶段趋向1。因此和为1的结论不是从有限画面猜出来的。"
+        }
+      ]
     },
     {
-      "type": "pause",
-      "question": "滑块停在有限的项数时，能用画面证明整个无穷级数收敛吗？",
-      "answer": "不能。有限画面只帮助形成猜想。对几何级数，有限公式 s_n=1-2^{-n} 对每个 n 成立，再由 2^{-n}→0 得到收敛；对调和级数，任意晚仍有贡献至少1/2的长段，这种对所有 n 的估计揭示了画面之外的行为。"
+      "id": "compare-the-tails",
+      "title": "Compare small terms with small total tails",
+      "zh": "变小的单项，为什么仍可能累积很多",
+      "summary": "要控制剩余总量，需要看一整段的贡献。",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Terms",
+            "Partial sums",
+            "Conclusion"
+          ],
+          "rows": [
+            [
+              "$a_n=2^{-n}$",
+              "$s_n=1-2^{-n}\\to1$",
+              "通项趋零，累计量趋向有限值。"
+            ],
+            [
+              "$a_n=1/n$",
+              "$s_n$ 持续增长，并趋于正无穷。",
+              "通项趋零，累计量仍可能无界。"
+            ],
+            [
+              "$a_n=(-1)^n$",
+              "$s_n$ 在 -1 与0之间交替。",
+              "累计量有界，也可能没有有限极限。"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "调和级数里，第 n+1 项到第 2n 项共有 n 项，每项至少 1/(2n)，整段贡献至少1/2。这些段可以出现得任意晚，所以“后面的单项都很小”不足以让整段余量很小。"
+        },
+        {
+          "type": "math",
+          "tex": "\\sum_{k=n+1}^{2n}\\frac1k\\ge n\\cdot\\frac1{2n}=\\frac12."
+        },
+        {
+          "type": "pause",
+          "question": "滑块停在有限的项数时，能用画面证明整个无穷级数收敛吗？",
+          "answer": "不能。有限画面只帮助形成猜想。对几何级数，有限公式 s_n=1-2^{-n} 对每个 n 成立，再由 2^{-n}→0 得到收敛；对调和级数，任意晚仍有贡献至少1/2的长段，这种对所有 n 的估计揭示了画面之外的行为。"
+        }
+      ]
+    },
+    {
+      "id": "divergence",
+      "title": "A bounded accumulation need not settle",
+      "zh": "有界的累计量，也可能持续振荡",
+      "summary": "改变符号后，继续检查部分和有没有有限极限。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "$\\sum 1$ 的部分和 $n\\to +\\infty $；$\\sum (-1)^{n}$ 的部分和在 −1 与零之间交替，因此没有有限极限但也不趋任何有符号无穷。无穷级数不收敛时，不能统一写“和等于 $+\\infty $”。"
+        },
+        {
+          "type": "p",
+          "text": "非负项级数的部分和单调，因此只有有限收敛或趋正无穷两种可能。这个更强分类依赖符号，不能搬到任意变号级数。"
+        }
+      ]
+    },
+    {
+      "id": "indices",
+      "title": "Scope: starting indices and finite changes",
+      "zh": "起点与有限改项的影响要分开",
+      "summary": "理解收敛是否存在，与和具体等于多少。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "几何级数从零开始含首项一，从一开始不含它，有限和相差一。修改有限项不影响是否收敛，但一般改变最终数值。"
+        },
+        {
+          "type": "p",
+          "text": "$s_{0}=0$ 是空和约定，让 $a_n=s_n-s_{n-1}$ 在 $n=1$ 也成立。若另用起点，需同步调整部分和与端点公式，不能只换一个下标。"
+        },
+        {
+          "type": "p",
+          "text": "对 $n\\ge 2$，有 $1/n^{2}\\le 1/[n(n-1)]=1/(n-1)-1/n$。因此 $\\sum_{k=1}^n1/k^2\\le2-1/n<2$。部分和非递减且有界，所以收敛。"
+        },
+        {
+          "type": "p",
+          "text": "这个论证没有计算精确和 $π^{2}/6$，仍然完整证明收敛。不要把不知道精确值误认为不知道是否存在有限和。精确求和可能需要课程外工具。"
+        }
+      ]
+    },
+    {
+      "id": "explain-the-partial-sums",
+      "title": "Explain a new cumulative rule",
+      "zh": "从部分和反过来理解通项",
+      "summary": "试着离开熟悉的几何和、调和和，仍用同一对象关系。",
+      "blocks": [
+        {
+          "type": "pause",
+          "question": "若 s₀=0，s_n 在奇数 n 时为1、偶数 n 时为0，这个级数收敛吗？它的通项是什么？",
+          "answer": "部分和在1与0之间反复变化，没有有限极限，所以级数不收敛。a_n=s_n−s_(n−1)，因此通项为1,−1,1,−1,…。判断级数时最终仍要检查部分和。"
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "级数的有限和是部分和数列的有限极限；每个 a_n 是累计量 s_n−s_(n−1) 的增量。",
+    "通项趋零或部分和有界，单独都不足以保证级数收敛。"
+  ],
+  "connections": [
+    {
+      "id": "sequence-limit",
+      "reason": "级数收敛完全由部分和数列极限定义。"
+    },
+    {
+      "id": "term-test",
+      "reason": "部分和收敛才推出通项趋零，逆向不成立。"
+    },
+    {
+      "id": "positive-bounded",
+      "reason": "非负增量产生单调部分和，可用共同界判定。"
     }
   ]
-},
-s('example','A convergent positive series can be bounded without finding its exact sum','先求收敛，再求具体数值','二者是不同难度的问题。',
- p(String.raw`对 $n\ge 2$，有 $1/n^{2}\le 1/[n(n-1)]=1/(n-1)-1/n$。因此 $\sum_{k=1}^n1/k^2\le2-1/n<2$。部分和非递减且有界，所以收敛。`),
- p(String.raw`这个论证没有计算精确和 $π^{2}/6$，仍然完整证明收敛。不要把不知道精确值误认为不知道是否存在有限和。精确求和可能需要课程外工具。`)),
-s('indices','The starting index belongs to the definition','从零开始与从一开始差一个有限前项','要同时追踪收敛性与和。',
- p(String.raw`几何级数从零开始含首项一，从一开始不含它，有限和相差一。修改有限项不影响是否收敛，但一般改变最终数值。`),
- p(String.raw`$s_{0}=0$ 是空和约定，让 $a_n=s_n-s_{n-1}$ 在 $n=1$ 也成立。若另用起点，需同步调整部分和与端点公式，不能只换一个下标。`)),
-s('divergence','Failure of finite convergence has several forms','部分和可向无穷，也可振荡','单个“发散”标签不能代替具体行为。',
- p(String.raw`$\sum 1$ 的部分和 $n\to +\infty $；$\sum (-1)^{n}$ 的部分和在 −1 与零之间交替，因此没有有限极限但也不趋任何有符号无穷。无穷级数不收敛时，不能统一写“和等于 $+\infty $”。`),
- p(String.raw`非负项级数的部分和单调，因此只有有限收敛或趋正无穷两种可能。这个更强分类依赖符号，不能搬到任意变号级数。`)),
-s('strategy','All series statements are statements about partial-sum sequences','已有数列工具可直接迁移','判别法是证明存在，不只是计算。',
- p(String.raw`单调收敛给非负级数的有界部分和判据，Cauchy 给任意有限尾和条件，线性极限代数给收敛级数的线性组合。每条判别都应能回到 $s_n$ 的某种控制。`),
- p(String.raw`今后看到一个无穷求和式，先写出通项、起点和部分和。随后判断已有工具的前提是否满足，避免把一个有启发性的形式运算直接当成无穷和的证明。`))
-],takeaways:['级数的和是有限部分和数列的有限极限。','通项趋零与累计和收敛是不同问题。','起点与有限改项影响和，但不影响收敛性。','任意级数发散不一定趋正无穷，符号决定能否加强结论。'],connections:[{id:'sequence-limit',reason:'级数收敛完全由部分和数列极限定义。'},{id:'term-test',reason:'部分和收敛才推出通项趋零，逆向不成立。'},{id:'positive-bounded',reason:'非负增量产生单调部分和，可用共同界判定。'}]
 },
 {
  id:'geometric-series',minutes:26,sourcePages:[80,81],sourceRefs:['Example 8.4 · printed pp.80–81','Teaching expansion: negative ratios, zero ratio and boundary classification'],

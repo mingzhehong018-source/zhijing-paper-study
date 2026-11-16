@@ -218,3 +218,9 @@ Managed-profile production build passed. The existing Vinext route-classificatio
 - Added optional unscored Pause & explain disclosures, validated as mathematical text.
 - Added finite sequence-tail and term/partial-sum illustrations. Their text explicitly distinguishes finite observation from quantified proof; keyboard-operable labelled sliders and textual status are provided.
 - Existing supremum interaction retained; graph appearance and animations unchanged.
+
+### v19 · Understanding route and reduced reader clutter
+- Removed end-of-article recommendation cards, neighbouring-article cards and the completion-count footer. Map and in-article outline remain available.
+- Consolidated the same three pilots (sequence 10→7 sections, supremum 10→8, series 8→7), preserving their original structured proof objects exactly. Full course still has 176 lessons and 261 proofs.
+- Added an alternating-amplitude sequence contrast, an explicit failed/repaired supremum witness, and a linked term/partial-sum increment. Interactive feedback is based on analytic conditions with boundary tests.
+- Proposed a branching general editorial route in docs/LEARNING_ROUTE.md, with topic-specific adjustments, risks, evaluation limits and one admissible order of all 176 explicit prerequisite nodes. This is not a demonstrated optimal curriculum or an automatic adaptive tutor.
