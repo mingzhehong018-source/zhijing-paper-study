@@ -1,5 +1,5 @@
 export const deepLessonGroups={
-  linearSamples:["la-basis","la-kernel","la-orthogonal-projection"],
+  linearSamples:["la-basis","la-kernel","la-orthogonal-projection","la-eigenvalue"],
   "bounds": [
     "bounded-sets",
     "upper-bound",

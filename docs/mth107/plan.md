@@ -34,7 +34,7 @@ Each sample has a concrete opening, exact formal statement, an interactive mathe
 - Exercise the new visual models at ordinary and degenerate inputs; preserve reduced-motion behavior and keyboard operation.
 - Browser-check course switching, graph levels, search, overview/sample routes and MTH117 regressions. Publish the exact tested source state.
 
-This implementation scope is Stage 1 plus all three Stage 2 samples. Other concepts are explicitly marked as readable overviews awaiting depth, rather than presented as complete articles.
+The initial integration delivered Stage 1 plus all three Stage 2 samples. The subsequent opening revision adds a fourth deep sample, Eigenvalues and eigenvectors, and narrative introductions for eight overview pages. There are now 4 deep articles and 95 overviews awaiting full-depth writing. The introductory additions do not mark those overviews as complete.
 
 ## First implementation completed
 
@@ -56,3 +56,14 @@ This implementation scope is Stage 1 plus all three Stage 2 samples. Other conce
 
 The planning and validation files belong to the Site source repository. No new AI backend or exam content is included in this stage.
 - Final runtime review found a server/browser floating-point serialization difference in SVG ink paths. Map coordinates are now rounded to four decimal places before serialization; a fresh load and branch expansion produced no application console errors. The visible ink shapes are unchanged at display scale.
+
+## Opening revision — 17 November 2026
+
+- Basis now starts with an ideal digital-audio mixing problem; Kernel with a simplified grayscale conversion; Orthogonal projection with repeated measurements and the mean. Each returns to its initial example after the formal argument. Existing demonstrations and proofs remain.
+- New deep sample: Eigenvalues and eigenvectors. Horizontal image stretch leads to the definition, exhaustive eigen-directions, shifted kernels and invariant lines, repeated action, rotation/shear counterexamples, and the link to diagonalisation. Includes two structured proofs. Source definitions and page references checked directly against the supplied PDF, printed pp.148–155.
+- Eight selected overviews receive short introductions: Span, Linear independence, Dimension, Rank–nullity, Direct sum, Change of basis, Least squares and Diagonalisation. Compact map summaries, formal definitions and source references remain separate from teaching stories.
+- Scope boundaries are explicit: ideal audio mixing permits real coefficients; valid RGB values are not a vector space; account changes form a subspace while fixed-total balances are affine; averaging is optimal for the specified squared loss; coordinate translation requires decoding; eigenvectors depend on the scalar field and may not span.
+- Validation: 180 articles, 1,113 sections, 271 structured proofs, 6,850 mathematical expressions and all 180 lazy routes checked. All 176 MTH117 articles retained. Catalogue, 273 next/previous links, 268 existing interactive model states and 291 new opening-example states passed.
+- Browser: all four deep samples and eight revised overviews loaded with correct content/status, no KaTeX errors or desktop document overflow. Four samples and Change of basis also checked at a 320px iframe viewport (305px scrollable content width), with no document overflow. The temporary responsive fixture is removed before packaging.
+
+Full chapter-by-chapter depth remains the next phase; this revision improves the way concepts begin and adds the agreed fourth sample, rather than claiming full MTH107 coverage.

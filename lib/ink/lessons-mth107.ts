@@ -1,12 +1,21 @@
 import {p,m,callout,table,proof,visual,section,type DeepLesson} from './lesson-types';
+import {eigenIntroLessons} from './lessons-mth107-eigen';
 const t=String.raw;
-export const linearLessons:DeepLesson[]=[
-{id:'la-basis',lead:'同一支箭头完全没动，为什么坐标能从(3,2)变成(5/2,1/2)？坐标不是向量自身的名字，而是你选择哪几种方向来描述它。',minutes:24,sourcePages:[48,50],sourceRefs:['Definition 2.4.18; Remarks 2.4.19–20; Examples 2.4.21–23 · printed p.48','Lemma 2.4.26; Corollary 2.4.27 · printed p.49','Definition 2.4.28; Theorem 2.4.30 · printed p.50','Teaching example: fixed vector (3,2), rotated orthonormal coordinates and a dependent frame; original explanations and proofs'],sections:[
+export const linearLessons:DeepLesson[]=[...eigenIntroLessons,
+{id:'la-basis',lead:'一首混音，为什么可能没有唯一的配方？即使你知道用了哪两段素材，也未必能从成品反推它们各用了多少。基要解决的，是让一套材料既能表达全部目标，又不会留下含糊的配方。',minutes:27,sourcePages:[48,50],sourceRefs:['Definition 2.4.18; Remarks 2.4.19–20; Examples 2.4.21–23 · printed p.48','Lemma 2.4.26; Corollary 2.4.27 · printed p.49','Definition 2.4.28; Theorem 2.4.30 · printed p.50','Teaching examples: ideal digital-audio mixing with real coefficients; fixed vector (3,2), rotated orthonormal coordinates and a dependent frame; original explanations and proofs'],sections:[
+section('mixing-recipe','Can a finished mix reveal its recipe?','成品相同，配方为什么可能不同？','先看冗余怎样毁掉唯一性，再看材料是否足够。',
+p('你拿到了两段已知素材，也听到了用它们混出的成品。你想知道，每段素材各用了多少。假如第二段只是把第一段整体放大到两倍，那么“第一段用两份”和“第二段用一份”，会留下完全相同的结果。'),
+p(t`把一段数字音频视为一串采样数字，用 $s_1,s_2$ 表示两段素材，混合就是逐项相加并乘上系数。当 $s_2=2s_1$ 时，两份不同的系数组合会给出同一个成品：`),
+m(t`2s_1+0s_2=0s_1+1s_2.`),
+p('这不是听力不够好，也不是计算不够精确：两种配方本来就对应同一串数字。两份素材的名字不同，没有保证它们提供独立的变化。'),
+p('这里先采用理想的线性混音模型，忽略削波、量化和其他非线性处理，允许实数系数；负系数表示反相后叠加。这样我们可以把注意力集中在材料本身是否冗余，而不是录音设备造成的损失。'),
+p('但没有重复也还不够。两份独立素材可以唯一描述它们能合成的声音，却通常合成不了任意一段音频。你必须先指定目标空间：若只研究它们所有可能的混合，材料就已满足生成要求；若要求表达更大的声音空间，就可能缺方向。'),
+p('Basis 同时回答“够不够用”和“有没有冗余”。下面先用两项数字组成的向量把这两件事画出来，再证明：为什么它们合起来，恰好保证每个目标只有一份配方。')),
 section('same-vector','The vector stays; the description changes','向量没动，描述方式变了','先固定对象，再改变用于拼出它的方向。',
-p('在平面里固定v=(3,2)。若方向取e₁=(1,0)、e₂=(0,1)，你会说“沿第一方向走3份，再沿第二方向走2份”。若改用b₁=(1,1)、b₂=(1,−1)，同一个终点却变成另一份配方：'),
+p('把目标换成只有两项数字的v=(3,2)，就能看清配方如何工作。若材料取e₁=(1,0)、e₂=(0,1)，你会说“第一份用3份，第二份用2份”。若改用b₁=(1,1)、b₂=(1,−1)，同一个目标却变成另一份配方：'),
 m(t`v=(3,2)=3e_1+2e_2=\frac52b_1+\frac12b_2.`),
 p('变的是两种方向各用多少，没变的是合成后的向量。你可以把它理解为换了一套地面上的方向标记，而没有搬动地点。要让这种描述可靠，两件事都不能少：所有目标都拼得出，而且每个目标的配方唯一。'),
-p('下面用长度为1的旋转基演示同一原则；开头那组长度为√2的基，将在后面的具体计算中求出(5/2,1/2)。'),visual('linear-basis')),
+p('下面用长度为1的旋转基演示同一原则；刚才那组长度为√2的基，将在后面的具体计算中求出(5/2,1/2)。'),visual('linear-basis')),
 section('definition','A basis guarantees existence and uniqueness','基同时解决能表达与不含糊','生成负责存在，线性无关负责唯一。',
 callout('Basis',t`Let V be a vector space over a fixed field $\mathbb F$. A basis is a family of vectors that is both spanning and linearly independent. For a finite ordered basis $\mathcal B=(b_1,\ldots,b_n)$, every $v\in V$ has a unique expression $v=\sum_{i=1}^n c_ib_i$.`),
 table(['Condition','What it provides','What it does not alone provide'],[['Spanning','Every target has a representation','The coefficients may not be unique'],['Linear independence','Representations, when they exist, are unique','Some targets may be unreachable'],['Both','Every target has exactly one representation','The basis itself need not be unique']]),
@@ -32,10 +41,18 @@ p('把C看成C上的空间，(1)就是基，因为每个复数都可当作系数
 p('对零空间{0}，空族是基：空组合只有零向量，且没有非零线性关系。族(0)却不是基，因为1·0=0已经提供非零系数关系。这里也符合MTH107取自然数包含0的约定。'),
 p('二维图帮助理解坐标，但“向量”可以是矩阵、多项式或函数。一般线性空间里的基描述有限线性组合，不自动意味着可以做无限级数展开。')),
 section('connections','Coordinates make transformations computable','从描述对象，走到记录变换','换基不改变算子本身，但会改变它的矩阵。',
+p('回到混音：固定一套基以后，配方唯一；换一套基，同一成品的系数可以不同。这并不矛盾。“唯一”要求先固定材料与顺序，而不是要求所有描述系统都给出相同数字。'),
 p('一旦输入与输出都选了基，线性映射就可通过各输入基方向的去向确定。矩阵的每一列保存一个基向量变换后的输出坐标。换基会改写这些数字，后续相似矩阵正是在比较不同坐标下的同一个算子。'),
 p('带着这份主线继续：Span问能到哪里，Independence问有没有冗余，Basis把存在与唯一合起来，Coordinates把配方写成可以计算的列向量。'))
 ],takeaways:['基不是向量的唯一名单，而是一套生成全部目标且无冗余的描述系统。','同一向量可以有不同坐标；坐标必须连同有序基一起读。','生成保证表示存在，线性无关保证表示唯一。','判断基要固定空间与标量域；零空间的基是空族。'],connections:[{id:'la-span',reason:'把表示的存在性单独拆开。'},{id:'la-independence',reason:'用零关系检查唯一性。'},{id:'la-change-basis',reason:'在不同坐标系统之间翻译。'}]},
-{id:'la-kernel',lead:'两组数据完全不同，保存下来的结果却一模一样。到底丢掉了什么？对线性规则，只需找到所有会被送到零的变化，就能描述全部无法区分的输入。',minutes:25,sourcePages:[68,73],sourceRefs:['Definition 3.1.26; Lemma 3.1.27 · printed p.68','Theorem 3.1.29; Examples 3.1.31–32 · printed p.69','Example 3.1.33; rank-nullity discussion · printed pp.70–72','Application to linear systems · printed p.73','Teaching example T(x,y)=x+y and an added independent measurement; fibre and collision explanations'],sections:[
+{id:'la-kernel',lead:'照片变成黑白以后，原来的颜色去了哪里？两种不同的颜色可能留下同一个灰度；再给照片上色，也无法仅凭这份记录唯一反推出原色。核研究的，正是发生了却没有被记录下来的变化。',minutes:28,sourcePages:[68,73],sourceRefs:['Definition 3.1.26; Lemma 3.1.27 · printed p.68','Theorem 3.1.29; Examples 3.1.31–32 · printed p.69','Example 3.1.33; rank-nullity discussion · printed pp.70–72','Application to linear systems · printed p.73','Teaching examples: simplified mean-channel grayscale on real triples, T(x,y)=x+y and an added independent measurement; fibre and collision explanations'],sections:[
+section('lost-colour','Where did the original colour go?','变成灰度后，哪些差异消失了？','用一条明确的简化规则，区分记录与猜测。',
+p('看到黑白照片里一块灰色的衣服，你能判断它原来是红色还是蓝色吗？有些颜色虽然不同，转成灰度却会留下同一个数。先把问题缩到一个像素：用红、绿、蓝三个分量(R,G,B)描述颜色，再用一条明确的简化规则，只保存三个分量的平均值。'),
+m(t`G:\mathbb R^3\to\mathbb R,\qquad G(R,G_0,B)=\frac{R+G_0+B}{3}.`,'用G₀表示绿色分量，以免与映射G混淆。'),
+p('于是(90,0,0)和(0,0,90)都留下灰度30。红色与蓝色本来不同，但保存的数已经无法区分它们。后续上色可以借助额外信息作出猜测，却不是从灰度值本身唯一读回原色。'),
+m(t`G(90,0,0)=G(0,0,90)=30,\qquad G\big((90,0,0)-(0,0,90)\big)=G(90,0,-90)=0.`),
+p('红色增加90、蓝色减少90，总和没变，记录也没变。这个差向量本身被送到了零：它描述一份看不见的变化。负分量在这里表示减少量，不是在声称负数是一种合法的像素亮度。'),
+p(t`合法像素通常只占实三维空间中一个有界范围，并不构成向量空间。为了研究变化的线性结构，我们把平均规则延伸到整个 $\mathbb R^3$；它的核是所有分量和为零的向量组成的平面。真实灰度软件还可能加权、取整或使用非线性转换，这里只研究给定的平均模型。下面另用两个分量的求和模型，把同一种“相互抵消”的机制画成一条直线。`)),
 section('one-record','One recorded total can hide many different inputs','只剩总和时，哪些变化再也看不出来？','先固定保存规则，再看输入可以怎样移动。',
 p('两人记录为(2,3)，总和是5；改成(3,2)，总和仍是5。如果你只保存总和，就无法知道这两项各是多少。更一般地，一项加s、另一项减s，记录永远不变。'),
 m(t`T:\mathbb R^2\to\mathbb R,\quad T(x,y)=x+y,\qquad T\big((2,3)+s(1,-1)\big)=5.`),
@@ -63,7 +80,8 @@ proof('Describe a nonempty fibre',t`Let T be linear and suppose $T(v_0)=b$.` ,t`
 {title:'Every solution differs by a kernel vector',body:t`If $T(v)=b=T(v_0)$, then $T(v-v_0)=0_W$, so $v=v_0+k$ for some $k\in\ker T$.`,why:'从同一输出推出差消失，覆盖任意可能解。'},
 {title:'Every kernel shift remains a solution',body:t`For $k\in\ker T$, $T(v_0+k)=T(v_0)+T(k)=b$. Thus every vector in $v_0+\ker T$ belongs to the fibre.`,why:'反向验证所有生成的候选都合法，而不是只写出一种猜测。'}
 ], 'Both inclusions give the claimed affine description of all solutions.'),
-p('本例总和5的全部来源是(2,3)+s(1,−1)。它是一条平移后的直线，不经过原点，因此这个非零输出的纤维不是子空间。核则是输出0的那条直线。若b不在像里，纤维为空，不能先找一个并不存在的v₀。')),
+p('本例总和5的全部来源是(2,3)+s(1,−1)。它是一条平移后的直线，不经过原点，因此这个非零输出的纤维不是子空间。核则是输出0的那条直线。若b不在像里，纤维为空，不能先找一个并不存在的v₀。'),
+p(t`照片例子也一样：给定灰度30，扩展实数模型中的所有来源满足 $R+G_0+B=90$，即一个特定来源加上核平面。真正合法的颜色，还要与各通道的允许范围取交集。核描述不可见的变化，并没有取消像素的取值限制。`)),
 section('limits-of-the-idea','What the criterion does not say','核能说明什么，不能说明什么','单射、满射与规则本身的改变，分别检查。',
 p('在互动图里加入差值，改用S(x,y)=(x+y,x−y)。总和与差值一起可恢复x与y，所以新规则的核只有(0,0)。这并没有修复旧记录，而是保存了原先丢掉的新信息。'),
 p('核只有零不保证满射。例如T:R→R²，T(x)=(x,0)，是单射却到不了纵轴上的(0,1)。若两端同为相同有限维度，才可再借Rank–nullity把单射与满射联系起来。'),
@@ -72,9 +90,16 @@ section('freedom','Lost directions explain the freedom in a system','核把解�
 p('在有限维里，Rank–nullity把输入方向分成核的维数与像的维数。对一致线性系统Ax=b，核越大，解集可沿不改变结果的方向移动的自由度越多。'),
 p('零映射把全部V送到零，因此核是V；恒等映射只把零送到零，因此核是{0}。这两端帮助你检查计算有没有把核、像与陪域颠倒。'))
 ],takeaways:['核收集输入空间里被线性映射送到零的全部方向。','同一输出等价于输入之差落在核中；这一步依赖线性。','单射等价于核只有零，不单独保证满射。','若Tv₀=b，全部解为v₀+ker T；核给出不改变结果的自由变化。'],connections:[{id:'la-image',reason:'与核一起区分被抹掉的输入和保留的输出。'},{id:'la-rank-nullity',reason:'把方向损失转成维数等式。'},{id:'la-linear-systems',reason:'用一个特解和齐次核描述全部解。'}]},
-{id:'la-orthogonal-projection',lead:'目标不在允许的直线上，你必须选一个替代结果。为什么垂直落下的位置恰好最近，而且是唯一最近？正交投影把“保留多少”变成一份可以证明的最佳近似。',minutes:27,sourcePages:[127,144],sourceRefs:['Definition 4.3.13; Theorem 4.3.18; Corollary 4.3.19 · printed pp.127–129','Definition 4.3.24; Remark 4.3.25 · printed p.130','Examples 4.3.26–27; Proposition 4.3.29 · printed p.131','Closest-point interpretation connects to minimisation in section 4.4.3, printed pp.140–144','Teaching example v=(3,2), U=span{(1,0)}; direct residual and Pythagorean proofs'],sections:[
+{id:'la-orthogonal-projection',lead:'测了三次，得到三个答案。为什么取平均值，而不是挑一个顺眼的？当你要求误差平方和最小时，平均值有一份可以证明的最优性；正交投影解释的，就是这种“只能近似时怎样选得最好”。',minutes:30,sourcePages:[127,144],sourceRefs:['Definition 4.3.13; Theorem 4.3.18; Corollary 4.3.19 · printed pp.127–129','Definition 4.3.24; Remark 4.3.25 · printed p.130','Examples 4.3.26–27; Proposition 4.3.29 · printed p.131','Closest-point interpretation connects to minimisation in section 4.4.3, printed pp.140–144','Teaching examples: readings (170,171,175) projected onto constant triples; v=(3,2), U=span{(1,0)}; direct residual and Pythagorean proofs'],sections:[
+section('three-readings','Why does averaging deserve our trust?','三个读数，为什么平均值有特殊地位？','先说清楚如何衡量误差，再谈最优。',
+p('同一个量测了三次，记录为170、171、175。你想用一个数代表这组三次读数。选171、172或173，究竟凭什么说哪一个更好？先约定：把每次读数与代表值的差平方，再相加，作为总损失。'),
+m(t`E(c)=(170-c)^2+(171-c)^2+(175-c)^2=14+3(c-172)^2.`),
+p('平均值172使最后一项恰好为零。任取其他数，都会多出一份严格为正的损失。它在这里是一个明确标准下的唯一最优选择；这既没有证明172就是真实值，也没有说所有误差标准都该取平均。'),
+p(t`换成几何语言：三次记录组成 $v=(170,171,175)$。用同一个数代表它们，就只能选择 $q=(c,c,c)$。所有这样的候选组成直线 $U=\operatorname{span}\{(1,1,1)\}$。误差平方和，恰好是标准欧氏距离的平方。`),
+m(t`p=(172,172,172),\quad r=v-p=(-2,-1,3),\quad r\cdot(1,1,1)=0.`),
+p('原来，平均值对应的残差恰好垂直于所有允许调整的方向。这不只是一个碰巧成立的算式：下面会证明，正是这份垂直性，让每一次偏离最优点的调整都只能增加损失。')),
 section('closest','Which reachable point should replace the target?','只能选直线上的点，怎样损失最少？','固定目标与允许集合，再比较替代结果的距离。',
-p('目标v=(3,2)，允许结果只能落在横轴U={(t,0):t∈R}。选(1,0)可以，选(5,0)也可以，但它们都比(3,0)更远。图上看起来是垂足最短；真正值得理解的是：为什么任何其他候选都只能增加一份非负误差？'),
+p('把刚才的三维问题暂时换成更容易画出的二维模型：目标v=(3,2)，允许结果只能落在横轴U={(t,0):t∈R}。选(1,0)可以，选(5,0)也可以，但它们都比(3,0)更远。图上看起来是垂足最短；真正值得理解的是：为什么任何其他候选都只能增加一份非负误差？'),
 visual('linear-projection'),
 p('这里“最近”依赖我们采用的内积及其距离，不是所有压缩规则都自动最优。接下来用残差垂直U的条件，把一张二维图推广到一般实或复内积空间。')),
 section('definition','Keep the component in U; leave an orthogonal residual','保留内部部分，留下正交残差','有限维子空间保证这样的分解存在。',
@@ -95,14 +120,15 @@ proof('Pythagoras gives the unique minimiser',t`Let $p=P_Uv$, so $r=v-p\in U^\pe
 {title:'Use the orthogonality already proved',body:t`The residual r is perpendicular to every vector of U, so $r\perp(p-q)$. Pythagoras gives $\|v-q\|^2=\|r\|^2+\|p-q\|^2$.`,why:'并非从图上猜一个直角，而是直接使用对整个U的正交保证。'},
 {title:'Read the minimum and its uniqueness',body:t`The second term is nonnegative and vanishes iff $p=q$. Hence $\|v-q\|\ge\|v-p\|$, with equality exactly when $q=p$.`,why:'非负性给最优，正定性给唯一；两项职责分开。'}
 ], 'The projection is the unique nearest vector in U.'),
-p('互动图里的额外损失就是(3−t)²。只有t=3时它消失；不是因为某个算法刚好返回3，而是任何其他候选都必须多付这份距离。')),
+p('互动图里的额外损失就是(3−t)²。只有t=3时它消失；不是因为某个算法刚好返回3，而是任何其他候选都必须多付这份距离。'),
+p(t`再回到测量：$\|v-p\|^2=14$，而 $\|p-(c,c,c)\|^2=3(c-172)^2$。开头那份损失分解，正是这条勾股恒等式在三维里的具体形式；平均值的最优性由同一个原理解释。`)),
 section('algebraic-versus-orthogonal','Projecting twice is not enough to guarantee closeness','投影做两次不变，还不等于最近','斜投影保留某种分解，正交投影额外保留距离结构。',
 p('取R(x,y)=(x+y,0)。再次作用R，结果确实不变，所以R²=R。它的像仍是横轴，却把(3,2)送到(5,0)，距离平方为8；正交投影(3,0)的距离平方只有4。'),
 m(t`R^2=R,\qquad\|(3,2)-R(3,2)\|^2=8>4=\|(3,2)-P_U(3,2)\|^2.`),
 p('R沿着span{(1,−1)}压向横轴，这个核方向并不垂直横轴。代数投影只要求V=Im R⊕ker R；正交投影进一步把被丢下的方向指定为正交补，才有勾股分解和最优距离。')),
 section('conditions','The hypotheses decide which geometry survives','条件决定哪些结论可以保留','子空间、内积与有限维，不能当成装饰。',
 p('U={0}时，投影总为零；U=V且V有限维时，投影是恒等。这两个极端都符合相同公式与唯一最近性。'),
-p('换一套内积，长度、垂直方向与最近点都可能改变。对一条不过原点的仿射直线，也能讨论最近点，但不能直接把它当作这里的线性子空间投影。'),
+p('换一套内积，长度、垂直方向与最近点都可能改变。测量例子里，若改变各次误差的权重，最优代表值一般会变成加权平均；若改用绝对误差和，最优值则是中位数，本例为171。最佳必须连同评价标准一起读。对一条不过原点的仿射直线，也能讨论最近点，但不能直接把它当作这里的线性子空间投影。'),
 p('本篇保证有限维U。对于任意无限维子空间，V=U⊕U⊥并不自动成立，最近点也可能不存在；不能从二维图直接推广到所有函数空间。'),
 p('复数情形沿用讲义的第一变量线性约定，所以坐标是⟨v,eᵢ⟩。若读到采用相反约定的教材，公式中的变量顺序要一起调整。')),
 section('least-squares','A projection finds the best output; the kernel decides the inputs','最近输出唯一，产生它的输入未必唯一','投影与核在最小二乘问题中重新接上。',

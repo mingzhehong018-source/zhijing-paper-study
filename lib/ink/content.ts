@@ -2,7 +2,7 @@ import {hasDeepLesson} from "./lesson-index";
 import {curriculum} from "./curriculum";
 import {linearKnowledge,linearExtensions} from "./mth107-curriculum";
 import {knowledge as samples} from "./sample-content";
-export type Knowledge={id:string;title:string;zh:string;kind:"course"|"chapter"|"group"|"concept"|"theorem"|"method";parent:string;chapter:string;essence:string;description:string;pages:[number,number];prerequisites:string[];definition?:string;proof?:string;sample:boolean};
+export type Knowledge={id:string;title:string;zh:string;kind:"course"|"chapter"|"group"|"concept"|"theorem"|"method";parent:string;chapter:string;essence:string;description:string;pages:[number,number];prerequisites:string[];definition?:string;proof?:string;opening?:{lead:string;paragraphs:string[]};sample:boolean};
 export type Relation={from:string;to:string;type:"equivalent"|"contrast"|"connects";reason:string};
 export const course:Knowledge={id:"course",title:"Real Analysis",zh:"实分析",kind:"course",parent:"",chapter:"",essence:"从数学语言，走向实数分析。",description:"沿讲义连接全课知识、前置关系与重要定理。从图谱逐层展开，点击知识点阅读定义、推导、辨析与拓展。",pages:[2,93],prerequisites:[],sample:false};
 export const knowledge:Knowledge[]=[course];
