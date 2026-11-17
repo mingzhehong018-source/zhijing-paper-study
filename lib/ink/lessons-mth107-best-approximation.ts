@@ -112,6 +112,8 @@ L('normal-equations','看似无解的原方程，为什么换成A*Ax=A*b反而�
    {title:'Apply the square-matrix criterion',body:'A*A is n×n, so it is invertible iff its kernel is {0}, equivalently kerA={0}, equivalently the columns of A are independent.',why:'有限维方阵的单射与可逆等价；A本身无需为方阵。'}
   ],'Column redundancy is exactly the obstruction to inverting A*A.')),
  s('worked','Solve the same data through the normal equations','与上一篇的最佳线逐项对照','写出全部矩阵而非只给答案。',
+  p('本篇沿用直线拟合：在t=0,1,2时记录到20,24,22，参数a是截距，c是斜率。即使从图谱直接进入，也可从下面这三项数据开始。'),
+  m(t`A=\begin{pmatrix}1&0\\1&1\\1&2\end{pmatrix},\quad x=\begin{pmatrix}a\\c\end{pmatrix},\quad b=\begin{pmatrix}20\\24\\22\end{pmatrix}.`),
   m(t`A^*A=\begin{pmatrix}3&3\\3&5\end{pmatrix},\qquad A^*b=\begin{pmatrix}66\\68\end{pmatrix}.`),
   p('于是3a+3c=66，3a+5c=68，相减得2c=2，故c=1、a=21。原三条方程仍不同时满足，最小平方误差仍为6。正规方程是把三条残差的两个方向条件合起来。')),
  s('qr','Solve in orthonormal coordinates instead','QR给出同一个最优性条件','不需要显式求逆。',

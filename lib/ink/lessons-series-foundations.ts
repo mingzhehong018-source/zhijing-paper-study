@@ -167,7 +167,15 @@ export const seriesFoundationLessons:DeepLesson[]=[
         {
           "type": "p",
           "text": "$s_{0}=0$ 是空和约定，让 $a_n=s_n-s_{n-1}$ 在 $n=1$ 也成立。若另用起点，需同步调整部分和与端点公式，不能只换一个下标。"
-        },
+        }
+      ]
+    },
+    {
+      "id": "existence-without-sum",
+      "title": "Prove convergence without knowing the exact sum",
+      "zh": "不知道精确和，仍能证明收敛",
+      "summary": "这是另一个问题：用有界单调的部分和保证和存在。若尚未学过单调收敛，可先保留这个结论，回看对应定理后再读推导。",
+      "blocks": [
         {
           "type": "p",
           "text": "对 $n\\ge 2$，有 $1/n^{2}\\le 1/[n(n-1)]=1/(n-1)-1/n$。因此 $\\sum_{k=1}^n1/k^2\\le2-1/n<2$。部分和非递减且有界，所以收敛。"

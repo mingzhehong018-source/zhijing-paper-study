@@ -182,6 +182,7 @@ export const cauchyLessons:DeepLesson[]=[
  s('statement','In R, convergence is equivalent to being Cauchy','有限极限与实数环境都是条件','不是任何数系都能直接套用。',
  {"type":"p","text":"若只允许有理数，逼近平方根的有理近似可以彼此越来越近，目标却可能不属于有理数。将数系换成实数后，同样的内部一致性才有域内终点保证。"},
         {"type":"p","text":"实数中的 Cauchy criterion 将 Cauchy 与有限收敛等同。正向用三角不等式，反向要建立目标存在，不能把两个方向都说成纯定义改写。"},
+        p(String.raw`先恢复定义：给任意ε>0，要能找到同一个N，使所有m,n≥N都满足|aₙ−aₘ|<ε。这里比较的是任意两个晚项，不预先指定终点L。下面反向证明的任务，正是把这个尚未给定的L找出来。`),
         callout('Cauchy criterion in R',String.raw`A sequence of real numbers converges to a finite real limit if and only if it is Cauchy.`),
  p(String.raw`正向主要依赖三角不等式，能在更一般环境成立；反向的目标存在性则使用实数完备结构，通过 BW 进入证明。`)),
  s('forward','Two terms close to one limit are close to each other','精度各用一半','对每个 ε 的要求直接落回定义。',
@@ -191,7 +192,7 @@ export const cauchyLessons:DeepLesson[]=[
  ],String.raw`Thus every finite convergent sequence is Cauchy.`)),
  s('reverse','A convergent subsequence supplies a target for all late terms','先有界，再 BW，最后 Cauchy 拉齐','一个固定的晚锚点已经足够。',
  proof('Cauchy implies convergence in R',String.raw`Assume $(a_n)$ is a real Cauchy sequence.`,String.raw`Find $L\in R$ and prove $a_n\to L$.`,[
- {title:'Obtain a bounded sequence and a subsequence target',body:String.raw`The Cauchy boundedness lemma gives a full bound. Sequential BW supplies $a_{n_k}\to L\in R$.`,why:'目标不是由定义预设，而由实数 BW 真正提供。'},
+ {title:'Obtain a bounded sequence and a subsequence target',body:String.raw`The Cauchy boundedness lemma gives a full bound. Sequential BW supplies $a_{n_k}\to L\in R$.`,why:'目标不是由定义预设，而由实数 BW 真正提供。先找到一条有终点的子列，再用Cauchy条件把其余晚项一起拉到这个终点。'},
  {title:'Choose a late accurate anchor',body:String.raw`Given $ε>0$, Cauchy gives N with $|a_n-a_m|<ε/2$ for $m,n\ge N$. Choose k so large that $n_k\ge N$ and $|a_{n_k}-L|<ε/2$.`,why:'锚点同时要在 Cauchy 尾部里，并且靠近目标。'},
  {title:'Control every late original term',body:String.raw`For every $n\ge N$, fix $m=n_k$ and obtain $|a_n-L|\le |a_n-a_{n_k}|+|a_{n_k}-L|<ε$.`,why:'不是只控制选中的子列，双指标 Cauchy 保证把全部原尾项拉到同一目标。'}
  ],String.raw`Therefore the original sequence converges to L.`)),

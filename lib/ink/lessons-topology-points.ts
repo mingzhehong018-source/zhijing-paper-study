@@ -246,6 +246,7 @@ export const topologyPointLessons:DeepLesson[]=[
  p(String.raw`反过来 d(a,A)=0 时，下确界逼近性质给每个 $\varepsilon >0$ 一个 $x\in A$ 使 |a−x|<ε，所以 a 附着。a=0、$A=(0,1)$ 时距离为 0 却没有距离为 0 的成员。空集不能直接用这里的有限实数距离定义。`)),
  s('role','Closure turns proximity into membership','把附着点收齐，是闭包的工作','后续闭集把这种接近行为稳定下来。',
  p(String.raw`在拓扑中，附着点是观察规则，闭包是按这条规则得到的新集合。对 Q，每个实数附近都有有理数，所以 $\operatorname{cl} \mathbb Q=\mathbb R$；尽管 Q 的内点集为空。`),
+ {type:'pause',question:'固定A={0}∪{1/n:n≥1}。0与1都是A的成员，它们是否都是聚点？',answer:'0是聚点：任意r>0都能选n>1/r，使0<1/n<r。1不是聚点：半径1/4的去心窗口没有A的成员。不过0和1都是附着点，因为它们自身都在A里。成员身份不能单独决定是否为聚点。'},
  p(String.raw`学习时可按顺序问：中心本来属于 A 吗？若不属于，每个球是否仍遇到 A？如果答案是肯定，闭包会添加它，而且它必是聚点。这个顺序能把成员来源与外部逼近来源分清楚。`))
  ],takeaways:['附着点允许用中心自己作为邻域交集的见证。','cl A=A∪A′，闭包只增加遗漏的聚点。','不附着意味着存在一个完整邻域避开集合。','非空集合的附着点等价于到集合的距离为零。'],connections:[{id:'limit-point',reason:'中心不在集合时，附着与聚点等价。'},{id:'closure',reason:'全体附着点组成闭包。'},{id:'infimum',reason:'零距离解释使用下确界逼近性质。'}]
 },

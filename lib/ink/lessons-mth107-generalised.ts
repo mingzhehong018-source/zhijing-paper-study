@@ -27,6 +27,7 @@ L('nilpotent','一份多项式反复求导，次数会逐层下降，最终全�
 
 L('generalised-eigenvector','剪切每执行一次，竖直方向都会额外带出一点水平位移。普通特征向量只看到了保住的水平线；广义特征向量则把那份“先送到特征方向，再消失”的耦合也记录下来。',[159,161],[
  s('shift','Remove the common multiplier before examining the coupling','先研究T−λI','不是要求T本身最终消失。',
+  p(t`为什么普通特征向量不够？先看下方的二维算子：$T(x,y)=(2x+y,2y)$。若要求$T(x,y)=2(x,y)$，就只能有y=0，所以倍率2的普通特征向量只有横轴方向；若倍率不是2，两坐标方程又会迫使x=y=0，不会得到非零特征向量。它们凑不出二维空间的基。我们需要保留竖直方向，同时记录它怎样把额外贡献传到横轴。`),
   callout('Generalised eigenvector',t`A nonzero v is a generalised eigenvector of T for λ if $(T-\lambda I)^kv=0$ for some k≥1. The least such k is its order (height). Order 1 gives an ordinary eigenvector.`),
   p('先把共同缩放λI扣掉，再看剩余作用能否在有限次后消失。条件里用的是(T−λI)ᵏ，不是Tᵏ−λI，也不是Tᵏ−λᵏI。')),
  s('worked','A shear has a missing direction with height two','补上的方向如何连接普通特征向量？','用实际输出区分T与移位算子。',

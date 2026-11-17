@@ -9,7 +9,7 @@ const notes:Record<string,{after:string;question:string;answer:string;returnToOp
  'cauchy-schwarz':{after:'residual',question:'若u=−2v且v≠0，匹配方向相反，不等式还会取等号吗？先判断“剩余部分”有没有消失。',answer:'仍取等号：内积的绝对值消去了负号，且u全部来自模板方向，残差为零。取等号要求线性相关，不要求u=v或同向；复数情形也允许任意复数倍。“匹配”的类比在这里比较的是同一条线上的分量大小。',returnToOpening:'开头的“匹配上限”现在有了具体原因：模板方向的分量与垂直残差共同组成原对象，前者不能比整体拥有更多长度平方。只有没有剩余部分时，才把这个上限用满；这正是等号条件的来源。'},
  'gram-schmidt':{after:'worked',question:'如果只把v₁、v₂分别除以自身长度，不先做减法，能得到同一平面的标准正交基吗？',answer:'不能。原来v₁·v₂=1，分别归一化以后内积仍非零，缩放没有消除方向重叠。减去(1/2,1/2,0)才让v₂剩下(1/2,−1/2,1)，它垂直旧方向；最后归一化只负责把长度变成1。',returnToOpening:'回到“新增测量方向”：算法没有把第二份记录直接抛弃，而是把它拆成已有方向的贡献与真正新增的残差。保留旧方向与残差，就仍能重建全部原记录。正交化解决重叠，归一化解决尺度，两步各有职责。'},
  'generalised-eigenvector':{after:'worked',question:'e₂是这里的广义特征向量，是否意味着T²e₂=0？请先区分“反复执行原规则”与“扣掉共同倍率后的作用”。',answer:'不是。这里Te₂=e₁+2e₂，T²e₂=4e₁+4e₂，完全没有归零。归零的是N²e₂，其中N=T−2I。广义特征向量描述共同缩放之外的有限层耦合，并不承诺原系统本身最终消失。',returnToOpening:'回到开头的剪切：普通特征向量告诉我们哪些方向只缩放；广义方向告诉我们哪些方向还会把贡献传给别的方向。先扣掉共同倍率，再追踪这份传递，才能同时看见缩放与耦合，而不把它们混为一谈。'},
- 'jordan-chain':{after:'worked',question:'求导链(1,x,x²/2)中的三项线性无关，为什么仍不能说它们“各自独立演化”？',answer:'无关说的是不存在非平凡线性配方得到零；演化说的是算子把每项送到哪里。D(x²/2)=x、D(x)=1，高层会把贡献传给低层。它们作为材料互不冗余，却在规则作用下相互耦合；只有整条链的span保持不变。',returnToOpening:'因此Jordan链没有假装所有方向都能单独缩放。它给耦合安排了清楚的层级：每层自己的倍率相同，额外贡献只流向前一层。链既保留基所需的独立材料，也保留原规则不能省掉的传递关系。'}
+ 'jordan-chain':{after:'worked',question:'求导链(1,x,x²/2)中的三项线性无关，为什么仍不能说它们“各自独立演化”？',answer:'无关说的是不存在非平凡线性配方得到零；演化说的是算子把每项送到哪里。D(x²/2)=x、D(x)=1，高层会把贡献传给低层。它们作为材料互不冗余，却在规则作用下相互耦合；每个从链头开始的前缀空间都保持不变，例如span{1}与span{1,x}；单独取一个高层向量的直线，一般不保持不变。',returnToOpening:'因此Jordan链没有假装所有方向都能单独缩放。它给耦合安排了清楚的层级：每层自己的倍率相同，额外贡献只流向前一层。链既保留基所需的独立材料，也保留原规则不能省掉的传递关系。'}
 };
 const layeredProofs=new Set(['primary-decomposition','cayley-hamilton','diagonal-criterion','jordan-existence']);
 const proofIdeas:Record<string,string>={
@@ -21,7 +21,14 @@ const proofIdeas:Record<string,string>={
 
 export function refineLinearSections(id:string,sections:LessonSection[]):LessonSection[]{
  const note=notes[id];
- return sections.map((section,index)=>{
+ const orders:Record<string,string[]>={
+  'matrix-representation':['derivative','columns','action','correspondence','rank','frames'],
+  'qr':['statement','worked','construction','projection','uniqueness','solving'],
+  'jordan-chain':['definition','worked','from-top','independence','invariance','multiple']
+ };
+ const order=orders[id];
+ const ordered=order?order.map(key=>sections.find(s=>s.id===key)!):sections;
+ return ordered.map((section,index)=>{
   let blocks=section.blocks.map(block=>block.type==='proof'&&layeredProofs.has(id)?{...block,collapsed:true}:block);
   if(layeredProofs.has(id)&&index===0)blocks=[...blocks,callout('先抓住证明的主意',proofIdeas[id])];
   if(id==='cayley-hamilton'&&section.id==='proof')blocks=[p('本证明只借用一个行列式工具：代数余子式Cᵢⱼ是删去第i行、第j列后的行列式乘以(−1)ⁱ⁺ʲ；adj(M)的(i,j)项是Cⱼᵢ，即代数余子式矩阵的转置。按行或列展开可得M adj(M)=det(M)I。这里的adj不是共轭转置；M=tI−A时，各项是关于标量t的多项式。'),...blocks];

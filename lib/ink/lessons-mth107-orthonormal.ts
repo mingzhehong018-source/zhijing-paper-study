@@ -102,6 +102,7 @@ L('gram-schmidt','第二个测量方向里，有多少只是重复了第一个�
   p('重点是每一步都保住同一份生成范围。新向量减去旧span里的内容，不会改变把旧方向与它一起使用时能表达什么。')),
  s('worked','Orthogonalise a plane inside three coordinates','看一次完整数值过程','不必把环境也占满。',
   m(t`v_1=(1,1,0),\quad v_2=(1,0,1),\quad e_1=\frac{(1,1,0)}{\sqrt2}.`),
+  p(t`先算重叠量：$\langle v_2,e_1\rangle=(1\cdot1+0\cdot1+1\cdot0)/\sqrt2=1/\sqrt2$。沿旧单位方向的部分是$(1/\sqrt2)e_1=(1/2,1/2,0)$；减掉这部分以后，再把剩余向量归一化。`),
   m(t`r_2=v_2-\frac1{\sqrt2}e_1=(1/2,-1/2,1),\quad\|r_2\|=\sqrt{3/2},\quad e_2=\frac{(1,-1,2)}{\sqrt6}.`),
   p('e₁·e₂=0，两者长度1；原v₂=(1/√2)e₁+√(3/2)e₂。这样既验证正交性，也确认原材料没有被丢掉。结果是一张平面的标准正交基，不是R³的完整基。')),
  s('proof','Why the residual is both perpendicular and nonzero','算法为何可以持续？','用归纳保持三项事实。',

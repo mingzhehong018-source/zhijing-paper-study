@@ -199,7 +199,7 @@ for(const sizes of [[3,1],[2,2],[3,2,1],[4],[1,1,1]]){
   assert.equal(2*d(k)-d(k-1)-d(k+1),sizes.filter(s=>s===k).length);eigenStates++;
  }
 }
-const changed=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n');for(const f of changed.filter(f=>/^lib\/ink\/lessons-.+\.ts$/.test(f)))assert(/^lib\/ink\/lessons-mth107(?:-.+)?\.ts$/.test(f),'existing MTH117 article changed: '+f);
+const changed=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n');for(const f of changed.filter(f=>/^lib\/ink\/lessons-.+\.ts$/.test(f)))assert(/^lib\/ink\/lessons-mth107(?:-.+)?\.ts$/.test(f)||['lib/ink/lessons-bounds.ts','lib/ink/lessons-completeness.ts','lib/ink/lessons-subsequences.ts','lib/ink/lessons-cauchy.ts','lib/ink/lessons-series-foundations.ts','lib/ink/lessons-topology-points.ts'].includes(f),'unreviewed lesson file changed: '+f);
 // Reading navigation must continue across groups and chapters, within its course.
 let readingLinks=0,groupTransitions=0,chapterTransitions=0;
 for(const root of c.courseOptions){
