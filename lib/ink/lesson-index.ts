@@ -1,5 +1,11 @@
 export const deepLessonGroups={
   linearSamples:["la-basis","la-kernel","la-orthogonal-projection","la-eigenvalue"],
+  linearFoundations:["la-sets","la-set-operations","la-families","la-cartesian","la-quantifiers","la-functions","la-image-preimage","la-injectivity","la-surjectivity","la-bijections","la-composition","la-restrictions"],
+  linearSpaces:["la-real-vectors","la-complex-scalars","la-vector-space","la-zero-vector","la-function-spaces"],
+  linearSubspaces:["la-subspace","la-subspace-test","la-subspace-sum","la-direct-sum","la-complements","la-subspace-intersection"],
+  linearBases:["la-linear-combination","la-span","la-independence","la-coordinates","la-basis-exchange"],
+  linearDimension:["la-finite-dimensional","la-dimension","la-basis-extension","la-dimension-formula","la-direct-dimension"],
+  linearSpaceEnrichment:["la-quotient","la-other-fields"],
   "bounds": [
     "bounded-sets",
     "upper-bound",

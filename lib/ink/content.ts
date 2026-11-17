@@ -33,6 +33,11 @@ export function readingNeighboursOf(id:string){
 }
 export function chapterFor(id:string):Knowledge{const n=findKnowledge(id);return chapters.find(c=>c.id===n.chapter)??chapters.find(c=>courseFor(c.id).root.id===courseFor(id).root.id)!;}
 export function childrenOf(id:string){return knowledge.filter(n=>n.parent===id);}
+export function readingCoverage(id:string){
+ const root=findKnowledge(id),pending=[root],items:Knowledge[]=[];
+ while(pending.length){const n=pending.pop()!;if(["concept","theorem","method"].includes(n.kind))items.push(n);else pending.push(...childrenOf(n.id));}
+ return {total:items.length,complete:items.filter(n=>hasDeepLesson(n.id)).length};
+}
 export function prerequisitesOf(id:string){return findKnowledge(id).prerequisites.map(findKnowledge);}
 export function nextUsesOf(id:string){return knowledge.filter(n=>n.prerequisites.includes(id));}
 export function materialLabel(n:Knowledge){if(linearExtensions.has(n.id)||(n.kind==="group"&&childrenOf(n.id).length>0&&childrenOf(n.id).every(c=>linearExtensions.has(c.id))))return "额外拓展";return n.id==="diagonal"?"额外拓展": ["composition-properties","countable-products"].includes(n.id)?"辅助推论":"课程内知识";}

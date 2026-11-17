@@ -4,6 +4,12 @@ import type {DeepLesson} from './lesson-types';
 // Keep article data out of the reader entry chunk; each collection loads once.
 const loaders:Record<LessonGroup,()=>Promise<DeepLesson[]>>={
  linearSamples:()=>import('./lessons-mth107').then(m=>m.linearLessons),
+ linearFoundations:()=>import('./lessons-mth107-foundations').then(m=>m.linearFoundationLessons),
+ linearSpaces:()=>import('./lessons-mth107-spaces').then(m=>m.linearSpaceLessons),
+ linearSubspaces:()=>import('./lessons-mth107-subspaces').then(m=>m.linearSubspaceLessons),
+ linearBases:()=>import('./lessons-mth107-bases').then(m=>m.linearBasisLessons),
+ linearDimension:()=>import('./lessons-mth107-dimension').then(m=>m.linearDimensionLessons),
+ linearSpaceEnrichment:()=>import('./lessons-mth107-space-enrichment').then(m=>m.linearSpaceEnrichmentLessons),
  bounds:()=>import('./lessons-bounds').then(m=>m.boundsLessons),
  completeness:()=>import('./lessons-completeness').then(m=>m.completenessLessons),
  logic:()=>import('./lessons-logic').then(m=>m.logicLessons),

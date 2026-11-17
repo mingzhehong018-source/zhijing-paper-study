@@ -34,7 +34,7 @@ Each sample has a concrete opening, exact formal statement, an interactive mathe
 - Exercise the new visual models at ordinary and degenerate inputs; preserve reduced-motion behavior and keyboard operation.
 - Browser-check course switching, graph levels, search, overview/sample routes and MTH117 regressions. Publish the exact tested source state.
 
-The initial integration delivered Stage 1 plus all three Stage 2 samples. The subsequent opening revision adds a fourth deep sample, Eigenvalues and eigenvectors, and narrative introductions for eight overview pages. There are now 4 deep articles and 95 overviews awaiting full-depth writing. The introductory additions do not mark those overviews as complete.
+Current status: Stage 3 has begun. Sets & functions is complete (12/12); Vector spaces is complete (24/24, including the existing Basis article and two marked optional enrichment articles). There are 39 deep articles and 60 overview-only concepts across MTH107. See [coverage.md](coverage.md) for the full checklist. The earlier four samples are retained; the first chapter batch adds 35 other complete articles.
 
 ## First implementation completed
 
@@ -66,4 +66,16 @@ The planning and validation files belong to the Site source repository. No new A
 - Validation: 180 articles, 1,113 sections, 271 structured proofs, 6,850 mathematical expressions and all 180 lazy routes checked. All 176 MTH117 articles retained. Catalogue, 273 next/previous links, 268 existing interactive model states and 291 new opening-example states passed.
 - Browser: all four deep samples and eight revised overviews loaded with correct content/status, no KaTeX errors or desktop document overflow. Four samples and Change of basis also checked at a 320px iframe viewport (305px scrollable content width), with no document overflow. The temporary responsive fixture is removed before packaging.
 
-Full chapter-by-chapter depth remains the next phase; this revision improves the way concepts begin and adds the agreed fourth sample, rather than claiming full MTH107 coverage.
+The opening revision above was an intermediate step. The subsequent chapter-completion batch is recorded below; full MTH107 coverage is not yet claimed.
+
+## First chapter-completion batch — 17 November 2026
+
+- Added 35 complete articles, rather than adding only opening paragraphs: 12 foundation articles and 23 remaining Vector spaces articles. Each includes its own formal core, developed examples, reasoning, conditions, boundaries and takeaways. The articles have 5–6 sections each; together they add 198 sections and 31 structured proofs.
+- The full path now connects sets, functions and quantifiers to scalar fields, abstract vector spaces, zero/inverses, function/polynomial spaces, subspace criteria, sums/intersections, direct sums, complements, combinations, span, independence, coordinates, deletion/exchange, finite dimension, basis extension and dimension identities.
+- Quotient spaces and other fields are explicitly optional. Distinguish cosets from representatives, formal polynomials from polynomial functions over finite fields, zero vectors from empty sets, affine constraints from subspaces, and pairwise intersections from collective directness.
+- The supplied PDF was checked for the subspace criterion, sums, direct-sum/complement definitions, span, independence, coordinates, exchange, extension and dimension formulas. Corrected several old catalogue page references: criterion p.30, direct sum p.37, complement p.40, span p.43, independence p.46, sum-dimension formula pp.57–58.
+- Chapter/group overview progress now reflects its own descendant concepts. Completed chapters do not inherit the whole course's unfinished status; remaining chapter summaries report their actual complete/total counts.
+- Validation: 215 articles across both courses; 1,311 sections; 302 structured proofs; 7,158 checked mathematical expressions; all 215 lazy article routes. All 176 MTH117 articles remain unchanged. The MTH107 checker covers chapter totals, 273 reading links, existing models, 291 opening-example states and 343 additional reconstruction/complement states, plus independent direction-rank checks over R and F₂.
+- Browser: all 35 new article routes rendered full deep content with zero KaTeX errors and no desktop document overflow. Chapter completion/remaining summaries and cross-chapter next links were exercised. Quantifiers, Vector space, Direct sum, Dimension formula and Other fields also passed a 320px iframe viewport (305px document content width) without overflow. Temporary QA fixture removed before packaging.
+
+Next: complete the 20 remaining Linear maps concepts, then the 19 remaining Inner product spaces concepts and 21 remaining Eigen-theory concepts. Keep the existing Kernel, Orthogonal projection and Eigenvalue samples as anchors for their chapters.

@@ -34,16 +34,16 @@ e('function-spaces','Polynomial and function spaces','多项式与函数空间',
 ),
 g('subspaces','Subspaces and sums','子空间与分解',
 e('subspace','Subspaces','子空间',28,'允许的向量集合只有在加法和缩放后仍不出界，才能继承同一线性结构。',t`A nonempty subset U of V is a subspace iff $\alpha u+v\in U$ for all $u,v\in U$ and $\alpha\in\mathbb F$.`,['vector-space']),
-e('subspace-test','The subspace test','子空间判别',29,'检查零、线性组合封闭；只看集合长得像一条线并不够，不经过原点的直线会失败。',t`Check $0\in U$ and closure under $\alpha u+v$. Use the inherited operations of V.`,['subspace'],'method'),
+e('subspace-test','The subspace test','子空间判别',30,'检查零、线性组合封闭；只看集合长得像一条线并不够，不经过原点的直线会失败。',t`Check $0\in U$ and closure under $\alpha u+v$. Use the inherited operations of V.`,['subspace'],'method'),
 e('subspace-sum','Sums of subspaces','子空间的和',34,'来自不同子空间的向量可以相加；和记录所有可组合的结果，并不是简单把两张名单并起来。',t`$U+W=\{u+w:u\in U,w\in W\}$. It is the smallest subspace containing both U and W.`,['subspace']),
-e('direct-sum','Direct sums','直和与唯一分解',36,'能够拼成全部结果还不够，直和进一步要求每个结果的拼法唯一。',t`$V=U\oplus W$ means $V=U+W$ and $U\cap W=\{0\}$, equivalently every v has a unique decomposition $v=u+w$.`,['subspace-sum'],'concept',39),
-e('complements','Complementary subspaces','补空间',39,'给定一个子空间，选择另一份方向来补全整个空间；补空间通常不唯一。',t`W is a complement of U in V when $V=U\oplus W$.`,['direct-sum']),
+e('direct-sum','Direct sums','直和与唯一分解',37,'能够拼成全部结果还不够，直和进一步要求每个结果的拼法唯一。',t`$V=U\oplus W$ means $V=U+W$ and $U\cap W=\{0\}$, equivalently every v has a unique decomposition $v=u+w$.`,['subspace-sum'],'concept',41),
+e('complements','Complementary subspaces','补空间',40,'给定一个子空间，选择另一份方向来补全整个空间；补空间通常不唯一。',t`W is a complement of U in V when $V=U\oplus W$.`,['direct-sum']),
 e('subspace-intersection','Intersections of subspaces','子空间的交',40,'同时满足多份线性约束仍保持线性；多个子空间的并却通常没有这份封闭性。',t`Any nonempty family of subspaces of a common V has an intersection that is a subspace of V.`,['subspace'])
 ),
 g('bases','Span, independence and coordinates','方向与坐标',
 e('linear-combination','Linear combinations','线性组合',42,'选择系数再叠加向量，表达能由现有方向拼出什么；这里一次只使用有限多个非零系数。',t`A linear combination is a finite sum $\sum_{j=1}^k a_jv_j$ with $a_j\in\mathbb F$.`,['vector-space']),
-e('span','Spanning and span','生成空间',42,'生成说明所有目标都能拼出来，负责表示的存在性，却不保证拼法唯一。',t`$\operatorname{span}(S)$ consists of finite linear combinations of members of S and is the smallest subspace containing S.`,['linear-combination']),
-e('independence','Linear independence','线性无关',45,'没有一份非零系数的组合能相互抵消成零，意味着已有方向没有线性冗余。',t`$(v_i)$ is independent if every finite relation $\sum_i a_iv_i=0$ forces all coefficients to vanish.`,['linear-combination']),
+e('span','Spanning and span','生成空间',43,'生成说明所有目标都能拼出来，负责表示的存在性，却不保证拼法唯一。',t`$\operatorname{span}(S)$ consists of finite linear combinations of members of S and is the smallest subspace containing S.`,['linear-combination']),
+e('independence','Linear independence','线性无关',46,'没有一份非零系数的组合能相互抵消成零，意味着已有方向没有线性冗余。',t`$(v_i)$ is independent if every finite relation $\sum_i a_iv_i=0$ forces all coefficients to vanish.`,['linear-combination']),
 e('basis','Bases','基',48,'同一个向量不动，坐标却能随基改变。基让每个目标既能表达，又只有一种表达。',t`A basis of V over $\mathbb F$ is a family that is both linearly independent and spanning.`,['span','independence'],'concept',50),
 e('coordinates','Coordinates in a basis','基下坐标',50,'坐标是按基的顺序排列的系数，不是向量天生写在身上的唯一标签。',t`For an ordered basis $\mathcal B=(b_1,\ldots,b_n)$, $[v]_{\mathcal B}=(c_1,\ldots,c_n)^T$ where $v=\sum c_ib_i$.`,['basis']),
 e('basis-exchange','Removing redundant vectors','冗余删除与基的构造',52,'从生成族中删除多余方向，或向独立族加入缺失方向，是构造基的两条路线。',t`A dependent finite family contains a vector in the span of the others; removing that vector preserves the span.`,['span','independence'],'theorem')
@@ -52,7 +52,7 @@ g('dimension','Dimension and degrees of freedom','维数与自由度',
 e('finite-dimensional','Finite-dimensional spaces','有限维空间',51,'有限维说的是有限个方向足以生成，不是空间只有有限多个向量。',t`V is finite dimensional if it has a finite spanning family. Otherwise V is infinite dimensional.`,['span']),
 e('dimension','Dimension','维数',53,'不同的基可以长得不同，但有限维空间中它们的长度一致；这个长度才是内在自由度。',t`Every basis of a finite-dimensional space V has the same length, denoted $\dim V$; $\dim\{0\}=0$.`,['basis','finite-dimensional']),
 e('basis-extension','Basis extension','独立族扩充为基',54,'已有的独立方向可以逐步补齐，不必推倒重来；有限维给出会结束的保证。',t`Every linearly independent family in a finite-dimensional V extends to a basis of V.`,['dimension','independence'],'theorem'),
-e('dimension-formula','Dimension of a sum','和空间的维数公式',55,'把两份自由度相加时，重叠方向被算了两次，所以需要减去交的维数。',t`For finite-dimensional subspaces U,W, $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$.`,['dimension','subspace-sum','subspace-intersection'],'theorem'),
+e('dimension-formula','Dimension of a sum','和空间的维数公式',57,'把两份自由度相加时，重叠方向被算了两次，所以需要减去交的维数。',t`For finite-dimensional subspaces U,W, $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$.`,['dimension','subspace-sum','subspace-intersection'],'theorem',58),
 e('direct-dimension','Dimension and direct sums','直和的维数',57,'交为零时，没有方向被重复计算，维数才可以直接相加。',t`If $V=U\oplus W$ is finite dimensional, $\dim V=\dim U+\dim W$.`,['direct-sum','dimension-formula'],'theorem')
 ),
 g('space-enrichment','Beyond the main route','向量空间拓展',
@@ -154,6 +154,6 @@ g('eigen-enrichment','Further eigen-theory','特征理论拓展',
 e('algebraically-closed','Algebraically closed fields','代数闭域与分裂条件',213,'复数保证每个非常数多项式分裂；实数情形可能需要不同的标准形，不应无条件照搬复数结论。',t`A field is algebraically closed if every nonconstant polynomial over it has a root in that field.`,['characteristic-polynomial'],'concept',216,true)
 )]}
 ];
-export const linearKnowledge:Knowledge[]=[{id:'mth107',title:'Advanced Linear Algebra',zh:'高等线性代数',kind:'course',parent:'',chapter:'',essence:'从方向与坐标，理解变换的结构。',description:'沿五个主题连接向量空间、线性映射、内积几何和特征理论。先读全课概览，再进入基、核、正交投影与特征向量的深度讲解。',pages:[1,193],prerequisites:[],sample:false}];
+export const linearKnowledge:Knowledge[]=[{id:'mth107',title:'Advanced Linear Algebra',zh:'高等线性代数',kind:'course',parent:'',chapter:'',essence:'从方向与坐标，理解变换的结构。',description:'沿五个主题连接向量空间、线性映射、内积几何和特征理论。先建立整体框架，再沿前置关系阅读各知识点的定义、例子、推导与联系。',pages:[1,193],prerequisites:[],sample:false}];
 for(const c of linearChapters){const cid='la-'+c.id;linearKnowledge.push({id:cid,title:c.title,zh:c.zh,kind:'chapter',parent:'mth107',chapter:cid,essence:c.zh,description:c.summary,pages:c.pages,prerequisites:[],sample:false});for(const group of c.groups){const gid='la-group-'+group.id;linearKnowledge.push({id:gid,title:group.title,zh:group.zh,kind:'group',parent:cid,chapter:cid,essence:group.zh,description:group.entries.every(x=>x.extension)?'这一组为讲义兴趣拓展，可在主线理解后再阅读。':`这一组连接${group.entries.map(x=>x.zh).join('、')}。`,pages:[Math.min(...group.entries.map(x=>x.pages[0])),Math.max(...group.entries.map(x=>x.pages[1]))],prerequisites:[],sample:false});for(const n of group.entries)linearKnowledge.push({id:'la-'+n.id,title:n.title,zh:n.zh,kind:n.kind,parent:gid,chapter:cid,essence:n.zh,description:n.description,definition:n.definition,opening:linearOpenings['la-'+n.id],pages:n.pages,prerequisites:n.prerequisites.map(x=>'la-'+x),sample:false});}}
 export const linearExtensions=new Set(linearChapters.flatMap(c=>c.groups.flatMap(g=>g.entries.filter(n=>n.extension).map(n=>'la-'+n.id))));
