@@ -10,6 +10,11 @@ export const deepLessonGroups={
   linearMapStructure:["la-rank-nullity","la-linear-systems","la-isomorphism","la-dimension-isomorphism"],
   linearMatrices:["la-matrix-space","la-matrix-representation","la-matrix-product","la-invertible-matrix","la-change-basis","la-similarity"],
   linearProjections:["la-projection","la-projection-decomposition","la-left-right-inverse","la-inverse-projections","la-infinite-matrices"],
+  linearMetricFoundations:["la-dot-product", "la-complex-inner-product", "la-inner-product", "la-norm"],
+  linearOrthogonality:["la-orthogonality", "la-pythagoras", "la-cauchy-schwarz", "la-angles"],
+  linearOrthonormal:["la-orthonormal-family", "la-orthonormal-basis", "la-orthogonal-complement", "la-orthogonal-decomposition", "la-gram-schmidt"],
+  linearBestApproximation:["la-adjoint", "la-orthogonal-matrix", "la-qr", "la-least-squares", "la-normal-equations"],
+  linearMetricEnrichment:["la-inner-product-fields"],
   "bounds": [
     "bounded-sets",
     "upper-bound",

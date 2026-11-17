@@ -1,13 +1,13 @@
 # MTH107 content coverage
 
-Current snapshot: 17 November 2026. Complete articles: 59 / 99. Overview-only concepts: 40. MTH117 retains 176 articles.
+Current snapshot: 17 November 2026. Complete articles: 78 / 99. Overview-only concepts: 21. MTH117 retains 176 articles.
 
 | Chapter | Complete | Total | Remaining |
 | --- | ---: | ---: | ---: |
 | Sets & functions | 12 | 12 | 0 |
 | Vector spaces | 24 | 24 | 0 |
 | Linear maps | 21 | 21 | 0 |
-| Inner product spaces | 1 | 20 | 19 |
+| Inner product spaces | 20 | 20 | 0 |
 | Eigenvalues & structure | 1 | 22 | 21 |
 
 ## Sets & functions
@@ -78,26 +78,26 @@ Current snapshot: 17 November 2026. Complete articles: 59 / 99. Overview-only co
 
 ## Inner product spaces
 
-- [ ] la-dot-product — Real dot products / 实点积
-- [ ] la-complex-inner-product — Complex inner products / 复内积与共轭
-- [ ] la-inner-product — Inner product spaces / 内积空间
-- [ ] la-norm — Induced norms / 范数与距离
-- [ ] la-orthogonality — Orthogonality / 正交
-- [ ] la-pythagoras — Pythagoras in vector spaces / 勾股定理
-- [ ] la-cauchy-schwarz — Cauchy–Schwarz / 柯西—施瓦茨不等式
-- [ ] la-angles — Angles and triangle inequality / 角度与三角不等式
-- [ ] la-orthonormal-family — Orthonormal families / 标准正交族
-- [ ] la-orthonormal-basis — Orthonormal bases / 标准正交基
-- [ ] la-orthogonal-complement — Orthogonal complements / 正交补
+- [x] la-dot-product — Real dot products / 实点积
+- [x] la-complex-inner-product — Complex inner products / 复内积与共轭
+- [x] la-inner-product — Inner product spaces / 内积空间
+- [x] la-norm — Induced norms / 范数与距离
+- [x] la-orthogonality — Orthogonality / 正交
+- [x] la-pythagoras — Pythagoras in vector spaces / 勾股定理
+- [x] la-cauchy-schwarz — Cauchy–Schwarz / 柯西—施瓦茨不等式
+- [x] la-angles — Angles and triangle inequality / 角度与三角不等式
+- [x] la-orthonormal-family — Orthonormal families / 标准正交族
+- [x] la-orthonormal-basis — Orthonormal bases / 标准正交基
+- [x] la-orthogonal-complement — Orthogonal complements / 正交补
 - [x] la-orthogonal-projection — Orthogonal projections / 正交投影
-- [ ] la-orthogonal-decomposition — Orthogonal decomposition / 正交分解
-- [ ] la-gram-schmidt — Gram–Schmidt / 格拉姆—施密特正交化
-- [ ] la-adjoint — Conjugate transpose / 共轭转置
-- [ ] la-orthogonal-matrix — Orthogonal and unitary matrices / 正交矩阵与酉矩阵
-- [ ] la-qr — QR decomposition / QR分解
-- [ ] la-least-squares — Least-squares problems / 最小二乘
-- [ ] la-normal-equations — Normal equations and QR solving / 正规方程与QR求解
-- [ ] la-inner-product-fields — Other scalar structures / 其他标量结构的内积 (optional enrichment)
+- [x] la-orthogonal-decomposition — Orthogonal decomposition / 正交分解
+- [x] la-gram-schmidt — Gram–Schmidt / 格拉姆—施密特正交化
+- [x] la-adjoint — Conjugate transpose / 共轭转置
+- [x] la-orthogonal-matrix — Orthogonal and unitary matrices / 正交矩阵与酉矩阵
+- [x] la-qr — QR decomposition / QR分解
+- [x] la-least-squares — Least-squares problems / 最小二乘
+- [x] la-normal-equations — Normal equations and QR solving / 正规方程与QR求解
+- [x] la-inner-product-fields — Other scalar structures / 其他标量结构的内积 (optional enrichment)
 
 ## Eigenvalues & structure
 
@@ -124,4 +124,4 @@ Current snapshot: 17 November 2026. Complete articles: 59 / 99. Overview-only co
 - [ ] la-jordan-computation — Computing Jordan structure / 若尔当结构的计算
 - [ ] la-algebraically-closed — Algebraically closed fields / 代数闭域与分裂条件 (optional enrichment)
 
-Next batch: the 19 remaining Inner product spaces articles, followed by 21 remaining Eigenvalues & structure articles. Existing deep samples remain intact.
+Next batch: the 21 remaining Eigenvalues & structure articles. Existing deep samples remain intact.

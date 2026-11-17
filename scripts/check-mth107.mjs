@@ -3,7 +3,7 @@ import fs from 'node:fs';import path from 'node:path';import {createRequire} fro
 const req=createRequire(import.meta.url),cache=new Map();function load(rel){const f=path.resolve(rel);if(cache.has(f))return cache.get(f).exports;const m={exports:{}};cache.set(f,m);new Function('require','module','exports',ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText)(id=>id.startsWith('.')?load(path.resolve(path.dirname(f),id+'.ts')):req(id),m,m.exports);return m.exports;}
 const c=load('lib/ink/content.ts'),{linearKnowledge,linearExtensions}=load('lib/ink/mth107-curriculum.ts'),{basisModel,kernelModel,projectionModel,linearVisualMath}=load('lib/ink/linear-models.ts'),{deepLessons}=load('lib/ink/lessons.ts');
 const ids=new Set();for(const n of c.knowledge){assert(!ids.has(n.id),'duplicate ID '+n.id);ids.add(n.id);}const visiting=new Set(),done=new Set();function visit(id){assert(!visiting.has(id),'prerequisite cycle '+id);if(done.has(id))return;visiting.add(id);const n=c.findKnowledge(id);assert.equal(n.id,id,'missing prerequisite '+id);for(const id of n.prerequisites)visit(id);visiting.delete(id);done.add(id);}for(const n of linearKnowledge){visit(n.id);if(n.parent){assert(ids.has(n.parent),'unknown parent '+n.id);assert.equal(c.courseFor(n.id).root.id,c.courseFor(n.parent).root.id);}for(const p of n.prerequisites)assert(p.startsWith('la-'),'mixed course prerequisite '+n.id);assert(n.pages[0]>=1&&n.pages[1]<=216&&n.pages[0]<=n.pages[1]);for(const value of [n.description,n.definition,n.opening?.lead,...(n.opening?.paragraphs??[])].filter(Boolean)){const bits=value.split(/\$([^$]+)\$/g);assert.equal((value.match(/\$/g)||[]).length%2,0,'math delimiter '+n.id);for(let i=1;i<bits.length;i+=2)katex.renderToString(bits[i],{throwOnError:true,strict:'error',trust:false});}}
-assert.equal(c.childrenOf('mth107').length,5);assert.equal(c.courseFor('la-basis').pdfOffset,6);assert.equal(c.courseFor('supremum').pdfOffset,1);assert.equal(c.courseCoverageComplete('course'),true);assert.equal(c.courseCoverageComplete('mth107'),false);assert.equal(deepLessons.filter(l=>!l.id.startsWith('la-')).length,176);assert.equal(deepLessons.filter(l=>l.id.startsWith('la-')).length,59);assert(c.sourceLabel(c.findKnowledge('la-basis')).includes('PDF 54–56'));assert.equal(c.materialLabel(c.findKnowledge('la-quotient')),'额外拓展');assert.equal(c.materialLabel(c.findKnowledge('la-kernel')),'课程内知识');for(const tex of Object.values(linearVisualMath))katex.renderToString(tex,{throwOnError:true,strict:'error',trust:false});
+assert.equal(c.childrenOf('mth107').length,5);assert.equal(c.courseFor('la-basis').pdfOffset,6);assert.equal(c.courseFor('supremum').pdfOffset,1);assert.equal(c.courseCoverageComplete('course'),true);assert.equal(c.courseCoverageComplete('mth107'),false);assert.equal(deepLessons.filter(l=>!l.id.startsWith('la-')).length,176);assert.equal(deepLessons.filter(l=>l.id.startsWith('la-')).length,78);assert(c.sourceLabel(c.findKnowledge('la-basis')).includes('PDF 54–56'));assert.equal(c.materialLabel(c.findKnowledge('la-quotient')),'额外拓展');assert.equal(c.materialLabel(c.findKnowledge('la-kernel')),'课程内知识');for(const tex of Object.values(linearVisualMath))katex.renderToString(tex,{throwOnError:true,strict:'error',trust:false});
 const near=(a,b)=>assert(Math.abs(a-b)<1e-10,`${a} != ${b}`);let states=0;for(let deg=-30;deg<=75;deg++){const b=basisModel(deg);near(b.reconstructed[0],3);near(b.reconstructed[1],2);near(b.b1[0]*b.b2[0]+b.b1[1]*b.b2[1],0);states++;}for(let i=-20;i<=20;i++){const k=kernelModel(i/10);near(k.input[0]+k.input[1],k.sum);near(k.input[0]-k.input[1],k.difference);states++;}for(let i=-20;i<=100;i++){const p=projectionModel(i/20);near(p.distanceSq,p.minimumSq+p.extraSq);assert(p.distanceSq>=4);states++;}near(projectionModel(3).distanceSq,4);near(projectionModel(5).distanceSq,8);
 const {linearOpenings}=load('lib/ink/mth107-openings.ts');
 assert.equal(Object.keys(linearOpenings).length,8);
@@ -37,9 +37,9 @@ for(let x=-4;x<=4;x++)for(let y=-4;y<=4;y++){
 const eigenLesson=deepLessons.find(l=>l.id==='la-eigenvalue');assert(eigenLesson&&eigenLesson.sections.length>=7);
 assert(eigenLesson.sections.some(s=>s.blocks.some(b=>b.type==='proof')));
 const foundationChapters={'la-foundations':12,'la-vector-spaces':24};
-const chapterCounts={...foundationChapters,'la-linear-maps':21};
+const chapterCounts={...foundationChapters,'la-linear-maps':21,'la-inner-products':20};
 for(const [id,total] of Object.entries(chapterCounts))assert.deepEqual(c.readingCoverage(id),{total,complete:total},'chapter coverage '+id);
-assert.deepEqual(c.readingCoverage('mth107'),{total:99,complete:59});
+assert.deepEqual(c.readingCoverage('mth107'),{total:99,complete:78});
 assert.deepEqual(c.readingCoverage('course'),{total:176,complete:176});
 assert.deepEqual(c.readingCoverage('la-linear-map'),{total:1,complete:1});
 const batch=deepLessons.filter(l=>Object.hasOwn(foundationChapters,c.findKnowledge(l.id).chapter)&&l.id!=='la-basis');
@@ -52,8 +52,10 @@ for(const lesson of batch){
 }
 const mapsBatch=deepLessons.filter(l=>c.findKnowledge(l.id).chapter==='la-linear-maps'&&l.id!=='la-kernel');
 assert.equal(mapsBatch.length,20);
-assert.deepEqual(c.readingCoverage('la-dot-product'),{total:1,complete:0});
-for(const lesson of mapsBatch){
+assert.deepEqual(c.readingCoverage('la-dot-product'),{total:1,complete:1});
+const metricBatch=deepLessons.filter(l=>c.findKnowledge(l.id).chapter==='la-inner-products'&&l.id!=='la-orthogonal-projection');
+assert.equal(metricBatch.length,19);
+for(const lesson of [...mapsBatch,...metricBatch]){
  assert(lesson.sections.length>=6,'developed sections '+lesson.id);
  const strings=[lesson.lead,...lesson.sections.map(s=>s.summary)];
  const blocks=lesson.sections.flatMap(s=>s.blocks);
@@ -121,6 +123,32 @@ for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)for(let z=-2;z<=2;z++){
  const coordinates=mv(Pinv,[x,y]);ve(mv(P,coordinates),[x,y]);
  ve(mv(A,[x,y]),mv(P,mv([[4,0],[0,2]],coordinates)));
 }
+// Independently check the numerical geometry examples, including complex conventions.
+const dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0),norm2=a=>dot(a,a),tr=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+near(dot([2,1],[2,-1]),3);near(2*2+4*1*(-1),0);near(norm2([3,4]),25);
+const GQ=[[1/Math.sqrt(2),1/Math.sqrt(6)],[1/Math.sqrt(2),-1/Math.sqrt(6)],[0,2/Math.sqrt(6)]];
+const GR=[[Math.sqrt(2),1/Math.sqrt(2)],[0,Math.sqrt(3/2)]];
+me(mm(tr(GQ),GQ),I);me(mm(GQ,GR),[[1,1],[1,0],[0,1]]);
+const fitA=[[1,0],[1,1],[1,2]],fitB=[20,24,22],fitX=[21,1];
+const fitQ=[[1/Math.sqrt(3),-1/Math.sqrt(2)],[1/Math.sqrt(3),0],[1/Math.sqrt(3),1/Math.sqrt(2)]];
+const fitR=[[Math.sqrt(3),Math.sqrt(3)],[0,Math.sqrt(2)]];
+me(mm(tr(fitQ),fitQ),I);me(mm(fitQ,fitR),fitA);
+me(mm(tr(fitA),fitA),[[3,3],[3,5]]);ve(mv(tr(fitA),fitB),[66,68]);
+ve(mv(fitR,fitX),mv(tr(fitQ),fitB));ve(mv(fitA,fitX),[21,22,23]);
+const fitP=mm(fitQ,tr(fitQ));me(mm(fitP,fitP),fitP);me(tr(fitP),fitP);ve(mv(fitP,fitB),[21,22,23]);
+const ca=(a,b)=>[a[0]+b[0],a[1]+b[1]],cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cc=a=>[a[0],-a[1]];
+const ci=(u,v)=>u.reduce((sum,z,i)=>ca(sum,cm(z,cc(v[i]))),[0,0]);
+ve(ci([[1,0],[0,1]],[[1,0],[1,0]]),[1,1]);ve(ci([[1,0],[1,0]],[[1,0],[0,1]]),[1,-1]);
+ve(ci([[0,1]],[[1,0]]),[0,1]);ve(ci([[1,0]],[[0,1]]),[0,-1]);
+let metricStates=0;
+for(let a=18;a<=24;a++)for(let b=-2;b<=4;b++){
+ const predicted=mv(fitA,[a,b]),residual=fitB.map((x,i)=>x-predicted[i]);
+ near(norm2(residual),6+norm2(predicted.map((x,i)=>x-[21,22,23][i])));metricStates++;
+}
+for(let n=1;n<=20;n++){
+ const u=Array(n).fill(-1/n);u[0]+=1;near(u.reduce((a,b)=>a+b,0),0);
+ const residual=u.map((x,i)=>(i===0?1:0)-x);near(norm2(residual),1/n);metricStates++;
+}
 const changed=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n');for(const f of changed.filter(f=>/^lib\/ink\/lessons-.+\.ts$/.test(f)))assert(/^lib\/ink\/lessons-mth107(?:-.+)?\.ts$/.test(f),'existing MTH117 article changed: '+f);
 // Reading navigation must continue across groups and chapters, within its course.
 let readingLinks=0,groupTransitions=0,chapterTransitions=0;
@@ -141,5 +169,5 @@ for(const n of c.knowledge.filter(n=>['course','chapter','group'].includes(n.kin
 assert.equal(c.readingNeighboursOf('unknown-node'),undefined);
 assert.equal(c.readingNeighboursOf('nested-interval-property').next.id,c.readingNeighboursOf('nested-intervals').next.id);
 assert(groupTransitions>0);assert(chapterTransitions>0);
-console.log(JSON.stringify({readingLinks,groupTransitions,chapterTransitions,courseBoundaries:'isolated',openingStates,linearStates,mapStates,completedChapters:chapterCounts,foundationArticles:batch.length,newArticles:mapsBatch.length}));
-console.log(JSON.stringify({chapters:5,groups:linearKnowledge.filter(n=>n.kind==='group').length,concepts:linearKnowledge.filter(n=>['concept','theorem','method'].includes(n.kind)).length,extensions:linearExtensions.size,samples:4,completedArticles:59,modelStates:states,prerequisiteNodes:done.size,preservedMTH117Lessons:176,issues:[]},null,2));
+console.log(JSON.stringify({readingLinks,groupTransitions,chapterTransitions,courseBoundaries:'isolated',openingStates,linearStates,mapStates,metricStates,completedChapters:chapterCounts,foundationArticles:batch.length,mapArticles:mapsBatch.length,metricArticles:metricBatch.length}));
+console.log(JSON.stringify({chapters:5,groups:linearKnowledge.filter(n=>n.kind==='group').length,concepts:linearKnowledge.filter(n=>['concept','theorem','method'].includes(n.kind)).length,extensions:linearExtensions.size,samples:4,completedArticles:deepLessons.filter(l=>l.id.startsWith('la-')).length,modelStates:states,prerequisiteNodes:done.size,preservedMTH117Lessons:176,issues:[]},null,2));

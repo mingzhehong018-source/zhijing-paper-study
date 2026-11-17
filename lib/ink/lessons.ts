@@ -1,3 +1,8 @@
+import {linearMetricFoundationLessons} from "./lessons-mth107-metric-foundations";
+import {linearOrthogonalityLessons} from "./lessons-mth107-orthogonality";
+import {linearOrthonormalLessons} from "./lessons-mth107-orthonormal";
+import {linearBestApproximationLessons} from "./lessons-mth107-best-approximation";
+import {linearMetricEnrichmentLessons} from "./lessons-mth107-metric-enrichment";
 import {linearLessons} from "./lessons-mth107";
 import {linearFoundationLessons} from "./lessons-mth107-foundations";
 import {linearSpaceLessons} from "./lessons-mth107-spaces";
@@ -38,5 +43,5 @@ import {positiveSeriesLessons} from "./lessons-positive-series";
 import {signedSeriesLessons} from "./lessons-signed-series";
 import {exponentialLessons} from "./lessons-exponential";
 import {logarithmLessons} from "./lessons-logarithms";
-export const deepLessons:DeepLesson[]=[...linearLessons,...linearFoundationLessons,...linearSpaceLessons,...linearSubspaceLessons,...linearBasisLessons,...linearDimensionLessons,...linearSpaceEnrichmentLessons,...linearMapRuleLessons,...linearMapStructureLessons,...linearMatrixLessons,...linearProjectionLessons,...boundsLessons,...completenessLessons,...logicLessons,...proofLessons,...setLessons,...mapLessons,...operationLessons,...cardinalityLessons,...countabilityExtraLessons,...realFoundationLessons,...realDensityLessons,...topologyPointLessons,...topologySetLessons,...topologyResultLessons,...limitFoundationLessons,...limitCalculusLessons,...continuityLessons,...continuousExistenceLessons,...monotoneFunctionLessons,...sequenceFoundationLessons,...sequenceConstructionLessons,...subsequenceLessons,...cauchyLessons,...seriesFoundationLessons,...positiveSeriesLessons,...signedSeriesLessons,...exponentialLessons,...logarithmLessons];
+export const deepLessons:DeepLesson[]=[...linearLessons,...linearFoundationLessons,...linearSpaceLessons,...linearSubspaceLessons,...linearBasisLessons,...linearDimensionLessons,...linearSpaceEnrichmentLessons,...linearMapRuleLessons,...linearMapStructureLessons,...linearMatrixLessons,...linearProjectionLessons,...linearMetricFoundationLessons,...linearOrthogonalityLessons,...linearOrthonormalLessons,...linearBestApproximationLessons,...linearMetricEnrichmentLessons,...boundsLessons,...completenessLessons,...logicLessons,...proofLessons,...setLessons,...mapLessons,...operationLessons,...cardinalityLessons,...countabilityExtraLessons,...realFoundationLessons,...realDensityLessons,...topologyPointLessons,...topologySetLessons,...topologyResultLessons,...limitFoundationLessons,...limitCalculusLessons,...continuityLessons,...continuousExistenceLessons,...monotoneFunctionLessons,...sequenceFoundationLessons,...sequenceConstructionLessons,...subsequenceLessons,...cauchyLessons,...seriesFoundationLessons,...positiveSeriesLessons,...signedSeriesLessons,...exponentialLessons,...logarithmLessons];
 export const getDeepLesson=(id:string)=>deepLessons.find(lesson=>lesson.id===id);
