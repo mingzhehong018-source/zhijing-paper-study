@@ -56,7 +56,7 @@ L('projection-decomposition','一份记录经过投影以后，保留下来的�
   p('所以有限维投影可对角化，特征值只可能为0或1。这个结论来自完整的像核基分解；一般算子即使拥有一些特征向量，也未必有足够方向形成基。'))
 ],['P²=P推出V=ImP⊕kerP，分量分别为Pv与v−Pv。','反过来，任何选定的直和分解都定义一个投影。','I−P是互补投影；有限维时适配基给出diag(I,0)。'],['direct-sum','inverse-projections','diagonalisation'],19),
 
-L('left-right-inverse','把一个数字复制成两份后，你能从记录恢复原数字；但随便给出两个不一致的数字，再复制回去，未必能保留它们。单侧可恢复与完整可逆，是两种不同承诺。',[102,104],[
+L('left-right-inverse','把一个数字x记录成(x,0)，再读取第一项，就能恢复x；但任意给出(x,y)，读出第一项后重新记录，只会得到(x,0)，未必保留y。单侧可恢复与完整可逆，是两种不同承诺。',[102,104],[
  s('types','Two round trips begin in different spaces','先写清楚每条规则接收谁','左右逆取决于复合方向。',
   callout('Left and right inverse',t`Let T:V→W and S:W→V be linear. If ST=I_V, S is a left inverse of T. If TS=I_W, S is a right inverse of T. If both hold, S=T⁻¹.`),
   p('ST先做T再做S，从V出发并恢复V；TS则从W出发先反查再生成。两个恒等算子的下标不同，不能把其中一个等式当成另一个等式的简写。')),

@@ -203,7 +203,7 @@ const changed=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim(
 // Reading navigation must continue across groups and chapters, within its course.
 let readingLinks=0,groupTransitions=0,chapterTransitions=0;
 for(const root of c.courseOptions){
- const route=c.courseKnowledge(root.id).filter(n=>['concept','theorem','method'].includes(n.kind));
+ const route=c.readingRouteOf(root.id);
  for(const [i,n] of route.entries()){
   const neighbours=c.readingNeighboursOf(n.id);
   assert.equal(neighbours.previous?.id,route[i-1]?.id,'previous '+n.id);
@@ -219,5 +219,24 @@ for(const n of c.knowledge.filter(n=>['course','chapter','group'].includes(n.kin
 assert.equal(c.readingNeighboursOf('unknown-node'),undefined);
 assert.equal(c.readingNeighboursOf('nested-interval-property').next.id,c.readingNeighboursOf('nested-intervals').next.id);
 assert(groupTransitions>0);assert(chapterTransitions>0);
+const coreRoute=c.readingRouteOf('mth107'),corePositions=new Map(coreRoute.map((n,i)=>[n.id,i]));
+assert.equal(coreRoute.length,94);
+for(const n of coreRoute){
+ assert(!linearExtensions.has(n.id));
+ for(const prerequisite of n.prerequisites)if(corePositions.has(prerequisite))assert(corePositions.get(prerequisite)<corePositions.get(n.id),'reading prerequisite '+n.id+' <- '+prerequisite);
+}
+for(const id of linearExtensions){assert(c.readingNeighboursOf(id).optional);assert.equal(c.readingNeighboursOf(id).next,undefined);assert(deepLessons.some(l=>l.id===id));}
+assert.equal(c.readingNeighboursOf('la-direct-dimension').next.id,'la-linear-map');
+assert.equal(c.readingNeighboursOf('la-inverse-projections').next.id,'la-dot-product');
+assert.equal(c.readingNeighboursOf('la-normal-equations').next.id,'la-endomorphism');
+assert.equal(c.readingNeighboursOf('la-jordan-computation').next,undefined);
+assert.deepEqual(c.readingRouteOf('course').map(n=>n.id),c.courseKnowledge('course').filter(n=>['concept','theorem','method'].includes(n.kind)).map(n=>n.id));
+const pauseIds=['vector-space','independence','matrix-representation','change-basis','cauchy-schwarz','gram-schmidt','generalised-eigenvector','jordan-chain'];
+for(const id of pauseIds){const lesson=deepLessons.find(l=>l.id==='la-'+id),blocks=lesson.sections.flatMap(s=>s.blocks);assert.equal(blocks.filter(b=>b.type==='pause').length,1,id+' pause');assert(blocks.some(b=>b.type==='callout'&&b.title==='回到开头'));}
+for(const id of ['primary-decomposition','cayley-hamilton','diagonal-criterion','jordan-existence']){const lesson=deepLessons.find(l=>l.id==='la-'+id);assert(lesson.sections.flatMap(s=>s.blocks).filter(b=>b.type==='proof').every(b=>b.collapsed));assert(lesson.sections[0].blocks.some(b=>b.type==='callout'&&b.title==='先抓住证明的主意'));}
+assert(deepLessons.filter(l=>!l.id.startsWith('la-')).every(l=>l.sections.flatMap(s=>s.blocks).filter(b=>b.type==='proof').every(b=>!b.collapsed)));
+assert(!JSON.stringify(deepLessons).includes('零空间必须含有零向量，因此是一个单元素集合'));
+assert(!JSON.stringify(deepLessons).includes('列空间与原像空间可能是不同类型对象'));
+
 console.log(JSON.stringify({readingLinks,groupTransitions,chapterTransitions,courseBoundaries:'isolated',openingStates,linearStates,mapStates,metricStates,eigenStates,completedChapters:chapterCounts,foundationArticles:batch.length,mapArticles:mapsBatch.length,metricArticles:metricBatch.length,eigenArticles:eigenBatch.length}));
 console.log(JSON.stringify({chapters:5,groups:linearKnowledge.filter(n=>n.kind==='group').length,concepts:linearKnowledge.filter(n=>['concept','theorem','method'].includes(n.kind)).length,extensions:linearExtensions.size,samples:4,completedArticles:deepLessons.filter(l=>l.id.startsWith('la-')).length,modelStates:states,prerequisiteNodes:done.size,preservedMTH117Lessons:176,issues:[]},null,2));
