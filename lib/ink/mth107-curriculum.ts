@@ -62,8 +62,8 @@ e('other-fields','Fields beyond real and complex numbers','其他数域',200,'�
 {id:'linear-maps',title:'Linear maps',zh:'线性映射',pages:[59,106],summary:'研究叠加结构如何被变换保留、压缩和表达，再用矩阵记录同一个几何过程。',groups:[
 g('linearity','Maps, images and kernels','映射中的信息',
 e('linear-map','Linear maps','线性映射',60,'变换与叠加、缩放可以交换次序。原点保持只是必要条件，不足以独自证明线性。',t`$T:V\to W$ is linear if $T(au+bv)=aT(u)+bT(v)$ for all vectors and scalars.`,['vector-space','functions']),
-e('linear-map-space','The space of linear maps','线性映射空间',63,'两个线性规则可以相加与缩放，全部线性映射本身也构成向量空间。',t`$\mathcal L(V,W)$ is a vector space under pointwise addition and scalar multiplication.`,['linear-map']),
-e('map-on-basis','A map determined by a basis','由基确定映射',65,'只需规定每个基方向的去向，就能由线性唯一确定整个空间中的变换。',t`Given a basis $(b_i)$ of V and arbitrary $w_i\in W$, there is a unique linear T with $T(b_i)=w_i$.`,['basis','linear-map'],'theorem'),
+e('linear-map-space','The space of linear maps','线性映射空间',65,'两个线性规则可以相加与缩放，全部线性映射本身也构成向量空间。',t`$\mathcal L(V,W)$ is a vector space under pointwise addition and scalar multiplication.`,['linear-map']),
+e('map-on-basis','A map determined by a basis','由基确定映射',64,'只需规定每个基方向的去向，就能由线性唯一确定整个空间中的变换。',t`Given a basis $(b_i)$ of V and arbitrary $w_i\in W$, there is a unique linear T with $T(b_i)=w_i$.`,['basis','linear-map'],'theorem'),
 e('image','Image of a linear map','线性映射的像',67,'像记录真正可到达的输出方向，是陪域的子空间；满射等价于像填满声明目标。',t`$\operatorname{Im}T=\{T(v):v\in V\}\le W$, and T is onto W iff $\operatorname{Im}T=W$.`,['linear-map','surjectivity']),
 e('kernel','Kernel and invisible differences','核',68,'两个输入得到同一输出，说明它们的差被抹掉。Kernel收集全部消失的输入方向。',t`$\ker T=\{v\in V:T(v)=0_W\}\le V$.`,['linear-map','subspace'],'concept',70),
 e('kernel-injectivity','Kernel and injectivity','核与单射',69,'线性让所有碰撞都能搬回零点；核只有零时，其他地方也不可能发生合并。',t`A linear T is injective iff $\ker T=\{0_V\}$.`,['kernel','injectivity'],'theorem')
@@ -76,7 +76,7 @@ e('dimension-isomorphism','Dimension classifies finite spaces','维数与有限�
 ),
 g('matrices','Matrices as representations','矩阵记录变换',
 e('matrix-space','Matrix spaces','矩阵空间',78,'矩阵先是按行列排列的标量，也能逐项相加缩放；固定尺寸后才是一个向量空间。',t`$M_{m,n}(\mathbb F)$ has dimension mn under entrywise vector-space operations.`,['vector-space','dimension']),
-e('matrix-representation','Matrix representation','映射的矩阵表示',80,'每一列记录一个输入基向量变换后的输出坐标；矩阵依赖两端的基。',t`For input basis B and output basis C, $[T(v)]_C=[T]_{C\leftarrow B}[v]_B$.`,['coordinates','map-on-basis']),
+e('matrix-representation','Matrix representation','映射的矩阵表示',81,'每一列记录一个输入基向量变换后的输出坐标；矩阵依赖两端的基。',t`For input basis B and output basis C, $[T(v)]_C=[T]_{C\leftarrow B}[v]_B$.`,['coordinates','map-on-basis']),
 e('matrix-product','Matrix multiplication','矩阵乘法与复合',86,'列与行的配对规则来自先后变换的坐标传递，尺寸条件对应中间空间能接上。',t`$[S\circ T]_{D\leftarrow B}=[S]_{D\leftarrow C}[T]_{C\leftarrow B}$.`,['matrix-representation','composition']),
 e('invertible-matrix','Invertible matrices','可逆矩阵',89,'方阵可逆意味着坐标变换没有丢方向也没有漏目标；非方阵应分别检查左右逆。',t`A square matrix A is invertible if a matrix B satisfies $AB=BA=I$.`,['matrix-product','isomorphism']),
 e('change-basis','Change of basis','换基',93,'对象本身不动，换的是描述它的坐标系统；变换矩阵随输入输出的坐标约定一起调整。',t`If $[v]_B=P[v]_C$, then an operator with matrix A in B has matrix $P^{-1}AP$ in C.`,['matrix-representation','invertible-matrix']),

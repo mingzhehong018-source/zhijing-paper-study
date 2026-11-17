@@ -34,7 +34,7 @@ Each sample has a concrete opening, exact formal statement, an interactive mathe
 - Exercise the new visual models at ordinary and degenerate inputs; preserve reduced-motion behavior and keyboard operation.
 - Browser-check course switching, graph levels, search, overview/sample routes and MTH117 regressions. Publish the exact tested source state.
 
-Current status: Stage 3 has begun. Sets & functions is complete (12/12); Vector spaces is complete (24/24, including the existing Basis article and two marked optional enrichment articles). There are 39 deep articles and 60 overview-only concepts across MTH107. See [coverage.md](coverage.md) for the full checklist. The earlier four samples are retained; the first chapter batch adds 35 other complete articles.
+Current status: Stage 3 is in progress. Sets & functions is complete (12/12), Vector spaces is complete (24/24), and Linear maps is complete (21/21, including the original Kernel sample and the marked Infinite matrices enrichment article). There are 59 deep articles and 40 overview-only concepts across MTH107. See [coverage.md](coverage.md) for the full checklist. The earlier four samples are retained; chapter batches have added 55 other complete articles.
 
 ## First implementation completed
 
@@ -78,4 +78,16 @@ The opening revision above was an intermediate step. The subsequent chapter-comp
 - Validation: 215 articles across both courses; 1,311 sections; 302 structured proofs; 7,158 checked mathematical expressions; all 215 lazy article routes. All 176 MTH117 articles remain unchanged. The MTH107 checker covers chapter totals, 273 reading links, existing models, 291 opening-example states and 343 additional reconstruction/complement states, plus independent direction-rank checks over R and F₂.
 - Browser: all 35 new article routes rendered full deep content with zero KaTeX errors and no desktop document overflow. Chapter completion/remaining summaries and cross-chapter next links were exercised. Quantifiers, Vector space, Direct sum, Dimension formula and Other fields also passed a 320px iframe viewport (305px document content width) without overflow. Temporary QA fixture removed before packaging.
 
-Next: complete the 20 remaining Linear maps concepts, then the 19 remaining Inner product spaces concepts and 21 remaining Eigen-theory concepts. Keep the existing Kernel, Orthogonal projection and Eigenvalue samples as anchors for their chapters.
+The first batch above is complete. The Linear maps follow-up is recorded below.
+
+## Linear maps chapter completion — 17 November 2026
+
+- Added all 20 remaining articles, preserving the original Kernel sample. Each new article has 6 developed sections, a formal core, worked examples, conditions, boundaries and takeaways. The batch adds 120 sections and 21 structured proofs.
+- The route connects linearity, the space of rules, extension from a basis, images, injectivity, rank–nullity, solution fibres, isomorphism, dimension classification, matrix spaces/representations/products, invertibility, changes of basis, similarity, projections and partial inverses.
+- Worked examples connect basis images to matrices, a three-input/two-output map to kernel/image and complete solution sets, stereo mid/side coordinates to basis change, and redundant encoding/decoding to projections. Their model assumptions are explicit.
+- Important distinctions: real versus complex linearity; affine versus linear rules; fixed output count versus rank; two-sided versus one-sided inverse; similarity versus independent input/output matrix equivalence; algebraic versus orthogonal projection. Infinite matrices remain optional and distinguish finite-support inputs, all sequences, column-finiteness, and row-wise summation conditions.
+- Checked the supplied lecture notes for statements and page references. Corrected old catalogue references for map-space operations/theorem (p.65), extension from a basis (pp.64–65), and matrix representation (p.81). Similarity notation explicitly reconciles the lecture's PAP⁻¹ convention with the article's P⁻¹AP coordinate convention.
+- Validation: 235 articles, 1,431 sections, 323 structured proofs, 7,254 checked mathematical expressions and all 235 lazy routes. The new batch has no TeX commands outside math delimiters. Matrix reconstruction, derivative coordinates, multiplication order, inverse identities, conjugation, rank examples and projection identities were cross-checked, with 625 sampled linear-system/linearity states. Previous 176 MTH117 articles remain unchanged.
+- Browser: all 20 new routes render full deep articles with no KaTeX errors or desktop document overflow. Rank–nullity, Matrix representation, Change of basis, Projections from one-sided inverses and Infinite matrices also pass a 320px iframe viewport (305px scrollable content width). Linear maps overview reports chapter completion, the last article's next link enters Real dot products, and MTH117 Supremum still renders. Temporary QA fixture removed before packaging.
+
+Next: complete the 19 remaining Inner product spaces concepts, followed by 21 remaining Eigen-theory concepts. Keep the existing Orthogonal projection and Eigenvalue samples as chapter anchors.

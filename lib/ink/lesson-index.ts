@@ -6,6 +6,10 @@ export const deepLessonGroups={
   linearBases:["la-linear-combination","la-span","la-independence","la-coordinates","la-basis-exchange"],
   linearDimension:["la-finite-dimensional","la-dimension","la-basis-extension","la-dimension-formula","la-direct-dimension"],
   linearSpaceEnrichment:["la-quotient","la-other-fields"],
+  linearMapRules:["la-linear-map","la-linear-map-space","la-map-on-basis","la-image","la-kernel-injectivity"],
+  linearMapStructure:["la-rank-nullity","la-linear-systems","la-isomorphism","la-dimension-isomorphism"],
+  linearMatrices:["la-matrix-space","la-matrix-representation","la-matrix-product","la-invertible-matrix","la-change-basis","la-similarity"],
+  linearProjections:["la-projection","la-projection-decomposition","la-left-right-inverse","la-inverse-projections","la-infinite-matrices"],
   "bounds": [
     "bounded-sets",
     "upper-bound",

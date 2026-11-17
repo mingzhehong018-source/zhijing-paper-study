@@ -1,12 +1,12 @@
 # MTH107 content coverage
 
-Current snapshot: 17 November 2026. Complete articles: 39 / 99. Overview-only concepts: 60. MTH117 retains 176 articles.
+Current snapshot: 17 November 2026. Complete articles: 59 / 99. Overview-only concepts: 40. MTH117 retains 176 articles.
 
 | Chapter | Complete | Total | Remaining |
 | --- | ---: | ---: | ---: |
 | Sets & functions | 12 | 12 | 0 |
 | Vector spaces | 24 | 24 | 0 |
-| Linear maps | 1 | 21 | 20 |
+| Linear maps | 21 | 21 | 0 |
 | Inner product spaces | 1 | 20 | 19 |
 | Eigenvalues & structure | 1 | 22 | 21 |
 
@@ -54,27 +54,27 @@ Current snapshot: 17 November 2026. Complete articles: 39 / 99. Overview-only co
 
 ## Linear maps
 
-- [ ] la-linear-map — Linear maps / 线性映射
-- [ ] la-linear-map-space — The space of linear maps / 线性映射空间
-- [ ] la-map-on-basis — A map determined by a basis / 由基确定映射
-- [ ] la-image — Image of a linear map / 线性映射的像
+- [x] la-linear-map — Linear maps / 线性映射
+- [x] la-linear-map-space — The space of linear maps / 线性映射空间
+- [x] la-map-on-basis — A map determined by a basis / 由基确定映射
+- [x] la-image — Image of a linear map / 线性映射的像
 - [x] la-kernel — Kernel and invisible differences / 核
-- [ ] la-kernel-injectivity — Kernel and injectivity / 核与单射
-- [ ] la-rank-nullity — Rank-nullity / 秩—零度定理
-- [ ] la-linear-systems — Solution sets of linear systems / 线性方程组的解集
-- [ ] la-isomorphism — Isomorphisms / 同构
-- [ ] la-dimension-isomorphism — Dimension classifies finite spaces / 维数与有限维同构
-- [ ] la-matrix-space — Matrix spaces / 矩阵空间
-- [ ] la-matrix-representation — Matrix representation / 映射的矩阵表示
-- [ ] la-matrix-product — Matrix multiplication / 矩阵乘法与复合
-- [ ] la-invertible-matrix — Invertible matrices / 可逆矩阵
-- [ ] la-change-basis — Change of basis / 换基
-- [ ] la-similarity — Similarity / 矩阵相似
-- [ ] la-projection — Algebraic projections / 代数投影
-- [ ] la-projection-decomposition — Image-kernel decomposition / 投影的像核分解
-- [ ] la-left-right-inverse — Left and right inverses / 左逆与右逆
-- [ ] la-inverse-projections — Projections from one-sided inverses / 由部分逆得到投影
-- [ ] la-infinite-matrices — Infinite matrices / 无限矩阵 (optional enrichment)
+- [x] la-kernel-injectivity — Kernel and injectivity / 核与单射
+- [x] la-rank-nullity — Rank-nullity / 秩—零度定理
+- [x] la-linear-systems — Solution sets of linear systems / 线性方程组的解集
+- [x] la-isomorphism — Isomorphisms / 同构
+- [x] la-dimension-isomorphism — Dimension classifies finite spaces / 维数与有限维同构
+- [x] la-matrix-space — Matrix spaces / 矩阵空间
+- [x] la-matrix-representation — Matrix representation / 映射的矩阵表示
+- [x] la-matrix-product — Matrix multiplication / 矩阵乘法与复合
+- [x] la-invertible-matrix — Invertible matrices / 可逆矩阵
+- [x] la-change-basis — Change of basis / 换基
+- [x] la-similarity — Similarity / 矩阵相似
+- [x] la-projection — Algebraic projections / 代数投影
+- [x] la-projection-decomposition — Image-kernel decomposition / 投影的像核分解
+- [x] la-left-right-inverse — Left and right inverses / 左逆与右逆
+- [x] la-inverse-projections — Projections from one-sided inverses / 由部分逆得到投影
+- [x] la-infinite-matrices — Infinite matrices / 无限矩阵 (optional enrichment)
 
 ## Inner product spaces
 
@@ -124,4 +124,4 @@ Current snapshot: 17 November 2026. Complete articles: 39 / 99. Overview-only co
 - [ ] la-jordan-computation — Computing Jordan structure / 若尔当结构的计算
 - [ ] la-algebraically-closed — Algebraically closed fields / 代数闭域与分裂条件 (optional enrichment)
 
-Next batch: the 20 remaining Linear maps articles, followed by the 19 remaining Inner product spaces articles and 21 remaining Eigenvalues & structure articles. Existing deep samples remain intact.
+Next batch: the 19 remaining Inner product spaces articles, followed by 21 remaining Eigenvalues & structure articles. Existing deep samples remain intact.
