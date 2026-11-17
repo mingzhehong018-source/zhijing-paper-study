@@ -4,14 +4,16 @@ export const shortTitles:Record<string,string>={"la-inner-products":"Inner Produ
 export type MapView={x:number;y:number;zoom:number};
 export type MapNode=Knowledge&{x:number;y:number};
 export type MapSnapshot={scope:string;mobile:boolean;view:MapView;selected:string};
-export const dotPath=(r:number,seed:number)=>Array.from({length:64},(_,i)=>{const a=i*Math.PI/32,rr=r*(1+Math.sin(a*3+seed)*.045+Math.cos(a*5+seed*.7)*.025);return `${i?"L":"M"}${Math.cos(a)*rr},${Math.sin(a)*rr}`}).join(" ")+" Z";
+// Stable SVG serialization avoids tiny server/browser trig differences during hydration.
+const coordinate=(value:number)=>Number(value.toFixed(4));
+export const dotPath=(r:number,seed:number)=>Array.from({length:64},(_,i)=>{const a=i*Math.PI/32,rr=r*(1+Math.sin(a*3+seed)*.045+Math.cos(a*5+seed*.7)*.025);return `${i?"L":"M"}${coordinate(Math.cos(a)*rr)},${coordinate(Math.sin(a)*rr)}`}).join(" ")+" Z";
 export const nodeSeed=(id:string)=>Array.from(id).reduce((n,c)=>n+c.charCodeAt(0),0)%97;
 export function labelLines(text:string,mobile:boolean){const out:string[]=[];for(const word of text.split(" ")){if(!out.length||out[out.length-1].length+word.length>(mobile?19:26))out.push(word);else out[out.length-1]+=" "+word;}return out;}
 export function nodeRadius(n:Knowledge,root=false){const count=childrenOf(n.id).length;return root?(n.kind==="course"?21:16):n.kind==="chapter"?12+Math.sqrt(count)*1.8:n.kind==="group"?8+Math.sqrt(count)*1.5:6.5;}
 export function mapLayout(scope:string,mobile:boolean){
  const global=findKnowledge(scope).kind==="course",children=childrenOf(scope),center={x:mobile?330:560,y:mobile&&global?44:330};
  const nodes:MapNode[]=children.map((n,i)=>{const a=(-90+i*360/children.length)*Math.PI/180,half=Math.ceil(children.length/2),j=i%half;return {...n,x:mobile?(global?110+(i%3)*220:i<half?145:515):(global?560+390*Math.cos(a):i<half?245:875),y:mobile?(global?180+Math.floor(i/3)*190:half===1?340:100+j*500/(half-1)):(global?330+240*Math.sin(a):half===1?330:95+j*460/(half-1))};});
- return {root:{...findKnowledge(scope),...center},nodes,center};
+ return {root:{...findKnowledge(scope),...center},nodes:nodes.map(n=>({...n,x:coordinate(n.x),y:coordinate(n.y)})),center};
 }
 export type ScopeTransition={kind:"in"|"out"|"across";fromPivot:string;toPivot:string};
 export function scopeTransition(from:string,to:string):ScopeTransition|null{

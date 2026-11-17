@@ -55,3 +55,4 @@ This implementation scope is Stage 1 plus all three Stage 2 samples. Other conce
 - MTH117: 176 existing article data files preserved; course count remains 176. Supremum, sequence limit and closure regression routes loaded correctly.
 
 The planning and validation files belong to the Site source repository. No new AI backend or exam content is included in this stage.
+- Final runtime review found a server/browser floating-point serialization difference in SVG ink paths. Map coordinates are now rounded to four decimal places before serialization; a fresh load and branch expansion produced no application console errors. The visible ink shapes are unchanged at display scale.
