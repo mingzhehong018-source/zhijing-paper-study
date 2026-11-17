@@ -3,7 +3,7 @@ import fs from 'node:fs';import path from 'node:path';import {createRequire} fro
 const req=createRequire(import.meta.url),cache=new Map();function load(rel){const f=path.resolve(rel);if(cache.has(f))return cache.get(f).exports;const m={exports:{}};cache.set(f,m);new Function('require','module','exports',ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText)(id=>id.startsWith('.')?load(path.resolve(path.dirname(f),id+'.ts')):req(id),m,m.exports);return m.exports;}
 const c=load('lib/ink/content.ts'),{linearKnowledge,linearExtensions}=load('lib/ink/mth107-curriculum.ts'),{basisModel,kernelModel,projectionModel,linearVisualMath}=load('lib/ink/linear-models.ts'),{deepLessons}=load('lib/ink/lessons.ts');
 const ids=new Set();for(const n of c.knowledge){assert(!ids.has(n.id),'duplicate ID '+n.id);ids.add(n.id);}const visiting=new Set(),done=new Set();function visit(id){assert(!visiting.has(id),'prerequisite cycle '+id);if(done.has(id))return;visiting.add(id);const n=c.findKnowledge(id);assert.equal(n.id,id,'missing prerequisite '+id);for(const id of n.prerequisites)visit(id);visiting.delete(id);done.add(id);}for(const n of linearKnowledge){visit(n.id);if(n.parent){assert(ids.has(n.parent),'unknown parent '+n.id);assert.equal(c.courseFor(n.id).root.id,c.courseFor(n.parent).root.id);}for(const p of n.prerequisites)assert(p.startsWith('la-'),'mixed course prerequisite '+n.id);assert(n.pages[0]>=1&&n.pages[1]<=216&&n.pages[0]<=n.pages[1]);for(const value of [n.description,n.definition,n.opening?.lead,...(n.opening?.paragraphs??[])].filter(Boolean)){const bits=value.split(/\$([^$]+)\$/g);assert.equal((value.match(/\$/g)||[]).length%2,0,'math delimiter '+n.id);for(let i=1;i<bits.length;i+=2)katex.renderToString(bits[i],{throwOnError:true,strict:'error',trust:false});}}
-assert.equal(c.childrenOf('mth107').length,5);assert.equal(c.courseFor('la-basis').pdfOffset,6);assert.equal(c.courseFor('supremum').pdfOffset,1);assert.equal(c.courseCoverageComplete('course'),true);assert.equal(c.courseCoverageComplete('mth107'),false);assert.equal(deepLessons.filter(l=>!l.id.startsWith('la-')).length,176);assert.equal(deepLessons.filter(l=>l.id.startsWith('la-')).length,78);assert(c.sourceLabel(c.findKnowledge('la-basis')).includes('PDF 54–56'));assert.equal(c.materialLabel(c.findKnowledge('la-quotient')),'额外拓展');assert.equal(c.materialLabel(c.findKnowledge('la-kernel')),'课程内知识');for(const tex of Object.values(linearVisualMath))katex.renderToString(tex,{throwOnError:true,strict:'error',trust:false});
+assert.equal(c.childrenOf('mth107').length,5);assert.equal(c.courseFor('la-basis').pdfOffset,6);assert.equal(c.courseFor('supremum').pdfOffset,1);assert.equal(c.courseCoverageComplete('course'),true);assert.equal(c.courseCoverageComplete('mth107'),true);assert.equal(deepLessons.filter(l=>!l.id.startsWith('la-')).length,176);assert.equal(deepLessons.filter(l=>l.id.startsWith('la-')).length,99);assert(c.sourceLabel(c.findKnowledge('la-basis')).includes('PDF 54–56'));assert.equal(c.materialLabel(c.findKnowledge('la-quotient')),'额外拓展');assert.equal(c.materialLabel(c.findKnowledge('la-kernel')),'课程内知识');for(const tex of Object.values(linearVisualMath))katex.renderToString(tex,{throwOnError:true,strict:'error',trust:false});
 const near=(a,b)=>assert(Math.abs(a-b)<1e-10,`${a} != ${b}`);let states=0;for(let deg=-30;deg<=75;deg++){const b=basisModel(deg);near(b.reconstructed[0],3);near(b.reconstructed[1],2);near(b.b1[0]*b.b2[0]+b.b1[1]*b.b2[1],0);states++;}for(let i=-20;i<=20;i++){const k=kernelModel(i/10);near(k.input[0]+k.input[1],k.sum);near(k.input[0]-k.input[1],k.difference);states++;}for(let i=-20;i<=100;i++){const p=projectionModel(i/20);near(p.distanceSq,p.minimumSq+p.extraSq);assert(p.distanceSq>=4);states++;}near(projectionModel(3).distanceSq,4);near(projectionModel(5).distanceSq,8);
 const {linearOpenings}=load('lib/ink/mth107-openings.ts');
 assert.equal(Object.keys(linearOpenings).length,8);
@@ -37,9 +37,9 @@ for(let x=-4;x<=4;x++)for(let y=-4;y<=4;y++){
 const eigenLesson=deepLessons.find(l=>l.id==='la-eigenvalue');assert(eigenLesson&&eigenLesson.sections.length>=7);
 assert(eigenLesson.sections.some(s=>s.blocks.some(b=>b.type==='proof')));
 const foundationChapters={'la-foundations':12,'la-vector-spaces':24};
-const chapterCounts={...foundationChapters,'la-linear-maps':21,'la-inner-products':20};
+const chapterCounts={...foundationChapters,'la-linear-maps':21,'la-inner-products':20,'la-eigen-theory':22};
 for(const [id,total] of Object.entries(chapterCounts))assert.deepEqual(c.readingCoverage(id),{total,complete:total},'chapter coverage '+id);
-assert.deepEqual(c.readingCoverage('mth107'),{total:99,complete:78});
+assert.deepEqual(c.readingCoverage('mth107'),{total:99,complete:99});
 assert.deepEqual(c.readingCoverage('course'),{total:176,complete:176});
 assert.deepEqual(c.readingCoverage('la-linear-map'),{total:1,complete:1});
 const batch=deepLessons.filter(l=>Object.hasOwn(foundationChapters,c.findKnowledge(l.id).chapter)&&l.id!=='la-basis');
@@ -55,7 +55,9 @@ assert.equal(mapsBatch.length,20);
 assert.deepEqual(c.readingCoverage('la-dot-product'),{total:1,complete:1});
 const metricBatch=deepLessons.filter(l=>c.findKnowledge(l.id).chapter==='la-inner-products'&&l.id!=='la-orthogonal-projection');
 assert.equal(metricBatch.length,19);
-for(const lesson of [...mapsBatch,...metricBatch]){
+const eigenBatch=deepLessons.filter(l=>c.findKnowledge(l.id).chapter==='la-eigen-theory'&&l.id!=='la-eigenvalue');
+assert.equal(eigenBatch.length,21);
+for(const lesson of [...mapsBatch,...metricBatch,...eigenBatch]){
  assert(lesson.sections.length>=6,'developed sections '+lesson.id);
  const strings=[lesson.lead,...lesson.sections.map(s=>s.summary)];
  const blocks=lesson.sections.flatMap(s=>s.blocks);
@@ -149,6 +151,54 @@ for(let n=1;n<=20;n++){
  const u=Array(n).fill(-1/n);u[0]+=1;near(u.reduce((a,b)=>a+b,0),0);
  const residual=u.map((x,i)=>(i===0?1:0)-x);near(norm2(residual),1/n);metricStates++;
 }
+// Eigen-theory examples: independently verify powers, shifted kernels, filters and chain bases.
+const eye=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
+const scale=(A,c)=>A.map(r=>r.map(x=>c*x));
+const add=(A,B)=>A.map((r,i)=>r.map((x,j)=>x+B[i][j]));
+const power=(A,k)=>{let R=eye(A.length);for(let i=0;i<k;i++)R=mm(R,A);return R;};
+const shift=(A,l)=>add(A,scale(eye(A.length),-l));
+const zero=n=>scale(eye(n),0);
+const mix=[[.75,.25],[.25,.75]],mixP=[[1,1],[1,-1]],mixD=[[1,0],[0,.5]];
+me(mm(mix,mixP),mm(mixP,mixD));
+let eigenStates=0;
+for(let k=0;k<=12;k++)for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++){
+ const common=(x+y)/2,difference=2**(-k)*(x-y)/2;
+ ve(mv(power(mix,k),[x,y]),[common+difference,common-difference]);eigenStates++;
+}
+const D3=[[0,1,0],[0,0,2],[0,0,0]];me(power(D3,3),zero(3));assert.notDeepEqual(power(D3,2),zero(3));
+const J2=[[2,1],[0,2]],N2=shift(J2,2);
+me(add(add(power(J2,2),scale(J2,-3)),scale(I,2)),N2);me(power(N2,2),zero(2));
+for(let k=1;k<=10;k++){me(power(J2,k),[[2**k,k*2**(k-1)],[0,2**k]]);eigenStates++;}
+const CH=[[2,1],[0,3]];me(add(add(power(CH,2),scale(CH,-5)),scale(I,6)),zero(2));
+const select2=add(scale(I,3),scale(CH,-1)),select3=shift(CH,2);
+me(add(select2,select3),I);me(mm(select2,select2),select2);me(mm(select3,select3),select3);me(mm(select2,select3),zero(2));
+me(mm(shift(CH,2),select2),zero(2));me(mm(shift(CH,3),select3),zero(2));
+const JA=[[2,1,1,0],[0,2,0,0],[0,0,2,0],[0,0,0,3]];
+const JP=[[1,0,0,0],[0,1,-1,0],[0,0,1,0],[0,0,0,1]],JJ=[[2,1,0,0],[0,2,0,0],[0,0,2,0],[0,0,0,3]];
+assert.equal(rank(JP),4);me(mm(JA,JP),mm(JP,JJ));
+assert.deepEqual([1,2,3].map(k=>4-rank(power(shift(JA,2),k))),[2,3,3]);
+assert.deepEqual([1,2,3].map(k=>4-rank(power(shift(JA,3),k))),[1,1,1]);
+me(mm(power(shift(JA,2),2),shift(JA,3)),zero(4));assert.notDeepEqual(mm(shift(JA,2),shift(JA,3)),zero(4));
+// Test the existence proof's commuting projection in non-chain coordinates.
+const Q4=[[1,1,0,0],[0,1,1,0],[0,0,1,1],[0,0,0,1]],U4=shift(Q4,1);
+const Qi4=add(add(add(eye(4),scale(U4,-1)),power(U4,2)),scale(power(U4,3),-1));
+me(mm(Q4,Qi4),eye(4));
+const Nb4=[[0,1,0,0],[0,0,1,0],[0,0,0,0],[0,0,0,0]],N4=mm(mm(Q4,Nb4),Qi4);
+const f=Qi4[0];let CP=zero(4);
+for(let i=0;i<3;i++){
+ const read=mm([f],power(N4,i))[0],b=Q4.map(r=>r[i]);
+ CP=add(CP,b.map(x=>read.map(y=>x*y)));
+}
+me(mm(CP,CP),CP);me(mm(CP,N4),mm(N4,CP));
+me(CP,mm(mm(Q4,[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,0]]),Qi4));
+// Block counts inferred from nullities, not eigenvalue labels alone.
+for(const sizes of [[3,1],[2,2],[3,2,1],[4],[1,1,1]]){
+ const d=k=>sizes.reduce((sum,s)=>sum+Math.min(k,s),0);
+ for(let k=1;k<=Math.max(...sizes)+1;k++){
+  assert.equal(d(k)-d(k-1),sizes.filter(s=>s>=k).length);
+  assert.equal(2*d(k)-d(k-1)-d(k+1),sizes.filter(s=>s===k).length);eigenStates++;
+ }
+}
 const changed=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n');for(const f of changed.filter(f=>/^lib\/ink\/lessons-.+\.ts$/.test(f)))assert(/^lib\/ink\/lessons-mth107(?:-.+)?\.ts$/.test(f),'existing MTH117 article changed: '+f);
 // Reading navigation must continue across groups and chapters, within its course.
 let readingLinks=0,groupTransitions=0,chapterTransitions=0;
@@ -169,5 +219,5 @@ for(const n of c.knowledge.filter(n=>['course','chapter','group'].includes(n.kin
 assert.equal(c.readingNeighboursOf('unknown-node'),undefined);
 assert.equal(c.readingNeighboursOf('nested-interval-property').next.id,c.readingNeighboursOf('nested-intervals').next.id);
 assert(groupTransitions>0);assert(chapterTransitions>0);
-console.log(JSON.stringify({readingLinks,groupTransitions,chapterTransitions,courseBoundaries:'isolated',openingStates,linearStates,mapStates,metricStates,completedChapters:chapterCounts,foundationArticles:batch.length,mapArticles:mapsBatch.length,metricArticles:metricBatch.length}));
+console.log(JSON.stringify({readingLinks,groupTransitions,chapterTransitions,courseBoundaries:'isolated',openingStates,linearStates,mapStates,metricStates,eigenStates,completedChapters:chapterCounts,foundationArticles:batch.length,mapArticles:mapsBatch.length,metricArticles:metricBatch.length,eigenArticles:eigenBatch.length}));
 console.log(JSON.stringify({chapters:5,groups:linearKnowledge.filter(n=>n.kind==='group').length,concepts:linearKnowledge.filter(n=>['concept','theorem','method'].includes(n.kind)).length,extensions:linearExtensions.size,samples:4,completedArticles:deepLessons.filter(l=>l.id.startsWith('la-')).length,modelStates:states,prerequisiteNodes:done.size,preservedMTH117Lessons:176,issues:[]},null,2));

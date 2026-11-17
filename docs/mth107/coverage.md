@@ -1,6 +1,6 @@
 # MTH107 content coverage
 
-Current snapshot: 17 November 2026. Complete articles: 78 / 99. Overview-only concepts: 21. MTH117 retains 176 articles.
+Current snapshot: 17 November 2026. Complete articles: 99 / 99. Overview-only concepts: 0. MTH117 retains 176 articles.
 
 | Chapter | Complete | Total | Remaining |
 | --- | ---: | ---: | ---: |
@@ -8,7 +8,7 @@ Current snapshot: 17 November 2026. Complete articles: 78 / 99. Overview-only co
 | Vector spaces | 24 | 24 | 0 |
 | Linear maps | 21 | 21 | 0 |
 | Inner product spaces | 20 | 20 | 0 |
-| Eigenvalues & structure | 1 | 22 | 21 |
+| Eigenvalues & structure | 22 | 22 | 0 |
 
 ## Sets & functions
 
@@ -101,27 +101,27 @@ Current snapshot: 17 November 2026. Complete articles: 78 / 99. Overview-only co
 
 ## Eigenvalues & structure
 
-- [ ] la-endomorphism — Endomorphisms and powers / 自同态与算子幂
-- [ ] la-invariant-subspace — Invariant subspaces / 不变子空间
+- [x] la-endomorphism — Endomorphisms and powers / 自同态与算子幂
+- [x] la-invariant-subspace — Invariant subspaces / 不变子空间
 - [x] la-eigenvalue — Eigenvalues and eigenvectors / 特征值与特征向量
-- [ ] la-eigenspace — Eigenspaces / 特征空间
-- [ ] la-eigen-independence — Distinct eigenvalues and independence / 不同特征值的独立性
-- [ ] la-diagonalisation — Diagonalisation / 对角化
-- [ ] la-nilpotent — Nilpotent operators / 幂零算子
-- [ ] la-generalised-eigenvector — Generalised eigenvectors / 广义特征向量
-- [ ] la-generalised-eigenspace — Generalised eigenspaces / 广义特征空间
-- [ ] la-primary-decomposition — Decomposition by eigenvalues / 广义特征空间分解
-- [ ] la-determinant — Determinants as a tool / 行列式作为工具
-- [ ] la-characteristic-polynomial — Characteristic polynomials / 特征多项式
-- [ ] la-algebraic-geometric — Algebraic and geometric multiplicity / 代数重数与几何重数
-- [ ] la-polynomial-operator — Polynomial evaluation at an operator / 算子多项式代入
-- [ ] la-cayley-hamilton — Cayley–Hamilton / 凯莱—哈密顿定理
-- [ ] la-minimal-polynomial — Minimal polynomials / 最小多项式
-- [ ] la-diagonal-criterion — A polynomial criterion for diagonalisation / 对角化的多项式判据
-- [ ] la-jordan-chain — Jordan chains / 若尔当链
-- [ ] la-jordan-block — Jordan blocks / 若尔当块
-- [ ] la-jordan-existence — Jordan normal form / 若尔当标准形
-- [ ] la-jordan-computation — Computing Jordan structure / 若尔当结构的计算
-- [ ] la-algebraically-closed — Algebraically closed fields / 代数闭域与分裂条件 (optional enrichment)
+- [x] la-eigenspace — Eigenspaces / 特征空间
+- [x] la-eigen-independence — Distinct eigenvalues and independence / 不同特征值的独立性
+- [x] la-diagonalisation — Diagonalisation / 对角化
+- [x] la-nilpotent — Nilpotent operators / 幂零算子
+- [x] la-generalised-eigenvector — Generalised eigenvectors / 广义特征向量
+- [x] la-generalised-eigenspace — Generalised eigenspaces / 广义特征空间
+- [x] la-primary-decomposition — Decomposition by eigenvalues / 广义特征空间分解
+- [x] la-determinant — Determinants as a tool / 行列式作为工具
+- [x] la-characteristic-polynomial — Characteristic polynomials / 特征多项式
+- [x] la-algebraic-geometric — Algebraic and geometric multiplicity / 代数重数与几何重数
+- [x] la-polynomial-operator — Polynomial evaluation at an operator / 算子多项式代入
+- [x] la-cayley-hamilton — Cayley–Hamilton / 凯莱—哈密顿定理
+- [x] la-minimal-polynomial — Minimal polynomials / 最小多项式
+- [x] la-diagonal-criterion — A polynomial criterion for diagonalisation / 对角化的多项式判据
+- [x] la-jordan-chain — Jordan chains / 若尔当链
+- [x] la-jordan-block — Jordan blocks / 若尔当块
+- [x] la-jordan-existence — Jordan normal form / 若尔当标准形
+- [x] la-jordan-computation — Computing Jordan structure / 若尔当结构的计算
+- [x] la-algebraically-closed — Algebraically closed fields / 代数闭域与分裂条件 (optional enrichment)
 
-Next batch: the 21 remaining Eigenvalues & structure articles. Existing deep samples remain intact.
+All 99 planned concept nodes now have complete deep articles, including 5 marked enrichment topics. This checklist covers the agreed concept map, not a separate article for every numbered lecture-note exercise, remark or theorem. Existing deep samples remain intact.

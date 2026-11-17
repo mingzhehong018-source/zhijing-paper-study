@@ -15,6 +15,12 @@ export const deepLessonGroups={
   linearOrthonormal:["la-orthonormal-family", "la-orthonormal-basis", "la-orthogonal-complement", "la-orthogonal-decomposition", "la-gram-schmidt"],
   linearBestApproximation:["la-adjoint", "la-orthogonal-matrix", "la-qr", "la-least-squares", "la-normal-equations"],
   linearMetricEnrichment:["la-inner-product-fields"],
+  linearEigenDirections:["la-endomorphism", "la-invariant-subspace", "la-eigenspace", "la-eigen-independence", "la-diagonalisation"],
+  linearGeneralised:["la-nilpotent", "la-generalised-eigenvector", "la-generalised-eigenspace", "la-primary-decomposition"],
+  linearCharacteristic:["la-determinant", "la-characteristic-polynomial", "la-algebraic-geometric"],
+  linearOperatorPolynomials:["la-polynomial-operator", "la-cayley-hamilton", "la-minimal-polynomial", "la-diagonal-criterion"],
+  linearJordan:["la-jordan-chain", "la-jordan-block", "la-jordan-existence", "la-jordan-computation"],
+  linearEigenFields:["la-algebraically-closed"],
   "bounds": [
     "bounded-sets",
     "upper-bound",
