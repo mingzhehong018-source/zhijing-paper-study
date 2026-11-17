@@ -26,6 +26,11 @@ export const deepCoverageComplete=concepts.filter(n=>courseFor(n.id).code==="MTH
 export const groups=knowledge.filter(n=>n.kind==="group");
 export const aliases:Record<string,string>={"nested-interval-property":"nested-intervals"};
 export function findKnowledge(id:string):Knowledge{return knowledge.find(n=>n.id===(aliases[id]??id))??course;}
+export function readingNeighboursOf(id:string){
+ const selected=findKnowledge(id),route=courseKnowledge(selected.id).filter(n=>["concept","theorem","method"].includes(n.kind)),index=route.findIndex(n=>n.id===selected.id);
+ if(index<0)return undefined;
+ return {previous:route[index-1],next:route[index+1]};
+}
 export function chapterFor(id:string):Knowledge{const n=findKnowledge(id);return chapters.find(c=>c.id===n.chapter)??chapters.find(c=>courseFor(c.id).root.id===courseFor(id).root.id)!;}
 export function childrenOf(id:string){return knowledge.filter(n=>n.parent===id);}
 export function prerequisitesOf(id:string){return findKnowledge(id).prerequisites.map(findKnowledge);}

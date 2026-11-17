@@ -7,6 +7,7 @@ import type {DeepLesson,LessonBlock} from "@/lib/ink/lesson-types";
 import {Formula,MathText} from "./math-text";
 import ConceptVisual from "./concept-visuals";
 import Glyph from "./glyph";
+import ReadingNavigation from "./reading-navigation";
 export default function DeepReader({selected}:{selected:string}){
  const [loaded,setLoaded]=useState<{id:string;lesson?:DeepLesson;error?:boolean}>();
  useEffect(()=>{let active=true;loadDeepLesson(selected).then(lesson=>{if(active)setLoaded({id:selected,lesson})},()=>{if(active)setLoaded({id:selected,error:true})});return()=>{active=false}},[selected]);
@@ -22,7 +23,7 @@ export default function DeepReader({selected}:{selected:string}){
  {lesson.sections.map(s=><section className="deep-section" id={s.id} key={s.id}><header><h2>{s.title}</h2><p className="deep-section-zh">{s.zh}</p></header><p className="section-opening"><MathText text={s.summary}/></p><div className="deep-section-body">{s.blocks.map((b,i)=><Block block={b} key={i}/>)}</div></section>)}
  <section className="lesson-takeaways"><h2>What to carry forward<span>带走的理解</span></h2><ul>{lesson.takeaways.map(t=><li key={t}><MathText text={t}/></li>)}</ul></section>
  <details className="lesson-source"><summary>Source & scope <span>讲义出处与拓展范围</span></summary><p>{meta.noteTitle}。印刷页 {start}{end!==start?`–${end}`:""}，PDF 页 {start+offset}{end!==start?`–${end+offset}`:""}。</p><ul>{lesson.sourceRefs.map(r=><li key={r}>{r}</li>)}</ul><p>定义与课程定理依讲义范围整理；中文动机、示意、辨析与部分补充证明为教学展开。</p></details>
- <footer className="deep-footer"><a className="primary-button" href={`/?concept=${selected}`}>回到知识图谱<Glyph name="arrow" size={18}/></a></footer></article>
+ <footer className="deep-footer"><a className="primary-button" href={`/?concept=${selected}`}>回到知识图谱<Glyph name="arrow" size={18}/></a></footer><ReadingNavigation selected={selected}/></article>
 </main>;
 }
 function Block({block:b}:{block:LessonBlock}){
