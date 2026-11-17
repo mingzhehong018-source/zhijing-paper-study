@@ -3,6 +3,7 @@ import type {DeepLesson} from './lesson-types';
 
 // Keep article data out of the reader entry chunk; each collection loads once.
 const loaders:Record<LessonGroup,()=>Promise<DeepLesson[]>>={
+ linearSamples:()=>import('./lessons-mth107').then(m=>m.linearLessons),
  bounds:()=>import('./lessons-bounds').then(m=>m.boundsLessons),
  completeness:()=>import('./lessons-completeness').then(m=>m.completenessLessons),
  logic:()=>import('./lessons-logic').then(m=>m.logicLessons),

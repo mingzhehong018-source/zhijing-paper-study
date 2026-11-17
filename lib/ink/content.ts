@@ -1,5 +1,6 @@
 import {hasDeepLesson} from "./lesson-index";
 import {curriculum} from "./curriculum";
+import {linearKnowledge,linearExtensions} from "./mth107-curriculum";
 import {knowledge as samples} from "./sample-content";
 export type Knowledge={id:string;title:string;zh:string;kind:"course"|"chapter"|"group"|"concept"|"theorem"|"method";parent:string;chapter:string;essence:string;description:string;pages:[number,number];prerequisites:string[];definition?:string;proof?:string;sample:boolean};
 export type Relation={from:string;to:string;type:"equivalent"|"contrast"|"connects";reason:string};
@@ -14,19 +15,30 @@ for(const c of curriculum){
   }
  }
 }
+knowledge.push(...linearKnowledge);
+export const courseOptions=[course,linearKnowledge[0]];
+export function courseFor(id:string){const linear=id==="mth107"||id.startsWith("la-");return {root:linear?linearKnowledge[0]:course,code:linear?"MTH107":"MTH117",noteTitle:linear?"Advanced Linear Algebra · 2026–2027":"MTH117 module notes 2026",pdfOffset:linear?6:1,lastPage:linear?216:93};}
+export function courseKnowledge(id:string){const root=courseFor(id).root.id;return knowledge.filter(n=>courseFor(n.id).root.id===root);}
+export function courseCoverageComplete(id:string){return courseKnowledge(id).filter(n=>["concept","theorem","method"].includes(n.kind)).every(n=>hasDeepLesson(n.id));}
 export const chapters=knowledge.filter(n=>n.kind==="chapter");
 export const concepts=knowledge.filter(n=>["concept","theorem","method"].includes(n.kind));
-export const deepCoverageComplete=concepts.every(n=>hasDeepLesson(n.id));
+export const deepCoverageComplete=concepts.filter(n=>courseFor(n.id).code==="MTH117").every(n=>hasDeepLesson(n.id));
 export const groups=knowledge.filter(n=>n.kind==="group");
 export const aliases:Record<string,string>={"nested-interval-property":"nested-intervals"};
 export function findKnowledge(id:string):Knowledge{return knowledge.find(n=>n.id===(aliases[id]??id))??course;}
-export function chapterFor(id:string):Knowledge{const n=findKnowledge(id);return chapters.find(c=>c.id===n.chapter)??chapters[2];}
+export function chapterFor(id:string):Knowledge{const n=findKnowledge(id);return chapters.find(c=>c.id===n.chapter)??chapters.find(c=>courseFor(c.id).root.id===courseFor(id).root.id)!;}
 export function childrenOf(id:string){return knowledge.filter(n=>n.parent===id);}
 export function prerequisitesOf(id:string){return findKnowledge(id).prerequisites.map(findKnowledge);}
 export function nextUsesOf(id:string){return knowledge.filter(n=>n.prerequisites.includes(id));}
-export function materialLabel(n:Knowledge){return n.id==="diagonal"?"额外拓展": ["composition-properties","countable-products"].includes(n.id)?"辅助推论":"课程内知识";}
-export function sourceLabel(n:Knowledge){const [a,b]=n.pages;return `${materialLabel(n)==="课程内知识"?"讲义":"相关讲义"} p. ${a}${a===b?"":`–${b}`} / PDF ${a+1}${a===b?"":`–${b+1}`} 页`;}
+export function materialLabel(n:Knowledge){if(linearExtensions.has(n.id)||(n.kind==="group"&&childrenOf(n.id).length>0&&childrenOf(n.id).every(c=>linearExtensions.has(c.id))))return "额外拓展";return n.id==="diagonal"?"额外拓展": ["composition-properties","countable-products"].includes(n.id)?"辅助推论":"课程内知识";}
+export function sourceLabel(n:Knowledge){const [a,b]=n.pages,offset=courseFor(n.id).pdfOffset;return `${materialLabel(n)==="课程内知识"?"讲义":"相关讲义"} p. ${a}${a===b?"":`–${b}`} / PDF ${a+offset}${a===b?"":`–${b+offset}`} 页`;}
 export const relations:Relation[]=[
+{from:"la-basis",to:"la-coordinates",type:"connects",reason:"基保证表示存在且唯一，有序基把这些系数组成坐标。"},
+{from:"la-kernel",to:"la-injectivity",type:"connects",reason:"在线性假设下，两输入相同输出等价于它们的差在核内。"},
+{from:"la-kernel",to:"la-image",type:"contrast",reason:"核位于输入空间，记录被消灭的方向；像位于输出空间，记录可到达的结果。"},
+{from:"la-projection",to:"la-orthogonal-projection",type:"contrast",reason:"P²=P只保证重复投影不变；正交投影还要求残差垂直像空间，才有最近性。"},
+{from:"la-basis",to:"la-orthonormal-basis",type:"contrast",reason:"一般基只需独立且生成；标准正交基另外选择内积并要求方向正交且归一化。"},
+{from:"la-orthogonal-projection",to:"la-least-squares",type:"connects",reason:"列空间中的最近输出由正交投影确定，输入是否唯一还取决于核。"},
 {from:"supremum",to:"approximation",type:"equivalent",reason:"对非空集合，在候选值已经是上界的前提下，最小性与 ε 逼近性质等价。"},
 {from:"completeness",to:"nested-intervals",type:"equivalent",reason:"完备性推出闭区间套；反向使用时还需有序域的阿基米德性质。"},
 {from:"completeness",to:"bw-sets",type:"equivalent",reason:"有序域背景下，集合版 BW 与确界完备性等价；这不是两条互相循环的学习前置。"},

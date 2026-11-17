@@ -1,5 +1,5 @@
 export type ProofStep={title:string;body:string;why:string};
-export type VisualKind="bounds"|"supremum"|"nested"|"rational-gap"|"sequence-tail"|"series-sums"|"sup-witness"|"sign-window"|"extremum-repair"|"nested-repair"|"monotone-repair";
+export type VisualKind="linear-basis"|"linear-kernel"|"linear-projection"|"bounds"|"supremum"|"nested"|"rational-gap"|"sequence-tail"|"series-sums"|"sup-witness"|"sign-window"|"extremum-repair"|"nested-repair"|"monotone-repair";
 export type LessonBlock={type:"p";text:string}|{type:"math";tex:string;label?:string}|{type:"callout";title:string;text:string;tone:"insight"|"caution"}|{type:"table";headers:string[];rows:string[][]}|{type:"proof";title:string;given:string;goal:string;steps:ProofStep[];conclusion:string}|{type:"pause";question:string;answer:string}|{type:"visual";kind:VisualKind};
 export type LessonSection={id:string;title:string;zh:string;summary:string;blocks:LessonBlock[]};
 export type DeepLesson={id:string;lead:string;minutes:number;sourcePages:[number,number];sourceRefs:string[];sections:LessonSection[];takeaways:string[];connections:{id:string;reason:string}[]};

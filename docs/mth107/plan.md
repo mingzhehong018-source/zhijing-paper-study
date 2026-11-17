@@ -1,0 +1,57 @@
+# MTH107 integration plan
+
+Source: Paul-Henry Leemann, Advanced Linear Algebra, lecture notes for MTH107 2026–2027, 23 September 2026. Supplied PDF: 226 pages. Printed Arabic page p corresponds to PDF page p+6.
+
+## Stage 1 — course and conceptual map
+
+- Add a course switch while preserving the current MTH117 URLs and paper/ink design.
+- Follow the five main chapters. Give each concept its own summary, formal core, printed-page reference and explicit prerequisites.
+- Separate optional material from the main route. Quotient spaces are explicitly optional in section 2.3.4; appendix A is enrichment.
+- Keep course conventions local: MTH107 uses N={0,1,...}; complex inner products are linear in the first variable. MTH117 conventions remain unchanged.
+- Coverage here means the main concepts and relationships, not a separate article for every numbered exercise or remark.
+
+## Stage 2 — three deep samples
+
+1. Basis: one fixed vector in changing coordinates; span supplies existence and independence supplies uniqueness. Include a complete equivalence proof and a failed dependent frame.
+2. Kernel: different inputs with one output; all invisible input differences form the kernel. Prove subspace and injectivity criteria; derive the fibre v0+ker T.
+3. Orthogonal projection: a restricted set of reachable vectors and a unique nearest one. Prove the residual criterion and Pythagorean minimisation; distinguish oblique projection and retain the complex convention.
+
+Each sample has a concrete opening, exact formal statement, an interactive mathematical illustration, a worked example, structured proofs with reasons, boundary cases and references. Learning content has no exam drills or grading.
+
+## Stage 3 — complete the course by chapter
+
+1. Vector spaces: scalars, spaces, subspaces, sums/intersections, independence, bases and dimension.
+2. Linear maps: linearity, image/kernel, rank-nullity, systems, isomorphisms, representations, basis changes and projections.
+3. Inner product spaces: conjugate symmetry, norms, orthogonality, Cauchy–Schwarz, orthonormality, Gram–Schmidt, QR and least squares.
+4. Eigen-theory: invariant subspaces, eigenvectors/eigenspaces, diagonalisation, nilpotent maps, generalised eigenspaces, characteristic/minimal polynomials and Jordan chains.
+5. Foundation refreshers and optional enrichment are completed as needed without obscuring the five-chapter route.
+
+## Stage 4 — review and completion criteria
+
+- Verify every prerequisite target and eliminate cycles in the proposed learning prerequisites.
+- Validate formal conditions, complex conjugation, zero-dimensional cases, printed/PDF page references and main/enrichment status.
+- Check every new formula with KaTeX and every published sample through lazy loading.
+- Exercise the new visual models at ordinary and degenerate inputs; preserve reduced-motion behavior and keyboard operation.
+- Browser-check course switching, graph levels, search, overview/sample routes and MTH117 regressions. Publish the exact tested source state.
+
+This implementation scope is Stage 1 plus all three Stage 2 samples. Other concepts are explicitly marked as readable overviews awaiting depth, rather than presented as complete articles.
+
+## First implementation completed
+
+- Course map: 5 chapters, 21 groups, 99 concepts (94 main-route concepts and 5 marked enrichment concepts).
+- All 99 concepts have a readable overview, a formal core, page references and explicit prerequisites.
+- Basis, Kernel and Orthogonal projection have 7 sections each, with 6 new structured proofs in total and 3 interactive illustrations.
+- The other 96 concepts remain explicitly marked as overviews pending full-depth writing.
+- Next content batch: abstract vector spaces, subspaces, span, linear independence, direct sums and dimension. Basis is the depth template; existing overview links already point to the correct course.
+
+## Validation record
+
+- TypeScript and the course lesson checker passed: 179 published articles, 1,103 sections, 269 structured proofs, 6,780 checked mathematical expressions.
+- MTH107 catalogue: all IDs unique, all prerequisites resolve, no prerequisite cycles, all formal overview formulas render, correct printed/PDF page offsets and enrichment flags.
+- Mathematical models: 268 sampled states check reconstruction, orthogonality, identical sum fibres, recovery using a second measurement, and the Pythagorean minimum identity.
+- Browser: all 99 MTH107 concept routes opened, with matching article titles/course labels, no KaTeX errors and no desktop horizontal overflow.
+- Course switch, three-sample search, multi-level map navigation and all three interactive models exercised.
+- Responsive iframe viewports of 390 and 320 pixels inspected; the narrowest scrollable article viewport was 305 pixels. Representative main map and sample/overview pages had no document overflow. Shortened one mobile graph label after observing clipping.
+- MTH117: 176 existing article data files preserved; course count remains 176. Supremum, sequence limit and closure regression routes loaded correctly.
+
+The planning and validation files belong to the Site source repository. No new AI backend or exam content is included in this stage.

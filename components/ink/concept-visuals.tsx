@@ -1,6 +1,7 @@
 "use client";
 import {useState} from "react";
 import {Formula} from "./math-text";
+import LinearVisual from "./linear-visuals";
 import SignVisual from "./sign-visual";
 import ConditionLab from "./condition-labs";
 import type {VisualKind} from "@/lib/ink/lesson-types";
@@ -11,6 +12,7 @@ function Axis(){return <><path d="M25 103 H485 m-7-4 7 4-7 4" fill="none" stroke
 function End({cx,closed=false}:{cx:number;closed?:boolean}){return <circle cx={cx} cy="103" r="4" fill={closed?"#65775b":"#f8f3e8"} stroke="#65775b" strokeWidth="1.4"/>}
 export default function ConceptVisual({kind}:{kind:VisualKind}){
  const [bound,setBound]=useState(1.15),[epsilon,setEpsilon]=useState(.3),[closed,setClosed]=useState(false),[level,setLevel]=useState(4),[wide,setWide]=useState(false),[precision,setPrecision]=useState(2);
+ if(kind==="linear-basis"||kind==="linear-kernel"||kind==="linear-projection")return <LinearVisual kind={kind}/>;
  if(kind==="extremum-repair"||kind==="nested-repair"||kind==="monotone-repair")return <ConditionLab kind={kind}/>;
  if(kind==="sign-window")return <SignVisual/>;
  if(kind==="sequence-tail"||kind==="series-sums"||kind==="sup-witness")return <LearningVisual kind={kind}/>;
