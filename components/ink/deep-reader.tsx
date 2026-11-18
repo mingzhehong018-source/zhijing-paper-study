@@ -8,7 +8,8 @@ import {Formula,MathText} from "./math-text";
 import ConceptVisual from "./concept-visuals";
 import Glyph from "./glyph";
 import ReadingNavigation from "./reading-navigation";
-export default function DeepReader({selected}:{selected:string}){
+import {learningTrailFor,trailMapHref,trailStudyHref} from "@/lib/ink/learning-trails";
+export default function DeepReader({selected,fromTrail=false}:{selected:string;fromTrail?:boolean}){
  const [loaded,setLoaded]=useState<{id:string;lesson?:DeepLesson;error?:boolean}>();
  useEffect(()=>{let active=true;loadDeepLesson(selected).then(lesson=>{if(active)setLoaded({id:selected,lesson})},()=>{if(active)setLoaded({id:selected,error:true})});return()=>{active=false}},[selected]);
  const lesson=loaded?.id===selected?loaded.lesson:undefined,n=findKnowledge(selected),parent=findKnowledge(n.parent),before=prerequisitesOf(selected);
@@ -16,14 +17,18 @@ export default function DeepReader({selected}:{selected:string}){
  if(loaded.error)return <main className="paper-page"><p role="alert">这一页暂时未能展开，请重新加载。</p><button className="primary-button" onClick={()=>window.location.reload()}>重新加载</button><a href={`/?concept=${selected}`}>返回图谱</a></main>;
  if(!lesson)return <main className="paper-page"><p>这篇讲解正在整理。</p><a href={`/?concept=${selected}`}>返回图谱</a></main>;
  const [start,end]=lesson.sourcePages,meta=courseFor(selected),offset=meta.pdfOffset;
- return <main className="paper-page deep-study-page"><div className="paper-topline"><a className="back-link" href={`/?concept=${selected}`}><Glyph name="back" size={16}/>返回图谱</a><a href={`/study?concept=${n.parent}`}>{meta.code} / {parent.zh}</a></div>
+ const trail=fromTrail?learningTrailFor(meta.code):undefined;
+ const steps=trail?.steps??[];
+ const trailIndex=steps.findIndex(step=>step.id===selected);
+ const nextTrailStep=trailIndex>=0?steps[trailIndex+1]:undefined;
+ return <main className="paper-page deep-study-page"><div className="paper-topline"><a className="back-link" href={`/?concept=${selected}`}><Glyph name="back" size={16}/>返回图谱</a><a href={`/study?concept=${n.parent}`}>{meta.code} / {parent.zh}</a>{trailIndex>=0&&<a className="reader-trail-return" href={trailMapHref(selected)}>学习路线 · {trailIndex+1} / {steps.length}</a>}</div>
  <article className="deep-article" aria-labelledby="lesson-title"><header className="deep-heading"><h1 id="lesson-title">{n.title}</h1><p className="deep-chinese-title">{n.zh}</p><p className="deep-lead"><MathText text={lesson.lead}/></p><p className="deep-meta">约 {lesson.minutes} 分钟阅读</p></header>
  <div className="reader-navigation"><details className="lesson-outline"><summary>本篇阅读路线<span>{lesson.sections.length} 节<Glyph name="plus" size={13}/></span></summary><nav aria-label="本篇讲解">{lesson.sections.map(s=><a key={s.id} href={`#${s.id}`} onClick={e=>{const details=e.currentTarget.closest("details");if(details)details.open=false}}>{s.zh}</a>)}</nav></details>
  {before.length>0&&<details className="lesson-prerequisites"><summary>前置知识 <span>{before.length} 项<Glyph name="plus" size={13}/></span></summary><div>{before.map(c=><a key={c.id} href={`/study?concept=${c.id}`}>{c.zh}<span>{hasDeepLesson(c.id)?"阅读讲解":"知识概览"}</span></a>)}</div></details>}</div>
  {lesson.sections.map(s=><section className="deep-section" id={s.id} key={s.id}><header><h2>{s.title}</h2><p className="deep-section-zh">{s.zh}</p></header><p className="section-opening"><MathText text={s.summary}/></p><div className="deep-section-body">{s.blocks.map((b,i)=><Block block={b} key={i}/>)}</div></section>)}
  <section className="lesson-takeaways"><h2>What to carry forward<span>带走的理解</span></h2><ul>{lesson.takeaways.map(t=><li key={t}><MathText text={t}/></li>)}</ul></section>
  <details className="lesson-source"><summary>Source & scope <span>讲义出处与拓展范围</span></summary><p>{meta.noteTitle}。印刷页 {start}{end!==start?`–${end}`:""}，PDF 页 {start+offset}{end!==start?`–${end+offset}`:""}。</p><ul>{lesson.sourceRefs.map(r=><li key={r}>{r}</li>)}</ul><p>定义与课程定理依讲义范围整理；中文动机、示意、辨析与部分补充证明为教学展开。</p></details>
- <footer className="deep-footer"><a className="primary-button" href={`/?concept=${selected}`}>回到知识图谱<Glyph name="arrow" size={18}/></a></footer><ReadingNavigation selected={selected}/></article>
+ <footer className={trailIndex>=0?"deep-footer trail-article-footer":"deep-footer"}>{trailIndex>=0?<><a className="primary-button" href={nextTrailStep?trailStudyHref(nextTrailStep.id):trailMapHref(selected)}>{nextTrailStep?`路线下一站：${nextTrailStep.label}`:"回到学习路线"}<Glyph name="arrow" size={18}/></a>{nextTrailStep&&<a className="reader-trail-next" href={trailMapHref(selected)}>回到学习路线</a>}</>:<a className="primary-button" href={`/?concept=${selected}`}>回到知识图谱<Glyph name="arrow" size={18}/></a>}</footer>{trailIndex<0&&<ReadingNavigation selected={selected}/>}</article>
 </main>;
 }
 function Block({block:b}:{block:LessonBlock}){
