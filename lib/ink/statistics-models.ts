@@ -43,13 +43,20 @@ export function meanInterval(mean: number, critical: number) {
 export const regressionObservations = [
   { x: 1, y: 2 }, { x: 2, y: 2 }, { x: 3, y: 5 },
 ] as const;
-export const regressionCenter = {
-  x: regressionObservations.reduce((sum, point) => sum + point.x, 0) / regressionObservations.length,
-  y: regressionObservations.reduce((sum, point) => sum + point.y, 0) / regressionObservations.length,
-};
-const sxx = regressionObservations.reduce((sum, point) => sum + (point.x - regressionCenter.x) ** 2, 0);
-const sxy = regressionObservations.reduce((sum, point) => sum + (point.x - regressionCenter.x) * (point.y - regressionCenter.y), 0);
-export const bestSlope = sxy / sxx;
+function fitLine(points: readonly { x: number; y: number }[]) {
+  const center = {
+    x: points.reduce((sum, point) => sum + point.x, 0) / points.length,
+    y: points.reduce((sum, point) => sum + point.y, 0) / points.length,
+  };
+  const sxx = points.reduce((sum, point) => sum + (point.x - center.x) ** 2, 0);
+  const sxy = points.reduce((sum, point) => sum + (point.x - center.x) * (point.y - center.y), 0);
+  const slope = sxy / sxx;
+  return { center, slope, predict: (x: number) => center.y + slope * (x - center.x) };
+}
+
+const regressionFit = fitLine(regressionObservations);
+export const regressionCenter = regressionFit.center;
+export const bestSlope = regressionFit.slope;
 
 export function regressionCandidate(slope: number) {
   const intercept = regressionCenter.y - slope * regressionCenter.x;
@@ -60,6 +67,24 @@ export function regressionCandidate(slope: number) {
   });
   const sse = observations.reduce((sum, point) => sum + point.residual ** 2, 0);
   return { intercept, predict, observations, sse };
+}
+
+export const residualScenarios = ["scatter", "curved", "funnel"] as const;
+export type ResidualScenario = (typeof residualScenarios)[number];
+
+const measurementVariation = [0.4, -1.2, 1.0, -0.7, 0.8, -0.5, 1.2, -0.3, -0.9, 0.7, -1.1, 0.6];
+const wideningVariation = [-0.15, 0.3, -0.35, 0.6, -0.8, 1.1, -1.4, 1.9, -2.5, 3.1, -3.8, 4.2];
+
+export function residualExample(scenario: ResidualScenario) {
+  const observations = measurementVariation.map((variation, index) => {
+    const x = index + 1;
+    const linearMean = 5 + 1.6 * x;
+    const y = scenario === "curved" ? linearMean + 0.24 * (x - 6.5) ** 2 + 0.4 * variation
+      : linearMean + (scenario === "funnel" ? wideningVariation[index] : variation);
+    return { x, y };
+  });
+  const { predict } = fitLine(observations);
+  return { predict, points: observations.map(point => ({ ...point, residual: point.y - predict(point.x) })) };
 }
 
 export const inspectionSize = 10_000;

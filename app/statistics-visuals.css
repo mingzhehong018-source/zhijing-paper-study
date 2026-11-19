@@ -34,19 +34,23 @@
   stroke-linecap: round;
 }
 .statistics-accent,
+.statistics-interval-t circle,
 .statistics-missed circle {
   fill: var(--plot-accent);
 }
 .statistics-covered circle,
+.statistics-interval-z circle,
 .statistics-observation {
   fill: #3c523d;
 }
-.statistics-covered line {
+.statistics-covered line,
+.statistics-interval-z line {
   stroke: var(--plot-line);
   stroke-width: 3;
   stroke-linecap: round;
 }
 .statistics-missed line,
+.statistics-interval-t line,
 .statistics-residual {
   stroke: var(--plot-accent);
   stroke-width: 2.5;
@@ -211,6 +215,19 @@
 }
 .distribution-exponential-point {
   fill: var(--plot-line);
+}
+.statistics-zero {
+  stroke: var(--plot-line);
+  stroke-width: 1.3;
+}
+.interval-readings {
+  margin-top: 8px;
+}
+.interval-readings div:nth-child(2) {
+  border-left-color: var(--plot-accent);
+}
+.residual-reading {
+  line-height: 1.65;
 }
 @media (max-width: 520px) {
   .statistics-pair {
