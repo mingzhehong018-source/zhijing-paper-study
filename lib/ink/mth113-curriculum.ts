@@ -148,7 +148,7 @@ const chapters: Chapter[] = [
 type WeekSource = { week: number; file: string; pageCount: number };
 const weeks: WeekSource[] = [
   { week: 1, file: "Week_1_Lecture_Notes.pdf", pageCount: 71 },
-  { week: 2, file: "lecture_main.pdf", pageCount: 70 },
+  { week: 2, file: "lecture_main.pdf", pageCount: 69 },
   { week: 3, file: "Week3_Lecture_Notes.pdf", pageCount: 77 },
   { week: 4, file: "Week4_Lecture_Notes.pdf", pageCount: 83 },
   { week: 5, file: "Week5_Lecture_Notes.pdf", pageCount: 67 },
