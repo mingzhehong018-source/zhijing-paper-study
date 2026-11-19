@@ -1,5 +1,23 @@
-import { callout, p, section, type DeepLesson } from "./lesson-types";
+import { callout, m, p, section, visual, type DeepLesson, type LessonBlock, type StatisticsVisualKind } from "./lesson-types";
 import { statisticsTopicFor } from "./mth113-curriculum";
+
+const exampleVisuals: Partial<Record<string, StatisticsVisualKind>> = {
+  pdf: "stats-density",
+  confidence: "stats-coverage",
+  regression: "stats-regression",
+};
+
+const reasoningEquations: Partial<Record<string, LessonBlock>> = {
+  confidence: m(
+    "\\begin{aligned}&-c\\le\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}\\le c\\\\[4pt]"
+    + "\\Longleftrightarrow\\quad&\\bar X-c\\frac{\\sigma}{\\sqrt n}\\le\\mu\\le\\bar X+c\\frac{\\sigma}{\\sqrt n}\\end{aligned}",
+    "同一个事件，一边看样本均值有多偏，另一边看区间有没有覆盖总体均值。",
+  ),
+  regression: m(
+    "\\mathrm{SSE}(b_1)=1.5+2(b_1-1.5)^2",
+    "对下面这三个观测点，先为每个斜率选好截距。剩下的误差比最小值多一个非负的平方项。",
+  ),
+};
 
 function lesson(
   key: string,
@@ -11,6 +29,8 @@ function lesson(
   takeaway: string,
 ): DeepLesson {
   const { entry } = statisticsTopicFor(key);
+  const exampleVisual = exampleVisuals[key];
+  const reasoningEquation = reasoningEquations[key];
   const connections = key === "regression"
     ? [{ id: "la-least-squares", reason: "换到线性代数的视角，看拟合直线如何由列空间的正交投影得到。" }]
     : [];
@@ -23,8 +43,8 @@ function lesson(
     sections: [
       section("core", "Core Idea", "先抓住它在回答什么", entry.description),
       section("definition", "Definition", "定义与公式", "", p(definition)),
-      section("reasoning", "Why It Works", "为什么这样写", "", p(reasoning)),
-      section("example", "Worked Example", "代进一个例子", "", p(example)),
+      section("reasoning", "Why It Works", "为什么这样写", "", p(reasoning), ...(reasoningEquation ? [reasoningEquation] : [])),
+      section("example", "Worked Example", "代进一个例子", "", p(example), ...(exampleVisual ? [visual(exampleVisual)] : [])),
       section("conditions", "Conditions & Pitfalls", "适用条件与误区", "", callout("Check the setup", boundary, "caution")),
     ],
     takeaways: [takeaway],
@@ -162,12 +182,12 @@ export const statisticsLessons: DeepLesson[] = [
     "先找中心，再衡量围绕中心的平方距离。",
   ),
   lesson("pdf",
-    "气温正好等于 23 度，在连续模型里概率为零，但 22.9 到 23.1 度之间可以拥有很大的概率。关键在于模型怎样把概率铺在一段范围上。",
+    "温度计显示 23.0°C，读数背后其实有一段范围。若仪器四舍五入到一位小数，它测到的可能是 22.95°C 到 23.05°C。密度描述概率在这一带有多集中，测量范围才告诉你要算多宽的一段。",
     "连续 $X$ 的 **probability density function** $f$ 非负，$\\int_{-\\infty}^{\\infty}f(x)\\,dx=1$，且 $P(a<X<b)=\\int_a^b f(x)\\,dx$。密度的单位是每一单位 $x$ 的概率。",
     "密度描述局部集中程度。若 $f$ 在 $x$ 连续，宽 $\\Delta x$ 的窄区间概率约为 $f(x)\\Delta x$；合并小段并取极限才得到积分。在这种模型里，单点没有面积。",
     "取 $0<x<4$ 时 $f(x)=x/8$，其余为零。总面积 $[x^2/16]_0^4=1$，$P(1<X<3)=[x^2/16]_1^3=.5$。等宽的靠右区间比分布左侧累积更多概率。",
     "密度可以大于 1，例如在 $(0,.25)$ 上的均匀密度是 4。概率受面积限制，密度受所在单位和区间宽度影响。",
-    "PDF 的高度乘宽度才有概率的意义。",
+    "PDF 的高度告诉你哪里更密集。在一段范围内把密度累加成面积，才得到这段的概率。",
   ),
   lesson("continuous-cdf",
     "服务器团队要看响应速度是否达标，经常只问「三秒以内有多少」。把这个问题里的三秒换成任意阈值，就得到了同一个分布的累计视角。",
@@ -386,10 +406,10 @@ export const statisticsLessons: DeepLesson[] = [
     "计数除以试验数成为比例，比例的波动由标准误刻画。",
   ),
   lesson("confidence",
-    "如果不同的同学各抽一份样本，他们算出的区间会各自移动。总体参数只有一个。置信水平说的是哪种构造办法，反复使用时能多常罩住那一个值。",
+    "同一条产线，两个质检员各抽 16 瓶，算出的区间可能只有一个罩住真实平均重量。产线的总体均值没动，随着抽样变化的是区间的两端。",
     "**Confidence interval** 常写成估计值 $\\pm$ **critical value** 乘 **standard error**（或其估计）。**Confidence level** $1-\\alpha$ 是按模型反复抽样和构造区间时，区间覆盖固定总体参数的频率或近似频率。",
-    "当标准化估计量落在两个临界值之间，把含参数的不等式重排，参数就落进由样本算出的两个边界。中间概率由枢轴量的分布设定，样本变化会带着边界一起变化。",
-    "若许多小组使用同一个理想的 95% 区间程序，长期约 95% 的区间覆盖同一个参数。某一组已经得到 $[501,503]$ 后，这个固定区间实际覆盖或不覆盖，单次覆盖状态无法从 95% 直接读出。",
+    "以独立的正态样本为例。若总体标准差 $\\sigma$ 已知，样本均值的标准误为 $\\sigma/\\sqrt n$，标准化的均值服从 $N(0,1)$。取 $c=z_{1-\\alpha/2}$，标准化均值有 $1-\\alpha$ 的概率落在 $[-c,c]$。把这两个不等式改写成对 $\\mu$ 的限制，就得到区间的覆盖事件。",
+    "下面设定真实平均重量为 500 克，标准差为 4 克。每批取 16 瓶，标准误为 1 克。若有一批均值为 502 克，95% 的 $z$ 区间是 $502\\pm1.96=[500.04,503.96]$，刚好漏掉 500。再抽几批，你就能看到那些更靠近 500 的样本均值怎样带来覆盖它的区间。",
     "区间也不是「95% 的个体在区间内」。它看估计量的不确定性。抽样偏差、错误标准误或模型失配会让实际覆盖率偏离标称值。",
     "置信水平评价区间方法的长期覆盖能力。",
   ),
@@ -434,11 +454,11 @@ export const statisticsLessons: DeepLesson[] = [
     "协方差看共同偏离，相关系数再去掉单位。",
   ),
   lesson("regression",
-    "给散点穿一条线，线可以偏向最密集的一团，也可以追着某个极端点走。最小二乘把选择线的标准说清楚：找一条让所有纵向预测误差的平方总和最小的线。",
+    "三天的广告投入和订单数摆在面前，你能画出很多条线。最小二乘只问一件事：用哪条线预测订单数，三天加起来的平方误差最小？",
     "**Least-squares line** 为 $\\hat y=b_0+b_1x$。在 $S_{xx}>0$ 时，$b_1=S_{xy}/S_{xx}$、$b_0=\\bar y-b_1\\bar x$，其中 $S_{xy},S_{xx}$ 是中心化的交叉和与平方和。",
-    "残差是 $e_i=y_i-b_0-b_1x_i$。对残差平方和分别求关于 $b_0,b_1$ 的偏导并令零，得到 $\\sum_i e_i=0$ 和 $\\sum_i x_ie_i=0$。第一式给过均值点的截距；代入第二式给斜率。两列 $1$ 和 $x$ 线性独立时，平方目标严格凸，驻点唯一。",
+    "残差是 $e_i=y_i-b_0-b_1x_i$。固定斜率时，对截距求偏导得到 $\\sum_i e_i=0$，所以这条斜率下最好的直线经过 $(\\bar x,\\bar y)$。再比较通过该点的直线，把中心化的残差平方展开，得到 $S_{yy}-2b_1S_{xy}+b_1^2S_{xx}$。只要 $S_{xx}>0$，这是开口向上的二次函数，最低点在 $b_1=S_{xy}/S_{xx}$。",
     "对 $(1,2),(2,2),(3,5)$，$S_{xy}=3,S_{xx}=2$，得 $b_1=1.5$、$b_0=0$。拟合值是 $1.5,3,4.5$，残差是 $.5,-1,.5$，残差平方和为 $1.5$。",
-    "最小化的是纵向距离，交换解释变量与响应变量后通常会得到另一条关系。两条正规方程也有线性代数解释：残差向量垂直于常数列与解释变量列。",
+    "目标是纵向残差的平方和。交换解释变量与响应变量，就换了要度量的方向，通常会得到另一条线。把目标分别对截距和斜率求偏导，得到两条正规方程 $\\sum_i e_i=0$ 和 $\\sum_i x_i e_i=0$。在线性代数里，这意味着残差向量同时与常数列和解释变量列正交。",
     "用残差平方和选线，正规方程说明残差与拟合空间正交。",
   ),
   lesson("prediction",

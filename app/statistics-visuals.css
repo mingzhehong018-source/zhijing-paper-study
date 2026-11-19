@@ -1,0 +1,132 @@
+.statistics-figure {
+  --plot-line: #526449;
+  --plot-axis: #8d9381;
+  --plot-accent: #936038;
+  --plot-paper: #faf5e9;
+}
+.statistics-figure figcaption {
+  color: #344735;
+  line-height: 1.55;
+}
+.statistics-figure svg {
+  display: block;
+  width: min(100%, 480px);
+  margin: 8px auto;
+  overflow: visible;
+}
+.statistics-axis,
+.statistics-guide {
+  stroke: var(--plot-axis);
+  fill: none;
+}
+.statistics-guide {
+  stroke-dasharray: 3 4;
+  opacity: .64;
+}
+.statistics-area {
+  fill: #bd865a;
+  fill-opacity: .32;
+}
+.statistics-line {
+  fill: none;
+  stroke: var(--plot-line);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.statistics-accent,
+.statistics-missed circle {
+  fill: var(--plot-accent);
+}
+.statistics-covered circle,
+.statistics-observation {
+  fill: #3c523d;
+}
+.statistics-covered line {
+  stroke: var(--plot-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.statistics-missed line,
+.statistics-residual {
+  stroke: var(--plot-accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 3;
+}
+.statistics-center {
+  fill: var(--plot-paper);
+  stroke: var(--plot-line);
+  stroke-width: 1.5;
+}
+.statistics-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 16px 0;
+}
+.statistics-panel h3 {
+  color: #3c543d;
+  font: 21px/1.25 var(--serif);
+  text-align: center;
+}
+.statistics-panel p,
+.statistics-note,
+.statistics-legend {
+  color: #506049;
+  font: 14px/1.65 var(--sans);
+}
+.statistics-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px 18px;
+  margin: 0 0 15px;
+}
+.statistics-reading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 14px 0 8px;
+  padding: 9px 0 0;
+  border-top: 1px solid var(--hairline);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: #344735;
+}
+.statistics-reading span {
+  color: #764921;
+  font-weight: 600;
+}
+.statistics-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 10px;
+}
+.statistics-actions button {
+  border: 1px solid #768368;
+  border-radius: 5px;
+  padding: 7px 10px;
+  background: #faf7ee;
+  color: #3c543d;
+  font: 14px/1.4 var(--sans);
+  cursor: pointer;
+}
+.statistics-actions button:hover:enabled {
+  background: #edeade;
+}
+.statistics-actions button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+@media (max-width: 520px) {
+  .statistics-pair {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .statistics-panel svg {
+    max-width: 300px;
+  }
+}
+
