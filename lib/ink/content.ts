@@ -1,6 +1,7 @@
 import {hasDeepLesson} from "./lesson-index";
 import {curriculum} from "./curriculum";
 import {linearKnowledge,linearExtensions} from "./mth107-curriculum";
+import {statisticsCourse,statisticsKnowledge,statisticsSourceFor,statisticsWeekRangeFor} from "./mth113-curriculum";
 import {knowledge as samples} from "./sample-content";
 export type Knowledge={id:string;title:string;zh:string;kind:"course"|"chapter"|"group"|"concept"|"theorem"|"method";parent:string;chapter:string;essence:string;description:string;pages:[number,number];prerequisites:string[];definition?:string;proof?:string;opening?:{lead:string;paragraphs:string[]};sample:boolean};
 export type Relation={from:string;to:string;type:"equivalent"|"contrast"|"connects";reason:string};
@@ -15,9 +16,16 @@ for(const c of curriculum){
   }
  }
 }
-knowledge.push(...linearKnowledge);
-export const courseOptions=[course,linearKnowledge[0]];
-export function courseFor(id:string){const linear=id==="mth107"||id.startsWith("la-");return {root:linear?linearKnowledge[0]:course,code:linear?"MTH107":"MTH117",noteTitle:linear?"Advanced Linear Algebra · 2026–2027":"MTH117 module notes 2026",pdfOffset:linear?6:1,lastPage:linear?216:93};}
+knowledge.push(...linearKnowledge,...statisticsKnowledge);
+export const courseOptions=[course,linearKnowledge[0],statisticsCourse];
+export function courseFor(id:string){
+ if(id==="mth113"||id.startsWith("stats-")){
+  const source=statisticsSourceFor(id);
+  return {root:statisticsCourse,code:"MTH113",noteTitle:source?"Week "+source.week+" · "+source.file:"MTH113 · W1–W10 课程讲义",pdfOffset:0,firstPage:1,lastPage:source?.pageCount??10};
+ }
+ const linear=id==="mth107"||id.startsWith("la-");
+ return {root:linear?linearKnowledge[0]:course,code:linear?"MTH107":"MTH117",noteTitle:linear?"Advanced Linear Algebra · 2026–2027":"MTH117 module notes 2026",pdfOffset:linear?6:1,firstPage:linear?1:2,lastPage:linear?216:93};
+}
 export function courseKnowledge(id:string){const root=courseFor(id).root.id;return knowledge.filter(n=>courseFor(n.id).root.id===root);}
 export function courseCoverageComplete(id:string){return courseKnowledge(id).filter(n=>["concept","theorem","method"].includes(n.kind)).every(n=>hasDeepLesson(n.id));}
 export const chapters=knowledge.filter(n=>n.kind==="chapter");
@@ -55,8 +63,17 @@ export function readingCoverage(id:string){
 export function prerequisitesOf(id:string){return findKnowledge(id).prerequisites.map(findKnowledge);}
 export function nextUsesOf(id:string){return knowledge.filter(n=>n.prerequisites.includes(id));}
 export function materialLabel(n:Knowledge){if(linearExtensions.has(n.id)||(n.kind==="group"&&childrenOf(n.id).length>0&&childrenOf(n.id).every(c=>linearExtensions.has(c.id))))return "额外拓展";return n.id==="diagonal"?"额外拓展": ["composition-properties","countable-products"].includes(n.id)?"辅助推论":"课程内知识";}
-export function sourceLabel(n:Knowledge){const [a,b]=n.pages,offset=courseFor(n.id).pdfOffset;return `${materialLabel(n)==="课程内知识"?"讲义":"相关讲义"} p. ${a}${a===b?"":`–${b}`} / PDF ${a+offset}${a===b?"":`–${b+offset}`} 页`;}
+export function sourceLabel(n:Knowledge){const [a,b]=n.pages,offset=courseFor(n.id).pdfOffset;
+ const range=statisticsWeekRangeFor(n.id);
+ if(range)return "Week "+range.join("–");
+ const source=statisticsSourceFor(n.id);
+ if(source)return "Week "+source.week+" / PDF "+a+(a===b?"":"–"+b)+" 页";
+ return `${materialLabel(n)==="课程内知识"?"讲义":"相关讲义"} p. ${a}${a===b?"":`–${b}`} / PDF ${a+offset}${a===b?"":`–${b+offset}`} 页`;}
 export const relations:Relation[]=[
+{from:"stats-regression",to:"la-least-squares",type:"connects",reason:"拟合值是响应向量对拟合空间的正交投影，残差垂直于常数列和解释变量列。"},
+{from:"stats-poisson",to:"stats-exponential",type:"connects",reason:"同一常速到达过程，Poisson 数窗口内的事件，指数分布量首次到达的时间。"},
+{from:"stats-geometric-tail",to:"stats-exp-memoryless",type:"connects",reason:"几何按试验次数等，指数按连续时间等，两者的条件尾概率都能消去已等待的一段。"},
+{from:"stats-binomial",to:"stats-geometric",type:"contrast",reason:"二项固定试验数再数成功，几何固定首次成功再量等待次数。"},
 {from:"la-basis",to:"la-coordinates",type:"connects",reason:"基保证表示存在且唯一，有序基把这些系数组成坐标。"},
 {from:"la-kernel",to:"la-injectivity",type:"connects",reason:"在线性假设下，两输入相同输出等价于它们的差在核内。"},
 {from:"la-kernel",to:"la-image",type:"contrast",reason:"核位于输入空间，记录被消灭的方向；像位于输出空间，记录可到达的结果。"},

@@ -14,6 +14,35 @@ type LearningTrail = {
 const math = String.raw;
 
 const trails: Record<string, LearningTrail> = {
+  MTH113: {
+    title: "100 单里有 20 单超时，能看出什么？",
+    introduction: "顺着同一批订单，看清一次结果怎样变成计数、比例，再用区间给未知的总体超时率留出误差空间。",
+    steps: [
+      {
+        id: "stats-bernoulli",
+        label: "伯努利分布",
+        idea: math`把每单记成 $I$：超时为 1，准时为 0。若总体超时率是 $p$，那么 $\mathbb E[I]=p$。`,
+        nextReason: "把一单的 0 或 1 加起来，就得到整批的超时次数。",
+      },
+      {
+        id: "stats-binomial",
+        label: "二项分布",
+        idea: math`如果 100 单相互独立且各有相同的超时概率 $p$，合计 $X=I_1+\cdots+I_{100}$ 服从 $\operatorname{Bin}(100,p)$。`,
+        nextReason: "要用实际样本估计超时率，可以把次数除以抽查总数。",
+      },
+      {
+        id: "stats-sample-proportion",
+        label: "样本比例",
+        idea: math`观察到 $X=20$，所以 $\hat p=20/100=.20$。重抽一批，比例会变，波动大小由 $\sqrt{p(1-p)/100}$ 描述。`,
+        nextReason: "比例会随抽样变化。由它估计出标准误，就可以构造一个反映抽样不确定性的区间。",
+      },
+      {
+        id: "stats-ci-proportion",
+        label: "比例的置信区间",
+        idea: math`若抽样设计支持近独立性，且观测到 20 次超时和 80 次未超时，可用讲义里的正态近似。估计标准误是 $.04$，95% 区间为 $.20\pm1.96(.04)$，约 12.2% 到 27.8%。这个 95% 说的是同一程序反复使用时的覆盖率。`,
+      },
+    ],
+  },
   MTH107: {
     title: "同一段声音，为什么有两种坐标？",
     introduction: math`固定一对双声道采样 $v=(3,2)$，再用同一个声音处理规则看清基、坐标与矩阵各自记录了什么。`,

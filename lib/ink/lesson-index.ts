@@ -1,4 +1,7 @@
+import {statisticsLessonIds} from "./mth113-curriculum";
+
 export const deepLessonGroups={
+  statistics:statisticsLessonIds,
   linearSamples:["la-basis","la-kernel","la-orthogonal-projection","la-eigenvalue"],
   linearFoundations:["la-sets","la-set-operations","la-families","la-cartesian","la-quantifiers","la-functions","la-image-preimage","la-injectivity","la-surjectivity","la-bijections","la-composition","la-restrictions"],
   linearSpaces:["la-real-vectors","la-complex-scalars","la-vector-space","la-zero-vector","la-function-spaces"],

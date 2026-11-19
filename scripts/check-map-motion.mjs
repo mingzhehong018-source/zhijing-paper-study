@@ -16,7 +16,7 @@ function load(input){
  new Function('require','module','exports',outputText)(id=>id.startsWith('@/')?load(path.join(root,id.slice(2))):id.startsWith('.')?load(path.resolve(path.dirname(file),id)):require(id),module,module.exports);
  return module.exports;
 }
-const {knowledge,childrenOf}=load('lib/ink/content.ts');
+const {knowledge,childrenOf,courseFor}=load('lib/ink/content.ts');
 const {scopeTransition,mapLayout}=load('components/ink/map-layout.ts');
 const ScopeMotion=load('components/ink/scope-motion.tsx').default;
 const scopes=knowledge.filter(n=>childrenOf(n.id).length);
@@ -42,10 +42,11 @@ for(const from of scopes)for(const to of scopes){
   assert.ok(!/\b(?:NaN|Infinity)\b/.test(markup),'Non-finite motion geometry');rendered++;
  }
 }
-assert.equal(adjacent,(scopes.length-1)*2,'Not every hierarchy edge was exercised');
+assert.equal(adjacent,scopes.filter(n=>n.parent).length*2,'Not every hierarchy edge was exercised');
 const leaves=knowledge.filter(n=>['concept','theorem','method'].includes(n.kind));
 for(const leaf of leaves)for(const mobile of [false,true]){
- const markup=renderToStaticMarkup(React.createElement('svg',null,React.createElement(ScopeMotion,{from:{scope:'course',mobile,selected:'course',view:{x:0,y:0,zoom:1}},to:{scope:leaf.parent,mobile,selected:leaf.id,view:{x:0,y:0,zoom:1}},progress:.5})));
+ const rootId=courseFor(leaf.id).root.id;
+ const markup=renderToStaticMarkup(React.createElement('svg',null,React.createElement(ScopeMotion,{from:{scope:rootId,mobile,selected:rootId,view:{x:0,y:0,zoom:1}},to:{scope:leaf.parent,mobile,selected:leaf.id,view:{x:0,y:0,zoom:1}},progress:.5})));
  assert.ok(markup.includes('scale(1.07)'),'Selected leaf lost its elevation scale: '+leaf.id);
  assert.ok(!/\b(?:NaN|Infinity)\b/.test(markup),'Non-finite selected geometry');rendered++;
 }
