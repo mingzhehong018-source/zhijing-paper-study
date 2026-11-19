@@ -61,3 +61,53 @@ export function regressionCandidate(slope: number) {
   const sse = observations.reduce((sum, point) => sum + point.residual ** 2, 0);
   return { intercept, predict, observations, sse };
 }
+
+export const inspectionSize = 10_000;
+export const detectionRate = 0.9;
+export const falseAlarmRate = 0.05;
+
+export function screeningCounts(defectivePercent: number) {
+  const defective = Math.round(inspectionSize * defectivePercent / 100);
+  const good = inspectionSize - defective;
+  const detected = Math.round(defective * detectionRate);
+  const falseAlarms = Math.round(good * falseAlarmRate);
+  const flagged = detected + falseAlarms;
+  return { defective, good, detected, falseAlarms, flagged, posterior: detected / flagged };
+}
+
+export const waitingGroupSizes = [1, 4, 16, 64] as const;
+export type WaitingGroupSize = (typeof waitingGroupSizes)[number];
+export const meanWait = 4;
+
+export function waitingMeanModel(size: WaitingGroupSize) {
+  const rate = size / meanWait;
+  const se = meanWait / Math.sqrt(size);
+
+  // The mean of n independent exponential waits is Gamma(n, n / meanWait).
+  function density(minutes: number) {
+    if (minutes < 0) return 0;
+    const scaled = rate * minutes;
+    let value = rate * Math.exp(-scaled);
+    for (let k = 1; k < size; k++) value *= scaled / k;
+    return value;
+  }
+
+  function cumulative(minutes: number) {
+    if (minutes <= 0) return 0;
+    const scaled = rate * minutes;
+    let term = Math.exp(-scaled);
+    let upperTail = term;
+    for (let k = 1; k < size; k++) {
+      term *= scaled / k;
+      upperTail += term;
+    }
+    return 1 - upperTail;
+  }
+
+  function normalDensity(minutes: number) {
+    const z = (minutes - meanWait) / se;
+    return Math.exp(-z * z / 2) / (se * Math.sqrt(2 * Math.PI));
+  }
+
+  return { density, cumulative, normalDensity, se };
+}

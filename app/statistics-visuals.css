@@ -120,6 +120,66 @@
   opacity: .6;
   cursor: default;
 }
+.screening-groups {
+  gap: 10px;
+  margin: 18px 0;
+}
+.screening-groups div {
+  background: #faf6eb;
+  border-left: 2px solid var(--plot-line);
+  padding: 12px 14px;
+}
+.screening-groups div + div {
+  border-left-color: var(--plot-accent);
+}
+.screening-groups h3 {
+  font: 18px/1.4 var(--serif);
+  color: #344735;
+  margin: 0 0 4px;
+}
+.screening-groups p {
+  font: 14px/1.4 var(--sans);
+  margin: 0;
+}
+.statistics-composition {
+  display: flex;
+  height: 18px;
+  overflow: hidden;
+  background: #b7835d;
+  border-radius: 3px;
+  margin: 6px 0 8px;
+}
+.statistics-composition span {
+  background: var(--plot-line);
+}
+.screening-legend {
+  justify-content: space-between;
+}
+.statistics-single,
+.statistics-approx {
+  fill: none;
+  stroke-width: 2;
+}
+.statistics-single {
+  stroke: #696e62;
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+}
+.statistics-approx {
+  stroke: var(--plot-accent);
+  stroke-dasharray: 6 4;
+}
+.statistics-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #344735;
+  font: 14px/1.4 var(--sans);
+  cursor: pointer;
+}
+.statistics-checkbox input {
+  accent-color: var(--plot-line);
+}
 @media (max-width: 520px) {
   .statistics-pair {
     grid-template-columns: 1fr;

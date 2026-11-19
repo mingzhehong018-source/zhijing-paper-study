@@ -2,12 +2,18 @@ import { callout, m, p, section, visual, type DeepLesson, type LessonBlock, type
 import { statisticsTopicFor } from "./mth113-curriculum";
 
 const exampleVisuals: Partial<Record<string, StatisticsVisualKind>> = {
+  bayes: "stats-bayes",
   pdf: "stats-density",
+  clt: "stats-clt",
   confidence: "stats-coverage",
   regression: "stats-regression",
 };
 
 const reasoningEquations: Partial<Record<string, LessonBlock>> = {
+  bayes: m(
+    "P(A\\mid B)=\\frac{.90p}{.90p+.05(1-p)}",
+    "设 A 是产品确有瑕疵，B 是仪器亮红灯，p 是整批产品的瑕疵率。分母加上两类产品各自亮红灯的比例。",
+  ),
   confidence: m(
     "\\begin{aligned}&-c\\le\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}\\le c\\\\[4pt]"
     + "\\Longleftrightarrow\\quad&\\bar X-c\\frac{\\sigma}{\\sqrt n}\\le\\mu\\le\\bar X+c\\frac{\\sigma}{\\sqrt n}\\end{aligned}",
@@ -134,11 +140,11 @@ export const statisticsLessons: DeepLesson[] = [
     "用条件是否改变概率判断独立；用交集为空判断互斥。",
   ),
   lesson("bayes",
-    "筛查告诉你「检测对符合条件的人很灵敏」。收到阳性短信后，你真正想知道的却是「阳性人群里到底有多少符合条件」。两句话把同一批人放进了不同的分母。",
+    "验货仪能抓到九成瑕疵品。它一亮红灯，质检员真正关心的是红灯底下有多少件确实有瑕疵。得把误报也数进去，才能回答这个问题。",
     "针对二分情形，**Bayes’ rule** 为 $P(A\\mid B)=P(B\\mid A)P(A)/[P(B\\mid A)P(A)+P(B\\mid A^c)P(A^c)]$。更一般地，分母按互斥且覆盖总体的一组情形做 **total probability**。",
-    "把联合概率写成 $P(A\\cap B)=P(B\\mid A)P(A)$，再除以 $P(B)$。因为每个阳性要么来自 $A$ 要么来自 $A^c$，分母由这两条路径的概率相加。先推每种来源产生多少证据，再按来源反推。",
-    "用 10,000 人表示概率。100 人符合条件，90 人呈阳性；其余 9,900 人按 .05 的假阳性率有 495 人呈阳性。585 名阳性里真正符合条件的有 90 名，所以后验是 $90/585\\approx .154$。",
-    "先验比例改变，结果也会改变。灵敏度和假阳性率是按已知条件分类的数，从它们单独无法读出阳性后的概率。",
+    "先算瑕疵品里会亮多少红灯，用 $P(B\\mid A)P(A)$。再算合格品里会亮多少红灯，用 $P(B\\mid A^c)P(A^c)$。两种来源互斥，合起来就是 $P(B)$。现在已经知道红灯亮了，就把全部红灯当成新的分母。",
+    "把概率换算成每 10,000 件产品里的预期件数。若瑕疵率是 1%，100 件瑕疵品里预期有 90 件被标出。其余 9,900 件按 5% 的误报率，预期有 495 件被标出。585 件红灯产品中，预期有 90 件真有瑕疵，后验概率是 $90/585\\approx .154$。",
+    "换一批产品时，先问瑕疵率会不会变，再问仪器的检出率和误报率能否沿用。下面的对比只改变瑕疵率，让它对后验的影响单独显现。",
     "先数所有证据，再看证据中有几成来自目标情形。",
   ),
   lesson("rv",
@@ -390,10 +396,10 @@ export const statisticsLessons: DeepLesson[] = [
     "把标准误减半，独立抽样的样本量要提高到四倍。",
   ),
   lesson("clt",
-    "单笔订单的耗时可以严重右偏，但把一批订单取平均，极短和极长的波动经常互相抵消。把许多批次的均值画出来，它们可以比单笔时间更接近钟形。",
+    "有些订单几秒就响应，也有订单要等很久。把很多组订单的平均响应时间各记成一个点，这些平均值的分布能比单笔订单的等待时间更接近钟形。",
     "**Central Limit Theorem (CLT)** 对独立同分布且 $0<\\sigma^2<\\infty$ 的 $X_i$ 给出 $(\\bar X-\\mu)/(\\sigma/\\sqrt n)$ 随 $n$ 增大依分布趋近 $N(0,1)$。若原本是正态总体，独立样本均值的正态性对每个 $n$ 都精确成立。",
-    "先扣中心再除以标准误，让不同样本量的波动在同一尺度上比较。定理说明这个标准化均值的形状趋近共同的钟形。实际的平均值范围则随 $n$ 增大收紧。",
-    "设独立等待时间服从 $\\operatorname{Exp}(.25)$，均值和标准差均为 4 分钟。若每组取 64 次，组均值的标准误是 .5 分钟；用 CLT 得 $P(\\bar X\\le5)\\approx\\Phi(2)\\approx.977$，单次则为 $1-e^{-1.25}\\approx.713$。",
+    "单条等待记录有一个分布，每组平均值也有自己的分布。均值的中心仍是 $\\mu$，宽度由缩小的标准误 $\\sigma/\\sqrt n$ 决定。为了只比较形状，先扣掉中心再除以标准误。中心极限定理指出，这个标准化统计量的分布趋近标准正态。",
+    "设独立等待时间服从 $\\operatorname{Exp}(.25)$，均值和标准差都是 4 分钟。每组取 64 次，标准误是 .5 分钟，5 分钟比中心高两个标准误。正态近似给出 $P(\\bar X\\le5)\\approx\\Phi(2)\\approx.977$。图中的实线来自这个指数模型下组均值的精确分布，可以叠加虚线来比较近似效果。",
     "没有对所有总体都适用的样本量门槛。重尾、强偏斜、相关性和极端尾部都会使近似变差；总体二阶矩不有限时，上述版本的定理条件不成立。",
     "CLT 近似的是统计量的形状，原始数据可以保持偏斜。",
   ),
