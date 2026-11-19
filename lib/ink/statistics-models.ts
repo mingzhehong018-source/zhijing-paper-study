@@ -111,3 +111,35 @@ export function waitingMeanModel(size: WaitingGroupSize) {
 
   return { density, cumulative, normalDensity, se };
 }
+
+export const transferProbability = 0.25;
+export const reviewedCalls = 8;
+export const expectedTransfers = 2;
+
+export const transferModels = ["binomial", "poisson", "geometric"] as const;
+export type TransferModel = (typeof transferModels)[number];
+
+export function transferMasses(model: TransferModel) {
+  const p = transferProbability;
+  const initial = { binomial: (1 - p) ** reviewedCalls, poisson: Math.exp(-expectedTransfers), geometric: 0 };
+  const masses = [initial[model]];
+  for (let k = 1; k <= reviewedCalls; k++) {
+    const previous = masses[k - 1];
+    if (model === "binomial") masses.push(previous * (reviewedCalls - k + 1) * p / (k * (1 - p)));
+    if (model === "poisson") masses.push(previous * expectedTransfers / k);
+    if (model === "geometric") masses.push((1 - p) ** (k - 1) * p);
+  }
+  const shown = masses.reduce((sum, mass) => sum + mass, 0);
+  return [...masses, model === "binomial" ? 0 : 1 - shown];
+}
+
+export const uniformWaitLimit = 2 * meanWait;
+
+// The uniform comparison is conditional on 0 <= elapsed < uniformWaitLimit.
+export function remainingWait(elapsed: number, extra: number) {
+  const remaining = uniformWaitLimit - elapsed;
+  return {
+    exponential: Math.exp(-extra / meanWait),
+    uniform: Math.max(0, (remaining - extra) / remaining),
+  };
+}

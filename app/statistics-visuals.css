@@ -180,6 +180,38 @@
 .statistics-checkbox input {
   accent-color: var(--plot-line);
 }
+.distribution-setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin: 14px 0 8px;
+}
+.distribution-setup div {
+  padding: 9px 12px;
+  background: #faf6eb;
+  border-left: 2px solid var(--plot-line);
+}
+.distribution-setup dt {
+  color: #3c543d;
+  font: 19px/1.2 var(--serif);
+}
+.distribution-setup dd {
+  margin: 4px 0 0;
+  font: 14px/1.5 var(--sans);
+}
+.distribution-bar {
+  fill: #819274;
+}
+.distribution-selected .distribution-bar {
+  fill: var(--plot-accent);
+}
+.statistics-figure .distribution-selected text {
+  fill: #784a28;
+  font-weight: 700;
+}
+.distribution-exponential-point {
+  fill: var(--plot-line);
+}
 @media (max-width: 520px) {
   .statistics-pair {
     grid-template-columns: 1fr;
@@ -187,6 +219,12 @@
   }
   .statistics-panel svg {
     max-width: 300px;
+  }
+  .distribution-setup {
+    gap: 8px;
+  }
+  .distribution-setup div {
+    padding-inline: 8px;
   }
 }
 
