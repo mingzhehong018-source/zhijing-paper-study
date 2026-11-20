@@ -1,0 +1,144 @@
+.reading-help {
+  margin: -15px 0 29px;
+  color: var(--ink);
+}
+
+.reading-help > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: .9375rem;
+  color: var(--sage);
+  cursor: pointer;
+  list-style: none;
+}
+
+.reading-help > summary::-webkit-details-marker { display: none; }
+.reading-help[open] > summary svg { rotate: 45deg; }
+
+.reading-help-sheet {
+  border: 1px solid var(--hairline);
+  border-inline-start: 2px solid #728268;
+  padding: 20px 24px 14px;
+  background: var(--paper-light);
+}
+
+.reading-help-intro {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.reading-help-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.reading-help label {
+  display: block;
+  min-width: 0;
+  font-size: .875rem;
+  line-height: 1.6;
+}
+
+.reading-help select,
+.reading-help textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  border: 1px solid #a79b82;
+  border-radius: 2px;
+  padding: 9px 10px;
+  background-color: #fffcf4;
+  color: var(--ink);
+  font: 1rem/1.5 var(--serif);
+}
+
+.reading-help select {
+  appearance: none;
+  padding-inline-end: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 2l5 4 5-4' fill='none' stroke='%2352664f' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-repeat: no-repeat;
+}
+
+.reading-help textarea { resize: vertical; }
+.reading-help-question { margin-top: 13px; }
+.reading-help-question span { color: var(--sage); margin-left: 5px; }
+.reading-help textarea::placeholder { color: #646c5d; }
+
+.reading-help-source,
+.reading-help-prerequisites {
+  margin: 13px 0 0;
+  font-size: .875rem;
+  line-height: 1.65;
+  color: var(--sage);
+}
+
+.reading-help-source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  overflow-wrap: anywhere;
+}
+
+.reading-help-source a,
+.reading-help-prerequisites a,
+.reading-help-actions a {
+  color: #40583d;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.reading-help-prerequisites p { margin: 0; }
+.reading-help-prerequisites ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 15px;
+  padding: 0;
+  margin: 5px 0 0;
+  list-style: none;
+}
+
+.reading-help-preview { margin-top: 12px; }
+.reading-help-preview > summary {
+  width: fit-content;
+  cursor: pointer;
+  font-size: .875rem;
+  color: var(--sage);
+  padding-block: 5px;
+}
+
+.reading-help-preview textarea { font-size: .875rem; }
+
+.reading-help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 13px;
+  font-size: .9375rem;
+}
+
+.reading-help-actions .primary-button {
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 17px;
+  font-size: .9375rem;
+}
+
+.reading-help-status {
+  margin: 7px 0 0;
+  color: var(--sage);
+  font-size: .875rem;
+  line-height: 1.65;
+}
+
+.reading-help-status:empty { margin: 0; }
+
+@media (max-width: 540px) {
+  .reading-help-sheet { padding: 14px; }
+  .reading-help-fields { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}

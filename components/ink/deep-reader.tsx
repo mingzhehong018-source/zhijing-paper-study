@@ -8,11 +8,16 @@ import {Formula,MathText} from "./math-text";
 import ConceptVisual from "./concept-visuals";
 import Glyph from "./glyph";
 import ReadingNavigation from "./reading-navigation";
+import ReadingHelp from "./reading-help";
 import {learningTrailFor,trailMapHref,trailStudyHref} from "@/lib/ink/learning-trails";
 export default function DeepReader({selected,fromTrail=false}:{selected:string;fromTrail?:boolean}){
  const [loaded,setLoaded]=useState<{id:string;lesson?:DeepLesson;error?:boolean}>();
  useEffect(()=>{let active=true;loadDeepLesson(selected).then(lesson=>{if(active)setLoaded({id:selected,lesson})},()=>{if(active)setLoaded({id:selected,error:true})});return()=>{active=false}},[selected]);
  const lesson=loaded?.id===selected?loaded.lesson:undefined,n=findKnowledge(selected),parent=findKnowledge(n.parent),before=prerequisitesOf(selected);
+ useEffect(()=>{
+  const section=lesson?.sections.find(item=>window.location.hash===`#${encodeURIComponent(item.id)}`);
+  if(section)document.getElementById(section.id)?.scrollIntoView();
+ },[lesson]);
  if(!loaded||loaded.id!==selected)return <main className="paper-page" aria-busy="true"><p role="status">正在展开讲解…</p></main>;
  if(loaded.error)return <main className="paper-page"><p role="alert">这一页暂时未能展开，请重新加载。</p><button className="primary-button" onClick={()=>window.location.reload()}>重新加载</button><a href={`/?concept=${selected}`}>返回图谱</a></main>;
  if(!lesson)return <main className="paper-page"><p>这篇讲解正在整理。</p><a href={`/?concept=${selected}`}>返回图谱</a></main>;
@@ -25,6 +30,7 @@ export default function DeepReader({selected,fromTrail=false}:{selected:string;f
  <article className="deep-article" aria-labelledby="lesson-title"><header className="deep-heading"><h1 id="lesson-title">{n.title}</h1><p className="deep-chinese-title">{n.zh}</p><p className="deep-lead"><MathText text={lesson.lead}/></p><p className="deep-meta">约 {lesson.minutes} 分钟阅读</p></header>
  <div className="reader-navigation"><details className="lesson-outline"><summary>本篇阅读路线<span>{lesson.sections.length} 节<Glyph name="plus" size={13}/></span></summary><nav aria-label="本篇讲解">{lesson.sections.map(s=><a key={s.id} href={`#${s.id}`} onClick={e=>{const details=e.currentTarget.closest("details");if(details)details.open=false}}>{s.zh}</a>)}</nav></details>
  {before.length>0&&<details className="lesson-prerequisites"><summary>前置知识 <span>{before.length} 项<Glyph name="plus" size={13}/></span></summary><div>{before.map(c=><a key={c.id} href={`/study?concept=${c.id}`}>{c.zh}<span>{hasDeepLesson(c.id)?"阅读讲解":"知识概览"}</span></a>)}</div></details>}</div>
+ <ReadingHelp key={lesson.id} lesson={lesson}/>
  {lesson.sections.map(s=><section className="deep-section" id={s.id} key={s.id}><header><h2>{s.title}</h2><p className="deep-section-zh">{s.zh}</p></header>{s.summary&&<p className="section-opening"><MathText text={s.summary}/></p>}{s.blocks.length>0&&<div className="deep-section-body">{s.blocks.map((b,i)=><Block block={b} key={i}/>)}</div>}</section>)}
  <section className="lesson-takeaways"><h2>What to carry forward<span>带走的理解</span></h2><ul>{lesson.takeaways.map(t=><li key={t}><MathText text={t}/></li>)}</ul></section>
  {meta.code==="MTH113"&&lesson.connections.length>0&&<section className="lesson-takeaways"><h2>Further Connection<span>跨课联系</span></h2><ul>{lesson.connections.map(link=><li key={link.id}><a href={"/study?concept="+link.id}>{courseFor(link.id).code} · {findKnowledge(link.id).zh}</a><p>{link.reason}</p></li>)}</ul></section>}
