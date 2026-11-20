@@ -1,6 +1,7 @@
 "use client";
 import {lazy,Suspense,useEffect,useState} from "react";
 import {hasDeepLesson} from "@/lib/ink/lesson-index";
+const ProbabilityPractice=lazy(()=>import("./probability-practice"));
 const DeepReader=lazy(()=>import("./deep-reader"));
 import {chapterFor,findKnowledge,childrenOf,readingCoverage,courseFor,sourceLabel,readingStatus,prerequisitesOf,nextUsesOf,relatedTo,relationNames,materialLabel} from "@/lib/ink/content";
 import {questions} from "@/lib/ink/questions";
@@ -24,6 +25,10 @@ export function StudyPage({selected,fromTrail=false}:{selected:string;fromTrail?
  </main>
 }
 export function PracticePage({selected}:{selected:string}){
+ if(courseFor(selected).code==="MTH113")return <Suspense fallback={<main className="paper-page" aria-busy="true">正在展开应试练习…</main>}><ProbabilityPractice selected={selected}/></Suspense>;
+ return <ExamplePractice selected={selected}/>;
+}
+function ExamplePractice({selected}:{selected:string}){
  const chapter=chapterFor(selected),node=findKnowledge(selected),q=questions[node.id]??questions[node.parent];const [choice,setChoice]=useState<number|null>(null),[submitted,setSubmitted]=useState(false),[hint,setHint]=useState(false);
  useEffect(()=>{setChoice(null);setSubmitted(false);setHint(false)},[q?.id]);
  if(!q)return <main className="paper-page"><section className="study-article"><h1>应试板块</h1><p>这个主题的应试内容尚未整理。现有示例保留在独立板块，学习页只讲知识。</p><div className="concept-links">{Object.keys(questions).filter(id=>courseFor(id).root.id===courseFor(selected).root.id).map(id=><a key={id} href={`/practice?concept=${id}`}>{findKnowledge(id).zh}</a>)}</div><a className="text-link" href={`/?concept=${selected}`}>返回知识图谱</a></section></main>;
