@@ -160,11 +160,10 @@
   font: .96rem/1.8 var(--serif);
 }
 
-.exam-answer-body > .exam-note {
-  margin-top: .7rem;
-  padding-top: .55rem;
-  border-top: 1px solid var(--hairline);
-}
+.exam-worked-steps { margin-top: .65rem; }
+.exam-worked-steps > li + li { margin-top: .85rem; }
+.exam-work { margin: 0; }
+.exam-worked-steps .exam-note { margin: .25rem 0 0; }
 
 .exam-source {
   margin: .68rem 0 0;

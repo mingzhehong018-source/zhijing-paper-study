@@ -90,10 +90,14 @@ export default function ProbabilityPractice({ selected }: { selected: string }) 
                     </summary>
                     <div className="exam-answer-body lesson-callout">
                       <p className="exam-result"><MathText text={question.answer}/></p>
-                      <ol className="exam-steps">
-                        {question.steps.map(step => <li key={step}><MathText text={step}/></li>)}
+                      <ol className="exam-steps exam-worked-steps">
+                        {question.steps.map(({work, reasonZh}) => (
+                          <li key={work}>
+                            <p className="exam-work"><MathText text={work}/></p>
+                            <p className="exam-note" lang="zh-CN"><MathText text={reasonZh}/></p>
+                          </li>
+                        ))}
                       </ol>
-                      <p className="exam-note" lang="zh-CN"><MathText text={question.noteZh}/></p>
                       <p className="exam-source">Adapted from Week {week} Tutorial, Q{question.source}</p>
                     </div>
                   </details>
