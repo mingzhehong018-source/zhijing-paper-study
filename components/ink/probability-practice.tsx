@@ -46,30 +46,29 @@ export default function ProbabilityPractice({ selected }: { selected: string }) 
   const { week, title, questions } = practiceWeeks[weekNumber - 1];
 
   return (
-    <main className="paper-page exam-workbook" lang="en">
-      <div className="exam-leaf">
-        <header className="exam-heading" id="practice-top">
-          <a className="exam-map-link" href={"/?concept=" + encodeURIComponent(selected)}>Course map</a>
-          <div className="exam-masthead">
-            <div>
-              <p>MTH113 / Probability and Statistics</p>
-              <h1>Practice Workbook</h1>
-            </div>
-            <a className="exam-summary-link" href="#type-summary">Question types</a>
-          </div>
+    <main className="paper-page deep-study-page exam-workbook" lang="en">
+      <div className="paper-topline">
+        <a className="back-link" href={"/?concept=" + encodeURIComponent(selected)}>Course map</a>
+        <span>MTH113 / Probability and Statistics</span>
+      </div>
+      <article className="deep-article exam-leaf" aria-labelledby="practice-title">
+        <header className="deep-heading" id="practice-top">
+          <h1 id="practice-title">Practice Workbook</h1>
         </header>
 
         <nav className="exam-jumps" aria-label="Choose a tutorial week">
+          <span className="exam-week-label" aria-hidden="true">Week</span>
           <ol>
             {practiceWeeks.map(({ week, title }) => (
               <li key={week}>
                 <a href={"#week-" + week} aria-current={week === weekNumber ? "true" : undefined}
                   aria-label={"Week " + week + " • " + title} title={title}>
-                  <span>Week</span> <strong>{String(week).padStart(2, "0")}</strong>
+                  {week}
                 </a>
               </li>
             ))}
           </ol>
+          <a className="exam-summary-link" href="#type-summary">Question types</a>
         </nav>
 
         <section className="exam-week" key={week} aria-labelledby={"week-" + week}>
@@ -80,7 +79,7 @@ export default function ProbabilityPractice({ selected }: { selected: string }) 
           <ol className="exam-questions">
             {questions.map(question => (
               <li key={question.id} id={question.id} tabIndex={-1}>
-                <span className="exam-number" aria-hidden="true">{String(question.number).padStart(2, "0")}</span>
+                <span className="exam-number" aria-hidden="true">{question.number}.</span>
                 <div className="exam-question">
                   <p className="exam-prompt"><MathText text={question.prompt}/></p>
                   <details className="exam-answer">
@@ -89,7 +88,7 @@ export default function ProbabilityPractice({ selected }: { selected: string }) 
                       <span className="exam-answer-hide">Hide answer</span>
                       <span className="sr-only"> for question {question.number}</span>
                     </summary>
-                    <div className="exam-answer-body">
+                    <div className="exam-answer-body lesson-callout">
                       <p className="exam-result"><MathText text={question.answer}/></p>
                       <ol className="exam-steps">
                         {question.steps.map(step => <li key={step}><MathText text={step}/></li>)}
@@ -112,7 +111,7 @@ export default function ProbabilityPractice({ selected }: { selected: string }) 
             <h2 id="type-summary" tabIndex={-1}>Question Types</h2>
             <a href="#practice-top">Back to practice</a>
           </header>
-          <div className="exam-method-grid">
+          <div className="exam-methods">
             {Object.entries(examMethods).map(([type, method]) => (
               <details key={type} className="exam-method">
                 <summary>{method.title}</summary>
@@ -133,7 +132,7 @@ export default function ProbabilityPractice({ selected }: { selected: string }) 
             ))}
           </div>
         </section>
-      </div>
+      </article>
     </main>
   );
 }
