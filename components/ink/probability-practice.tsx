@@ -93,6 +93,7 @@ export default function ProbabilityPractice({ selected }: { selected: string }) 
                       <ol className="exam-steps">
                         {question.steps.map(step => <li key={step}><MathText text={step}/></li>)}
                       </ol>
+                      <p className="exam-note" lang="zh-CN"><MathText text={question.noteZh}/></p>
                       <p className="exam-source">Adapted from Week {week} Tutorial, Q{question.source}</p>
                     </div>
                   </details>
@@ -117,6 +118,7 @@ export default function ProbabilityPractice({ selected }: { selected: string }) 
                 <summary>{method.title}</summary>
                 <div className="exam-method-body">
                   <p className="exam-cue"><MathText text={method.cue}/></p>
+                  <p className="exam-note" lang="zh-CN"><MathText text={method.cueZh}/></p>
                   <ol className="exam-steps">
                     <li><MathText text={method.first}/></li>
                     {method.steps.map(step => <li key={step}><MathText text={step}/></li>)}

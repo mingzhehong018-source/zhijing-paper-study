@@ -154,6 +154,18 @@
   list-style: decimal;
 }
 
+.exam-note {
+  margin: .45rem 0 .65rem;
+  color: var(--sage);
+  font: .96rem/1.8 var(--serif);
+}
+
+.exam-answer-body > .exam-note {
+  margin-top: .7rem;
+  padding-top: .55rem;
+  border-top: 1px solid var(--hairline);
+}
+
 .exam-source {
   margin: .68rem 0 0;
   color: var(--sage);
