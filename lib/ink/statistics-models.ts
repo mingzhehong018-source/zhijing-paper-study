@@ -12,11 +12,11 @@ export const coverageLevels = [
   { level: 99, critical: 2.5758293035489 },
 ] as const;
 
-export const populationMean = 500;
-export const populationSD = 4;
-export const sampleSize = 16;
+export const batteryMean = 50;
+export const batterySD = 8;
+export const sampleSize = 64;
 export const intervalBatchSize = 8;
-const standardError = populationSD / Math.sqrt(sampleSize);
+const standardError = batterySD / Math.sqrt(sampleSize);
 
 // A repeatable stream of uniforms for the classroom simulation.
 function uniform(index: number) {
@@ -30,14 +30,14 @@ export function confidenceSampleMean(index: number) {
   const u = uniform(index * 2);
   const v = uniform(index * 2 + 1);
   const z = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-  return populationMean + standardError * z;
+  return batteryMean + standardError * z;
 }
 
 export function meanInterval(mean: number, critical: number) {
   const margin = critical * standardError;
   const lower = mean - margin;
   const upper = mean + margin;
-  return { mean, lower, upper, covers: lower <= populationMean && populationMean <= upper };
+  return { mean, lower, upper, covers: lower <= batteryMean && batteryMean <= upper };
 }
 
 export const regressionObservations = [
@@ -100,9 +100,9 @@ export function screeningCounts(defectivePercent: number) {
   return { defective, good, detected, falseAlarms, flagged, posterior: detected / flagged };
 }
 
-export const waitingGroupSizes = [1, 4, 16, 64] as const;
+export const waitingGroupSizes = [1, 4, 16, 100] as const;
 export type WaitingGroupSize = (typeof waitingGroupSizes)[number];
-export const meanWait = 4;
+export const meanWait = 5;
 
 export function waitingMeanModel(size: WaitingGroupSize) {
   const rate = size / meanWait;

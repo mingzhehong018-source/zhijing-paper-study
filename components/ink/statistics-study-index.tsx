@@ -1,5 +1,6 @@
 import { childrenOf, findKnowledge } from "@/lib/ink/content";
 import { statisticsSourceFor, statisticsWeekRangeFor } from "@/lib/ink/mth113-curriculum";
+import { trailMapHref } from "@/lib/ink/learning-trails";
 import Glyph from "./glyph";
 
 const introductions: Record<string,string> = {
@@ -30,8 +31,11 @@ export default function StatisticsStudyIndex({selected}:{selected:string}){
   return <main className="paper-page stats-index">
     <div className="paper-topline"><a className="back-link" href={node.parent?`/study?concept=${node.parent}`:`/?concept=${selected}`}><Glyph name="back" size={16}/>{node.parent?findKnowledge(node.parent).title:"知识图谱"}</a><span>MTH113{week?` / Week ${week}`:""}</span></div>
     <article><header><h1>{node.title}</h1><p className="stats-subtitle">{node.zh}</p><p className="stats-intro">{lead}</p>
-      {first&&<a className="primary-button" href={`/study?concept=${first.id}`}>开始阅读 · {first.zh}</a>}
-    </header><nav className="stats-contents" aria-label="知识学习目录"><h2>{node.kind==="course"?"Chapters":node.kind==="chapter"?"Topics by week":"Concepts"}</h2>
+      <div className="stats-start-actions">
+        {first && <a className="primary-button" href={"/study?concept="+first.id}>{node.kind==="course"?"从 Week 1 开始":"从"+first.zh+"开始"}</a>}
+        {node.kind==="course" && <a href={trailMapHref(node.id)}>专题案例 · 从 100 单配送估计超时率</a>}
+      </div>
+    </header><nav className="stats-contents" aria-label="知识学习目录"><h2>{node.kind==="course"?"Course Sequence":node.kind==="chapter"?"Topics by week":"Concepts"}</h2>
     {children.map((child,i)=>{
       const range=statisticsWeekRangeFor(child.id), w=statisticsSourceFor(child.id)?.week;
       const marker=range?`W${range[0]}–${range[1]}`:child.kind==="group"?`W${w}`:String(i+1).padStart(2,"0");

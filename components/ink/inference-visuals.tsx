@@ -2,18 +2,18 @@
 
 import { useState } from "react";
 import {
-  compareMeanIntervals, intervalSizes, normalArea, normalCutoff, normalDensity,
+  compareMeanIntervals, fillMean, fillSD, intervalSizes, normalArea, normalCutoff, normalDensity,
   normalRegions, referenceSampleMean, samplesForMargin,
   type IntervalSize, type NormalRegion,
 } from "@/lib/ink/inference-models";
 import {
-  populationMean, populationSD, residualExample, residualScenarios, type ResidualScenario,
+  batterySD, residualExample, residualScenarios, type ResidualScenario,
 } from "@/lib/ink/statistics-models";
 
 const regionLabels: Record<NormalRegion, string> = {
   left: "左尾", right: "右尾", central: "中央区间",
 };
-const weightText = (value: number) => value.toFixed(2);
+const numberText = (value: number) => value.toFixed(2);
 const percentage = (value: number) => (100 * value).toFixed(2) + "%";
 const normalX = (z: number) => 42 + (z + 3.5) * 53;
 const normalY = (z: number) => 137 - normalDensity(z) * 285;
@@ -26,29 +26,29 @@ function normalPoints(first: number, last: number) {
 const normalOutline = normalPoints(-3.5, 3.5);
 
 export function NormalAreaVisual({ inverse }: { inverse: boolean }) {
-  const [region, setRegion] = useState<NormalRegion>(inverse ? "central" : "right");
-  const [weight, setWeight] = useState(506);
+  const [region, setRegion] = useState<NormalRegion>("central");
+  const [weight, setWeight] = useState(503);
   const [probability, setProbability] = useState(.95);
   const cutoff = inverse
     ? normalCutoff(probability, region)
-    : region === "central" ? populationMean + Math.abs(weight - populationMean) : weight;
+    : region === "central" ? fillMean + Math.abs(weight - fillMean) : weight;
   const area = inverse ? probability : normalArea(cutoff, region);
-  const z = (cutoff - populationMean) / populationSD;
+  const z = (cutoff - fillMean) / fillSD;
   const left = region === "left" ? -3.5 : region === "central" ? -z : z;
   const right = region === "right" ? 3.5 : z;
   const marks = region === "central" && z !== 0 ? [-z, z] : [z];
-  const event = region === "central" ? weightText(2 * populationMean - cutoff) + " 到 " + weightText(cutoff) + " 克"
-    : (region === "left" ? "低于 " : "高于 ") + weightText(cutoff) + " 克";
+  const event = region === "central" ? numberText(2 * fillMean - cutoff) + " 到 " + numberText(cutoff) + " mL"
+    : (region === "left" ? "低于 " : "高于 ") + numberText(cutoff) + " mL";
 
   function chooseRegion(next: NormalRegion) {
-    if (next === "central") setWeight(populationMean + Math.abs(weight - populationMean));
+    if (next === "central") setWeight(fillMean + Math.abs(weight - fillMean));
     setRegion(next);
   }
 
   return (
     <figure className="concept-figure statistics-figure">
-      <figcaption>{inverse ? "给定面积，沿正态曲线找重量阈值" : "先划出要看的部分，再把面积读成概率"}</figcaption>
-      <p className="statistics-note">同一条灌装线，瓶重服从正态分布，均值 {populationMean} 克，标准差 {populationSD} 克。</p>
+      <figcaption>{inverse ? "给定面积，沿正态曲线找容量阈值" : "先划出要看的部分，再把面积读成概率"}</figcaption>
+      <p className="statistics-note">沿用正文的第一条生产线，灌装量服从正态分布，均值 {fillMean} mL，标准差 {fillSD} mL。</p>
       <div className="visual-switch" role="group" aria-label="所求的概率区域">
         {normalRegions.map(option => (
           <button key={option} type="button" aria-pressed={region === option} onClick={() => chooseRegion(option)}>
@@ -64,9 +64,9 @@ export function NormalAreaVisual({ inverse }: { inverse: boolean }) {
           <path key={mark} className="statistics-guide" d={"M" + normalX(mark) + " " + normalY(mark) + "V137"} />
         ))}
         {[-3, -2, -1, 0, 1, 2, 3].map(tick => (
-          <text key={tick} x={normalX(tick)} y="158" textAnchor="middle">{populationMean + populationSD * tick}</text>
+          <text key={tick} x={normalX(tick)} y="158" textAnchor="middle">{fillMean + fillSD * tick}</text>
         ))}
-        <text x="428" y="158">克</text>
+        <text x="428" y="158">mL</text>
       </svg>
       {inverse ? (
         <label className="visual-range">
@@ -77,12 +77,12 @@ export function NormalAreaVisual({ inverse }: { inverse: boolean }) {
         </label>
       ) : (
         <label className="visual-range">
-          {region === "central" ? "中央区间的上界" : "重量阈值"}
-          <input aria-label={region === "central" ? "中央区间的上界" : "重量阈值"} type="range"
-            min={region === "central" ? populationMean : populationMean - 3 * populationSD}
-            max={populationMean + 3 * populationSD} step=".5" value={cutoff}
+          {region === "central" ? "中央区间的上界" : "容量阈值"}
+          <input aria-label={region === "central" ? "中央区间的上界" : "容量阈值"} type="range"
+            min={region === "central" ? fillMean : fillMean - 3 * fillSD}
+            max={fillMean + 3 * fillSD} step=".5" value={cutoff}
             onChange={event => setWeight(Number(event.target.value))} />
-          <span>{cutoff.toFixed(1)} 克</span>
+          <span>{cutoff.toFixed(1)} mL</span>
         </label>
       )}
       <output className="statistics-reading"><span>{event}</span>概率约 {percentage(area)}</output>
@@ -93,24 +93,24 @@ export function NormalAreaVisual({ inverse }: { inverse: boolean }) {
   );
 }
 
-const intervalX = (weight: number) => 227 + (weight - referenceSampleMean) * 25;
+const intervalX = (weight: number) => 227 + (weight - referenceSampleMean) * 12;
 const intervalRows = [{ key: "z", y: 46, label: "z · 已知 σ" }, { key: "t", y: 89, label: "t · 使用 s" }] as const;
 
 export function MeanIntervalVisual({ planning }: { planning: boolean }) {
-  const [size, setSize] = useState<IntervalSize>(16);
+  const [size, setSize] = useState<IntervalSize>(64);
   const [targetMargin, setTargetMargin] = useState(1);
   const intervals = compareMeanIntervals(size);
 
   return (
     <figure className="concept-figure statistics-figure">
       <figcaption>{planning ? "样本量加到四倍时，区间能收窄多少？" : "标准误一样，小样本的 t 区间为什么更宽？"}</figcaption>
-      <p className="statistics-note">样本均值固定为 {referenceSampleMean} 克，置信水平为 95%。为单独比较临界值，设已知的 σ 和用来估计它的 s 在例子中都为 {populationSD} 克。</p>
+      <p className="statistics-note">沿用已知总体标准差的电池讲例，样本均值为 {referenceSampleMean} 小时。为单独比较临界值，图中暂令样本标准差 s 也等于 {batterySD} 小时。</p>
       <div className="visual-switch" role="group" aria-label="均值区间样本量">
         {intervalSizes.map(n => (
-          <button type="button" key={n} aria-pressed={size === n} onClick={() => setSize(n)}>{n} 瓶</button>
+          <button type="button" key={n} aria-pressed={size === n} onClick={() => setSize(n)}>{n} 颗</button>
         ))}
       </div>
-      <svg viewBox="0 0 455 144" role="img" aria-label={"样本量 " + size + "，95% z 区间半宽 " + weightText(intervals.z) + " 克，t 区间半宽 " + weightText(intervals.t) + " 克。"}>
+      <svg viewBox="0 0 455 144" role="img" aria-label={"样本量 " + size + "，95% z 区间半宽 " + numberText(intervals.z) + " 小时，t 区间半宽 " + numberText(intervals.t) + " 小时。"}>
         <path className="statistics-guide" d="M227 14V113" />
         <path className="statistics-axis" d="M54 114H400" />
         {intervalRows.map(({ key, y, label }) => (
@@ -120,26 +120,26 @@ export function MeanIntervalVisual({ planning }: { planning: boolean }) {
             <circle cx={intervalX(referenceSampleMean)} cy={y} r="4" />
           </g>
         ))}
-        {[-6, -3, 0, 3, 6].map(tick => (
+        {[-12, -6, 0, 6, 12].map(tick => (
           <text key={tick} x={intervalX(referenceSampleMean + tick)} y="133" textAnchor="middle">{referenceSampleMean + tick}</text>
         ))}
-        <text x="414" y="133">克</text>
+        <text x="414" y="133">小时</text>
       </svg>
       <dl className="distribution-setup interval-readings">
         {intervalRows.map(({ key, label }) => (
-          <div key={key}><dt>{label}</dt><dd>半宽 {weightText(intervals[key])} 克</dd></div>
+          <div key={key}><dt>{label}</dt><dd>半宽 {numberText(intervals[key])} 小时</dd></div>
         ))}
       </dl>
-      <p className="statistics-note">此时标准误是 {weightText(intervals.se)} 克。把样本量乘以四，标准误就减半。随着自由度增大，t 临界值也会逐渐接近 z 临界值。</p>
+      <p className="statistics-note">此时标准误是 {numberText(intervals.se)} 小时。把样本量乘以四，标准误就减半。随着自由度增大，t 临界值也会逐渐接近 z 临界值。</p>
       {planning && (
         <>
           <label className="visual-range">
             允许的误差半宽
             <input aria-label="允许的误差半宽" type="range" min=".5" max="2" step=".1" value={targetMargin}
               onChange={event => setTargetMargin(Number(event.target.value))} />
-            <span>{targetMargin.toFixed(1)} 克</span>
+            <span>{targetMargin.toFixed(1)} 小时</span>
           </label>
-          <output className="statistics-reading">已知 σ 时达到目标所需的样本量<span>至少 {samplesForMargin(targetMargin)} 瓶</span></output>
+          <output className="statistics-reading">已知 σ 时达到目标所需的样本量<span>至少 {samplesForMargin(targetMargin)} 颗</span></output>
         </>
       )}
     </figure>

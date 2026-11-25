@@ -1,4 +1,4 @@
-import { coverageLevels, populationMean, populationSD } from "./statistics-models";
+import { coverageLevels, batterySD } from "./statistics-models";
 
 export const normalDensity = (z: number) => Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
 
@@ -22,11 +22,14 @@ function normalQuantile(probability: number) {
   return (low + high) / 2;
 }
 
+export const fillMean = 500;
+export const fillSD = 2;
+
 export const normalRegions = ["left", "right", "central"] as const;
 export type NormalRegion = (typeof normalRegions)[number];
 
 export function normalArea(weight: number, region: NormalRegion) {
-  const z = (weight - populationMean) / populationSD;
+  const z = (weight - fillMean) / fillSD;
   if (region === "central") return 2 * normalCdf(Math.abs(z)) - 1;
   return region === "left" ? normalCdf(z) : normalCdf(-z);
 }
@@ -34,12 +37,12 @@ export function normalArea(weight: number, region: NormalRegion) {
 export function normalCutoff(probability: number, region: NormalRegion) {
   const leftProbability = region === "central" ? (1 + probability) / 2
     : region === "right" ? 1 - probability : probability;
-  return populationMean + populationSD * normalQuantile(leftProbability);
+  return fillMean + fillSD * normalQuantile(leftProbability);
 }
 
 export const intervalSizes = [4, 16, 64, 256] as const;
 export type IntervalSize = (typeof intervalSizes)[number];
-export const referenceSampleMean = 502;
+export const referenceSampleMean = 51;
 const zCritical = coverageLevels[1].critical;
 // 97.5th percentile of Student t with n - 1 degrees of freedom.
 const tCritical: Record<IntervalSize, number> = {
@@ -50,11 +53,11 @@ const tCritical: Record<IntervalSize, number> = {
 };
 
 export function compareMeanIntervals(size: IntervalSize) {
-  const se = populationSD / Math.sqrt(size);
+  const se = batterySD / Math.sqrt(size);
   return { se, z: zCritical * se, t: tCritical[size] * se };
 }
 
 export function samplesForMargin(margin: number) {
-  return Math.ceil((zCritical * populationSD / margin) ** 2);
+  return Math.ceil((zCritical * batterySD / margin) ** 2);
 }
 

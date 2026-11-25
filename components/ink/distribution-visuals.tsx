@@ -121,7 +121,7 @@ export function RemainingWaitVisual() {
           <path className="statistics-guide" d={"M49 " + waitY(level) + "H414"} />
           <text x="42" y={waitY(level) + 4} textAnchor="end">{(level * 100).toFixed(0)}%</text>
         </g>)}
-        {[0, 2, 4, 6, 8].map(time => <text key={time} x={waitX(time)} y="164" textAnchor="middle">{time}</text>)}
+        {[0, 2, 4, 6, 8, 10].map(time => <text key={time} x={waitX(time)} y="164" textAnchor="middle">{time}</text>)}
         <path d={"M" + waitX(extraWait) + " 16V144"} className="statistics-guide" />
         <polyline className="statistics-line" points={exponentialCurve} />
         <polyline className="statistics-approx" points={[point(0, 1), point(bound, 0), point(uniformWaitLimit, 0)].join(" ")} />

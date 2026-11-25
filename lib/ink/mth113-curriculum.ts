@@ -87,7 +87,7 @@ const chapters: Chapter[] = [
         topic("bernoulli", "Bernoulli Distribution", "伯努利分布", 8, 18, "一次试验的成功指示变量只有零和一，参数就是成功概率。", ["indicators", "discrete-variance"]),
         topic("binomial", "Binomial Distribution", "二项分布的条件与公式", 21, 27, "固定次数、独立且同概率的试验，成功总数服从二项分布。", ["bernoulli", "independence", "counting"]),
         topic("binomial-tails", "Binomial Tails & Quantiles", "二项尾部与分位数", 28, 57, "在整数阈值上核对边界，至少一次可从零次的补集计算。", ["binomial", "discrete-cdf"], "method"),
-        topic("binomial-moments", "Binomial Mean & Variance", "二项均值、方差与形状", 32, 55, "二项是独立指示变量的和，期望按次数加总，方差也随次数相加。", ["binomial", "covariance"]),
+        topic("binomial-moments", "Binomial Mean & Variance", "二项均值、方差与形状", 32, 55, "二项是独立指示变量的和，期望按次数加总，方差也随次数相加。", ["binomial", "binomial-tails", "covariance"]),
         topic("binomial-fit", "Checking Binomial Assumptions", "二项模型与抽样条件", 43, 60, "目标可用发现概率反推样本量，前提是抽样方式对二项模型足够合适。", ["binomial-tails"], "method"),
       ]),
       group(6, "Poisson & Geometric", "泊松与几何", [
@@ -111,9 +111,9 @@ const chapters: Chapter[] = [
       ]),
       group(8, "Quantiles & Exponential", "分位数与指数分布", [
         topic("normal-quantiles", "Normal Quantiles", "正态分位数与双侧区间", 6, 15, "把概率倒过来变成阈值，中央区间要将剩余概率分给两端。", ["normal-area", "distribution-quantiles"], "method"),
-        topic("exponential", "Exponential Distribution", "指数分布与等待时间", 17, 23, "常速到达模型中，从此刻到下一次事件的等待时间可用指数分布描述。", ["pdf", "poisson"]),
+        topic("exponential", "Exponential Distribution", "指数分布与等待时间", 17, 23, "常速到达模型中，从此刻到下一次事件的等待时间可用指数分布描述。", ["continuous-cdf", "poisson"]),
         topic("exponential-tails", "Exponential Survival & Quantiles", "指数尾概率与分位数", 24, 27, "生存函数回答还要等多久，分位数则给出达到指定累计概率的时限。", ["exponential", "distribution-quantiles"]),
-        topic("exp-memoryless", "Memorylessness & Constant Hazard", "连续无记忆性与风险率", 28, 49, "只有恒定的到达风险才支持这类等待模型，已经等过的时间不改变剩余等待。", ["exponential-tails", "geometric-tail"]),
+        topic("exp-memoryless", "Memorylessness & Constant Hazard", "连续无记忆性与风险率", 28, 49, "只有恒定的到达风险才支持这类等待模型，已经等过的时间不改变剩余等待。", ["exponential-tails", "geometric-tail", "conditional"]),
         topic("continuous-choice", "Choosing a Continuous Model", "连续分布的选择", 31, 58, "先看取值范围与形成机制，再决定用均匀、正态还是指数模型。", ["uniform", "normal-quantiles", "exp-memoryless"], "method"),
       ]),
     ],
@@ -129,7 +129,7 @@ const chapters: Chapter[] = [
         topic("sample-proportion", "Sample Proportion", "样本比例的抽样分布", 26, 30, "样本比例是指示变量的平均值，其标准误由真实比例和样本量共同决定。", ["sampling", "binomial-moments", "clt"]),
       ]),
       group(9, "Confidence Intervals", "置信区间", [
-        topic("confidence", "Confidence Level", "置信水平的含义", 32, 36, "置信水平描述重复抽样时构造区间的方法有多常覆盖固定的总体参数。", ["sampling"]),
+        topic("confidence", "Confidence Level", "置信水平的含义", 32, 36, "置信水平描述重复抽样时构造区间的方法有多常覆盖固定的总体参数。", ["sample-mean", "normal-quantiles"]),
         topic("ci-mean", "Confidence Interval for a Mean", "均值的 z 与 t 区间", 37, 45, "总体标准差已知时用 z，未知时用样本标准差并按 t 区间的条件判断。", ["confidence", "sample-mean", "clt"], "method"),
         topic("ci-proportion", "Confidence Interval for a Proportion", "总体比例的置信区间", 46, 48, "用样本比例代入标准误，只有成功和失败次数足够时才使用课堂正态近似。", ["confidence", "sample-proportion"], "method"),
         topic("sample-size", "Margin of Error & Sample Size", "误差界与样本量", 49, 55, "给定置信水平与允许的误差界，可以反推需要多少样本。", ["ci-mean", "ci-proportion"], "method"),

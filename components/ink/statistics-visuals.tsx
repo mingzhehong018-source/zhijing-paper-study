@@ -8,8 +8,8 @@ import {
   coverageLevels,
   intervalBatchSize,
   meanInterval,
-  populationMean,
-  populationSD,
+  batteryMean,
+  batterySD,
   regressionCandidate,
   regressionCenter,
   sampleSize,
@@ -81,19 +81,19 @@ function CoverageVisual() {
   const intervals = Array.from({ length: sampleCount }, (_, i) => meanInterval(confidenceSampleMean(i), selected.critical));
   const covers = intervals.filter(interval => interval.covers).length;
   const displayed = intervals.slice(-intervalBatchSize);
-  const furthestCenter = Math.max(...displayed.map(row => Math.abs(row.mean - populationMean)));
+  const furthestCenter = Math.max(...displayed.map(row => Math.abs(row.mean - batteryMean)));
   const radius = Math.max(4, 2 * Math.ceil((furthestCenter + coverageLevels[2].critical) / 2));
-  const x = (value: number) => 210 + (value - populationMean) * 175 / radius;
+  const x = (value: number) => 210 + (value - batteryMean) * 175 / radius;
 
   return (
     <figure className="concept-figure statistics-figure">
       <figcaption>区间随样本走，总体均值留在原处</figcaption>
-      <p className="statistics-note">每组独立抽取 {sampleSize} 瓶。模拟中，瓶重服从正态分布，标准差为 {populationSD} 克。虚线标出设定的总体均值 {populationMean} 克。</p>
+      <p className="statistics-note">沿用电池的例子。每组独立抽 {sampleSize} 颗，单颗续航服从正态分布，标准差为 {batterySD} 小时。虚线是模拟中设定的总体均值 {batteryMean} 小时。</p>
       <div className="visual-switch" role="group" aria-label="置信水平">
         {coverageLevels.map(option => <button key={option.level} type="button" aria-pressed={selected.level === option.level} onClick={() => setSelected(option)}>{option.level}%</button>)}
       </div>
       <svg viewBox="0 0 420 242" role="img" aria-label={"最近 " + intervalBatchSize + " 个置信区间，" + displayed.filter(row => !row.covers).length + " 个没有覆盖总体均值。"}>
-        <text x="210" y="17" textAnchor="middle" className="statistics-label">总体均值 500 克</text>
+        <text x="210" y="17" textAnchor="middle" className="statistics-label">总体均值 {batteryMean} 小时</text>
         <path className="statistics-guide" d="M210 27V210" />
         {displayed.map((row, i) => {
           const y = 36 + i * 22;
@@ -107,7 +107,7 @@ function CoverageVisual() {
         })}
         <path className="statistics-axis" d="M35 211H385" />
         {[-1, -.5, 0, .5, 1].map(f => {
-          const weight = populationMean + f * radius;
+          const weight = batteryMean + f * radius;
           return <text key={f} x={x(weight)} y="232" textAnchor="middle">{weight}</text>;
         })}
       </svg>

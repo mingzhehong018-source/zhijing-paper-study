@@ -14,11 +14,12 @@ export function LearningTrail({courseCode, rootId, selected}: {
   const step = trail.steps[stepIndex];
   const next = trail.steps[stepIndex + 1];
   const current = findKnowledge(step.id);
+  const isStatistics = courseCode === "MTH113";
 
   return <main className="learning-trail">
     <div className="trail-topline">
       <a href={`/?concept=${rootId}`}><Glyph name="back" size={15}/>全课图谱</a>
-      <span>{courseCode} 学习路线</span>
+      <span>{courseCode} {isStatistics?"专题案例":"学习路线"}</span>
     </div>
     <header className="trail-heading">
       <h1>{trail.title}</h1>
@@ -50,6 +51,7 @@ export function LearningTrail({courseCode, rootId, selected}: {
         <div className="trail-note-actions">
           <a className="primary-button" href={trailStudyHref(step.id)}>阅读详细讲解<Glyph name="book" size={15}/></a>
           <a href={`/?concept=${step.id}`}>在图谱中定位</a>
+          {isStatistics && <a href="/study?concept=mth113">浏览全课</a>}
         </div>
       </div>
     </article>

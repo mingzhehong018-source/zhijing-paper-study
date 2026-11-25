@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { normalCdf } from "@/lib/ink/inference-models";
 import {
   detectionRate,
   falseAlarmRate,
@@ -13,7 +14,7 @@ import {
 } from "@/lib/ink/statistics-models";
 
 const integer = new Intl.NumberFormat("zh-CN");
-const percent = (probability: number) => (probability * 100).toFixed(1) + "%";
+const percent = (probability: number, digits = 1) => (probability * 100).toFixed(digits) + "%";
 
 export function BayesVisual() {
   const [prior, setPrior] = useState(1);
@@ -61,16 +62,16 @@ const waitingX = (minutes: number) => 43 + minutes * 31;
 const waitingY = (density: number) => 170 - density * 185;
 const baseline = waitingMeanModel(1);
 const plotPoint = (minutes: number, density: number) => waitingX(minutes) + "," + waitingY(density);
-const plotPoints = (densityAt: (minutes: number) => number, end = 12) => Array.from(
-  { length: end * 10 + 1 },
-  (_, i) => plotPoint(i / 10, densityAt(i / 10)),
+const plotPoints = (densityAt: (minutes: number) => number, start = 0, end = 12) => Array.from(
+  { length: (end - start) * 10 + 1 },
+  (_, i) => plotPoint(start + i / 10, densityAt(start + i / 10)),
 ).join(" ");
 
 export function WaitingMeanVisual() {
-  const [size, setSize] = useState<WaitingGroupSize>(4);
+  const [size, setSize] = useState<WaitingGroupSize>(100);
   const [approximation, setApproximation] = useState(false);
   const model = waitingMeanModel(size);
-  const cutoff = 5;
+  const cutoff = 6;
 
   return (
     <figure className="concept-figure statistics-figure">
@@ -81,16 +82,16 @@ export function WaitingMeanVisual() {
           <button key={n} type="button" aria-pressed={size === n} onClick={() => setSize(n)}>{n} 条 / 组</button>
         ))}
       </div>
-      <svg viewBox="0 0 460 202" role="img" aria-label={"等待时间的抽样分布。每组 " + size + " 条，阴影是组均值不超过 5 分钟的概率。" + (approximation ? "已叠加同均值和标准误的正态近似。" : "")}>
+      <svg viewBox="0 0 460 202" role="img" aria-label={"等待时间的抽样分布。每组 " + size + " 条，阴影是组均值超过 6 分钟的概率。" + (approximation ? "已叠加同均值和标准误的正态近似。" : "")}>
         <path d="M43 17V170H423" className="statistics-axis" />
         <text x="43" y="13" textAnchor="middle">密度</text>
         <text x="429" y="190">分钟</text>
-        <polygon className="statistics-area" points={plotPoint(0, 0) + " " + plotPoints(model.density, cutoff) + " " + plotPoint(cutoff, 0)} />
+        <polygon className="statistics-area" points={plotPoint(cutoff, 0) + " " + plotPoints(model.density, cutoff) + " " + plotPoint(12, 0)} />
         <path className="statistics-guide" d={"M" + waitingX(meanWait) + " 17V170M" + waitingX(cutoff) + " 35V170"} />
         {size > 1 && <polyline className="statistics-single" points={plotPoints(baseline.density)} />}
         <polyline className="statistics-line" points={plotPoints(model.density)} />
         {approximation && <polyline className="statistics-approx" points={plotPoints(model.normalDensity)} />}
-        {[0, 4, 5, 8, 12].map(t => <text key={t} x={waitingX(t)} y="191" textAnchor="middle">{t}</text>)}
+        {[0, 5, 6, 8, 12].map(t => <text key={t} x={waitingX(t)} y="191" textAnchor="middle">{t}</text>)}
       </svg>
       <div className="statistics-legend">
         <span>实线 · 组均值的精确分布</span>
@@ -103,12 +104,12 @@ export function WaitingMeanVisual() {
       </label>
       <output className="statistics-reading">
         标准误 = {model.se} 分钟
-        <span>组均值不超过 5 分钟的概率 = {percent(model.cumulative(cutoff))}</span>
+        <span>平均超过 6 分钟 · 精确 {percent(1 - model.cumulative(cutoff), 2)}{approximation && " · 正态近似 " + percent(normalCdf((meanWait - cutoff) / model.se), 2)}</span>
       </output>
       <p className="statistics-note">
         {size === 1
           ? "每组只有一条记录时，组均值就是那次等待，从时间零点起明显右偏。"
-          : "两种分布的均值都在 4 分钟。单次等待的曲线保持原样，组均值的标准误随样本量增大而减小。"}
+          : "两种分布的均值都在 5 分钟。单次等待的曲线保持原样，组均值的标准误随样本量增大而减小。"}
       </p>
     </figure>
   );
