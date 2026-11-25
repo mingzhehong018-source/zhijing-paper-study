@@ -24,7 +24,7 @@ export default function CommuteFigure({lens}: {lens: Lens}) {
     <label>Longest journey <output>{last} min</output>
       <input type="range" min="22" max="62" step="1" value={last} onChange={event=>setLast(Number(event.target.value))}/>
     </label>
-    <p className="commute-readout" aria-live="polite">{lens==="quantiles"?"Q₁ 11 min　·　Q₃ 19 min　·　IQR 8 min":lens==="sample-variance"?`Mean ${mean.toFixed(1)} min　·　Sample SD ${sd.toFixed(1)} min`:lens==="centre"?`Mean ${mean.toFixed(2)} min　·　Median 15 min`:`Sample size 8　·　Range 8–${last} min`}</p>
+    <p className="commute-readout" aria-live="polite">{lens==="quantiles"?"Q₁ 11 min　·　Q₃ 19 min　·　IQR 8 min":lens==="sample-variance"?`Mean ${mean.toFixed(1)} min　·　Sample SD ${sd.toFixed(1)} min`:lens==="centre"?`Mean ${mean.toFixed(2)} min　·　Median 15 min`:`Sample size 8　·　Observed span 8–${last} min`}</p>
     <p>{captions[lens]}</p>
   </figure>;
 }

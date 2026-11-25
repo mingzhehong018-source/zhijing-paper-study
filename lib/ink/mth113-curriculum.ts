@@ -65,12 +65,14 @@ const chapters: Chapter[] = [
         topic("rv", "Random Variables & Support", "随机变量与取值范围", 7, 14, "随机变量将结果映成一个数，不同结果可对应同一个数。", ["events"]),
         topic("pmf", "Probability Mass Function", "概率质量函数", 15, 27, "离散模型为每个可能值分配概率，全部概率质量加起来为一。", ["rv"]),
         topic("discrete-cdf", "Discrete Cumulative Distribution", "离散累积分布", 28, 39, "CDF 记录不超过阈值的概率，离散情形的跳跃高度就是点概率。", ["pmf"]),
-        topic("discrete-mean", "Expectation & Indicators", "期望、线性性与指示变量", 40, 52, "期望是概率加权平均，指示变量把一个事件是否发生编码为零或一。", ["pmf"]),
-        topic("discrete-variance", "Variance of a Random Variable", "随机变量方差", 53, 64, "方差衡量围绕期望的平方波动，合计时共同波动决定能否直接相加。", ["discrete-mean", "independence"]),
+        topic("discrete-mean", "Expected Value & Linearity", "期望与线性性", 40, 48, "把可能取值按概率加权，得到长期的平均；相加时可以先算各自的平均。", ["pmf"]),
+        topic("indicators", "Indicator Variables", "指示变量", 49, 52, "把事件是否发生记成 1 或 0。把这些数加起来，就能数共有几件事发生。", ["discrete-mean"]),
+        topic("discrete-variance", "Variance of a Random Variable", "随机变量方差", 53, 61, "从离均值的平方偏差出发，区分方差、标准差和二阶矩。", ["discrete-mean"]),
+        topic("covariance", "Covariance & Variance of a Sum", "协方差与总量的方差", 62, 64, "用成对偏差的乘积解释共同波动，推导总方差中的交叉项。", ["discrete-variance", "independence"]),
       ]),
       group(4, "Continuous Distributions", "连续分布", [
         topic("pdf", "Probability Density Function", "概率密度函数", 6, 32, "连续概率来自曲线下面积，密度是每单位取值范围内的概率浓度。", ["rv"]),
-        topic("continuous-cdf", "Continuous CDF", "连续累积分布与分段", 33, 66, "积分把密度累积成阈值概率，分段时前一段的面积必须带入。", ["pdf", "discrete-cdf"]),
+        topic("continuous-cdf", "Continuous CDF", "连续累积分布与分段", 33, 71, "积分把密度累积成阈值概率，分段时前一段的面积必须带入。", ["pdf", "discrete-cdf"]),
         topic("distribution-quantiles", "Distribution Quantiles", "分布分位数", 42, 46, "把累积概率当作输入，反过来找对应的数值阈值。", ["continuous-cdf"]),
         topic("continuous-moments", "Continuous Mean & Variance", "连续型期望和方差", 48, 55, "把离散的加权求和换成以密度为权重的积分。", ["pdf", "discrete-variance"]),
         topic("transform", "Transforming a Random Variable", "变量变换与密度", 56, 64, "单位和刻度改变时，区间概率守恒，密度高度会随刻度伸缩。", ["continuous-moments"], "method"),
@@ -82,10 +84,10 @@ const chapters: Chapter[] = [
     description: "W5–W6 · 分清数成功次数、数区间事件，还是数到首次成功为止。",
     groups: [
       group(5, "Bernoulli & Binomial", "伯努利与二项", [
-        topic("bernoulli", "Bernoulli Distribution", "伯努利分布", 8, 18, "一次试验的成功指示变量只有零和一，参数就是成功概率。", ["discrete-mean", "discrete-variance"]),
+        topic("bernoulli", "Bernoulli Distribution", "伯努利分布", 8, 18, "一次试验的成功指示变量只有零和一，参数就是成功概率。", ["indicators", "discrete-variance"]),
         topic("binomial", "Binomial Distribution", "二项分布的条件与公式", 21, 27, "固定次数、独立且同概率的试验，成功总数服从二项分布。", ["bernoulli", "independence", "counting"]),
         topic("binomial-tails", "Binomial Tails & Quantiles", "二项尾部与分位数", 28, 57, "在整数阈值上核对边界，至少一次可从零次的补集计算。", ["binomial", "discrete-cdf"], "method"),
-        topic("binomial-moments", "Binomial Mean & Variance", "二项均值、方差与形状", 32, 55, "二项是独立指示变量的和，期望按次数加总，方差也随次数相加。", ["binomial", "discrete-variance"]),
+        topic("binomial-moments", "Binomial Mean & Variance", "二项均值、方差与形状", 32, 55, "二项是独立指示变量的和，期望按次数加总，方差也随次数相加。", ["binomial", "covariance"]),
         topic("binomial-fit", "Checking Binomial Assumptions", "二项模型与抽样条件", 43, 60, "目标可用发现概率反推样本量，前提是抽样方式对二项模型足够合适。", ["binomial-tails"], "method"),
       ]),
       group(6, "Poisson & Geometric", "泊松与几何", [
@@ -122,7 +124,7 @@ const chapters: Chapter[] = [
     groups: [
       group(9, "Sampling Distributions", "抽样分布", [
         topic("sampling", "Sampling Distributions", "统计量的抽样分布", 7, 11, "把取样重复许多次，每份样本各算一次统计量，观察的是这些统计量的波动。", ["data", "rv"]),
-        topic("sample-mean", "Sample Mean & Standard Error", "样本均值与标准误", 12, 20, "误差平均后会变小，独立抽样时均值的标准误按样本量平方根缩小。", ["sampling", "discrete-variance"]),
+        topic("sample-mean", "Sample Mean & Standard Error", "样本均值与标准误", 12, 20, "误差平均后会变小，独立抽样时均值的标准误按样本量平方根缩小。", ["sampling", "covariance"]),
         topic("clt", "Central Limit Theorem", "中心极限定理", 21, 25, "适当条件下，样本均值标准化后的分布趋近正态，原始观测仍可偏斜。", ["sample-mean", "standard-normal"], "theorem"),
         topic("sample-proportion", "Sample Proportion", "样本比例的抽样分布", 26, 30, "样本比例是指示变量的平均值，其标准误由真实比例和样本量共同决定。", ["sampling", "binomial-moments", "clt"]),
       ]),
@@ -134,12 +136,12 @@ const chapters: Chapter[] = [
       ], "week-9-intervals"),
       group(10, "Simple Linear Regression", "简单线性回归", [
         topic("scatterplot", "Scatterplots & Association", "散点图与变量关系", 5, 14, "保留观测的成对关系，在计算之前先看方向、形状、强度及特殊点。", ["data"]),
-        topic("correlation", "Covariance & Correlation", "协方差与相关系数", 15, 20, "协方差保留单位，相关系数用两个标准差消去单位，描述线性同动。", ["scatterplot", "sample-variance"]),
+        topic("correlation", "Covariance & Correlation", "协方差与相关系数", 15, 20, "协方差保留单位，相关系数用两个标准差消去单位，描述线性同动。", ["scatterplot", "sample-variance", "covariance"]),
         topic("regression", "Least-Squares Regression", "最小二乘回归直线", 21, 30, "直线使纵向残差平方和最小，斜率刻画预测均值随解释变量的变化。", ["correlation"], "method"),
         topic("prediction", "Fitted Values & Prediction", "拟合值、插值与外推", 27, 33, "拟合值是模型给出的条件均值估计，离开数据覆盖范围后可靠性需要重新判断。", ["regression"]),
         topic("r-squared", "Variation Decomposition & R²", "平方和分解与决定系数", 35, 52, "比较直线和常均值基线的残差平方和，得到模型解释的样本变异比例。", ["regression"]),
         topic("residual-diagnostics", "Residuals & Influential Points", "残差诊断与影响点", 34, 48, "残差的弯曲、漏斗和特殊点帮助识别线性模型遗漏的结构。", ["prediction", "r-squared"], "method"),
-        topic("regression-model", "Statistical Regression Model", "回归模型与解释边界", 39, 53, "把条件均值与随机误差分开，区分拟合关系、预测与因果证据。", ["residual-diagnostics", "ci-mean"]),
+        topic("regression-model", "Statistical Regression Model", "回归模型与解释边界", 39, 61, "把条件均值与随机误差分开，区分拟合关系、预测与因果证据。", ["residual-diagnostics", "ci-mean"]),
       ]),
     ],
   },
