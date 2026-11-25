@@ -7,6 +7,7 @@ import type {DeepLesson,LessonBlock} from "@/lib/ink/lesson-types";
 import {Formula,MathText} from "./math-text";
 import ConceptVisual from "./concept-visuals";
 import Glyph from "./glyph";
+import CommuteFigure from "./commute-figure";
 import ReadingNavigation from "./reading-navigation";
 import ReadingHelp from "./reading-help";
 import {learningTrailFor,trailMapHref,trailStudyHref} from "@/lib/ink/learning-trails";
@@ -21,6 +22,8 @@ export default function DeepReader({selected,fromTrail=false}:{selected:string;f
  if(!loaded||loaded.id!==selected)return <main className="paper-page" aria-busy="true"><p role="status">正在展开讲解…</p></main>;
  if(loaded.error)return <main className="paper-page"><p role="alert">这一页暂时未能展开，请重新加载。</p><button className="primary-button" onClick={()=>window.location.reload()}>重新加载</button><a href={`/?concept=${selected}`}>返回图谱</a></main>;
  if(!lesson)return <main className="paper-page"><p>这篇讲解正在整理。</p><a href={`/?concept=${selected}`}>返回图谱</a></main>;
+ const firstWeekKeys = ["data","displays","centre","quantiles","sample-variance"] as const;
+ const lens = firstWeekKeys.find(key => selected === "stats-" + key);
  const [start,end]=lesson.sourcePages,meta=courseFor(selected),offset=meta.pdfOffset;
  const trail=fromTrail?learningTrailFor(meta.code):undefined;
  const steps=trail?.steps??[];
@@ -28,6 +31,7 @@ export default function DeepReader({selected,fromTrail=false}:{selected:string;f
  const nextTrailStep=trailIndex>=0?steps[trailIndex+1]:undefined;
  return <main className="paper-page deep-study-page"><div className="paper-topline"><a className="back-link" href={`/?concept=${selected}`}><Glyph name="back" size={16}/>返回图谱</a><a href={`/study?concept=${n.parent}`}>{meta.code} / {parent.zh}</a>{trailIndex>=0&&<a className="reader-trail-return" href={trailMapHref(selected)}>学习路线 · {trailIndex+1} / {steps.length}</a>}</div>
  <article className="deep-article" aria-labelledby="lesson-title"><header className="deep-heading"><h1 id="lesson-title">{n.title}</h1><p className="deep-chinese-title">{n.zh}</p><p className="deep-lead"><MathText text={lesson.lead}/></p><p className="deep-meta">约 {lesson.minutes} 分钟阅读</p></header>
+ {lens && <CommuteFigure key={lens} lens={lens}/>}
  <div className="reader-navigation"><details className="lesson-outline"><summary>本篇阅读路线<span>{lesson.sections.length} 节<Glyph name="plus" size={13}/></span></summary><nav aria-label="本篇讲解">{lesson.sections.map(s=><a key={s.id} href={`#${s.id}`} onClick={e=>{const details=e.currentTarget.closest("details");if(details)details.open=false}}>{s.zh}</a>)}</nav></details>
  {before.length>0&&<details className="lesson-prerequisites"><summary>前置知识 <span>{before.length} 项<Glyph name="plus" size={13}/></span></summary><div>{before.map(c=><a key={c.id} href={`/study?concept=${c.id}`}>{c.zh}<span>{hasDeepLesson(c.id)?"阅读讲解":"知识概览"}</span></a>)}</div></details>}</div>
  <ReadingHelp key={lesson.id} lesson={lesson}/>
