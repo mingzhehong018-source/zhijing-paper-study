@@ -129,7 +129,7 @@ const chapters: Chapter[] = [
         topic("sample-proportion", "Sample Proportion", "样本比例的抽样分布", 26, 30, "样本比例是指示变量的平均值，其标准误由真实比例和样本量共同决定。", ["sampling", "binomial-moments", "clt"]),
       ]),
       group(9, "Confidence Intervals", "置信区间", [
-        topic("confidence", "Confidence Level", "置信水平的含义", 32, 36, "置信水平描述重复抽样时构造区间的方法有多常覆盖固定的总体参数。", ["sample-mean", "normal-quantiles"]),
+        topic("confidence", "Confidence Intervals & Confidence Level", "区间怎么来，95% 怎么读", 32, 36, "置信水平描述重复抽样时构造区间的方法有多常覆盖固定的总体参数。", ["sample-mean", "normal-quantiles"]),
         topic("ci-mean", "Confidence Interval for a Mean", "均值的 z 与 t 区间", 37, 45, "总体标准差已知时用 z，未知时用样本标准差并按 t 区间的条件判断。", ["confidence", "sample-mean", "clt"], "method"),
         topic("ci-proportion", "Confidence Interval for a Proportion", "总体比例的置信区间", 46, 48, "用样本比例代入标准误，只有成功和失败次数足够时才使用课堂正态近似。", ["confidence", "sample-proportion"], "method"),
         topic("sample-size", "Margin of Error & Sample Size", "误差界与样本量", 49, 55, "给定置信水平与允许的误差界，可以反推需要多少样本。", ["ci-mean", "ci-proportion"], "method"),

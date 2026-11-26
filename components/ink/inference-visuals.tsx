@@ -100,20 +100,21 @@ export function MeanIntervalVisual({ planning }: { planning: boolean }) {
   const [size, setSize] = useState<IntervalSize>(64);
   const [targetMargin, setTargetMargin] = useState(1);
   const intervals = compareMeanIntervals(size);
+  const rows = planning ? intervalRows.slice(0, 1) : intervalRows;
 
   return (
     <figure className="concept-figure statistics-figure">
       <figcaption>{planning ? "样本量加到四倍时，区间能收窄多少？" : "标准误一样，小样本的 t 区间为什么更宽？"}</figcaption>
-      <p className="statistics-note">沿用已知总体标准差的电池讲例，样本均值为 {referenceSampleMean} 小时。为单独比较临界值，图中暂令样本标准差 s 也等于 {batterySD} 小时。</p>
+      <p className="statistics-note">用 {referenceSampleMean} 小时作固定中心，单颗续航的 population standard deviation 为 {batterySD} 小时。{!planning && <>为比较 critical values，这里也令 sample standard deviation 等于 {batterySD} 小时。</>}</p>
       <div className="visual-switch" role="group" aria-label="均值区间样本量">
         {intervalSizes.map(n => (
           <button type="button" key={n} aria-pressed={size === n} onClick={() => setSize(n)}>{n} 颗</button>
         ))}
       </div>
-      <svg viewBox="0 0 455 144" role="img" aria-label={"样本量 " + size + "，95% z 区间半宽 " + numberText(intervals.z) + " 小时，t 区间半宽 " + numberText(intervals.t) + " 小时。"}>
+      <svg viewBox="0 0 455 144" role="img" aria-label={"样本量 " + size + "，95% z 区间半宽 " + numberText(intervals.z) + " 小时" + (planning ? "。" : "，t 区间半宽 " + numberText(intervals.t) + " 小时。")}>
         <path className="statistics-guide" d="M227 14V113" />
         <path className="statistics-axis" d="M54 114H400" />
-        {intervalRows.map(({ key, y, label }) => (
+        {rows.map(({ key, y, label }) => (
           <g key={key} className={"statistics-interval-" + key}>
             <text x="48" y={y + 4} textAnchor="end">{label[0]}</text>
             <line x1={intervalX(referenceSampleMean - intervals[key])} x2={intervalX(referenceSampleMean + intervals[key])} y1={y} y2={y} />
@@ -126,11 +127,11 @@ export function MeanIntervalVisual({ planning }: { planning: boolean }) {
         <text x="414" y="133">小时</text>
       </svg>
       <dl className="distribution-setup interval-readings">
-        {intervalRows.map(({ key, label }) => (
+        {rows.map(({ key, label }) => (
           <div key={key}><dt>{label}</dt><dd>半宽 {numberText(intervals[key])} 小时</dd></div>
         ))}
       </dl>
-      <p className="statistics-note">此时标准误是 {numberText(intervals.se)} 小时。把样本量乘以四，标准误就减半。随着自由度增大，t 临界值也会逐渐接近 z 临界值。</p>
+      <p className="statistics-note">此时标准误是 {numberText(intervals.se)} 小时。把样本量乘以四，标准误就减半。{!planning && "样本量增大时，t critical value 也逐渐接近 z critical value。"}</p>
       {planning && (
         <>
           <label className="visual-range">

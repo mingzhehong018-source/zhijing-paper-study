@@ -7,7 +7,10 @@ export const statisticsBridges: Record<string, string> = {
   "stats-uniform": "之前的密度是按例子给定的。现在从等长区间等概率的机制出发，自己确定整条密度。",
   "stats-normal-quantiles": "给定规格能算合格率。现在把方向倒过来，用一个合格率目标推需要多宽的规格。",
   "stats-sampling": "前几周每次看一个个体。现在每次抽一组、只留一个平均数，研究这个平均数会怎样变化。",
-  "stats-confidence": "标准误告诉我们统计量会偏多远。置信区间把这个关系倒过来，从一次观察为未知的总体参数划范围。",
+  "stats-confidence": "抽一批电池得 51 小时，换一批可能是 47.5 小时。利用这种变化，开始为工厂真正的平均续航构造 confidence interval。",
+  "stats-ci-mean": "已经知道为什么可以围绕 51 画区间。接下来算出两边该留多少，并看何时用 z，何时用 t。",
+  "stats-ci-proportion": "刚才的区间回答平均续航。把问题换成「有多少电池没达标」，仍然先找中心，再算半宽。",
+  "stats-sample-size": "前两种都会从手里的样本算出半宽。现在把方向反过来，先定半宽，再决定要抽多少。",
   "stats-scatterplot": "上一周估计一个总体特征。现在每条记录有两列，目标变为描述一列怎样随另一列变化。",
 };
 
