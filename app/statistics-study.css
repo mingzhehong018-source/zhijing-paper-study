@@ -57,3 +57,11 @@
   font: 1rem/1.7 var(--sans);
   overflow-wrap: anywhere;
 }
+.stats-example-link {
+  display: inline-block;
+  margin-top: .75rem;
+  color: #4a5b49;
+  font: 1rem/1.5 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
