@@ -119,7 +119,7 @@ const chapters: Chapter[] = [
     ],
   },
   {
-    key: "inference", title: "Inference & Regression", zh: "统计推断与回归",
+    key: "inference", title: "Statistical Inference & Regression", zh: "统计推断与回归",
     description: "W9–W10 · 从样本估计总体量，再用回归解释两个数值变量之间的关系。",
     groups: [
       group(9, "Sampling Distributions", "抽样分布", [

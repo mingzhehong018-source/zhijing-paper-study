@@ -51,7 +51,7 @@ export default function ReadingHelp({ lesson }: { lesson: DeepLesson }) {
             阅读范围
             <select value={sectionId} onChange={event => { setSectionId(event.target.value); setCopyStatus(""); }}>
               <option value="">本篇概览</option>
-              {lesson.sections.map(section => <option key={section.id} value={section.id}>{section.zh}</option>)}
+              {lesson.sections.map(section => <option key={section.id} value={section.id}>{lesson.id.startsWith("stats-") ? section.title : section.zh}</option>)}
             </select>
           </label>
           <label>
@@ -75,7 +75,7 @@ export default function ReadingHelp({ lesson }: { lesson: DeepLesson }) {
         {mode === "prerequisite" && help.prerequisites.length > 0 && (
           <div className="reading-help-prerequisites">
             <p>图谱中的直接前置知识</p>
-            <ul>{help.prerequisites.map(item => <li key={item.id}><a href={`/study?concept=${encodeURIComponent(item.id)}`}>{item.zh}</a></li>)}</ul>
+            <ul>{help.prerequisites.map(item => <li key={item.id}><a href={`/study?concept=${encodeURIComponent(item.id)}`}>{lesson.id.startsWith("stats-") ? item.title : item.zh}</a></li>)}</ul>
           </div>
         )}
         <details className="reading-help-preview" ref={preview}>

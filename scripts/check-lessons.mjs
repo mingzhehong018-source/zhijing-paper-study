@@ -9,6 +9,8 @@ for(const c of lesson.connections)if(!known.has(c.id))issues.push(id+': broken c
 for(const id of deepLessonIds)if(!seen.has(id))issues.push('Published status without article: '+id);for(const id of seen)if(!deepLessonIds.includes(id))issues.push('Article absent from index: '+id);
 const {statisticsLessonIds,statisticsSourceFor}=load('lib/ink/mth113-curriculum.ts');
 const {learningTrailFor}=load('lib/ink/learning-trails.ts');
+const {statisticsDefinitions}=load('lib/ink/statistics-definitions.ts');
+for(const id of statisticsLessonIds)text(statisticsDefinitions[id.slice('stats-'.length)],id+'/definition');
 const {courseCoverageComplete,readingRouteOf,findKnowledge}=load('lib/ink/content.ts');
 const statsRoute=readingRouteOf('mth113'),statsPositions=new Map(statsRoute.map((n,i)=>[n.id,i]));
 const statsWeeks=new Set(statsRoute.map(n=>statisticsSourceFor(n.id)?.week));

@@ -1,5 +1,6 @@
 import { courseFor, findKnowledge, prerequisitesOf } from "./content";
 import type { DeepLesson, LessonBlock } from "./lesson-types";
+import { statisticsDefinitions } from "./statistics-definitions";
 
 export const readingHelpModes = {
   intuition: {
@@ -34,9 +35,11 @@ export function makeReadingHelp(
   const pageRange = start === end ? firstPdfPage : `${firstPdfPage}–${end + course.pdfOffset}`;
   const source = `${course.noteTitle}，PDF 第 ${pageRange} 页`;
   const prerequisites = prerequisitesOf(lesson.id);
+  const definition = course.code === "MTH113" ? statisticsDefinitions[lesson.id.slice("stats-".length)] : undefined;
   const excerpt = section
     ? [section.summary, ...section.blocks.flatMap(blockText)]
     : [lesson.lead,
+      definition ?? "",
       ...lesson.takeaways.map(text => `本篇要点：${text}`),
       ...lesson.sections.map(item => [item.zh, item.summary].filter(Boolean).join(" · "))];
   const question = options.question.trim().slice(0, readingQuestionLimit);

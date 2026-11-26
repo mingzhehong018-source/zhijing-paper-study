@@ -3,10 +3,10 @@ import { statisticsLesson } from "./statistics-lesson";
 import type { DeepLesson } from "./lesson-types";
 
 export const statisticsPart5: DeepLesson[] = [
-  statisticsLesson("sampling", 9, "同一条生产线抽查两批电池，两次平均续航不一样，工厂可能完全没变。差别来自这次抽中了哪些电池。", [
+  statisticsLesson("sampling", 9, "一组电池平均续航 51 小时，换一组可能就变成 48 小时。两组出自同一条生产线。要判断 51 离真正的平均续航可能有多远，先看这个平均数换一组数据会怎么变。", [
     section("core", "Three distributions, three objects", "先认清是谁在变化", "",
       table(["Distribution", "Object", "Battery interpretation"], [["Population distribution", "Individual value", "长期生产中一颗电池的续航"], ["Empirical distribution", "Values in one sample", "某次抽到的 16 个续航值的直方图"], ["Sampling distribution", "A statistic across samples", "反复抽 16 个，每组只保留一个平均值"]]),
-      p("第一排和第二排每个点是一颗电池。第三排每个点是一整组电池给出的一个数。**Sampling distribution** 研究第三排，可以是样本均值、样本比例或别的统计量的分布。"),
+      p("假设每次抽 16 颗。**Population distribution** 看工厂里单颗电池的续航。**Sample distribution** 只看手上那 16 个观测值。**Sampling distribution** 把一整组 16 颗压成一个数，例如平均续航，再看这个数在所有可能的样本里怎么变。Statistical inference 用这个分布描述估计有多不确定。"),
     ),
     section("example", "Enumerate every two-draw sample", "用四种可能的样本看清层级", "",
       p("简化总体，每次抽到续航 40 或 60 小时各半，独立抽两颗。四组有序样本 $(40,40),(40,60),(60,40),(60,60)$ 各为 $1/4$。样本均值的取值为 40、50、60，概率 $1/4,1/2,1/4$。单颗电池从不恰为 50 小时，但两颗平均可以为 50。"),
@@ -26,7 +26,7 @@ export const statisticsPart5: DeepLesson[] = [
       p("令 $X_1,\\ldots,X_n$ 为独立同分布随机样本，来自均值 $\\mu$、方差 $\\sigma^2$ 有限的总体。每个观测在 $\\bar X$ 中权重 $1/n$。线性性给出 $\\mathbb E[\\bar X]=(\\mu+\\cdots+\\mu)/n=\\mu$，即样本均值长期对准总体均值。"),
     ),
     section("reasoning", "First add variances, then divide by n squared", "为何标准误有平方根", "",
-      p("独立让每对协方差为零，总和方差为 $n\\sigma^2$。平均相当于将总和乘 $1/n$，故方差为 $n\\sigma^2/n^2=\\sigma^2/n$。抽样分布的标准差叫 **standard error**，为 $\\sigma/\\sqrt n$。若存在依赖，协方差项需保留。"),
+      p("独立让每对协方差为零，总和方差为 $n\\sigma^2$。平均相当于将总和乘 $1/n$，故方差为 $n\\sigma^2/n^2=\\sigma^2/n$。这里算的是一整组电池的平均值。对它的 sampling distribution 的 variance 开平方，就得到 **standard error**，这里为 $\\sigma/\\sqrt n$。若存在依赖，协方差项需保留。"),
     ),
     section("example", "One battery versus an average of 64", "用同一个总体算两种波动", "",
       p("若单颗平均 50 小时、总体标准差 8 小时，64 颗的样本均值仍以 50 为中心，标准误为 $8/\\sqrt{64}=1$ 小时。若总体服从正态，$\\bar X\\sim N(50,1^2)$。在该模型下，单颗续航超过 52 的概率约 .4013，64 颗的平均超过 52 的概率约 .0228。两个事件阈值相同，分母分别是 8 和 1。"),
@@ -74,7 +74,7 @@ export const statisticsPart5: DeepLesson[] = [
       p("这里为了推导抽样分布，先假定总体 $p$ 已知。估计真正未知的比例时，会使用观测的 $\\hat p$ 代入标准误，方法会带来近似条件，留待置信区间一篇解释。"),
     ),
   ], "从二项次数除以样本量得到比例。接下来反用抽样波动，给未知总体量加上一个区间。"),
-  statisticsLesson("confidence", 10, "用同一种方法做一百次区间估计，若方法的覆盖率为 95%，大致会有 95 个区间盖住真实值。每次拿到的数据不同，区间在移动。", [
+  statisticsLesson("confidence", 10, "抽一批电池算出平均 51 小时。工厂真正的平均续航是多少？Confidence interval 给这个未知均值估一个范围。Confidence level 描述这套画范围的方法长期有多常覆盖真实均值。", [
     section("core", "What is random and what is fixed?", "先确定置信水平修饰谁", "",
       p("假设电池生产过程不变，总体均值 $\\mu$ 是固定的。反复抽相同大小的样本，样本均值 $\\bar X$ 变化，每次算出来的左右端点也随之变化。**Confidence level** 描述构造区间的方法覆盖固定参数的长期频率。"),
       visual("stats-coverage"),
@@ -86,23 +86,25 @@ export const statisticsPart5: DeepLesson[] = [
       p("「$\\bar X$ 离 $\\mu$ 不超过 1.96」和「$\\mu$ 离 $\\bar X$ 不超过 1.96」描述同一个事件。因此把左右边界写成以 $\\bar X$ 为中心就是区间构造的原理。**Critical value** 是标准化分布中用来划出指定面积的距离，95% 中央区间时为 1.96。"),
     ),
     section("definition", "Point estimate and margin of error", "区间比单点多交代一层不确定性", "",
-      p("**Point estimate** 是用样本算的估计值，例如 51。简单双侧区间写成 estimate $\\pm$ critical value $\\times$ standard error。后面两项之积叫 **margin of error**（误差界），给出区间半宽。信心水平提高需要覆盖更大面积，所以临界值更大。"),
+      p("**Point estimate** 是用样本算的估计值，例如 51。简单双侧区间写成 estimate $\\pm$ critical value $\\times$ standard error。后面两项之积叫 **margin of error**（误差界），给出区间半宽。同一个模型下，提高 confidence level 要覆盖更多抽样结果，所以 critical value 也要增大。"),
     ),
     section("conditions", "Say what the interval covers", "区分总体参数与个体值", "",
       p("可报告「按这套方法得到总体均值的 95% 置信区间为 49.04 至 52.96 小时」。在频率学派设定中，已计算的这个区间是否盖住固定 $\\mu$ 已确定，只是未知。覆盖率也不描述有 95% 的个体续航落在里面。"),
     ),
   ], "置信水平是方法的覆盖率。下一篇具体看总体标准差已知和未知时，临界值为什么不一样。"),
-  statisticsLesson("ci-mean", 11, "同是估计平均续航，有时知道生产线的真实标准差，有时只有这一批数据估出来的标准差。两种情况下，计算误差的尺度稳定程度不同。", [
+  statisticsLesson("ci-mean", 11, "想估电池的平均续航。已知单颗续航的 population standard deviation 时，可以用 z interval。只有这批样本的 sample standard deviation 时，尺度也是估出来的，为什么这时要改用 t interval？", [
     section("core", "Start with the target and the available spread", "目标始终是总体均值", "",
       p("对独立样本，若总体正态，已知 $\\sigma$ 时，$(\\bar X-\\mu)/(\\sigma/\\sqrt n)$ 精确服从标准正态。总体非正态但样本较大时，可依 CLT 近似。如果 $\\sigma$ 未知，需要从样本得到 $s$，此时分母本身也会波动。"),
     ),
-    section("example", "A z interval with known spread", "把临界值乘回小时单位", "",
-      p("假设已知 $\\sigma=8$ 小时，抽 64 颗，观察到 $\\bar x=51$。标准误 $8/\\sqrt{64}=1$，95% 中央正态临界值 1.96，半宽 1.96 小时，区间为 $[49.04,52.96]$ 小时。"),
+    section("example", "One-sample z interval", "已知 population standard deviation", "",
+      m("\\bar x\\pm z_{1-\\alpha/2}\\frac{\\sigma}{\\sqrt n}"),
+      p("两种公式里的 $1-\\alpha$ 都是 confidence level。假设已知 $\\sigma=8$ 小时，独立抽 64 颗，观察到 $\\bar x=51$。标准误 $8/\\sqrt{64}=1$，95% 中央正态临界值 1.96，半宽 1.96 小时，区间为 $[49.04,52.96]$ 小时。"),
     ),
     section("reasoning", "Why Student t has heavier tails", "估出来的尺度增加不确定性", "",
       p("对于来自正态总体的独立样本，$(\\bar X-\\mu)/(s/\\sqrt n)$ 服从 **Student’s t distribution**，自由度 $n-1$。自由度对应样本偏差在估计样本均值后只剩 $n-1$ 个可独立指定的量。当某份样本偶然把 $s$ 估得偏小，标准化误差会显得更极端，所以 t 的两尾比正态更厚。样本增大时对尺度的估计变稳定，t 趋近正态。"),
     ),
-    section("definition", "A t interval with estimated spread", "按自由度查临界值再得区间", "",
+    section("definition", "One-sample t interval", "用 sample standard deviation 估计尺度", "",
+      m("\\bar x\\pm t_{1-\\alpha/2,n-1}\\frac{s}{\\sqrt n}"),
       p("假设抽到 16 颗，$\\bar x=50,s=6$ 小时，近似正态且没有明显异常。自由度 15，95% 的 $t_{.975,15}\\approx2.131$。标准误估计 $6/4=1.5$，半宽为 $2.131(1.5)\\approx3.20$，得 $[46.80,53.20]$ 小时。临界值用 .975 是因为左侧包括中央 95% 加左尾 2.5%。"),
       visual("stats-mean-interval"),
     ),
@@ -110,7 +112,7 @@ export const statisticsPart5: DeepLesson[] = [
       p("小样本强偏态、明显异常点或数据成群相关时，课堂 t 区间可能覆盖不足。先看样本怎样获得与原始分布形态。比较两份样本的区间宽度时，样本量、置信水平和标准差都会起作用。"),
     ),
   ], "已知总体尺度用 z。用样本估尺度时，自由度决定 t 临界值。两者都从「能容纳多少标准化误差」反解参数范围。"),
-  statisticsLesson("ci-proportion", 9, "抽 100 单有 20 单超时，报表里的 20% 是这份样本的比例。如果要据此估计所有订单超时率，应说它可能受抽样波动影响多大。", [
+  statisticsLesson("ci-proportion", 9, "100 单里有 20 单超时，sample proportion 是 20%。想说的是全部订单的 population proportion。Confidence interval 给这次的 20% 加上抽样的不确定性。", [
     section("core", "The unknown quantity also controls the spread", "为何这个区间要代入样本比例", "",
       p("对独立二元数据，$\\hat p$ 的理论标准误是 $\\sqrt{p(1-p)/n}$。这里 $p$ 就是所求的总体比例。常见课堂 **Wald interval** 以观测到的 $\\hat p$ 代替未知 $p$ 得估计标准误，并用正态临界值形成近似区间。"),
     ),
@@ -184,20 +186,21 @@ export const statisticsPart5: DeepLesson[] = [
       p("一列恒定时该列标准差为零，相关无定义。$r$ 近 0 可能是线性方向弱、曲线的两侧相抵，或被异常点掩盖。横纵轴互换 $r$ 不变，但回归预测的目标会变。"),
     ),
   ], "协方差保留单位，相关系数把两列都放到各自标准差刻度上。要从 $x$ 预测 $y$，还需把关系写成一条带单位的直线。"),
-  statisticsLesson("regression", 11, "知道广告花了多少，想预测卖多少。你可以画很多条线，选哪条取决于如何衡量预测和真实销量之间的距离。", [
+  statisticsLesson("regression", 11, "同样花两单位广告费，不同周的销量会变。Simple linear regression 要估的是给定广告费时的平均销量。Least squares 从已有记录选一条线，把这层关系写成可以预测的数字。", [
     section("core", "Residuals are vertical prediction errors", "先定义每个点的残差", "",
-      p("拟合线写 $\\hat y_i=b_0+b_1x_i$，帽子表示由模型给出的拟合值。**Residual** $e_i=y_i-\\hat y_i$，点在线上方为正。预测的是 $y$，所以距离沿纵轴量。交换横纵轴会改变目标和优化问题。"),
+      p("给定广告费 $x_i$，直线算出 **fitted value** $\\hat y_i=b_0+b_1x_i$。$b_0$ 是 **intercept**，代表 $x=0$ 时线给出的值。$b_1$ 是 **slope**，代表 $x$ 每加一单位，线上的 $y$ 改变多少。真实销量 $y_i$ 减去 $\\hat y_i$ 就是 **residual** $e_i$。若真实销量为 2、线给出 3，residual 就是 $-1$，点在线的下方。"),
     ),
     section("definition", "Least squares", "平方和就是要被最小化的量", "",
       p("给所有残差平方再加总，得到 **residual sum of squares** $\\mathrm{SSE}=\\sum_i(y_i-b_0-b_1x_i)^2$。平方可以保留正负两侧的偏离，远点会贡献更多。**Least squares** 选使 SSE 最小的 $b_0,b_1$。"),
     ),
     section("reasoning", "Fix the slope before choosing the intercept", "为什么拟合线经过均值点", "",
-      p("固定 $b_1$ 时，对 $b_0$ 求导，最优处残差和为零，所以 $b_0=\\bar y-b_1\\bar x$。于是残差变为中心化后的 $y$ 减中心化后的 $x$ 乘斜率。展开平方给 $S_{yy}-2b_1S_{xy}+b_1^2S_{xx}$。如果 $S_{xx}>0$，这是开口向上的二次式。"),
+      p("先固定 slope $b_1$，只让线整体上下移。对 $b_0$ 求导，最佳 intercept 让 residuals 相加等于 0，所以 $b_0=\\bar y-b_1\\bar x$，线经过样本均值点 $(\\bar x,\\bar y)$。接下来才选倾斜程度。"),
+      p("把最佳 intercept 代回 SSE。记 $S_{xx}=\\sum_i(x_i-\\bar x)^2$，$S_{xy}=\\sum_i(x_i-\\bar x)(y_i-\\bar y)$，$S_{yy}=\\sum_i(y_i-\\bar y)^2$。展开 SSE 得到 $S_{yy}-2b_1S_{xy}+b_1^2S_{xx}$。当 $S_{xx}>0$ 时，这是开口向上的二次式，对 $b_1$ 求导就能找到最小值。"),
       m("b_1=\\frac{S_{xy}}{S_{xx}},\\qquad b_0=\\bar y-b_1\\bar x"),
       p("对斜率的最优条件也可写成 $\\sum_i x_ie_i=0$。这和 $\\sum_i e_i=0$ 合称 **normal equations**，描述残差与常数列、解释变量列的正交关系。"),
     ),
     section("example", "Fit the three marketing points", "从中心矩一路算到残差", "",
-      p("用上一讲 $(1,2),(2,2),(3,5)$ 的结果，$b_1=3/2=1.5$，$b_0=3-1.5(2)=0$，所以 $\\hat y=1.5x$。拟合值 $1.5,3,4.5$，残差 $.5,-1,.5$。残差和为 0，平方和 $1.5$。这组点的 SSE 也可写 $1.5+2(b_1-1.5)^2$，前提是已为该斜率求出最佳截距。两种算法给同一最小值。"),
+      p("用三周的广告费与销量记录 $(1,2),(2,2),(3,5)$。$\\bar x=2$，$\\bar y=3$，$S_{xx}=1+0+1=2$，$S_{xy}=1+0+2=3$。因此 $b_1=3/2=1.5$，$b_0=3-1.5(2)=0$，所以 $\\hat y=1.5x$。拟合值 $1.5,3,4.5$，残差 $.5,-1,.5$。残差和为 0，平方和 $1.5$。这组点的 SSE 也可写 $1.5+2(b_1-1.5)^2$，前提是已为该斜率求出最佳截距。两种算法给同一最小值。"),
       visual("stats-regression"),
     ),
     section("conditions", "Read coefficients in their units", "斜率与截距各回答哪个问题", "",
@@ -221,7 +224,7 @@ export const statisticsPart5: DeepLesson[] = [
       p("样本内拟合残差是选线时已经尽力压小的误差。要估真实预测表现，可以把一部分记录留到最后才比较，或在持续观察中记录新数据偏差。这样能发现广告效果随季节变动等模型遗漏。"),
     ),
   ], "拟合值来自已有样本，预测要说清新条件。下一篇问拟合线相对于只报一个均值到底改善多少。"),
-  statisticsLesson("r-squared", 9, "如果不知道广告预算，只能给所有周报同一个平均销量。用直线加入广告后，误差少掉了多少？这就是决定系数需要比较的两套参照。", [
+  statisticsLesson("r-squared", 9, "可以把每周销量都预测为平均值，也可以用广告费给每周不同的预测。Coefficient of determination（R²）衡量换成直线以后，样本里的平方误差比均值基准少了多少。", [
     section("core", "Set a baseline before judging fit", "先用均值作为对照", "",
       p("如果所有预测都写成 $\\bar y$，平方误差总和为 **total sum of squares** $\\mathrm{SST}=\\sum_i(y_i-\\bar y)^2$。拟合线的剩余误差为 $\\mathrm{SSE}=\\sum_i(y_i-\\hat y_i)^2$。改进量为 $\\mathrm{SSR}=\\sum_i(\\hat y_i-\\bar y)^2$，在带截距的最小二乘中成立下面的分解。"),
     ),
@@ -242,7 +245,7 @@ export const statisticsPart5: DeepLesson[] = [
       p("$R^2$ 忘记了斜率符号，还可能在明显弯曲、一个远点支配直线时看起来很高。预测应看新数据误差，因果问题需要额外证据。如果响应全都相同，$\\mathrm{SST}=0$，上述比例无定义。"),
     ),
   ], "先从均值基线看改进多少，随后去看剩下的误差有什么形状。"),
-  statisticsLesson("residual-diagnostics", 9, "两条回归线可以有一样的误差平方和。一条的误差在零附近乱散，另一条每逢大额投放就偏低。第二种误差暴露了遗漏的结构。", [
+  statisticsLesson("residual-diagnostics", 9, "直线每逢大额投放就把销量估低。即使整体 SSE 看起来不大，residual plot 也会显示这种固定方向的偏差。它帮你发现直线在哪些地方容易估错。", [
     section("core", "Turn prediction errors into a new plot", "残差图为什么围绕零看", "",
       p("画 $x_i$ 或 $\\hat y_i$ 在横轴、$e_i=y_i-\\hat y_i$ 在纵轴，再加一条 $e=0$ 参考线。如果线性均值和误差尺度合适，希望看到围绕零的云状分布，类似的横轴位置有相似波动。"),
     ),
@@ -260,15 +263,15 @@ export const statisticsPart5: DeepLesson[] = [
       p("异常点可能是录入错、政策变化，也可能是有效但罕见的情形。记录任何排除理由。样本极小时残差图也很稀疏，图形只提供线索。下一篇把这些线索对应回统计模型的假设。"),
     ),
   ], "总体误差量告诉你大致多偏，残差图告诉你偏差集中在哪些地方。"),
-  statisticsLesson("regression-model", 10, "拟合线描述了过去三次的走向。要把它当成一条有误差范围的预测规则，还需解释在相同投入下，销量为什么会变。", [
+  statisticsLesson("regression-model", 10, "给定同样的广告费，几周销量仍可能不同。Statistical regression model 用一条线描述同等投入时的平均销量，再用 random error 表示每一周在平均值周围的变化。", [
     section("definition", "A line plus a random error", "把待估参数和样本拟合量分清", "",
-      p("**Simple linear regression model** 写 $Y_i=\\beta_0+\\beta_1x_i+\\varepsilon_i$。$\\beta_0,\\beta_1$ 是过程里未知的截距和斜率，$b_0,b_1$ 是用样本估出来的数。假设 $\\mathbb E[\\varepsilon_i\\mid x_i]=0$ 时，直线给定投入后销量的条件均值。"),
+      p("**Simple linear regression model** 写 $Y_i=\\beta_0+\\beta_1x_i+\\varepsilon_i$。$\\beta_0,\\beta_1$ 是未知的 population intercept 和 slope，$b_0,b_1$ 是用已有数据估出来的 fitted coefficients。假设 $\\mathbb E[\\varepsilon_i\\mid x_i]=0$ 时，直线给定投入后销量的条件均值。"),
     ),
     section("core", "Error versus residual", "一个是模型里的偏离，一个可以从样本计算", "",
       p("**Error** $\\varepsilon_i$ 是真实观测离未知均值线的距离。**Residual** $e_i=y_i-\\hat y_i$ 量的是离估出来的线的距离。后者因经过拟合，满足和为零等关系，可用其形状检查模型的误差假设。"),
     ),
     section("reasoning", "Which assumption is used where?", "为什么有些假设到推断才出现", "",
-      p("条件均值线性决定模型平均形状。误差独立且方差一致时，常用公式可以估斜率的标准误。正态误差使经典小样本 t 推断精确。残差弯曲提示均值模型缺项，漏斗提示方差不稳定，连续同号提示可能相关。检查发现问题时，应重新考虑所用误差公式或模型。"),
+      p("条件均值线性决定模型平均形状。误差独立且方差一致时，常用公式可以估斜率的标准误。误差若还服从 normal distribution，经典小样本 t inference 才有这里给出的精确依据。残差弯曲提示均值模型缺项，漏斗提示方差不稳定，按观测时间排列后，连续很多个 residual 同号，提示误差可能相关。检查发现问题时，应重新考虑所用误差公式或模型。"),
     ),
     section("example", "Use the fitted line to understand an uncertainty calculation", "区分平均销量的误差与新一周的误差", "",
       p("三点拟合线为 $\\hat y=1.5x$，在 $x_*=2$ 处拟合均值是 3。以同方差独立模型为例，$s_e\\sqrt{1/n+(x_*-\\bar x)^2/S_{xx}}$ 估计平均响应的标准误。这里 $x_*=\\bar x=2$，得 $1.225/\\sqrt3\\approx.707$。预测一条新销量记录时，平方根中还要加 1，因新一周自身会波动，得到约 $1.414$。只有三点且自由度为 1，实际推断很不稳定。"),
