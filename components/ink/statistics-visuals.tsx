@@ -88,12 +88,12 @@ function CoverageVisual() {
   return (
     <figure className="concept-figure statistics-figure">
       <figcaption>区间随样本走，总体均值留在原处</figcaption>
-      <p className="statistics-note">沿用电池的例子。每组独立抽 {sampleSize} 颗，单颗续航服从正态分布，标准差为 {batterySD} 小时。虚线是模拟中设定的总体均值 {batteryMean} 小时。</p>
+      <p className="statistics-note">竖线是模拟设定的真实均值 {batteryMean}。每行用一份样本计算：圆点是该样本的均值，横线是区间。横线碰到竖线，就算覆盖一次。模拟从标准差为 {batterySD} 的正态总体独立抽样，每份有 {sampleSize} 个观测。</p>
       <div className="visual-switch" role="group" aria-label="置信水平">
         {coverageLevels.map(option => <button key={option.level} type="button" aria-pressed={selected.level === option.level} onClick={() => setSelected(option)}>{option.level}%</button>)}
       </div>
       <svg viewBox="0 0 420 242" role="img" aria-label={"最近 " + intervalBatchSize + " 个置信区间，" + displayed.filter(row => !row.covers).length + " 个没有覆盖总体均值。"}>
-        <text x="210" y="17" textAnchor="middle" className="statistics-label">总体均值 {batteryMean} 小时</text>
+        <text x="210" y="17" textAnchor="middle" className="statistics-label">Population mean = {batteryMean}</text>
         <path className="statistics-guide" d="M210 27V210" />
         {displayed.map((row, i) => {
           const y = 36 + i * 22;

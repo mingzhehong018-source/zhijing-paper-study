@@ -19,11 +19,11 @@ const introductions: Record<string,string> = {
   "stats-week-7":"均匀模型用相同长度换相同面积。正态模型先用标准差换刻度，再沿同一条标准曲线读面积。",
   "stats-week-8":"先用概率要求反推规格阈值，再看等待模型。指数尾概率从泊松的零次事件得来，剩余等待如何分布取决于到达风险是否恒定。",
   "stats-week-9":"只测了 64 颗电池，怎么说整条线的平均续航？先看每次重抽、重新算出的 sample mean 会怎么变。这个 sampling distribution 给下一步的 confidence interval 提供依据。",
-  "stats-week-9-intervals":"抽了 64 颗电池，平均续航 51 小时。这个数字能告诉工厂多少？四篇沿着同一条生产线走：先理解一个范围是怎么来的，再分别估平均时长和未达标比例，最后算下一次该抽多少颗。",
-  "stats-confidence":"从一批电池的 51 小时出发，构造一条区间，再解释 95% 在重复抽样时指什么。",
-  "stats-ci-mean":"沿用 64 颗电池。已知或需要估计单颗续航的波动时，分别该给 51 小时留多宽？",
-  "stats-ci-proportion":"把同一条生产线的问题改成「有多少电池不达标」。保留估计值加减半宽，换算比例的波动。",
-  "stats-sample-size":"上次半宽 1.96 小时，下次想缩到 1 小时。从目标反推 sample size。",
+  "stats-week-9-intervals":"这一组讲怎样用样本估计未知的总体参数。先解释区间和 95% 的含义，再算均值与比例的区间，最后从想要的精度倒推样本量。",
+  "stats-confidence":"从样本估计的波动出发，弄清区间为什么这样画、95% 量的是谁。",
+  "stats-ci-mean":"估计总体均值时，弄清已知或未知总体标准差分别应怎样计算半宽。",
+  "stats-ci-proportion":"估计总体比例时，用样本占比作中心，再从计数的波动推出半宽。",
+  "stats-sample-size":"抽样还没开始时，怎样从允许的半宽算出至少需要多少观测。",
   "stats-week-10":"一家店有几周的广告费和销量。回到下一周，给定广告费，平均大概卖多少？用同一组三个点走完选线、预测、评价拟合和检查假设。",
 };
 const chapterDefinitions: Record<string, { title: string; text: string }> = {

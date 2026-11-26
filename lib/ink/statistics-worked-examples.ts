@@ -388,34 +388,34 @@ export const statisticsWorkedExamples: Readonly<Record<string, WorkedExample>> =
   },
   confidence: {
     title: "Two samples, two intervals, one fixed mean",
-    prompt: "A battery process has a normal lifetime distribution. Each independent sample mean has standard error 1 hour. Two samples give means of 51 and 47.5 hours. Build both 95% intervals and see which covers a true mean of 50 hours.",
+    prompt: "Sample means are normally distributed with known standard error 1. Two observed sample means are 51 and 47.5. Construct their 95% intervals. Which covers the true mean if it is 50?",
     steps: [
-      "在这个模型设定下，95% **margin of error** 约为 $1.96(1)=1.96$ 小时。围绕每次抽到的中心加减它，分别得 $[49.04,52.96]$ 和 $[45.54,49.46]$。",
-      "若真实均值为 50，第一条区间盖住它，第二条没有。两条只用来展示什么叫 **coverage**。95% **confidence level** 描述同一方法长期重复时的覆盖频率。",
+      "同一方法的半宽都是 $1.96(1)=1.96$。围绕两个样本均值分别加减，得 $[49.04,52.96]$ 和 $[45.54,49.46]$。",
+      "从第一个区间能找到 50，第二个找不到。第一份样本的均值离 50 差 1，第二份差 2.5。是否小于等于半宽，正好决定了是否覆盖。",
     ],
   },
   "ci-mean": {
-    title: "Use a t interval when the population SD is unknown",
-    prompt: "From a normal production process, independently sample 16 batteries. Their mean lifetime is 50 hours and sample SD is 6 hours. The population SD is unknown. Find a 95% confidence interval for the population mean.",
+    title: "Estimate a mean when the population SD is unknown",
+    prompt: "An independent sample of size 16 from a normal population gives $\\bar x=50$ and $s=6$. The population SD is unknown. Find a 95% confidence interval for the population mean.",
     steps: [
-      "目标是 **population mean**。分母用样本估出的 $s=6$，所以选 **t interval**，自由度为 $16-1=15$。双侧 95% 对应 $t_{0.975,15}\\approx2.131$。",
-      "Estimated standard error 为 $6/\\sqrt{16}=1.5$ 小时。半宽为 $2.131(1.5)\\approx3.20$ 小时，因此区间约为 $[46.80,53.20]$ 小时。",
+      "我们用 $s$ 估计总体标准差，因此选 **t interval**。自由度为 15，双侧 95% 的临界值约为 2.131。",
+      "中心是 50，estimated standard error 是 $6/\\sqrt{16}=1.5$，所以半宽约为 $2.131(1.5)\\approx3.197$。两端是 $50\\pm3.197$，约得 $[46.80,53.20]$。",
     ],
   },
   "ci-proportion": {
-    title: "Estimate a line’s failure share",
-    prompt: "A representative sample of 100 independent battery tests finds that 20 fall below 44 hours. Use the classroom normal approximation to estimate the population proportion below 44 hours with a 95% interval.",
+    title: "Estimate a population proportion from 20 out of 100",
+    prompt: "In 100 independent Bernoulli trials with the same unknown success probability, there are 20 successes. Find a 95% Wald interval for the success probability.",
     steps: [
-      "**Sample proportion** 为 $\\hat p=20/100=0.20$。两类计数是 20 和 80，符合课堂各至少 10 的参考条件。",
-      "**Estimated standard error** 为 $\\sqrt{0.20(0.80)/100}=0.04$。用 **Wald interval** 得 $0.20\\pm1.96(0.04)=[0.1216,0.2784]$，约为 12.2% 至 27.8%。",
+      "**Sample proportion** 为 $\\hat p=20/100=0.20$。成功和失败各至少 10 次，可以按课程的正态近似计算。",
+      "把 0.20 代进波动公式，得 $\\sqrt{0.20(0.80)/100}=0.04$。两边各放 $1.96(0.04)=0.0784$，得 $[0.1216,0.2784]$。",
     ],
   },
   "sample-size": {
-    title: "Plan a tighter quality check",
-    prompt: "Assume independent normal battery lifetimes with population SD 8 hours. How many must be sampled for a 95% z interval for the mean with a margin of error at most 1 hour? What if the margin target becomes 0.5 hours?",
+    title: "Find the minimum n for a chosen half-width",
+    prompt: "Plan a 95% z interval for a normal population mean. Observations are independent and the population SD is 8. Find the minimum sample size for a half-width of at most 1, then repeat for 0.5.",
     steps: [
-      "要求 **margin of error** $1.96(8/\\sqrt n)\\le1$。移项平方得 $n\\ge245.8624$，取最小合格整数 **246**。向下取整会让半宽超过目标。",
-      "半宽目标从 1 减到 0.5，$n$ 的下限乘四，得 $n\\ge983.4496$，所以最少 **984** 颗。对未取整的下限做运算，最后才取整。",
+      "用 $z=1.96$，要求 $1.96(8/\\sqrt n)\\le1$。于是 $n\\ge245.8624$。检查边界：245 时半宽约为 1.0018，246 时约为 0.9997，所以最少要 **246** 个观测。",
+      "目标减半到 0.5，右侧的样本量下限变成原来的四倍，得到 $n\\ge983.4496$。最后再向上取整，最少要 **984** 个观测。",
     ],
   },
 

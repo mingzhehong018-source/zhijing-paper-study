@@ -7,7 +7,7 @@ import {
   type IntervalSize, type NormalRegion,
 } from "@/lib/ink/inference-models";
 import {
-  batterySD, residualExample, residualScenarios, type ResidualScenario,
+  batterySD, coverageLevels, residualExample, residualScenarios, type ResidualScenario,
 } from "@/lib/ink/statistics-models";
 
 const regionLabels: Record<NormalRegion, string> = {
@@ -96,25 +96,23 @@ export function NormalAreaVisual({ inverse }: { inverse: boolean }) {
 const intervalX = (weight: number) => 227 + (weight - referenceSampleMean) * 12;
 const intervalRows = [{ key: "z", y: 46, label: "z · 已知 σ" }, { key: "t", y: 89, label: "t · 使用 s" }] as const;
 
-export function MeanIntervalVisual({ planning }: { planning: boolean }) {
+export function MeanIntervalVisual() {
   const [size, setSize] = useState<IntervalSize>(64);
-  const [targetMargin, setTargetMargin] = useState(1);
   const intervals = compareMeanIntervals(size);
-  const rows = planning ? intervalRows.slice(0, 1) : intervalRows;
 
   return (
     <figure className="concept-figure statistics-figure">
-      <figcaption>{planning ? "样本量加到四倍时，区间能收窄多少？" : "标准误一样，小样本的 t 区间为什么更宽？"}</figcaption>
-      <p className="statistics-note">用 {referenceSampleMean} 小时作固定中心，单颗续航的 population standard deviation 为 {batterySD} 小时。{!planning && <>为比较 critical values，这里也令 sample standard deviation 等于 {batterySD} 小时。</>}</p>
+      <figcaption>Same standard error, two critical values</figcaption>
+      <p className="statistics-note">两条线的中心都设为 {referenceSampleMean}。为了只比较 critical values，让 z 区间使用的 σ 和 t 区间使用的 s 都等于 {batterySD}。试着换一个 n，比较两条线各自的半宽。</p>
       <div className="visual-switch" role="group" aria-label="均值区间样本量">
         {intervalSizes.map(n => (
-          <button type="button" key={n} aria-pressed={size === n} onClick={() => setSize(n)}>{n} 颗</button>
+          <button type="button" key={n} aria-pressed={size === n} onClick={() => setSize(n)}>n = {n}</button>
         ))}
       </div>
-      <svg viewBox="0 0 455 144" role="img" aria-label={"样本量 " + size + "，95% z 区间半宽 " + numberText(intervals.z) + " 小时" + (planning ? "。" : "，t 区间半宽 " + numberText(intervals.t) + " 小时。")}>
+      <svg viewBox="0 0 455 144" role="img" aria-label={"样本量 " + size + "，95% z 区间半宽 " + numberText(intervals.z) + " 个单位，t 区间半宽 " + numberText(intervals.t) + " 个单位。"}>
         <path className="statistics-guide" d="M227 14V113" />
         <path className="statistics-axis" d="M54 114H400" />
-        {rows.map(({ key, y, label }) => (
+        {intervalRows.map(({ key, y, label }) => (
           <g key={key} className={"statistics-interval-" + key}>
             <text x="48" y={y + 4} textAnchor="end">{label[0]}</text>
             <line x1={intervalX(referenceSampleMean - intervals[key])} x2={intervalX(referenceSampleMean + intervals[key])} y1={y} y2={y} />
@@ -124,25 +122,38 @@ export function MeanIntervalVisual({ planning }: { planning: boolean }) {
         {[-12, -6, 0, 6, 12].map(tick => (
           <text key={tick} x={intervalX(referenceSampleMean + tick)} y="133" textAnchor="middle">{referenceSampleMean + tick}</text>
         ))}
-        <text x="414" y="133">小时</text>
+        <text x="414" y="133">单位</text>
       </svg>
       <dl className="distribution-setup interval-readings">
-        {rows.map(({ key, label }) => (
-          <div key={key}><dt>{label}</dt><dd>半宽 {numberText(intervals[key])} 小时</dd></div>
+        {intervalRows.map(({ key, label }) => (
+          <div key={key}><dt>{label}</dt><dd>半宽 {numberText(intervals[key])} 个单位</dd></div>
         ))}
       </dl>
-      <p className="statistics-note">此时标准误是 {numberText(intervals.se)} 小时。把样本量乘以四，标准误就减半。{!planning && "样本量增大时，t critical value 也逐渐接近 z critical value。"}</p>
-      {planning && (
-        <>
-          <label className="visual-range">
-            允许的误差半宽
-            <input aria-label="允许的误差半宽" type="range" min=".5" max="2" step=".1" value={targetMargin}
-              onChange={event => setTargetMargin(Number(event.target.value))} />
-            <span>{targetMargin.toFixed(1)} 小时</span>
-          </label>
-          <output className="statistics-reading">已知 σ 时达到目标所需的样本量<span>至少 {samplesForMargin(targetMargin)} 颗</span></output>
-        </>
-      )}
+      <p className="statistics-note">两条线的 standard error 都是 {numberText(intervals.se)}。样本量增大时，t critical value 逐渐接近 z critical value，两条区间的长度也更接近。</p>
+    </figure>
+  );
+}
+
+export function SamplePlanningVisual() {
+  const [targetMargin, setTargetMargin] = useState(1);
+  const required = samplesForMargin(targetMargin);
+  const cutoff = coverageLevels[1].critical;
+  const margin = (n: number) => (cutoff * batterySD / Math.sqrt(n)).toFixed(5);
+
+  return (
+    <figure className="concept-figure statistics-figure">
+      <figcaption>Sample size for a target margin</figcaption>
+      <p className="statistics-note">本例固定 95% confidence level 和总体标准差 σ = {batterySD}。选择允许的半宽 E，再看需要多少观测。</p>
+      <label className="visual-range">
+        目标半宽 E
+        <input type="range" min=".5" max="2" step=".1" value={targetMargin}
+          onChange={event => setTargetMargin(Number(event.target.value))} />
+        <span>{targetMargin.toFixed(1)} 个单位</span>
+      </label>
+      <output className="statistics-reading">
+        <span>最少 {required} 个观测</span>
+        <span>n = {required} 时半宽 {margin(required)}，达到目标。n = {required - 1} 时半宽 {margin(required - 1)}，仍超出目标。</span>
+      </output>
     </figure>
   );
 }
