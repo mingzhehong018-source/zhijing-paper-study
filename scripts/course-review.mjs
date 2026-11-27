@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { load } from './load-course-module.mjs';
+import { hasPassage, reasoningReviewErrors } from './course-reasoning-review.mjs';
 
 const { deepLessons } = load('lib/ink/lessons.ts');
 const { findKnowledge, courseFor } = load('lib/ink/content.ts');
@@ -43,13 +44,7 @@ function reviewErrors(record, page, version) {
     const review = record[role];
     if (!['pass', 'return'].includes(review?.decision)) errors.push(role + ' 缺少决定');
     for (const field of fields) if (!review?.[field]?.trim?.()) errors.push(role + ' 缺少 ' + field);
-    const section = page.lesson.sections.find(s => s.id === review?.section);
-    const passages = section ? [section.summary, ...section.blocks.flatMap(b => Object.values(b))].flat(Infinity) : [];
-    function contains(value) {
-      if (typeof value === 'string') return value.includes(review.quote);
-      return value && typeof value === 'object' && Object.values(value).some(contains);
-    }
-    if (!review?.quote?.trim?.() || !passages.some(contains)) errors.push(role + ' 引文在指定正文段落中找不到');
+    if (!hasPassage(page, review)) errors.push(role + ' 引文在指定正文段落中找不到');
     if (review?.decision === 'return' && !review.fix?.trim?.()) errors.push(role + ' 缺少返修内容');
   }
   if (!['editor-simulation', 'independent-simulation', 'student'].includes(record.reader?.mode)) errors.push('试读来源未区分');
@@ -86,6 +81,9 @@ if (action === 'snapshot') {
     let state = '待复核';
     if (record) {
       const errors = reviewErrors(record, page, versions[key]);
+      if (!original || record.protocol !== undefined) {
+        errors.push(...reasoningReviewErrors(record, page));
+      }
       issues.push(...errors.map(error => key + ' ' + error));
       state = errors.length ? '证据无效' : record.math.decision === 'pass' && record.reader.decision === 'pass' ? '已审' : '退回';
     }
