@@ -355,27 +355,30 @@ export const statisticsWorkedExamples: Readonly<Record<string, WorkedExample>> =
 
   // Week 9
   sampling: {
-    title: "List all means of two draws",
-    prompt: "A battery lasts 40 or 60 hours with equal probabilities. Draw two batteries independently. Find the sampling distribution of their mean.",
+    title: "A mean can be common even when its paths are unequal",
+    prompt: "A measurement yields 0 with probability 0.75 and 4 with probability 0.25. Take two independent observations. Find the sampling distribution of their mean.",
     steps: [
-      "四组有序样本 $(40,40),(40,60),(60,40),(60,60)$ 各有概率 $1/4$，对应的 sample means 是 40、50、50、60。",
-      "合并同一 mean 的路径，得到 $P(\\bar X=40)=1/4$、$P(\\bar X=50)=1/2$、$P(\\bar X=60)=1/4$。这条 **sampling distribution** 的每个值来自一整组，50 可以是均值，即使没有单颗电池续航正好 50。",
+      "**List the ordered samples.** $(0,0)$ 的概率是 $0.75^2=0.5625$，均值为 0。$(4,4)$ 的概率是 $0.25^2=0.0625$，均值为 4。",
+      "**Combine equal means.** $(0,4)$ 和 $(4,0)$ 都给均值 2，各有 $0.75(0.25)=0.1875$ 的概率。四条路径并非等概率，先乘出各路径，再相加。",
+      "**Report the distribution.** $P(\\bar X=0)=0.5625$，$P(\\bar X=2)=0.375$，$P(\\bar X=4)=0.0625$。三项合计为 1。",
     ],
   },
   "sample-mean": {
-    title: "Compare one battery with a batch average",
-    prompt: "Battery life has a population SD of 8 hours. For independent samples of size 16 and 64, find the standard error of the sample mean.",
+    title: "Use the same cutoff for one value and for an average",
+    prompt: "Individual measurements are normally distributed with mean 20 and SD 6 minutes. Find the probability that one measurement exceeds 22 minutes and the probability that the mean of 36 independent measurements exceeds 22 minutes.",
     steps: [
-      "8 小时衡量单颗的波动。独立样本取平均后，**standard error** 为 $\\sigma/\\sqrt n$。抽 16 颗时是 $8/4=2$ 小时。",
-      "抽 64 颗时是 $8/8=1$ 小时。样本量变成四倍，平均值在不同样本之间的波动尺度减半。",
+      "**Identify the two variables.** 两种分布都以 20 分钟为中心。单个 $X$ 的 SD 为 6 分钟，组均值 $\\bar X$ 的 SE 为 $6/\\sqrt{36}=1$ 分钟。由于总体正态，这里的均值分布也精确正态。",
+      "**Standardise separately.** 对个体，22 高出均值 $(22-20)/6=1/3$ 个 SD，右尾 $1-\\Phi(1/3)\\approx0.3694$。对组均值，22 高出 $(22-20)/1=2$ 个 SE，右尾 $1-\\Phi(2)\\approx0.0228$。",
+      "**Interpret the difference.** 同一个 22 分钟离两条分布的中心一样远，但在更窄的均值分布里，这个门槛落在更远的右尾。",
     ],
   },
   clt: {
-    title: "Approximate a right tail for an average",
-    prompt: "Independent waiting times share a skewed distribution with mean 5 and SD 4 minutes. For 100 waits, approximate the chance that their sample mean exceeds 5.8 minutes.",
+    title: "Approximate a range for an average cost",
+    prompt: "Independent costs share a right-skewed distribution with mean £50 and SD £18. For a sample of 81 costs, use a normal approximation to estimate the probability that the sample mean lies between £48 and £54.",
     steps: [
-      "这里对 100 次的 **sample mean** 做近似。均值以 5 为中心，standard error 是 $4/\\sqrt{100}=0.4$ 分钟。",
-      "阈值高于中心 $(5.8-5)/0.4=2$ 个 standard errors。由 **Central Limit Theorem**，右尾概率近似为 $1-\\Phi(2)\\approx0.0228$。精度取决于原分布形状及样本量。",
+      "**Find the sampling scale.** 组均值的期望是 £50，SE 为 $18/\\sqrt{81}=2$ 英镑。总体右偏，这里用 CLT 近似均值分布。",
+      "**Convert both cutoffs.** 左端的 z 值是 $(48-50)/2=-1$，右端是 $(54-50)/2=2$。",
+      "**Read the area between them.** 所求概率约为 $\\Phi(2)-\\Phi(-1)\\approx0.8186$。重复抽 81 项时，组均值落在这个区间的比例约为 82%，近似精度仍取决于原分布。",
     ],
   },
   "sample-proportion": {
@@ -387,19 +390,21 @@ export const statisticsWorkedExamples: Readonly<Record<string, WorkedExample>> =
     ],
   },
   confidence: {
-    title: "Two samples, two intervals, one fixed mean",
-    prompt: "Sample means are normally distributed with known standard error 1. Two observed sample means are 51 and 47.5. Construct their 95% intervals. Which covers the true mean if it is 50?",
+    title: "Two intervals from the same procedure",
+    prompt: "A normal sampling model for the mean has known standard error 2. Two independent samples give means of 20 and 24. Construct a central 90% confidence interval from each. In a simulation where the true mean is 20, determine which interval covers it.",
     steps: [
-      "同一方法的半宽都是 $1.96(1)=1.96$。围绕两个样本均值分别加减，得 $[49.04,52.96]$ 和 $[45.54,49.46]$。",
-      "从第一个区间能找到 50，第二个找不到。第一份样本的均值离 50 差 1，第二份差 2.5。是否小于等于半宽，正好决定了是否覆盖。",
+      "**Find the margin.** 双侧 90% 留两端各 5%，所以 $z_{0.95}\\approx1.645$。同一规则的半宽都是 $1.645(2)=3.29$。",
+      "**Change the centre with the data.** 第一组得到 $[16.71,23.29]$，第二组得到 $[20.71,27.29]$。计算两个区间时只用样本均值、标准误和临界值。",
+      "**Check coverage in the simulation.** 真值 20 只落在第一个区间。第二个中心偏离 4，超过半宽 3.29。实际使用中真值通常未知，单凭观测无法给每条区间标上覆盖或漏掉。",
     ],
   },
   "ci-mean": {
-    title: "Estimate a mean when the population SD is unknown",
-    prompt: "An independent sample of size 16 from a normal population gives $\\bar x=50$ and $s=6$. The population SD is unknown. Find a 95% confidence interval for the population mean.",
+    title: "Same reported SD, different sources",
+    prompt: "An independent random sample of 16 measurements from a normal population has mean 20 minutes. Construct a 95% confidence interval for the population mean (a) if the population SD is known to be 6 minutes, and (b) if the population SD is unknown and the sample SD is 6 minutes.",
     steps: [
-      "我们用 $s$ 估计总体标准差，因此选 **t interval**。自由度为 15，双侧 95% 的临界值约为 2.131。",
-      "中心是 50，estimated standard error 是 $6/\\sqrt{16}=1.5$，所以半宽约为 $2.131(1.5)\\approx3.197$。两端是 $50\\pm3.197$，约得 $[46.80,53.20]$。",
+      "**Case (a): use the z interval.** 已知 $\\sigma=6$，SE 是 $6/\\sqrt{16}=1.5$ 分钟。用 1.96 得到半宽 2.94，区间为 $[17.06,22.94]$ 分钟。",
+      "**Case (b): use the t interval.** 用 $s=6$ 估计 $\\sigma$，estimated SE 数值也是 1.5 分钟。因正态独立抽样且 $df=15$，取 $t_{0.975,15}\\approx2.13145$，半宽约 3.197，区间为 $[16.80,23.20]$ 分钟。",
+      "**Interpret the width.** 两个分母给的数值刚好相同。这次宽度差来自 t 为估计波动尺度而使用更大的临界值。两个区间的目标都是总体平均时间。",
     ],
   },
   "ci-proportion": {

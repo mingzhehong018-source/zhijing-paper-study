@@ -1,0 +1,93 @@
+{
+  "id": "stats-clt",
+  "version": "120ea5f3d957f9d81e7a43ea59fe7dff08b1529b15b92aa1529959575dcaab34",
+  "protocol": 2,
+  "source": "Week9_Lecture_Notes.pdf，PDF pp. 21–25。CLT、形状与尺度、正态近似边界；指数例和罕见事件为编辑补证。",
+  "goal": "说出 CLT 应用的对象和条件，区分精确正态和近似，并用 SE 算概率。",
+  "prerequisites": "知道 sampling distribution、SE、标准正态左尾概率。",
+  "reasoning": "发生变化的是均值分布 → 以同一尺度接到正态面积 → 区分精确模型和近似质量",
+  "examplePurpose": "独立右偏处理成本，直接查正态表计算组平均区间概率。",
+  "plan": {
+    "entryKnowledge": "知道 sampling distribution、SE、标准正态左尾概率。",
+    "learningOutcome": "说出 CLT 应用的对象和条件，区分精确正态和近似，并用 SE 算概率。",
+    "openingQuestion": "为什么原始等待时间仍右偏，而许多独立等待的平均能用正态近似？",
+    "approach": "用指数等待对照单个和平均的尾概率，再用罕见 Bernoulli 展示没有固定样本量门槛。",
+    "moves": [
+      {
+        "id": "object",
+        "probe": "换 n 以后，哪条分布缩窄、哪条仍保持原形？",
+        "from": "原总体及不同大小的样本",
+        "to": "发生变化的是均值分布",
+        "because": "每个均值从独立样本计算"
+      },
+      {
+        "id": "standardise",
+        "probe": "分母为什么要用 SE，近似的对象是哪一个概率？",
+        "from": "以 μ 为中心的均值差",
+        "to": "以同一尺度接到正态面积",
+        "because": "按均值自己的标准差标准化"
+      },
+      {
+        "id": "scope",
+        "probe": "何时可以精确用正态，查到 n≥30 就够了吗？",
+        "from": "已知总体形状与抽样条件",
+        "to": "区分精确模型和近似质量",
+        "because": "正态封闭性与 CLT 的适用范围不同"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "standardise",
+    "quote": "再除以它自己的 standard error",
+    "check": "用指数和的 Gamma 分布独立复算平均等待的精确尾概率，再与正态 CDF 比较。重新计算例题两端标准化。",
+    "result": "指数例单次尾为 30.12%、均值精确 2.79%、正态近似 2.28%；成本例 z 分别为 −1、2，差为 0.81859。",
+    "keyAssumption": "i.i.d.、有限正方差是此定理形式的条件；观察对象是按均值 SE 标准化后的误差。",
+    "boundaryCheck": "罕见 Bernoulli 在 n=100 时有 90.48% 的均值恰好为零。即使 CLT 的渐近条件满足，有限 n 的近似仍可能很差。"
+  },
+  "reader": {
+    "decision": "pass",
+    "mode": "editor-simulation",
+    "section": "standardise",
+    "quote": "对每个固定阈值",
+    "question": "为什么原始等待时间仍右偏，而许多独立等待的平均能用正态近似？",
+    "answer": "独立抽样的标准化均值按 CLT 走向正态。个体的分布保持原样，样本均值的宽度由 SE 决定。",
+    "openingAnswer": "独立抽样的标准化均值按 CLT 走向正态。个体的分布保持原样，样本均值的宽度由 SE 决定。",
+    "openingEvidence": {
+      "section": "standardise",
+      "quote": "对每个固定阈值"
+    },
+    "moves": [
+      {
+        "id": "object",
+        "section": "object",
+        "quote": "单次等待的分布未动",
+        "explanation": "换 n 只是换每组含几个观测，个体模型不变。组均值继续围在 μ 周围，但跨组的波动减小。"
+      },
+      {
+        "id": "standardise",
+        "section": "standardise",
+        "quote": "对每个固定阈值",
+        "explanation": "不同组大小的 SE 不同，先把原单位的误差除以自己的 SE，才可以用同一个标准正态左尾函数读概率。"
+      },
+      {
+        "id": "scope",
+        "section": "scope",
+        "quote": "对任意 $n$ 都可以精确算",
+        "explanation": "独立正态变量的平均仍是正态。右偏总体按 CLT 只能近似，罕见事件例显示再大的常用门槛也要结合总体形状。"
+      }
+    ],
+    "transfer": {
+      "move": "scope",
+      "changed": "把稀有事件概率改为 0.0001，样本量增加到 200。",
+      "section": "scope",
+      "quote": "均值恰好是 0 的概率为"
+    },
+    "variation": "若 X 为取 1 的概率只有 0.0001 的 Bernoulli，n=200 时 P(均值=0) 有多大？30 条规则可信吗？",
+    "variationAnswer": "每条独立记录都为零才有组均值 0，因此概率为 0.9999^200≈98.02%。这个均值分布几乎把所有质量都压在一点上，200 仍不能以通常的正态近似精度推断。"
+  },
+  "comparison": {
+    "baseline": "061c3b494b112df336d2f088b59807cb182bd858af3151973db62695922acffa",
+    "firstGap": "原稿有定理与双尾条件，图和正文未引导比较精确与近似尾概率，n≥30 何时失败缺少可以演算的证据。"
+  }
+}

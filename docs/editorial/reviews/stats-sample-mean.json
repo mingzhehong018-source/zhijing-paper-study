@@ -1,0 +1,93 @@
+{
+  "id": "stats-sample-mean",
+  "version": "59b0f1fb9d33f037e0db810639332f92cfaf2f09c6f54f54a59ed045838c0f13",
+  "protocol": 2,
+  "source": "Week9_Lecture_Notes.pdf，PDF pp. 12–20。均值、方差、SE、精确正态与 σ/s 的区分。",
+  "goal": "从均值和方差分别推出样本均值的中心和波动，识别 σ、s 与 SE。",
+  "prerequisites": "会算平均，知道抽样分布是每组给一个统计量；方差用于衡量波动。",
+  "reasoning": "均值期望仍为 μ → 均值方差为 σ²/n → 得到均值 SE 的估计",
+  "examplePurpose": "由同一个正态总体求单个观测与 36 个独立观测的均值的右尾，解释分母差异。",
+  "plan": {
+    "entryKnowledge": "会算平均，知道抽样分布是每组给一个统计量；方差用于衡量波动。",
+    "learningOutcome": "从均值和方差分别推出样本均值的中心和波动，识别 σ、s 与 SE。",
+    "openingQuestion": "独立观测平均后怎样在保留中心的同时减少波动，为什么不是除以 n？",
+    "approach": "先写权重与单位，再拆开总和的方差与除以 n 的缩放。用同值复制反例显出独立性的用途。",
+    "moves": [
+      {
+        "id": "centre",
+        "probe": "为什么中心不因分组而变化？",
+        "from": "每个观测期望相同",
+        "to": "均值期望仍为 μ",
+        "because": "期望线性"
+      },
+      {
+        "id": "scale",
+        "probe": "标准误为什么按根号缩小，独立用在哪？",
+        "from": "独立观测的总和",
+        "to": "均值方差为 σ²/n",
+        "because": "相加去交叉项再缩放平方"
+      },
+      {
+        "id": "sd",
+        "probe": "已经有 s 时，s 与 s/√n 分别在估计谁？",
+        "from": "估计个体 SD",
+        "to": "得到均值 SE 的估计",
+        "because": "取平均的尺度来自抽样规则"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "scale",
+    "quote": "偏差缩小到原来的",
+    "check": "用期望线性性重新得到中心。展开总和二阶中心矩，再除以 n²。另用标准正态的 survival function 核对例题。",
+    "result": "样本均值期望为 μ，方差为 σ²/n；单次右尾 0.36944，36 项均值右尾 0.02275。",
+    "keyAssumption": "各项均值相同确定中心，独立令成对协方差为 0。",
+    "boundaryCheck": "若重复复制一个值，则平均仍是该值，SE 为 σ；两项协方差为 σ²/2 时，SE 为 √3σ/2，而非 σ/√2。"
+  },
+  "reader": {
+    "decision": "pass",
+    "mode": "editor-simulation",
+    "section": "scale",
+    "quote": "独立使每一对的 covariance 为零",
+    "question": "独立观测平均后怎样在保留中心的同时减少波动，为什么不是除以 n？",
+    "answer": "均值中心由期望的线性性保留。平均的方差因为除以 n 同时平方缩放，而标准误还要开平方。",
+    "openingAnswer": "均值中心由期望的线性性保留。平均的方差因为除以 n 同时平方缩放，而标准误还要开平方。",
+    "openingEvidence": {
+      "section": "scale",
+      "quote": "独立使每一对的 covariance 为零"
+    },
+    "moves": [
+      {
+        "id": "centre",
+        "section": "centre",
+        "quote": "可以先分别取期望，再求平均",
+        "explanation": "平均 n 个相同的期望仍是 μ。单份样本的均值可以偏离这个中心。"
+      },
+      {
+        "id": "scale",
+        "section": "scale",
+        "quote": "独立使每一对的 covariance 为零",
+        "explanation": "独立使总和方差只有 n 个单项；从总和变为均值后缩小 n² 倍，方差再开方才有根号 n。"
+      },
+      {
+        "id": "sd",
+        "section": "choose",
+        "quote": "用当前样本的",
+        "explanation": "s 从组内数据估个体 SD，s/√n 把它换成均值跨组波动的估计量。换组可以得到不同估计。"
+      }
+    ],
+    "transfer": {
+      "move": "scale",
+      "changed": "从独立改为同均值、同方差且两项有正协方差。",
+      "section": "scale",
+      "quote": "方差公式中的交叉项必须保留"
+    },
+    "variation": "把样本改成两个方差相同、协方差为 σ²/2 的观测。均值的期望和标准误将如何变化？",
+    "variationAnswer": "期望线性，中心保持 μ。加总方差为 σ²+σ²+2(σ²/2)=3σ²，除以 4 再开方得 √3σ/2。"
+  },
+  "comparison": {
+    "baseline": "95e4fd08136debd2a67389f2bf9cb3209074af3f53cc4d7e63b97f622ab44f70",
+    "firstGap": "原稿已有方差推导，但辨认 三个 SD/SE 符号的位置在代入例子之后，依赖条件只给了口头提醒。"
+  }
+}
