@@ -26,8 +26,8 @@ export function StudyPage({selected,fromTrail=false}:{selected:string;fromTrail?
  </article>{["concept","theorem","method"].includes(n.kind)?<ReadingNavigation selected={selected}/>:<nav className="page-neighbours" aria-label="相邻知识点">{previous?<a href={`/study?concept=${previous.id}`}><span>上一个知识点</span><strong>{previous.title}</strong></a>:<span/>}{next?<a href={`/study?concept=${next.id}`}><span>下一个知识点</span><strong>{next.title}</strong></a>:<a href={`/?concept=${courseFor(selected).root.id}`}><span>继续探索</span><strong>{courseFor(selected).root.title}</strong></a>}</nav>}
  </main>
 }
-export function PracticePage({selected}:{selected:string}){
- if(courseFor(selected).code==="MTH113")return <Suspense fallback={<main className="paper-page" aria-busy="true">正在展开应试练习…</main>}><ProbabilityPractice selected={selected}/></Suspense>;
+export function PracticePage({selected,review}:{selected:string;review:boolean}){
+ if(courseFor(selected).code==="MTH113")return <Suspense fallback={<main className="paper-page" aria-busy="true">正在展开应试练习…</main>}><ProbabilityPractice selected={selected} review={review}/></Suspense>;
  return <ExamplePractice selected={selected}/>;
 }
 function ExamplePractice({selected}:{selected:string}){

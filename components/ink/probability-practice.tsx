@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { examMethods, examWeeks } from "@/lib/ink/mth113-exam";
 import { MathText } from "./math-text";
+import ExamReview from "./exam-review";
 import "./probability-practice.css";
 
 const practiceWeeks = examWeeks.map(({ week, title, questions }) => ({
@@ -17,7 +18,34 @@ const practiceWeeks = examWeeks.map(({ week, title, questions }) => ({
 }));
 const practiceQuestions = practiceWeeks.flatMap(week => week.questions);
 
-export default function ProbabilityPractice({ selected }: { selected: string }) {
+export default function ProbabilityPractice({ selected, review }: { selected: string; review: boolean }) {
+  const practiceHref = "/practice?concept=" + encodeURIComponent(selected);
+
+  return (
+    <main className="paper-page deep-study-page exam-workbook" lang="en">
+      <div className="paper-topline">
+        <a className="back-link" href={"/?concept=" + encodeURIComponent(selected)}>Course map</a>
+        <span>MTH113 / Probability and Statistics</span>
+      </div>
+      <article className="deep-article exam-leaf" aria-labelledby="practice-title">
+        <header className="deep-heading" id="practice-top">
+          <h1 id="practice-title">{review ? "Exam Review" : "Practice Workbook"}</h1>
+        </header>
+        <nav className="exam-modes" aria-label="Exam preparation">
+          <a href={practiceHref} aria-current={!review ? "page" : undefined}>
+            Practice <span lang="zh-CN">刷题</span>
+          </a>
+          <a href={practiceHref + "&mode=review"} aria-current={review ? "page" : undefined}>
+            Exam Review <span lang="zh-CN">全课程复习</span>
+          </a>
+        </nav>
+        {review ? <ExamReview practiceHref={practiceHref}/> : <PracticeWorkbook/>}
+      </article>
+    </main>
+  );
+}
+
+function PracticeWorkbook() {
   const [weekNumber, setWeekNumber] = useState(1);
   const [jump, setJump] = useState("");
 
@@ -46,16 +74,7 @@ export default function ProbabilityPractice({ selected }: { selected: string }) 
   const { week, title, questions } = practiceWeeks[weekNumber - 1];
 
   return (
-    <main className="paper-page deep-study-page exam-workbook" lang="en">
-      <div className="paper-topline">
-        <a className="back-link" href={"/?concept=" + encodeURIComponent(selected)}>Course map</a>
-        <span>MTH113 / Probability and Statistics</span>
-      </div>
-      <article className="deep-article exam-leaf" aria-labelledby="practice-title">
-        <header className="deep-heading" id="practice-top">
-          <h1 id="practice-title">Practice Workbook</h1>
-        </header>
-
+    <>
         <nav className="exam-jumps" aria-label="Choose a tutorial week">
           <span className="exam-week-label" aria-hidden="true">Week</span>
           <ol>
@@ -138,7 +157,6 @@ export default function ProbabilityPractice({ selected }: { selected: string }) 
             ))}
           </div>
         </section>
-      </article>
-    </main>
+    </>
   );
 }
