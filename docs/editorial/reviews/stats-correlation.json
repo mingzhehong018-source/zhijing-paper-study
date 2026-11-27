@@ -1,0 +1,81 @@
+{
+  "id": "stats-correlation",
+  "version": "60df5cf10231958f215c8e6f4709f76eef113d09ebf1e3777b9f28d9491d7f47",
+  "protocol": 2,
+  "source": "Week10_Lecture_Notes.pdf pp. 15–20，样本相关及性质；样本协方差联系 Week3 pp. 62–64。",
+  "goal": "由成对离差的乘积理解符号和单位，再归一化成 r。",
+  "prerequisites": "会算均值与标准差，能识别散点的大致方向。",
+  "examplePurpose": "沿用三点算数验证中心化，使用全新的反向编码做留出变式。",
+  "reasoning": "同侧高低给正乘积，反向给负 → 正尺度因子在分子分母抵消",
+  "plan": {
+    "entryKnowledge": "会算均值与标准差，能识别散点的大致方向。",
+    "learningOutcome": "由成对离差的乘积理解符号和单位，再归一化成 r。",
+    "openingQuestion": "换计量单位会改变 covariance，为什么 r 保持不变？",
+    "approach": "保留旧稿计算表和尺度推导，用反向编码试读。",
+    "moves": [
+      {
+        "id": "sign",
+        "from": "每个点在两个平均值的两侧",
+        "to": "用成对乘积说明符号",
+        "because": "同侧高低给正乘积，反向给负",
+        "probe": "为什么既可以两列都高也可以都低而给正？"
+      },
+      {
+        "id": "units",
+        "from": "样本协方差带两列单位",
+        "to": "用两个 SD 归一化",
+        "because": "正尺度因子在分子分母抵消",
+        "probe": "把 y 的单位改成原来的 1000 倍，r 怎么变？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "definition",
+    "quote": "去掉单位",
+    "check": "从三组成对值重新中心化，对比协方差与相关系数和变换后的值。",
+    "result": "Sxy=3、Sxx=2、Syy=6，样本协方差 1.5，r=√3/2。",
+    "keyAssumption": "r 要求 x、y 都有正标准差，负尺度会反号。",
+    "boundaryCheck": "y→10−2y 使协方差乘 −2、SD 乘 2，r 反号；y 常量则 r 无定义。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "core",
+    "quote": "两项同号，乘积为正",
+    "question": "换计量单位会改变 covariance，为什么 r 保持不变？",
+    "answer": "高或低是相对于各自平均值来比较的。两者一起高或一起低都让中心化后的乘积为正，协方差将这些乘积累加。",
+    "openingAnswer": "高或低是相对于各自平均值来比较的。两者一起高或一起低都让中心化后的乘积为正，协方差将这些乘积累加。",
+    "openingEvidence": {
+      "section": "core",
+      "quote": "两项同号，乘积为正"
+    },
+    "moves": [
+      {
+        "id": "sign",
+        "section": "core",
+        "quote": "两项同号，乘积为正",
+        "explanation": "在两条均值线的右上或左下，两个离差同号，所以都为正贡献。"
+      },
+      {
+        "id": "units",
+        "section": "reasoning",
+        "quote": "正单位换算同时改变分子与分母",
+        "explanation": "换单位使 y 的离差和 y 的 SD 都乘同一个正数，r 的分子分母抵消。"
+      }
+    ],
+    "transfer": {
+      "move": "units",
+      "changed": "先反转并缩放 y，再考虑常量。",
+      "section": "conditions",
+      "quote": "相关无定义"
+    },
+    "variation": "只改变 y 为 10−2y，r 如何改变？若改为常数 10 呢？",
+    "variationAnswer": "10−2y 使中心化后的 y 乘 −2，r 反号。常量使 sy=0，分母为零。"
+  },
+  "editorial": {
+    "previousVersion": "60df5cf10231958f215c8e6f4709f76eef113d09ebf1e3777b9f28d9491d7f47",
+    "decision": "retained",
+    "change": "旧稿支持换尺度与常量变式，沿用已显示的正文和三点表。"
+  }
+}

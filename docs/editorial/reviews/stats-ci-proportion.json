@@ -1,0 +1,81 @@
+{
+  "id": "stats-ci-proportion",
+  "version": "8ec01c90631a46d2228adbc28fcfbeb574d43dbbe575e1e52d2da5a260675d1b",
+  "protocol": 2,
+  "source": "Week9_Lecture_Notes.pdf pp. 46–48；10% condition 见 p. 25。端点退化为编辑核查。",
+  "goal": "说明为何用样本比例估计 SE，检查抽样条件与样本内两类实际计数。",
+  "prerequisites": "懂抽样波动和覆盖率，能由成功次数算样本比例。",
+  "examplePurpose": "由 48/160 构造 Wald 区间，报告总体和百分点。",
+  "reasoning": "用观测估计未知尺度，再用正态切点 → 有限总体抽样比例处理依赖，观测成功失败数处理近似形状",
+  "plan": {
+    "entryKnowledge": "懂抽样波动和覆盖率，能由成功次数算样本比例。",
+    "learningOutcome": "说明为何用样本比例估计 SE，检查抽样条件与样本内两类实际计数。",
+    "openingQuestion": "同样是 20% 的样本比例，为什么一份得到区间而另一份应先换方法？",
+    "approach": "对照 4/20 与 40/200，分离两项不同的检查。",
+    "moves": [
+      {
+        "id": "plug",
+        "from": "p 未知而抽样分布的 SE 需要 p",
+        "to": "用样本比例 plug in",
+        "because": "用观测估计未知尺度，再用正态切点",
+        "probe": "为什么分子会有两个样本比例相关的因子？"
+      },
+      {
+        "id": "conditions",
+        "from": "知道随机样本和样本里的两类数目",
+        "to": "判定课堂的 Wald 近似能否使用",
+        "because": "有限总体抽样比例处理依赖，观测成功失败数处理近似形状",
+        "probe": "同为 20% 的两个样本，差别来自哪里？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "plug",
+    "quote": "两个因子都涉及未知的",
+    "check": "以 Bernoulli 方差推回比例 SE，再用正态分位数与未舍入 SE 复算区间。",
+    "result": "48/160=.30，SE=.0362284，半宽=.0710064，端点约 .2290 和 .3710。",
+    "keyAssumption": "同概率独立或符合课件的有限总体近似，另查两类观测人数。",
+    "boundaryCheck": "零成功时 Wald 插入估计导致半宽零；抽样分数 1/3 时不能靠样本计数来补足独立。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "conditions",
+    "quote": "4/20 只有 4 次成功",
+    "question": "同样是 20% 的样本比例，为什么一份得到区间而另一份应先换方法？",
+    "answer": "比例相同只决定了两条区间的中心。较小样本的成功数只有 4，达不到课堂近似条件，较大样本仍需另外确认抽样设计。",
+    "openingAnswer": "比例相同只决定了两条区间的中心。较小样本的成功数只有 4，达不到课堂近似条件，较大样本仍需另外确认抽样设计。",
+    "openingEvidence": {
+      "section": "conditions",
+      "quote": "4/20 只有 4 次成功"
+    },
+    "moves": [
+      {
+        "id": "plug",
+        "section": "plug",
+        "quote": "用 $\\hat p$ 代替未知 $p$",
+        "explanation": "比例方差来自 p(1−p)。按照课堂近似，用同样的样本比例估这两个未知因子，随后乘正态切点。"
+      },
+      {
+        "id": "conditions",
+        "section": "conditions",
+        "quote": "4/20 只有 4 次成功",
+        "explanation": "20% 的两组具有不同实际计数、不同预计 SE。40/200 通过计数检查，但还要核对抽样设计。"
+      }
+    ],
+    "transfer": {
+      "move": "conditions",
+      "changed": "有限总体不放回，抽样分数由小变成约 33%。",
+      "section": "conditions",
+      "quote": "样本最多约占总体 10%"
+    },
+    "variation": "从同一有限总体的 240 人随机不放回抽 80 人，其中 20 人赞成。两类计数过了，能原样套用课堂公式吗？",
+    "variationAnswer": "成功 20、失败 60 符合计数条件，但 n/N=1/3，课堂的独立近似不成立。需要尊重不放回设计的推断方法。"
+  },
+  "editorial": {
+    "previousVersion": "a6ff7279c29aa3a64b42125662dfdbf9272dba7cfd0ae7050ce0d57dbd934efe",
+    "decision": "revised",
+    "change": "补上 10% 与观测计数对应的不同问题，用同为 20% 的例子检验读者能否分开。"
+  }
+}

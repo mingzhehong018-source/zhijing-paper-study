@@ -1,0 +1,81 @@
+{
+  "id": "stats-prediction",
+  "version": "063cfc10a204fa16d2feeec636d6b9f400288e5c71845cc561f28b0a2ed6b7dd",
+  "protocol": 2,
+  "source": "Week10_Lecture_Notes.pdf pp. 27–33、53。区间只在此点明含义，形式及假设放到回归模型。",
+  "goal": "用同一条线区别拟合值与预测误差，判断插值与外推以及新环境支持。",
+  "prerequisites": "懂 fitted line 和 residual。",
+  "examplePurpose": "2.5 和 10 两次代入检验范围分类。",
+  "reasoning": "样本只能检查已观测范围内的形状 → 后者需要未来观测，范围内也要检查环境",
+  "plan": {
+    "entryKnowledge": "懂 fitted line 和 residual。",
+    "learningOutcome": "用同一条线区别拟合值与预测误差，判断插值与外推以及新环境支持。",
+    "openingQuestion": "代入式子的运算一样，为什么两种预测的证据不同？",
+    "approach": "保留旧稿中的最小对照，试读同范围换群体或时间。",
+    "moves": [
+      {
+        "id": "range",
+        "from": "给了拟合线和观测横轴范围",
+        "to": "区别插值与外推",
+        "because": "样本只能检查已观测范围内的形状",
+        "probe": "都能把 x 代进去，为什么证据不同？"
+      },
+      {
+        "id": "error",
+        "from": "知道 fitted value 或预测但未见未来的 y",
+        "to": "区别 residual 与新结果的 prediction error",
+        "because": "后者需要未来观测，范围内也要检查环境",
+        "probe": "新城市的 x 在原范围里，能凭这一步保证预测吗？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "位于已观测范围内",
+    "check": "核对代入 1.5x 后的预测、已知观测残差与横轴范围。",
+    "result": "2.5 对应 3.75，10 对应 15；x=2、y=2 的拟合残差为 −1。",
+    "keyAssumption": "外推、环境改变或换数据生成机制都要重新考察。",
+    "boundaryCheck": "同一个 x 的已见样本残差不能带到未来观测，未见结果时只能算预测。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "位于已观测范围内",
+    "question": "代入式子的运算一样，为什么两种预测的证据不同？",
+    "answer": "代数对任意数字都能代入。旧数据只能在横轴实际覆盖的范围检查趋势，x=10 依赖它还能延伸到那里的假设。",
+    "openingAnswer": "代数对任意数字都能代入。旧数据只能在横轴实际覆盖的范围检查趋势，x=10 依赖它还能延伸到那里的假设。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "位于已观测范围内"
+    },
+    "moves": [
+      {
+        "id": "range",
+        "section": "example",
+        "quote": "位于已观测范围内",
+        "explanation": "两者都可代入拟合公式，2.5 在训练横轴 1–3 内，10 在外。范围外沿用同一关系需要额外假设。"
+      },
+      {
+        "id": "error",
+        "section": "core",
+        "quote": "要等新一周的实际销量出来",
+        "explanation": "样本残差用已有 y。新事件的预测精度要看到新 y，换城市即使 x 在旧范围也要核对机制。"
+      }
+    ],
+    "transfer": {
+      "move": "error",
+      "changed": "换成新的观测单位，只知道输入 x=2。",
+      "section": "core",
+      "quote": "要等新一周的实际销量出来"
+    },
+    "variation": "新店 x=2 且真实值尚未到，能否报告预测误差为 −1？需要什么数据？",
+    "variationAnswer": "知道预测是 1.5×2=3，但新 y 尚未出现，预测误差未定。要等新 y 后用 y−3。"
+  },
+  "editorial": {
+    "previousVersion": "b3f59a715b1cb2c437ab7190345b68b2ffac7c781b7254852b94eab62838c0ef",
+    "decision": "revised",
+    "change": "保留范围与情境对照，新增预测误差的明确定义和符号。"
+  }
+}

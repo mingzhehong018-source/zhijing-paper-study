@@ -1,0 +1,81 @@
+{
+  "id": "stats-sample-size",
+  "version": "218f2dfcff638c5d8aff53a5fd7a5305d5c916d7400f5078a56db17cd22f17d0",
+  "protocol": 2,
+  "source": "Week9_Lecture_Notes.pdf pp. 49–55，均值和比例的规划与半宽解释。",
+  "goal": "把最大宽度、置信水平和尺度换成最小整数 n，并检查规划假设。",
+  "prerequisites": "已经见过 estimate ± margin of error，会处理平方根不等式。",
+  "examplePurpose": "检查已知 SD 的整数边界和未知比例的保守规划。",
+  "reasoning": "半宽按 n 的平方根缩小，先对 E 写不等式 → p(1−p) 在 .5 最大",
+  "plan": {
+    "entryKnowledge": "已经见过 estimate ± margin of error，会处理平方根不等式。",
+    "learningOutcome": "把最大宽度、置信水平和尺度换成最小整数 n，并检查规划假设。",
+    "openingQuestion": "希望区间窄一半，为什么通常要把样本增加到四倍？",
+    "approach": "沿用前页 interval 的半宽，逆向解不等式，再比较未知比例的规划。",
+    "moves": [
+      {
+        "id": "solve",
+        "from": "已知允许半宽 E 与置信水平",
+        "to": "解出最小 n",
+        "because": "半宽按 n 的平方根缩小，先对 E 写不等式",
+        "probe": "为什么四倍以及为什么要向上取整？"
+      },
+      {
+        "id": "safe",
+        "from": "还没抽样，p 未知",
+        "to": "选择保守规划值",
+        "because": "p(1−p) 在 .5 最大",
+        "probe": "预计比例离 .5 很远，为何 .5 仍能用作保守规划？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "最后平方",
+    "check": "解半宽 ≤ E 并直接核对相邻整数，复算最坏 p 下的规划式。",
+    "result": "平均值 E=1 和 .5 分别为 246、984，比例 E=.05 为 385。",
+    "keyAssumption": "给定 z 临界值和已知或规划的尺度，所选整数必须满足同一条件。",
+    "boundaryCheck": "若真实比例偏离 .5，真实 p(1−p) 更小；未知 σ 的 t 规划还依赖估计尺度与 df。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "答案向上取整",
+    "question": "希望区间窄一半，为什么通常要把样本增加到四倍？",
+    "answer": "n 增大只通过平方根减少半宽。让新半宽是原来的 1/2，需要把 n 扩为原来的四倍，再按整数检查。",
+    "openingAnswer": "n 增大只通过平方根减少半宽。让新半宽是原来的 1/2，需要把 n 扩为原来的四倍，再按整数检查。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "答案向上取整"
+    },
+    "moves": [
+      {
+        "id": "solve",
+        "section": "example",
+        "quote": "答案向上取整",
+        "explanation": "对 σ 和置信度固定的情况，半宽乘 1/√n，要减半需 n 乘 4。连续的下界向下取整可能越宽。"
+      },
+      {
+        "id": "safe",
+        "section": "conditions",
+        "quote": "在这里最大",
+        "explanation": "这里由 p(1−p)=.25−(p−.5)² 得到最大方差。规划用最大值能让按其他 p 计算的半宽也不超过该上界。"
+      }
+    ],
+    "transfer": {
+      "move": "solve",
+      "changed": "给的目标变成全宽 3，且 σ=12。",
+      "section": "core",
+      "quote": "从中心到任一端的距离"
+    },
+    "variation": "总体 SD=12，95% 区间总宽最多 3。应以 3 还是 1.5 代入？最少多少？",
+    "variationAnswer": "目标半宽用 1.5。用 (1.96×12/1.5)²=245.8624，至少 246；直接代 3 只保证全宽上限为 6。"
+  },
+  "editorial": {
+    "previousVersion": "a91593aafa4a6afff761d9796874fa7dc805b86270d9da302fca6f970a05393f",
+    "decision": "revised",
+    "change": "保留原有规划推导与交互，补齐比例规划算例和抽样后仍需复核条件的说明。"
+  }
+}

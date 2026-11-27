@@ -1,0 +1,94 @@
+{
+  "id": "stats-r-squared",
+  "version": "2eec807383506c4d5cfac759144fc7ded4d5507578e7b5043e97b3afe17013db",
+  "protocol": 2,
+  "source": "Week10_Lecture_Notes.pdf pp. 35–38、51–52。交叉项分解和弯曲反例为编辑补充。",
+  "goal": "理解分解为何成立，解释 R² 的基准和适用范围。",
+  "prerequisites": "知道 fitted value、残差及带截距最小二乘。",
+  "examplePurpose": "三点数据逐项核对三种平方和。",
+  "reasoning": "用同一批真实 y 比较两套预测的平方误差 → 固定均值点缩放拟合偏离，最优时导数为零 → R² 会合并全部残差为一个总量",
+  "plan": {
+    "entryKnowledge": "知道 fitted value、残差及带截距最小二乘。",
+    "learningOutcome": "理解分解为何成立，解释 R² 的基准和适用范围。",
+    "openingQuestion": "总偏离平方为何能拆成拟合偏离平方和残差平方和？",
+    "approach": "保留基准和计算记法，把消交叉项改成可以独立读懂的最优化推理。",
+    "moves": [
+      {
+        "id": "baseline",
+        "from": "用平均数给所有观测做预测",
+        "to": "识别 SST 与 SSE 的基准差",
+        "because": "用同一批真实 y 比较两套预测的平方误差",
+        "probe": "在什么条件下 R² 能读成误差减少比例？"
+      },
+      {
+        "id": "cross",
+        "from": "单点平方展开出现交叉项",
+        "to": "总和才等于零",
+        "because": "固定均值点缩放拟合偏离，最优时导数为零",
+        "probe": "拟合线随意平移后交叉项还保证为零吗？"
+      },
+      {
+        "id": "scope",
+        "from": "已知样本内拟合比率",
+        "to": "进一步检查残差形状",
+        "because": "R² 会合并全部残差为一个总量",
+        "probe": "高 R² 能否排除弯曲？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "平方误差 $Q(t)$ 在这里最小",
+    "check": "重新平方展开，沿候选直线族求导并做偏移反例。独立拟合五点弯曲示例。",
+    "result": "带截距 OLS 时交叉项和为 0；任意线的反例 14=11+9−6。弯曲示例 SSE=14、SST=1014、R²=.9862。",
+    "keyAssumption": "候选线族有截距，t=1 必须是最小二乘线。比例要求 SST>0。",
+    "boundaryCheck": "平移原拟合线会失去其最优性。常量响应时 SST=0，R² 比例无定义。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "这里每个 $t$ 都产生一条带截距的直线",
+    "question": "总偏离平方为何能拆成拟合偏离平方和残差平方和？",
+    "answer": "单点不能直接拆平方。以均值线为基线伸缩整个拟合偏离时，最小二乘线在最低点，导数 −2 乘残差与拟合偏离的乘积和，因此交叉项总和才是零。",
+    "openingAnswer": "单点不能直接拆平方。以均值线为基线伸缩整个拟合偏离时，最小二乘线在最低点，导数 −2 乘残差与拟合偏离的乘积和，因此交叉项总和才是零。",
+    "openingEvidence": {
+      "section": "reasoning",
+      "quote": "这里每个 $t$ 都产生一条带截距的直线"
+    },
+    "moves": [
+      {
+        "id": "baseline",
+        "section": "core",
+        "quote": "基线平方误差的减少量",
+        "explanation": "用相同数据把所有预测都设成平均值，得到 SST。让直线预测后剩下 SSE，差额除以 SST 是样本内相对改进。"
+      },
+      {
+        "id": "cross",
+        "section": "reasoning",
+        "quote": "这里每个 $t$ 都产生一条带截距的直线",
+        "explanation": "平方展开会产生交叉项。缩放候选线偏离均值的部分，最优线在 t=1，因此导数也就是交叉项乘负常数，为零。"
+      },
+      {
+        "id": "scope",
+        "section": "conditions",
+        "quote": "两头偏高、中间偏低",
+        "explanation": "把所有平方误差加总可以掩盖残差按 x 的规律，所以高拟合比例依然要看残差图。"
+      }
+    ],
+    "transfer": {
+      "move": "cross",
+      "changed": "从最小二乘拟合换成随意平移后的候选预测。",
+      "section": "reasoning",
+      "quote": "交叉项需要保留"
+    },
+    "variation": "样本 y=(3,2,7)，以 3,5,7 作预测，均值 4。核算 SST、SSR、SSE 与交叉项。",
+    "variationAnswer": "总平方离差为 1+4+9=14；拟合偏离平方和 1+1+9=11；残差平方和 0+9+0=9；两倍交叉项 −6，合计 14。"
+  },
+  "editorial": {
+    "previousVersion": "7f67ca2cc1ef72d69c9a0a05edf4fb5983bfca28894c95e285540dc69a99c112",
+    "decision": "revised",
+    "change": "用一维最优化把正规方程的关键理由放在本页，补一组高 R² 但残差弯曲的数据。"
+  }
+}

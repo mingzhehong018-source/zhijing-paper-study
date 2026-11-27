@@ -1,0 +1,94 @@
+{
+  "id": "stats-regression-model",
+  "version": "76c561cf985cfb7963f47886b41286589f8e34c4adc870d1f9785e5a1e3373c9",
+  "protocol": 2,
+  "source": "Week10_Lecture_Notes.pdf pp. 45–46、53–54；正式区间公式为编辑延伸，不作 W10 要求。",
+  "goal": "分清误差、残差、平均响应和未来单次观测，交代假设用于哪一步。",
+  "prerequisites": "会拟合直线、读 residual，并区分估计值与真值。",
+  "examplePurpose": "用 n=16 与 x*=均值演算两种标准误与区间。",
+  "reasoning": "分别从观测减去真实均值和拟合值 → 独立的新观测误差与估计误差相加 → 同方差和独立支撑方差，正态支撑经典小样本 t",
+  "plan": {
+    "entryKnowledge": "会拟合直线、读 residual，并区分估计值与真值。",
+    "learningOutcome": "分清误差、残差、平均响应和未来单次观测，交代假设用于哪一步。",
+    "openingQuestion": "同一个 x 的两种区间，为什么预测某个新个体会更宽？",
+    "approach": "先通过条件期望定义目标，再相加两个独立来源的预测误差。",
+    "moves": [
+      {
+        "id": "targets",
+        "from": "同一个 x 下有未知条件均值与不同观测",
+        "to": "区别真实误差与残差",
+        "because": "分别从观测减去真实均值和拟合值",
+        "probe": "同一个 y 为何能有两个不同的误差数？"
+      },
+      {
+        "id": "variability",
+        "from": "已经有拟合均值但未来一条会再波动",
+        "to": "在预测误差的方差里加一项",
+        "because": "独立的新观测误差与估计误差相加",
+        "probe": "加 1 究竟在哪个量里，1 代表什么？"
+      },
+      {
+        "id": "assumptions",
+        "from": "会得到 OLS 系数但不保证区间有效",
+        "to": "拆出公式与精确覆盖条件",
+        "because": "同方差和独立支撑方差，正态支撑经典小样本 t",
+        "probe": "若图像提示漏斗，哪个步骤需要重新审视？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "variability",
+    "quote": "这两项的协方差为零",
+    "check": "展开新值减拟合均值，单独核算经典假设下 h* 与新增方差，核对 Penn State STAT 462 §4.10–4.11。",
+    "result": "n=16、s_e=4、x*=x̄ 时，mean SE=1、single SE=√17、两区间约 [27.86,32.14]、[21.16,38.84]。",
+    "keyAssumption": "经典推断用独立、同方差、正态误差；新观测另需独立于训练数据且服从同模型。",
+    "boundaryCheck": "四个未来观测的平均新增 σ²/4；一旦出现异方差就要重新考虑通用 σ² 的代入。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "variability",
+    "quote": "方差可以相加",
+    "question": "同一个 x 的两种区间，为什么预测某个新个体会更宽？",
+    "answer": "预测新响应包含估计平均线的误差和新个体自身的误差。新记录独立时两项方差相加，单次预测 SE 更大，因此同置信级别的区间更宽。",
+    "openingAnswer": "预测新响应包含估计平均线的误差和新个体自身的误差。新记录独立时两项方差相加，单次预测 SE 更大，因此同置信级别的区间更宽。",
+    "openingEvidence": {
+      "section": "variability",
+      "quote": "方差可以相加"
+    },
+    "moves": [
+      {
+        "id": "targets",
+        "section": "targets",
+        "quote": "把实际读数分别减去两条线",
+        "explanation": "实际 y 固定时，若真实均值与估出来的均值不同，减谁会改变数值。真实误差一般看不到，残差可以算。"
+      },
+      {
+        "id": "variability",
+        "section": "variability",
+        "quote": "方差可以相加",
+        "explanation": "新误差独立于样本线的估计误差。新观察的方差多 σ²，用 se² 代入后，提共同因子才在根号里看到 1。"
+      },
+      {
+        "id": "assumptions",
+        "section": "assumptions",
+        "quote": "若呈漏斗，应复核同方差公式",
+        "explanation": "漏斗提示个体误差的尺度随 x 变化；最小二乘仍能计算，套用同一个误差方差的区间则需要复核。"
+      }
+    ],
+    "transfer": {
+      "move": "variability",
+      "changed": "把未来单个结果换成四条独立记录的均值。",
+      "section": "variability",
+      "quote": "新观测自身的误差方差为"
+    },
+    "variation": "预测同一输入下 4 个未来独立观测的平均值。新误差那一项怎样改，区间宽度在三种任务中如何排序？",
+    "variationAnswer": "取四个新误差的均值，将新误差方差从 σ² 降为 σ²/4。h* 不变，根号中加 1/4。宽度依次为均值估计、预测四条平均、预测一条。"
+  },
+  "editorial": {
+    "previousVersion": "f8cdaec55eea5013e270b4d72b35d76dfc485f97db4de1ceaec36c8b0aac7371",
+    "decision": "revised",
+    "change": "将 W10 课内目标与区间延伸标明，补全独立时为什么加方差并配新算例。"
+  }
+}

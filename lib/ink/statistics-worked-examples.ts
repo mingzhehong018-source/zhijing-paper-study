@@ -382,11 +382,12 @@ export const statisticsWorkedExamples: Readonly<Record<string, WorkedExample>> =
     ],
   },
   "sample-proportion": {
-    title: "Find the expected variation in a sample share",
-    prompt: "Each battery independently has a 20% chance of falling below a test threshold. For a sample of 100, find the mean and standard error of the fraction below the threshold.",
+    title: "Convert a sample share to an exact count event",
+    prompt: "Twenty independent Bernoulli trials each have success probability 0.20. Find the sampling standard error of the sample proportion. Find the exact probability that at least one quarter of the trials succeed.",
     steps: [
-      "令 $X$ 是没达标的颗数，则 $X$ 服从 **Binomial distribution**，mean 是 $100(0.20)=20$。**Sample proportion** $\\hat p=X/100$，所以它的 mean 为 0.20。",
-      "计数的 variance 是 $100(0.20)(0.80)=16$，计数的 SD 为 4 颗。比例把每个可能计数除以 100，因此 **standard error** 也除以 100，得到 0.04，即 4 个百分点。",
+      "**Identify the statistic.** $X\\sim\\operatorname{Bin}(20,0.20)$，比例为 $X/20$。跨样本波动是 $\\sqrt{0.20(0.80)/20}\\approx0.08944$，即约 8.94 个百分点。",
+      "**Translate the boundary.** 至少四分之一对应 $X/20\\ge1/4$，从 5 次成功起算。",
+      "**Use the binomial tail.** 成功的期望次数只有 4。用精确二项尾 $1-P(X\\le4)\\approx0.37035$，保留整数边界。",
     ],
   },
   confidence: {
@@ -408,29 +409,31 @@ export const statisticsWorkedExamples: Readonly<Record<string, WorkedExample>> =
     ],
   },
   "ci-proportion": {
-    title: "Estimate a population proportion from 20 out of 100",
-    prompt: "In 100 independent Bernoulli trials with the same unknown success probability, there are 20 successes. Find a 95% Wald interval for the success probability.",
+    title: "Estimate a population share from 48 out of 160",
+    prompt: "A random sample of 160 independently selected customers includes 48 who prefer online support. Construct a 95% Wald interval for the share of customers in this population who prefer online support.",
     steps: [
-      "**Sample proportion** 为 $\\hat p=20/100=0.20$。成功和失败各至少 10 次，可以按课程的正态近似计算。",
-      "把 0.20 代进波动公式，得 $\\sqrt{0.20(0.80)/100}=0.04$。两边各放 $1.96(0.04)=0.0784$，得 $[0.1216,0.2784]$。",
+      "**Check both counts.** 48 人支持，112 人不支持，两类都通过课堂检查。按题设独立抽样。",
+      "**Calculate the interval.** $\\hat p=0.30$。estimated SE 为 $\\sqrt{0.30(0.70)/160}\\approx0.03623$。半宽约 $1.96(0.03623)=0.07101$。",
+      "**Report the target.** 区间约为 $[0.2290,0.3710]$。可报告对总体中偏好线上支持的比例所构造的 95% 置信区间约为 22.9% 至 37.1%。",
     ],
   },
   "sample-size": {
     title: "Find the minimum n for a chosen half-width",
-    prompt: "Plan a 95% z interval for a normal population mean. Observations are independent and the population SD is 8. Find the minimum sample size for a half-width of at most 1, then repeat for 0.5.",
+    prompt: "Plan a 95% z interval for a normal population mean. Observations are independent and the population SD is 8. Find the minimum sample size for a half-width of at most 1, then repeat for 0.5. Also plan a 95% Wald interval for a proportion with a 0.05 target half-width and no prior proportion estimate.",
     steps: [
       "用 $z=1.96$，要求 $1.96(8/\\sqrt n)\\le1$。于是 $n\\ge245.8624$。检查边界：245 时半宽约为 1.0018，246 时约为 0.9997，所以最少要 **246** 个观测。",
       "目标减半到 0.5，右侧的样本量下限变成原来的四倍，得到 $n\\ge983.4496$。最后再向上取整，最少要 **984** 个观测。",
+      "比例规划取保守值 $p_*=0.5$，要求 $n\\ge1.96^2(0.25)/0.05^2=384.16$，故规划 **385** 人。这里 0.05 表示半宽为 5 个百分点。",
     ],
   },
 
   // Week 10
   scatterplot: {
-    title: "Preserve weekly pairs when plotting",
-    prompt: "Three records give advertising spend and sales as $(1,2),(2,2),(3,5)$. Draw or describe their scatterplot and interpret the visible association.",
+    title: "Recognise a perfect trend after a unit change",
+    prompt: "Three paired observations are $(1,0.004),(2,0.008),(3,0.012)$. Describe their direction, form and strength. What changes when each y-value is multiplied by 1000?",
     steps: [
-      "横轴用 **explanatory variable** 广告费 $x$，纵轴用 **response variable** 销量 $y$。放上三个点 $(1,2),(2,2),(3,5)$，每点保留原本同一周的配对。",
-      "前两点同高，第三点向右上。样本显示 **positive association** 的迹象，但三个点很难判断总体到底是曲线还是直线，也无法据此确定广告的因果影响。",
+      "**Keep the pairs.** 依次绘出这三对数据。它们都落在 $y=0.004x$，所以是完全贴线的正向线性关系。",
+      "**Compare the new scale.** 乘 1000 后三个点是 $(1,4),(2,8),(3,12)$，都在 $y=4x$。斜率数值变成 4，方向和完全贴线的性质仍一样。",
     ],
   },
   correlation: {
@@ -474,11 +477,11 @@ export const statisticsWorkedExamples: Readonly<Record<string, WorkedExample>> =
     ],
   },
   "regression-model": {
-    title: "Distinguish a mean response from a single observation",
-    prompt: "Suppose the true model is $Y=8+2x+\\varepsilon$ with $E[\\varepsilon\\mid x]=0$. At $x=3$, find the mean response and the error for an observation of 11. If a fitted line predicts 13 at the same input, find the residual.",
+    title: "Estimate a mean response and predict one new response",
+    prompt: "Under the classical normal simple linear regression model, a line is fitted to 16 independent observations. At the mean observed input it predicts 30 units, and the residual standard error is 4 units. Find the 95% interval for the mean response and the 95% interval for one independent new response at that input.",
     steps: [
-      "给定 $x=3$，条件下的误差均值为零，所以 **mean response** 是 $8+2(3)=14$。这次观察为 11，离真实均值线的 **error** 为 $11-14=-3$。",
-      "**Residual** 用估出来的 fitted value，等于 $11-13=-2$。两者用同一个观测值，但减掉的线不同。",
+      "**Use the input location.** 因 $x_*=\\bar x$，所以 $h_*=1/16$。estimated SE 分别是 $4\\sqrt{1/16}=1$ 和 $4\\sqrt{1+1/16}=\\sqrt{17}\\approx4.1231$。",
+      "**Use the same t cutoff.** 拟合了截距和斜率，$df=14$，临界值约 2.145。均值区间约为 $[27.86,32.14]$，单次预测区间约为 $[21.16,38.84]$。两者中心一样，后者要覆盖新观测额外的随机波动。",
     ],
   },
 };

@@ -1,0 +1,94 @@
+{
+  "id": "stats-residual-diagnostics",
+  "version": "5a45d7f8c8d7009c826058036876c8fecde5924225e3466a128e559766045379",
+  "protocol": 2,
+  "source": "Week10_Lecture_Notes.pdf pp. 34、39–44、47–48。最小二乘正交约束联系 pp. 21–30。",
+  "goal": "把残差形状连接到模型疑点，分辨离群、leverage 和 influence，并解释残差标准误。",
+  "prerequisites": "能算单点 residual 和 SSE，知道正负方向。",
+  "examplePurpose": "用含漏斗和高杠杆的最小案例检验两个诊断是否混淆。",
+  "reasoning": "位置、宽度和按时间成串提供不同信息 → 影响力需要比较重新拟合 → 两个独立残差约束留下 n−2 个自由方向",
+  "plan": {
+    "entryKnowledge": "能算单点 residual 和 SSE，知道正负方向。",
+    "learningOutcome": "把残差形状连接到模型疑点，分辨离群、leverage 和 influence，并解释残差标准误。",
+    "openingQuestion": "一个点离线很远，一定是最能拉动回归线的点吗？",
+    "approach": "读轴后分别看残差、横轴位置和删点对照，保留交互与自由度推导。",
+    "moves": [
+      {
+        "id": "pattern",
+        "from": "看到残差图的形状和横轴",
+        "to": "指出是均值、方差还是顺序疑点",
+        "because": "位置、宽度和按时间成串提供不同信息",
+        "probe": "漏斗但中线为零提示哪个假设？"
+      },
+      {
+        "id": "influence",
+        "from": "看到大残差或很远的 x",
+        "to": "分别判断离群、杠杆、影响力",
+        "because": "影响力需要比较重新拟合",
+        "probe": "极端 x 但在原线上，是否必拉动线？"
+      },
+      {
+        "id": "scale",
+        "from": "知道平方误差总量和两个拟合参数",
+        "to": "得到响应单位的残差标准误",
+        "because": "两个独立残差约束留下 n−2 个自由方向",
+        "probe": "为何除 n−2 后还必须开方？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "有两条独立约束",
+    "check": "用正规方程检查两个独立的约束。重算加入在已有线上且远离均值的点。",
+    "result": "三个例点 SSE=1.5、se≈1.225；再加 (10,15) 后斜率仍为 1.5。",
+    "keyAssumption": "截距、斜率都可辨认且 n>2，误差尺度解释使用相应回归模型。",
+    "boundaryCheck": "常量 x 时两条约束变成相关，不能按 n−2 计算；新点在原线上时，高杠杆不等于实际影响。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "旧线在新点贡献零误差",
+    "question": "一个点离线很远，一定是最能拉动回归线的点吗？",
+    "answer": "离线很远表示残差大，横轴是否离中心远指杠杆。影响力看拟合是否实际改变，需比较重新拟合。",
+    "openingAnswer": "离线很远表示残差大，横轴是否离中心远指杠杆。影响力看拟合是否实际改变，需比较重新拟合。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "旧线在新点贡献零误差"
+    },
+    "moves": [
+      {
+        "id": "pattern",
+        "section": "definition",
+        "quote": "越往右残差越散",
+        "explanation": "漏斗是残差云宽度随拟合值变化，即使还绕着零，也要检查等方差。时间成串另看横轴是否是采集时间。"
+      },
+      {
+        "id": "influence",
+        "section": "example",
+        "quote": "旧线在新点贡献零误差",
+        "explanation": "横轴极远表示潜在杠杆。恰好落在线上时，旧线的原损失已最小且新点没有误差，所以重新拟合可不改变线。"
+      },
+      {
+        "id": "scale",
+        "section": "reasoning",
+        "quote": "所以自由度为 $n-2$",
+        "explanation": "拟合截距与斜率后，残差必须满足两个独立约束。把 SSE 除以剩下的自由度得到平方单位，开方还原成响应单位。"
+      }
+    ],
+    "transfer": {
+      "move": "influence",
+      "changed": "如原拟合完全贴住三点，增加极远且仍在原线上的点。",
+      "section": "example",
+      "quote": "旧线在新点贡献零误差"
+    },
+    "variation": "先有一条由三个不同 x 的点完全确定的直线，再增加极远但完全在线上的点。拟合、残差、杠杆会怎样？",
+    "variationAnswer": "新样本的 SSE 仍为零且拟合唯一；新记录的 x 极远因而有高杠杆，观测与线吻合所以残差为零，增删它不会改线。"
+  },
+  "editorial": {
+    "previousVersion": "e5ad4ded93c9a2b0cd36d51a8ab52b844435d27278d0340e803dafe8a105f828",
+    "decision": "revised",
+    "change": "补上高杠杆但没有实际影响的反例；明确 n−2 要求横轴有变化。"
+  }
+}

@@ -40,7 +40,7 @@
 
 ## 实际运行
 
-1. 用 `node scripts/course-review.mjs snapshot <节点ID>` 读取本版材料及标识。用 `node scripts/course-review.mjs read <节点ID>` 取得不含作者目标、预期答案和旧评语的试读材料；试读同时从图谱入口核对页面，涉及图形时实际检查图轴、变量和交互；无法查看时记录未验证范围。独立试读时先交付文章和问题，另存的标准答案在作答以后使用。
+1. 用 `node scripts/course-review.mjs snapshot <节点ID>` 读取本版材料及标识。用 `node scripts/course-review.mjs read <节点ID>` 取得不含作者目标、预期答案和旧评语的试读材料。同批多篇可以用 `node scripts/course-review.mjs batch <新目录> <节点ID> ...` 一次导出同版快照和去掉 Worked Example 的试读稿。试读同时从图谱入口核对页面，涉及图形时实际检查图轴、变量和交互；无法查看时记录未验证范围。独立试读时先交付文章和问题，另存的标准答案在作答以后使用。
 2. 在 `docs/editorial/reviews/<节点ID>.json` 记录课程来源、学习目标、前置、关键推理、例题用途和两项审阅。新增和改写稿使用下节的第二版记录。两项引文须可在指定段落定位。改稿会使旧记录失效，可用版本历史回看。
 3. `npm run course:status` 汇总三门课；追加 `-- MTH113` 列出该课各篇状态。`npm run build` 先检查证据再构建。新写或修改的节点缺记录、版本不对、引文不存在、逐步试读证据缺失或任一项退回，均阻止这版构建。技术检查另用 `node scripts/check-lessons.mjs` 运行。
 4. 初始登记的旧正文可继续阅读，逐篇重审。旧版本能打开只表示已上线。冻结的 legacy-baseline.json 用于识别原稿，日常改稿不得刷新它。正文、节点描述和前置、MTH113 英文定义及随正文装入的例题进入版本计算。独立绘图组件、样式和讲义原文件不在该指纹中，修改时登记受影响节点，专项复查。

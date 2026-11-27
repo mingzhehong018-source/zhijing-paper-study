@@ -1,0 +1,81 @@
+{
+  "id": "stats-regression",
+  "version": "c995a039b257d4d0f9aaad67890ec8523e1e534aaa2c78a8d5fb34918c37e4d8",
+  "protocol": 2,
+  "source": "Week10_Lecture_Notes.pdf pp. 21–30，拟合、最小二乘和系数解释；凸二次推导为编辑补充。",
+  "goal": "从残差目标推出均值点约束和最优斜率，按单位解释系数。",
+  "prerequisites": "能辨认散点上下一对观测，知道中心化乘积。",
+  "examplePurpose": "旧三点例题核对解法，留出倍数和截距变化验证结构。",
+  "reasoning": "平移拟合线使带符号残差和为零 → Sxx>0 时二次项严格为正",
+  "plan": {
+    "entryKnowledge": "能辨认散点上下一对观测，知道中心化乘积。",
+    "learningOutcome": "从残差目标推出均值点约束和最优斜率，按单位解释系数。",
+    "openingQuestion": "位置和斜率都能调整，最小二乘怎样选出唯一一条线？",
+    "approach": "保留先截距后斜率的旧稿证明，把旧课与新变式的差异留给复审。",
+    "moves": [
+      {
+        "id": "intercept",
+        "from": "固定一个候选斜率",
+        "to": "先把该斜率的最佳截距确定",
+        "because": "平移拟合线使带符号残差和为零",
+        "probe": "为什么线必须经过样本均值点？"
+      },
+      {
+        "id": "slope",
+        "from": "代入最佳截距后的 SSE",
+        "to": "取开口向上的二次式最小值",
+        "because": "Sxx>0 时二次项严格为正",
+        "probe": "如果所有 x 相同，这条论证的哪步失效？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "这是开口向上的二次式",
+    "check": "按中心化后优化，独立用线性代数最小二乘比较两组系数和残差。",
+    "result": "旧例 b0=0、b1=1.5、残差 (0.5,−1,0.5)、SSE=1.5。y 全加 5 后截距为 5。",
+    "keyAssumption": "含截距且 Sxx>0 时斜率唯一，最小目标是纵向残差平方和。",
+    "boundaryCheck": "若所有 x 相同，只能找到最佳拟合水平，无法分别确定斜率与截距。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "这是开口向上的二次式",
+    "question": "位置和斜率都能调整，最小二乘怎样选出唯一一条线？",
+    "answer": "先用残差和等于零找出任意斜率的最佳截距，再最小化只剩斜率的二次式。横轴有变化时二次式严格凸，选出唯一一条线。",
+    "openingAnswer": "先用残差和等于零找出任意斜率的最佳截距，再最小化只剩斜率的二次式。横轴有变化时二次式严格凸，选出唯一一条线。",
+    "openingEvidence": {
+      "section": "reasoning",
+      "quote": "这是开口向上的二次式"
+    },
+    "moves": [
+      {
+        "id": "intercept",
+        "section": "reasoning",
+        "quote": "最佳 intercept 让 residuals 相加等于 0",
+        "explanation": "固定斜率后，平移候选线把正负残差和调到零；此时在横轴平均位置线的预测等于 y 平均。"
+      },
+      {
+        "id": "slope",
+        "section": "reasoning",
+        "quote": "这是开口向上的二次式",
+        "explanation": "把最佳截距代进去，二次项的系数就是 Sxx。Sxx 正时才有唯一二次最低点，求导得到 Sxy/Sxx。"
+      }
+    ],
+    "transfer": {
+      "move": "intercept",
+      "changed": "每条 y 同时加 5，x 不变。",
+      "section": "reasoning",
+      "quote": "线经过样本均值点"
+    },
+    "variation": "把三个响应全加 5，最优斜率、截距、残差和 SSE 分别怎样变化？",
+    "variationAnswer": "y 均值也加 5，各 y 离差一样，Sxy 与斜率不变。截距加 5，线和观测同时平移，残差和 SSE 不变。"
+  },
+  "editorial": {
+    "previousVersion": "c995a039b257d4d0f9aaad67890ec8523e1e534aaa2c78a8d5fb34918c37e4d8",
+    "decision": "retained",
+    "change": "复算后保留原有先截距后斜率的解释和交互。"
+  }
+}

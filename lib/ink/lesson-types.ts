@@ -1,6 +1,6 @@
 export type ProofStep={title:string;body:string;why:string};
 export type TransferVisualKind="stats-call-binomial"|"stats-call-poisson"|"stats-call-geometric";
-export type StatisticsVisualKind="stats-density"|"stats-coverage"|"stats-regression"|"stats-bayes"|"stats-clt"|"stats-remaining-wait"|"stats-normal-area"|"stats-normal-quantiles"|"stats-mean-interval"|"stats-sample-planning"|"stats-residuals"|TransferVisualKind;
+export type StatisticsVisualKind="stats-density"|"stats-coverage"|"stats-regression"|"stats-bayes"|"stats-clt"|"stats-remaining-wait"|"stats-normal-area"|"stats-normal-quantiles"|"stats-mean-interval"|"stats-sample-planning"|"stats-scatterplot-comparison"|"stats-residuals"|TransferVisualKind;
 export type VisualKind="linear-basis"|"linear-kernel"|"linear-projection"|"bounds"|"supremum"|"nested"|"rational-gap"|"sequence-tail"|"series-sums"|"sup-witness"|"sign-window"|"extremum-repair"|"nested-repair"|"monotone-repair"|StatisticsVisualKind;
 export type LessonBlock={type:"p";text:string}|{type:"math";tex:string;label?:string}|{type:"callout";title:string;text:string;tone:"insight"|"caution"}|{type:"table";headers:string[];rows:string[][]}|{type:"proof";title:string;given:string;goal:string;steps:ProofStep[];conclusion:string;collapsed?:boolean}|{type:"pause";question:string;answer:string}|{type:"visual";kind:VisualKind};
 export type LessonSection={id:string;title:string;zh:string;summary:string;blocks:LessonBlock[]};

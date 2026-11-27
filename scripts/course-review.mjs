@@ -99,6 +99,21 @@ if (action === 'snapshot') {
   // Read-only output for inspecting a specific candidate.
   if (!pages.has(id)) throw new Error('Unknown lesson: ' + id);
   console.log(JSON.stringify({ version: versions[id], ...pages.get(id) }, null, 2));
+} else if (action === 'batch') {
+  const outputDir = id;
+  const ids = [...new Set(args)];
+  if (!outputDir || !ids.length) throw new Error('Usage: batch <new-output-dir> <lesson-id> ...');
+  for (const key of ids) {
+    if (!pages.has(key)) throw new Error('Unknown lesson: ' + key);
+  }
+  fs.mkdirSync(outputDir);
+  for (const key of ids) {
+    const page = pages.get(key);
+    const write = (suffix, data) =>
+      fs.writeFileSync(path.join(outputDir, key + suffix), JSON.stringify(data, null, 2) + '\n');
+    write('.snapshot.json', { version: versions[key], ...page });
+    write('.reader.json', readerMaterial(page, true));
+  }
 } else if (action === 'read') {
   const page = pages.get(id);
   if (!page) throw new Error('Unknown lesson: ' + id);
@@ -158,5 +173,5 @@ if (action === 'snapshot') {
     process.exitCode = 1;
   }
 } else {
-  throw new Error('Expected check, graph, status [course or lesson], read <lesson>, snapshot <lesson>, or compare <before.json> <after.json> <questions.json> <new-output-dir>');
+  throw new Error('Expected check, graph, status [course or lesson], batch <new-output-dir> <lesson-id> ..., read <lesson>, snapshot <lesson>, or compare <before.json> <after.json> <questions.json> <new-output-dir>');
 }

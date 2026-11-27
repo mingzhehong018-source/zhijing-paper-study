@@ -6,7 +6,7 @@ import SignVisual from "./sign-visual";
 import ConditionLab from "./condition-labs";
 import type {VisualKind} from "@/lib/ink/lesson-types";
 import LearningVisual from "./learning-visuals";
-import StatisticsVisual from "./statistics-visuals";
+import StatisticsVisual, {ScatterplotComparison} from "./statistics-visuals";
 import {BayesVisual,WaitingMeanVisual} from "./probability-visuals";
 import {RemainingWaitVisual,TransferVisual} from "./distribution-visuals";
 import {MeanIntervalVisual,NormalAreaVisual,ResidualDiagnosticsVisual,SamplePlanningVisual} from "./inference-visuals";
@@ -21,6 +21,7 @@ export default function ConceptVisual({kind}:{kind:VisualKind}){
  if(kind==="sign-window")return <SignVisual/>;
  if(kind==="sequence-tail"||kind==="series-sums"||kind==="sup-witness")return <LearningVisual kind={kind}/>;
  if(kind==="stats-density"||kind==="stats-coverage"||kind==="stats-regression")return <StatisticsVisual kind={kind}/>;
+ if(kind==="stats-scatterplot-comparison")return <ScatterplotComparison/>;
  if(kind==="stats-bayes")return <BayesVisual/>;
  if(kind==="stats-clt")return <WaitingMeanVisual/>;
  if(kind==="stats-call-binomial"||kind==="stats-call-poisson"||kind==="stats-call-geometric")return <TransferVisual kind={kind}/>;

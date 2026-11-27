@@ -1,28 +1,81 @@
 {
   "id": "stats-scatterplot",
-  "version": "ecb045d55e43e8a6b99794c402e69a89ac4531166085594d7b2d75e2f8f104b7",
-  "source": "Week10_Lecture_Notes.pdf pp. 5–14。第 7–8 页把成对数据真正画出来，第 9–13 页以图比较方向、形状与强弱。",
-  "goal": "给出一组配对数据，能找到每个点代表哪一次观察，并区分形状、倾斜程度和围绕趋势的散布。",
-  "prerequisites": "会用一对坐标在平面上定位；首次解释 explanatory variable、response variable。",
-  "reasoning": "同一条记录给一个点。沿横轴观察各点的整体走向，再看各点是否紧贴某个形状，最后看有无偏离主体的点。",
-  "examplePurpose": "配对有用，但例题重复正文三个点；当前页没有真正画出两组散布供读者比较。",
+  "version": "e3d9ce770c72cd5fa6f5c7a906cbbe330dd1e0b0abeb5d319bf39de0b927ad43",
+  "protocol": 2,
+  "source": "Week10_Lecture_Notes.pdf pp. 5–14，配对、方向、形状、强度与离群点。",
+  "goal": "保留配对，判断方向、形状和紧密程度，把斜率与强度分开。",
+  "prerequisites": "会按两个坐标定位点，知道横纵轴变量和单位。",
+  "examplePurpose": "用另一组数据验证换单位保留线性关系。",
+  "reasoning": "配对来自同一观察单位 → 斜率是单位变化，强度看围绕形状的紧密程度",
+  "plan": {
+    "entryKnowledge": "会按两个坐标定位点，知道横纵轴变量和单位。",
+    "learningOutcome": "保留配对，判断方向、形状和紧密程度，把斜率与强度分开。",
+    "openingQuestion": "散点贴着一条很平的线，也可以表示很强的线性关系吗？",
+    "approach": "同轴并排画完全贴线与附近有散布的例子，随后改变 y 单位。",
+    "moves": [
+      {
+        "id": "pair",
+        "from": "从表里看到两列观测",
+        "to": "一行配对成一个点",
+        "because": "配对来自同一观察单位",
+        "probe": "分别排序会丢掉什么信息？"
+      },
+      {
+        "id": "read",
+        "from": "看到斜率小的一排点",
+        "to": "辨认形状、方向和强度",
+        "because": "斜率是单位变化，强度看围绕形状的紧密程度",
+        "probe": "斜率小为何还能表示强关系？"
+      }
+    ]
+  },
   "math": {
-    "decision": "return",
-    "section": "definition",
-    "quote": "因 $y$ 几乎恒定而不稳定",
-    "check": "令 x=1,2,3，y=0.001x。三点所在直线近乎水平，但两个标准差都为正，Pearson r 精确等于 1。把纵轴乘 1000 仍等于 1。",
-    "result": "纵向变化幅度小本身不能推出相关不稳定。严格恒定时相关系数无定义，测量误差相对信号大又是另一种条件。",
-    "fix": "首学段落先用图分开 slope 与 strength。相关系数及其尺度不变性留给下一节点。"
+    "decision": "pass",
+    "section": "read",
+    "quote": "斜率只有 0.05",
+    "check": "按两图的点逐对检查。用线性拟合和相关系数独立核算左图及纵轴换单位情形。",
+    "result": "左图 y=2+.05x，r=1；右图 r≈0.263 并有较明显散布。正比例换单位仍 r=1。",
+    "keyAssumption": "数值斜率取决于坐标单位，比较散布时两图共用刻度。",
+    "boundaryCheck": "完全水平且 y 恒定时，样本相关的分母为零；这和斜率很小的非水平线不同。"
   },
   "reader": {
-    "decision": "return",
     "mode": "editor-simulation",
-    "section": "definition",
-    "quote": "看点离所描述形状有多紧",
-    "question": "很平的一排点，可以有很强的线性关系吗？",
-    "answer": "前一句让我看点贴线的程度，下一句却把接近水平和不稳定放在一起。我能重复术语，无法据这段解释决定该看角度还是散布。",
-    "variation": "把完全落在同一条上升直线上的三个点的纵坐标全部除以 1000，重新判断方向和强弱。",
-    "variationAnswer": "仍是同样紧的正向线性关系。重建这一步需要额外的数值反例；本页没有画出相应对照。",
-    "fix": "画两幅轴和单位可读的散点图；只在其中一幅把点移离直线，说明为何强弱变化。再换纵轴单位验证倾斜程度能变而关联强弱不变。"
+    "decision": "pass",
+    "section": "read",
+    "quote": "强度看点离趋势的散布",
+    "question": "散点贴着一条很平的线，也可以表示很强的线性关系吗？",
+    "answer": "能。左图每个点都落在斜率 .05 的上升直线，强度由贴线程度而非倾角判断。",
+    "openingAnswer": "能。左图每个点都落在斜率 .05 的上升直线，强度由贴线程度而非倾角判断。",
+    "openingEvidence": {
+      "section": "read",
+      "quote": "强度看点离趋势的散布"
+    },
+    "moves": [
+      {
+        "id": "pair",
+        "section": "pair",
+        "quote": "把两列分别排序再配对",
+        "explanation": "一个点代表同一人的时长和成绩。如果两列独立排序，边际数值没变，但谁对应谁已经变了。"
+      },
+      {
+        "id": "read",
+        "section": "read",
+        "quote": "强度看点离趋势的散布",
+        "explanation": "左图斜率低表示单位 x 的 y 增量低。点全落在一条直线上，关系仍完全线性。"
+      }
+    ],
+    "transfer": {
+      "move": "read",
+      "changed": "把所有响应乘 1000。",
+      "section": "read",
+      "quote": "每个点依然贴着相应的新直线"
+    },
+    "variation": "把图中 A 的 y 全乘 1000，方向、紧密程度、斜率数值中哪些会变？",
+    "variationAnswer": "斜率从 .05 变为 50，正向且完全贴线的性质相同。"
+  },
+  "editorial": {
+    "previousVersion": "ecb045d55e43e8a6b99794c402e69a89ac4531166085594d7b2d75e2f8f104b7",
+    "decision": "revised",
+    "change": "修掉旧审退回的斜率与强弱混淆。新增同坐标两个散点图和换单位例题。"
   }
 }

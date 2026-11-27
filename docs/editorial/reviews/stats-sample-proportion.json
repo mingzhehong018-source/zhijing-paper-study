@@ -1,0 +1,94 @@
+{
+  "id": "stats-sample-proportion",
+  "version": "27b42f869195c40f2e8699ad6a72920d90b0d9be513c98ddc52841d048e198e4",
+  "protocol": 2,
+  "source": "Week9_Lecture_Notes.pdf pp. 26–30；抽样设计补 p. 25；精确二项与边界为编辑补充。",
+  "goal": "用成功次数推导比例的 SE，区分已知 p 下的概率计算与未知 p 的推断。",
+  "prerequisites": "知道二项计数、平均值和跨样本的标准误。",
+  "examplePurpose": "用 n=20、p=.20 对照离散概率与课堂正态条件。",
+  "reasoning": "比例除以 n，方差除以 n² → 把不等式乘 n 再取符合边界的整数 → 两类结果的期望次数都要够，独立来自抽样设计",
+  "plan": {
+    "entryKnowledge": "知道二项计数、平均值和跨样本的标准误。",
+    "learningOutcome": "用成功次数推导比例的 SE，区分已知 p 下的概率计算与未知 p 的推断。",
+    "openingQuestion": "为什么同一个总体比例每次抽样却会给出不同的比例？",
+    "approach": "从 0/1 记录和二项计数走到整数事件，再处理何时用正态近似。",
+    "moves": [
+      {
+        "id": "scale",
+        "from": "知道成功次数和它的方差",
+        "to": "推到比例的方差和标准误",
+        "because": "比例除以 n，方差除以 n²",
+        "probe": "为什么 mean 和 SE 除以 n，而 variance 除以 n²？"
+      },
+      {
+        "id": "event",
+        "from": "比例题有严格或不严格的边界",
+        "to": "转为精确的整数计数事件",
+        "because": "把不等式乘 n 再取符合边界的整数",
+        "probe": "两种 at least / more than 译法会差在哪一项？"
+      },
+      {
+        "id": "shape",
+        "from": "总体比例已知、样本带有离散取值",
+        "to": "判断正态近似检查条件",
+        "because": "两类结果的期望次数都要够，独立来自抽样设计",
+        "probe": "n 大但 p 很小时怎么选择方法？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "scale",
+    "quote": "方差作为平方距离的平均要除以",
+    "check": "从二项概率逐项复算例题；再用 X/n 的线性缩放核对矩和 SE。",
+    "result": "P(X≥5)=0.3703517，SE=0.0894427；默认例中 27.5 对应比例 .275。",
+    "keyAssumption": "独立同概率使用二项，正态额外检查两类期望次数。",
+    "boundaryCheck": "n=50、p=.02 期望成功仅 1；精确表达为 P(X≤1)，正态条件不满足。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "scale",
+    "quote": "把人数都除以",
+    "question": "为什么同一个总体比例每次抽样却会给出不同的比例？",
+    "answer": "固定的是总体比例 p。换样本，二项计数 X 会变，比例 X/n 也会随之变；SE 描述的是这些比例跨样本的波动。",
+    "openingAnswer": "固定的是总体比例 p。换样本，二项计数 X 会变，比例 X/n 也会随之变；SE 描述的是这些比例跨样本的波动。",
+    "openingEvidence": {
+      "section": "scale",
+      "quote": "把人数都除以"
+    },
+    "moves": [
+      {
+        "id": "scale",
+        "section": "scale",
+        "quote": "把人数都除以",
+        "explanation": "比例的所有偏离缩为原来的 1/n，平方偏离就缩为 1/n²，再开方得到 SE 除以 n。"
+      },
+      {
+        "id": "event",
+        "section": "event",
+        "quote": "strictly above 28%",
+        "explanation": "比例边界乘 100，至少 28% 包含恰好 28；超过 28% 从 29 个起算。"
+      },
+      {
+        "id": "shape",
+        "section": "shape",
+        "quote": "两个 **expected counts**",
+        "explanation": "先看抽样是否独立，再分别检查成功和失败的预期次数。p 很小时成功仍可能稀少。"
+      }
+    ],
+    "transfer": {
+      "move": "event",
+      "changed": "把比例阈值改为 .02，已知 n=50、p=.02。",
+      "section": "event",
+      "quote": "把不等式乘 100"
+    },
+    "variation": "n=50、p=.02，如何准确表示 P(样本比例至多 .02)？能套正态吗？",
+    "variationAnswer": "乘 50 后是 X≤1，精确二项 P(X≤1)=.73577。期望成功数只有 1，优先用二项。"
+  },
+  "editorial": {
+    "previousVersion": "e8e5b4d286817cf0eb174cef6470f11579c57e0b29339bb01b87c2dcbe6bc901",
+    "decision": "revised",
+    "change": "原稿算得出 SE；补齐明确的整数端点、直接近似与连续性校正的区别。例题改用期望人数不足的情形。"
+  }
+}

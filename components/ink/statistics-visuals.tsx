@@ -173,3 +173,41 @@ export default function StatisticsVisual({ kind }: { kind: StatisticsVisualKind 
   return <RegressionVisual />;
 }
 
+const scatterComparison = [
+  { label: "Points on a line", values: [2.05, 2.10, 2.15, 2.20, 2.25] },
+  { label: "Points with scatter", values: [2.05, 2.28, 2.02, 2.37, 2.13] },
+];
+
+export function ScatterplotComparison() {
+  const x = (i: number) => 42 + (i - 1) * 29;
+  const y = (v: number) => 112 - (v - 2) * 195;
+
+  return (
+    <figure className="concept-figure statistics-figure">
+      <figcaption>Same scales, different scatter</figcaption>
+      <svg viewBox="0 0 390 152" role="img" aria-label="两幅散点图的刻度相同。左图五个点位于斜率为 0.05 的上升直线上，右图五个点有明显的纵向散布。">
+        {scatterComparison.map(({ label, values }, index) => (
+          <g key={label} transform={`translate(${index * 195} 0)`}>
+            <text x="100" y="17" textAnchor="middle">{label}</text>
+            <path d="M38 31V112H164" className="statistics-axis"/>
+            {[2, 2.2, 2.4].map(value => (
+              <g key={value}>
+                <line x1="38" x2="164" y1={y(value)} y2={y(value)} className="statistics-guide"/>
+                <text x="30" y={y(value) + 4} textAnchor="end">{value.toFixed(1)}</text>
+              </g>
+            ))}
+            {[1, 3, 5].map(value => (
+              <text key={value} x={x(value)} y="130" textAnchor="middle">{value}</text>
+            ))}
+            <text x="167" y="144" textAnchor="middle">x</text>
+            <text x="13" y="28">y</text>
+            {values.map((value, i) => (
+              <circle key={i} cx={x(i + 1)} cy={y(value)} r="3.8" className="statistics-observation"/>
+            ))}
+          </g>
+        ))}
+      </svg>
+      <p className="statistics-note">两幅图的横轴都是相同的观测输入，纵轴都是用同一单位记录的响应。</p>
+    </figure>
+  );
+}
