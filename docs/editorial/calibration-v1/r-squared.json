@@ -1,0 +1,311 @@
+{
+  "preparedPlan": {
+    "base": "ac4e6e7",
+    "original": "7f67ca2cc1ef72d69c9a0a05edf4fb5983bfca28894c95e285540dc69a99c112",
+    "source": "Week 10 pp. 35–38 and 51–52 for the metric and decomposition; pp. 41–43, 49 and 53 for limits.",
+    "plan": {
+      "entryKnowledge": "会读拟合值，知道实测值减拟合值是残差。正文用一张并排表重建这两个概念。",
+      "learningOutcome": "能用同一批数据上的两种预测定义R²，解释误差平方和为何可分解，并判断该比例能否发现有规律的残差。",
+      "openingQuestion": "一条线解释了近99%的样本变异，为什么仍会在自变量的两端低估？",
+      "approach": "保留前置课的三点数据，从均值和拟合值对比切入。接着从误差减少进入分解，最后用另一组数据让高R²和残差弯曲同时出现。",
+      "moves": [
+        {
+          "id": "mean",
+          "from": "只准报同一个值",
+          "to": "均值预测的误差SST是基准",
+          "because": "均值在常数预测中平方和最小；比较同一批观测的同一种误差。",
+          "probe": "180变45时，为什么相除得到75%而非135%？这里哪个误差作为基准？"
+        },
+        {
+          "id": "decompose",
+          "from": "单点偏离可相加",
+          "to": "样本平方和可以分解",
+          "because": "最小二乘在截距和斜率两个方向上的一阶变化为零，交叉项加总消失。",
+          "probe": "单点平方能拆开吗？为什么合起来才可以？"
+        },
+        {
+          "id": "limits",
+          "from": "R²衡量相对误差减少",
+          "to": "相对表现和误差模式可同时不同",
+          "because": "分母是样本自身的变异；分子只累加了误差平方，丢失了各处差异的方向。",
+          "probe": "只知道R²接近1，可以判断高、低x处是否都被低估吗？"
+        }
+      ]
+    },
+    "transfer": "保留同样的残差，将趋势斜率从10降到1。能否从正文解释R²如何变化以及残差形状有没有变？"
+  },
+  "snapshot": {
+    "version": "ef244ba62845090e1055eb5378fd7cc26aca0753a5b1acec552a9469846b7b35",
+    "course": "MTH113",
+    "source": "Week 10 · Week10_Lecture_Notes.pdf",
+    "pageOffset": 0,
+    "title": "Variation Decomposition & R²",
+    "zh": "平方和分解与决定系数",
+    "goal": "比较直线和常均值基线的残差平方和，得到模型解释的样本变异比例。",
+    "prerequisites": [
+      [
+        "stats-regression",
+        "Least-Squares Regression",
+        "最小二乘回归直线",
+        "计算拟合值、残差或误差平方和之前，可回看同一组三个点是怎样拟合的。"
+      ]
+    ],
+    "definition": "For least-squares regression with an intercept, the **coefficient of determination** is $R^2=1-\\mathrm{SSE}/\\mathrm{SST}$ when $\\mathrm{SST}>0$. Here SSE is the residual sum of squares and SST is the total sum of squares about the sample mean. The ratio measures how much observed squared error the fit removes relative to predicting the mean.",
+    "lesson": {
+      "id": "stats-r-squared",
+      "minutes": 11,
+      "lead": "一条回归线在广告投入很低和很高时都低估销量，却仍能拿到接近 99% 的 R²。这两个判断可以同时成立，因为一个在说误差出现在哪里，一个在说平方误差一共减少了多少。这个百分比究竟是跟谁比出来的？",
+      "sections": [
+        {
+          "id": "core",
+          "title": "What does the line beat?",
+          "zh": "均值预测是比较基准",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "想象你要用同一批周销量比较两种预测。**Mean-only baseline** 对每周都报同一个数，样本平均销量 $\\bar y$。均值是最公平的常数基准，因为把预测值从 $\\bar y$ 挪到任意常数 $c$，平方误差就会多出 $n(c-\\bar y)^2$，其中 $n$ 是观测数。**Fitted line** 则用每周的广告投入 $x_i$ 给出对应的拟合值 $\\hat y_i$。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "同一批观测",
+                "第 1 周",
+                "第 2 周",
+                "第 3 周"
+              ],
+              "rows": [
+                [
+                  "Actual sales $y_i$",
+                  "2",
+                  "2",
+                  "5"
+                ],
+                [
+                  "Mean-only prediction $\\bar y$",
+                  "3",
+                  "3",
+                  "3"
+                ],
+                [
+                  "Fitted value $\\hat y_i$",
+                  "1.5",
+                  "3",
+                  "4.5"
+                ],
+                [
+                  "Squared error from the mean",
+                  "1",
+                  "1",
+                  "4"
+                ],
+                [
+                  "Squared error from the line",
+                  "0.25",
+                  "1",
+                  "0.25"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "第一种预测的误差平方总和是 $\\mathrm{SST}=6$，第二种是 $\\mathrm{SSE}=1.5$。每一周的误差都用实际值减去预测值，再平方。直线省下了 $6-1.5=4.5$，这个节省占原来误差的 $4.5/6=75\\%$。这就是 $R^2=0.75$ 在这组数据里的含义。"
+            }
+          ]
+        },
+        {
+          "id": "definition",
+          "title": "Coefficient of Determination",
+          "zh": "平方误差减少的比例",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "**Definition.** For least-squares regression with an intercept and a nonconstant response, the **coefficient of determination** $R^2$ is the fraction by which the fitted model reduces the in-sample sum of squared prediction errors relative to predicting the sample mean."
+            },
+            {
+              "type": "math",
+              "tex": "\\mathrm{SST}=\\sum_i(y_i-\\bar y)^2,\\qquad \\mathrm{SSE}=\\sum_i(y_i-\\hat y_i)^2"
+            },
+            {
+              "type": "math",
+              "tex": "R^2=\\frac{\\mathrm{SST}-\\mathrm{SSE}}{\\mathrm{SST}}=1-\\frac{\\mathrm{SSE}}{\\mathrm{SST}}"
+            },
+            {
+              "type": "p",
+              "text": "**SST** 是 total sum of squares，描述原来的销量围绕均值有多分散。**SSE** 是 residual sum of squares，描述直线拟合之后还剩多少平方误差。带截距的最小二乘可以选一条斜率为零、高度为 $\\bar y$ 的直线，所以最优直线的 $\\mathrm{SSE}\\le\\mathrm{SST}$，得到 $0\\le R^2\\le1$。如果所有 $y_i$ 都相等，$\\mathrm{SST}=0$，这个比例无定义。"
+            }
+          ]
+        },
+        {
+          "id": "reasoning",
+          "title": "Why is it called explained variation?",
+          "zh": "为什么平方和恰好能分解",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "每一周的销量离均值有多远，可以先从均值走到直线的拟合值，再从拟合值走到实际值。令 $e_i=y_i-\\hat y_i$ 为这一周的 residual。"
+            },
+            {
+              "type": "math",
+              "tex": "y_i-\\bar y=(\\hat y_i-\\bar y)+e_i"
+            },
+            {
+              "type": "p",
+              "text": "把这条式子平方，单看某一周会多出乘积 $2(\\hat y_i-\\bar y)e_i$。为什么加起来会抵消？最小二乘已经把截距和斜率调到了使 $\\mathrm{SSE}$ 最小的位置。把截距加上 $h$，每个残差就从 $e_i$ 变成 $e_i-h$，展开平方后，关于 $h$ 的一次项系数是 $-2\\sum_i e_i$。同样，把斜率加上 $h$，第 $i$ 个残差变成 $e_i-hx_i$，一次项系数是 $-2\\sum_i x_i e_i$。这两个方向的变化率在最优点都为零。"
+            },
+            {
+              "type": "p",
+              "text": "又因为 $\\hat y_i-\\bar y=(a-\\bar y)+bx_i$，其中 $a$ 是截距、$b$ 是斜率，所以交叉项加起来等于 $2(a-\\bar y)\\sum_i e_i+2b\\sum_i x_ie_i=0$。"
+            },
+            {
+              "type": "math",
+              "tex": "\\underbrace{\\sum_i(y_i-\\bar y)^2}_{\\mathrm{SST}}=\\underbrace{\\sum_i(\\hat y_i-\\bar y)^2}_{\\mathrm{SSR}}+\\underbrace{\\sum_i(y_i-\\hat y_i)^2}_{\\mathrm{SSE}}"
+            },
+            {
+              "type": "p",
+              "text": "中间这部分 $\\mathrm{SSR}$ 是 regression sum of squares，也就是直线相对于均值所解释的变异。它刚好等于 $\\mathrm{SST}-\\mathrm{SSE}$，所以 $R^2=\\mathrm{SSR}/\\mathrm{SST}$。在只有一个解释变量、$x$ 有变动且带截距的最小二乘回归里，$R^2=r^2$，其中 $r$ 是 Pearson correlation。因此拟合向上或向下要回去看斜率或 $r$ 的符号。"
+            }
+          ]
+        },
+        {
+          "id": "conditions",
+          "title": "What can a high R² miss?",
+          "zh": "平方和看不出误差出现的位置",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "回到开头。如果不同广告投入下的销量本来就差得很大，$\\mathrm{SST}$ 就会很大。只要直线抓到了这个总体趋势，$\\mathrm{SSE}$ 相对它就可以很小。与此同时，直线仍可能在某些位置持续低估销量。$\\mathrm{SSE}$ 把残差逐个平方后相加，计算里没有检查哪些位置连着出现正残差、哪些位置连着出现负残差。这个模式要看 **residual plot**。"
+            },
+            {
+              "type": "p",
+              "text": "所以解释「$R^2$ 很高」时，要把「在这一批数据里」和「比只报平均值」都说出来。要判断新一周预测得多准，要查新数据的预测误差。要判断广告是不是导致销量变化，还要看研究设计和其他可能影响销量的因素。"
+            }
+          ]
+        },
+        {
+          "id": "worked-example",
+          "title": "Worked Example · A high fit score with curved residuals",
+          "zh": "例题与解法",
+          "summary": "For five weeks with advertising levels $x=0,1,2,3,4$, observed sales are $22,29,38,49,62$. The least-squares line with an intercept is $\\hat y=20+10x$. Calculate $R^2$ and describe what the residuals reveal.",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "**Solution.** **Mean-only baseline.** 五周的平均销量是 40。实际销量减去 40，得到 $-18,-11,-2,9,22$，所以 $\\mathrm{SST}=324+121+4+81+484=1014$。"
+            },
+            {
+              "type": "p",
+              "text": "**Fitted line.** 五周的拟合值是 20、30、40、50、60。用实际值减去拟合值，得到残差 $2,-1,-2,-1,2$，因此 $\\mathrm{SSE}=4+1+4+1+4=14$。"
+            },
+            {
+              "type": "p",
+              "text": "**Interpretation.** $R^2=1-14/1014\\approx0.9862$。相对于只报平均销量，直线减少了约 98.6% 的样本平方误差。残差却呈现两端为正、中间为负的规律。直线抓住了销量的大体上升趋势，同时在两端低估、中间高估。"
+            }
+          ]
+        }
+      ],
+      "sourcePages": [
+        35,
+        52
+      ],
+      "sourceRefs": [
+        "Worked Example 为配合本页知识点编写。"
+      ],
+      "takeaways": [
+        "R² 给出相对于均值基准的样本平方误差改善比例。残差图告诉你误差出现在哪里。"
+      ],
+      "connections": []
+    }
+  },
+  "review": {
+    "id": "stats-r-squared",
+    "protocol": 2,
+    "source": "MTH113 Week10_Lecture_Notes.pdf pp.35–38、41–43、49、51–53。三点表沿用前置回归稿，五点示范为编写数据。",
+    "goal": "能用同一批数据上的两种预测定义R²，解释误差平方和为何可分解，并判断该比例能否发现有规律的残差。",
+    "prerequisites": "会读拟合值，知道实测值减拟合值是残差。正文用一张并排表重建这两个概念。",
+    "reasoning": "从均值基准和逐周误差理解比例，再用最小二乘解释平方和分解，最后用残差模式确定解释限度。",
+    "examplePurpose": "构造有同样的主趋势与弯曲残差的五点数据，同时验算基准、R²和残差模式。",
+    "plan": {
+      "entryKnowledge": "会读拟合值，知道实测值减拟合值是残差。正文用一张并排表重建这两个概念。",
+      "learningOutcome": "能用同一批数据上的两种预测定义R²，解释误差平方和为何可分解，并判断该比例能否发现有规律的残差。",
+      "openingQuestion": "一条线解释了近99%的样本变异，为什么仍会在自变量的两端低估？",
+      "approach": "保留前置课的三点数据，从均值和拟合值对比切入。接着从误差减少进入分解，最后用另一组数据让高R²和残差弯曲同时出现。",
+      "moves": [
+        {
+          "id": "mean",
+          "from": "只准报同一个值",
+          "to": "均值预测的误差SST是基准",
+          "because": "均值在常数预测中平方和最小；比较同一批观测的同一种误差。",
+          "probe": "180变45时，为什么相除得到75%而非135%？这里哪个误差作为基准？"
+        },
+        {
+          "id": "decompose",
+          "from": "单点偏离可相加",
+          "to": "样本平方和可以分解",
+          "because": "最小二乘在截距和斜率两个方向上的一阶变化为零，交叉项加总消失。",
+          "probe": "单点平方能拆开吗？为什么合起来才可以？"
+        },
+        {
+          "id": "limits",
+          "from": "R²衡量相对误差减少",
+          "to": "相对表现和误差模式可同时不同",
+          "because": "分母是样本自身的变异；分子只累加了误差平方，丢失了各处差异的方向。",
+          "probe": "只知道R²接近1，可以判断高、低x处是否都被低估吗？"
+        }
+      ]
+    },
+    "math": {
+      "decision": "pass",
+      "section": "reasoning",
+      "quote": "这两个方向的变化率在最优点都为零。",
+      "check": "独立从中心化乘积拟合两例，逐点重算残差与 SST/SSE/SSR，并核对两条正规方程和 r²。",
+      "result": "三点得到6、1.5、4.5、0.75。五点得到1014、14、1000、500/507，残差2,-1,-2,-1,2。",
+      "keyAssumption": "截距自由拟合，均值线在候选集合内，求截距的一阶条件消去交叉项中与常数有关的部分；SST为正。",
+      "boundaryCheck": "强制过原点，x=(-1,1), y=(4,6) 的最优线为 y=x，SSE=50，中心化SST=2，按相同基准公式得到 -24。若响应恒定，SST=0，比例无定义。"
+    },
+    "reader": {
+      "decision": "pass",
+      "mode": "editor-simulation",
+      "section": "conditions",
+      "quote": "计算里没有检查哪些位置连着出现正残差、哪些位置连着出现负残差。",
+      "question": "一条线解释了近99%的样本变异，为什么仍会在自变量的两端低估？",
+      "answer": "大趋势可以让误差相对均值基准小很多。计算残差平方总和时符号及所在位置并未检验，因此不能用比例判断两端是否偏同一方向。",
+      "moves": [
+        {
+          "id": "mean",
+          "section": "core",
+          "quote": "这个节省占原来误差的",
+          "explanation": "改善相对原来用均值预测的误差汇总。180到45是改善135，除以初始的180是75%。"
+        },
+        {
+          "id": "decompose",
+          "section": "reasoning",
+          "quote": "这两个方向的变化率在最优点都为零。",
+          "explanation": "单周展开有交叉乘积。全样本上，该乘积是残差和及按x加权残差和的组合。分别调截距、斜率使两者均为零。"
+        },
+        {
+          "id": "limits",
+          "section": "conditions",
+          "quote": "计算里没有检查哪些位置连着出现正残差、哪些位置连着出现负残差。",
+          "explanation": "平方和只告诉我相对于基准还剩多少，不能从百分比推断正误差在哪几个x位置。"
+        }
+      ],
+      "openingAnswer": "一个比例反映总量，另一个判断关乎误差的位置和符号。",
+      "openingEvidence": {
+        "section": "conditions",
+        "quote": "计算里没有检查哪些位置连着出现正残差、哪些位置连着出现负残差。"
+      },
+      "variation": "保持每周的残差不变，把趋势斜率从10降到1。在同一组x上，R²和残差模式分别怎样变化？",
+      "variationAnswer": "残差平方和与符号排序不变，SST中的拟合值分散程度减少。按分解，SST由1014变24，同样的14占更高比例，R²降为5/12。",
+      "transfer": {
+        "move": "limits",
+        "changed": "在相同的x和残差下，将拟合直线斜率从10改为1。",
+        "section": "definition",
+        "quote": "描述原来的销量围绕均值有多分散。"
+      }
+    },
+    "version": "ef244ba62845090e1055eb5378fd7cc26aca0753a5b1acec552a9469846b7b35"
+  }
+}

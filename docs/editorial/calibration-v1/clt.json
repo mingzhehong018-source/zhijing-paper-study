@@ -1,0 +1,264 @@
+{
+  "preparedPlan": {
+    "base": "ac4e6e7",
+    "original": "061c3b494b112df336d2f088b59807cb182bd858af3151973db62695922acffa",
+    "source": "MTH113 Week9 pp.11–15, 21–25",
+    "plan": {
+      "entryKnowledge": "知道总体均值、标准差、独立与标准正态；正文补上重复抽样和标准误的对象。",
+      "learningOutcome": "能指出CLT近似的是批次平均，解释中心、宽度与形状的不同来源；在右偏总体中估计一组平均值的尾概率并判断何时失准。",
+      "openingQuestion": "一次服务超过12分钟约占30%，为什么64次的组平均超过12分钟只占约6%？",
+      "approach": "同一个指数分布对比单次和批次，先找出图上每个点是什么，再计算宽度，然后引入定理决定形状。",
+      "moves": [
+        {
+          "id": "object",
+          "from": "指数分布的一次用时",
+          "to": "随机的组平均与它的采样分布",
+          "because": "每个重复样本贡献一个平均值，图上每个点是一组而非一次。",
+          "probe": "模拟1000组，每组64次时，均值图上贡献多少个点？"
+        },
+        {
+          "id": "spread",
+          "from": "个体方差已知",
+          "to": "平均值标准误σ/√n",
+          "because": "独立允许方差相加；除以n使方差除以n²。",
+          "probe": "n从16改到64，中心和标准误如何变化？"
+        },
+        {
+          "id": "shape",
+          "from": "均值在µ周围且尺度缩小",
+          "to": "得到足够大样本时可用正态面积算概率",
+          "because": "CLT是在标准误单位下的CDF极限；中心宽度本身推不出形状。",
+          "probe": "标准化后具体趋近什么？均值本身增大样本量后怎样？"
+        }
+      ]
+    },
+    "transfer": "保持同样边际及n=64，把单次观测改成同一随机因素导致的完全相同观测。标准误与尾概率如何变化？"
+  },
+  "snapshot": {
+    "version": "2e1f50514f1cb883e9d33d2ca272203e9de999e0f4c0275abf0f495d103bc38c",
+    "course": "MTH113",
+    "source": "Week 9 · Week9_Lecture_Notes.pdf",
+    "pageOffset": 0,
+    "title": "Central Limit Theorem",
+    "zh": "中心极限定理",
+    "goal": "适当条件下，样本均值标准化后的分布趋近正态，原始观测仍可偏斜。",
+    "prerequisites": [
+      [
+        "stats-sample-mean",
+        "Sample Mean & Standard Error",
+        "样本均值与标准误",
+        "看到标准误时，回看为什么个体标准差要除以样本量的平方根。"
+      ],
+      [
+        "stats-standard-normal",
+        "Standard Normal & Z-scores",
+        "标准正态与标准化",
+        "看到标准化或 Φ 时，回看怎样把原单位换成标准差单位。"
+      ]
+    ],
+    "definition": "The **central limit theorem (CLT)** says that for independent, identically distributed observations with mean $\\mu$ and finite positive variance $\\sigma^2$, $(\\bar X-\\mu)/(\\sigma/\\sqrt n)$ converges in distribution to $N(0,1)$ as $n$ grows.",
+    "lesson": {
+      "id": "stats-clt",
+      "minutes": 11,
+      "lead": "一次服务超过 12 分钟的概率约是 30%。把 64 次服务分成一组，这组平均超过 12 分钟的概率却只有约 6%。平均值为什么更稳定？原本右偏的等待时间，又为什么可以用一条正态曲线来算这 6%？",
+      "sections": [
+        {
+          "id": "core",
+          "title": "What goes on the histogram?",
+          "zh": "每一组数据只留下一个平均值",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "设 $X$ 是一次服务的等待时间。服务很快的情况很多，偶尔也会等得特别久，所以单次等待是右偏的。现在独立记录 $n$ 次等待 $X_1,\\ldots,X_n$，算出这一组的平均值 $\\bar X_n=(X_1+\\cdots+X_n)/n$。"
+            },
+            {
+              "type": "p",
+              "text": "换一批记录，平均值就可能变。想象独立抽 1,000 组，每组都记录 64 次。把每一组的平均值画在直方图里，图上只有 1,000 个平均值。这个图在逼近 **sampling distribution**，即「反复抽同样大的一组，这些组平均值怎么分布」。单次等待的图仍然右偏。"
+            }
+          ]
+        },
+        {
+          "id": "spread",
+          "title": "Why do averages vary less?",
+          "zh": "从个体的标准差到平均的标准误",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "设每次等待都来自同一个总体，均值是 $\\mu$，标准差是 $\\sigma$。平均值的期望仍是 $\\mu$。独立性让总和的方差可以逐项加成 $n\\sigma^2$。取平均相当于把总和除以 $n$，因此方差要除以 $n^2$。如果等待时间同时受同一个因素影响，这个相加步骤就要计入协方差。"
+            },
+            {
+              "type": "math",
+              "tex": "\\operatorname{Var}(\\bar X_n)=\\frac{n\\sigma^2}{n^2}=\\frac{\\sigma^2}{n},\\qquad \\operatorname{SE}(\\bar X_n)=\\frac{\\sigma}{\\sqrt n}."
+            },
+            {
+              "type": "p",
+              "text": "**Standard error** 是这张「组平均值直方图」的标准差。若单次等待的总体标准差是 10 分钟，16 次的平均标准误是 2.5 分钟，64 次的平均标准误是 1.25 分钟。样本量乘四，组平均的波动尺度减半。"
+            }
+          ]
+        },
+        {
+          "id": "definition",
+          "title": "What does the CLT actually say?",
+          "zh": "标准化以后看形状",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "已经知道平均值以 $\\mu$ 为中心、宽度是 $\\sigma/\\sqrt n$，还缺分布的形状。随着 $n$ 增大，原单位下的平均值越来越集中在 $\\mu$ 附近。要比较形状，就先减去中心，再用各自的标准误作单位。"
+            },
+            {
+              "type": "p",
+              "text": "**Central Limit Theorem.** If $X_1,X_2,\\ldots$ are independent and identically distributed with mean $\\mu$ and finite variance $0<\\sigma^2<\\infty$, then"
+            },
+            {
+              "type": "math",
+              "tex": "Z_n=\\frac{\\bar X_n-\\mu}{\\sigma/\\sqrt n}\\xrightarrow{d}N(0,1)."
+            },
+            {
+              "type": "p",
+              "text": "$Z_n$ 读作「这组平均值离总体均值有几个标准误」。箭头表示：对于任何固定的 $z$，$P(Z_n\\le z)$ 越来越接近标准正态曲线在 $z$ 左边的面积 $\\Phi(z)$。所以当近似够好时，可以把 $\\bar X_n$ 当作 $N(\\mu,\\sigma^2/n)$ 来算概率。"
+            },
+            {
+              "type": "p",
+              "text": "**Law of Large Numbers** 告诉你，样本均值会越来越靠近 $\\mu$。**CLT** 让你进一步计算，偏离 $\\mu$ 超过几个标准误的概率。如果总体本来就是正态，独立样本的均值对任意 $n$ 都精确正态。"
+            }
+          ]
+        },
+        {
+          "id": "conditions",
+          "title": "How large is large enough?",
+          "zh": "样本量够不够要看总体",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "$n=30$ 是经验规则。比如某种额外延迟每次有 $0.001$ 的概率发生，一发生就增加 1,000 分钟，否则增加 0 分钟。独立记录 100 次，全部没有额外延迟的概率仍有 $0.999^{100}\\approx90.5\\%$。也就是说，100 次的平均额外延迟仍有超过九成的概率挤在零这个点。正态近似在这里会很差。"
+            }
+          ]
+        },
+        {
+          "id": "worked-example",
+          "title": "Worked Example · Compare a single wait with the average of 64 waits",
+          "zh": "例题与解法",
+          "summary": "Waiting times are i.i.d. exponential with a mean of 10 minutes. Find the probability that one wait exceeds 12 minutes. Use the CLT to approximate the probability that the mean of 64 waits exceeds 12 minutes.",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "**Solution.** **One wait.** 指数分布的速率是 $\\lambda=1/10$，所以 $P(X>12)=e^{-12/10}\\approx0.3012$，约 30.1%。"
+            },
+            {
+              "type": "p",
+              "text": "**The average of 64 waits.** 指数分布的标准差也是 10 分钟。均值的标准误是 $10/\\sqrt{64}=1.25$ 分钟。12 分钟比均值高 $(12-10)/1.25=1.6$ 个标准误，所以 $P(\\bar X_{64}>12)\\approx1-\\Phi(1.6)=0.0548$，约 5.5%。"
+            },
+            {
+              "type": "p",
+              "text": "**Interpretation.** 阈值都是 12 分钟。第一问数的是单次等待，第二问数的是整组 64 次的平均。就这个指定的指数模型，可以用 64 个指数变量的和的精确分布核对，得到约 6.1%。所以 5.5% 是近似值。"
+            }
+          ]
+        }
+      ],
+      "sourcePages": [
+        21,
+        25
+      ],
+      "sourceRefs": [
+        "Worked Example 为配合本页知识点编写。"
+      ],
+      "takeaways": [
+        "先识别是一组的平均，确定中心和标准误，再用 CLT 判断能否近似用正态面积算概率。"
+      ],
+      "connections": []
+    }
+  },
+  "review": {
+    "id": "stats-clt",
+    "protocol": 2,
+    "source": "MTH113 Week9 Lecture Notes pp.11–15 and 21–25. 新编指数尾部比较与稀有事件例子。",
+    "goal": "能指出CLT近似的是批次平均，解释中心、宽度与形状的不同来源；在右偏总体中估计一组平均值的尾概率并判断何时失准。",
+    "prerequisites": "知道总体均值、标准差、独立与标准正态；正文补上重复抽样和标准误的对象。",
+    "reasoning": "明确重复抽样的对象，精确求尺度，再用CDF收敛补充分布形状，最后分别核对独立性和样本量。",
+    "examplePurpose": "同一指数模型、同一阈值，比较一次等待与一组平均。精确尾概率用于验证近似的量级。",
+    "plan": {
+      "entryKnowledge": "知道总体均值、标准差、独立与标准正态；正文补上重复抽样和标准误的对象。",
+      "learningOutcome": "能指出CLT近似的是批次平均，解释中心、宽度与形状的不同来源；在右偏总体中估计一组平均值的尾概率并判断何时失准。",
+      "openingQuestion": "一次服务超过12分钟约占30%，为什么64次的组平均超过12分钟只占约6%？",
+      "approach": "同一个指数分布对比单次和批次，先找出图上每个点是什么，再计算宽度，然后引入定理决定形状。",
+      "moves": [
+        {
+          "id": "object",
+          "from": "指数分布的一次用时",
+          "to": "随机的组平均与它的采样分布",
+          "because": "每个重复样本贡献一个平均值，图上每个点是一组而非一次。",
+          "probe": "模拟1000组，每组64次时，均值图上贡献多少个点？"
+        },
+        {
+          "id": "spread",
+          "from": "个体方差已知",
+          "to": "平均值标准误σ/√n",
+          "because": "独立允许方差相加；除以n使方差除以n²。",
+          "probe": "n从16改到64，中心和标准误如何变化？"
+        },
+        {
+          "id": "shape",
+          "from": "均值在µ周围且尺度缩小",
+          "to": "得到足够大样本时可用正态面积算概率",
+          "because": "CLT是在标准误单位下的CDF极限；中心宽度本身推不出形状。",
+          "probe": "标准化后具体趋近什么？均值本身增大样本量后怎样？"
+        }
+      ]
+    },
+    "math": {
+      "decision": "pass",
+      "section": "definition",
+      "quote": "对于任何固定的 $z$",
+      "check": "验证平均方差的缩放与 iid CLT 的CDF解释。用泊松事件计数的有限和独立计算64个指数间隔之和的尾概率，另算稀有事件概率。",
+      "result": "指数个体0.301194；正态近似0.054799；指数批次精确0.061137；稀有延迟100次零发生0.904792。",
+      "keyAssumption": "独立使方差加总。同分布及有限正方差用于经典iid CLT。",
+      "boundaryCheck": "各变量若都是同一随机等待值，组均值仍等于它，SE不缩小且尾部概率保持指数。稀有延迟反例表明有限方差并不保证固定n的近似质量。"
+    },
+    "reader": {
+      "decision": "pass",
+      "mode": "editor-simulation",
+      "section": "core",
+      "quote": "图上只有 1,000 个平均值。",
+      "question": "一次服务超过12分钟约占30%，为什么64次的组平均超过12分钟只占约6%？",
+      "answer": "各组平均的标准误只有1.25，12高出1.6个标准误。CLT给出标准化之后要用正态面积；一次等待仍用指数尾。",
+      "moves": [
+        {
+          "id": "object",
+          "section": "core",
+          "quote": "图上只有 1,000 个平均值。",
+          "explanation": "每组64次压成一个平均，画的是1000个组均值。"
+        },
+        {
+          "id": "spread",
+          "section": "spread",
+          "quote": "样本量乘四，组平均的波动尺度减半。",
+          "explanation": "中心仍是总体均值；总和波动按根号n变而平均要再除n，所以SE从2.5到1.25。"
+        },
+        {
+          "id": "shape",
+          "section": "definition",
+          "quote": "对于任何固定的 $z$",
+          "explanation": "在分钟单位下均值收紧；每次用缩小了的SE重新计量，固定阈值左边的概率收敛到标准正态左侧面积。"
+        }
+      ],
+      "openingAnswer": "标准误将同一个12分钟阈值换算成组均值尺度上的位置，而CLT才提供这一位置的尾概率近似。",
+      "openingEvidence": {
+        "section": "definition",
+        "quote": "对于任何固定的 $z$"
+      },
+      "variation": "保持每次等待的边际分布与64次记录，把它们改为同一个随机等待时间的64次复制。平均超过12的概率还会下降吗？",
+      "variationAnswer": "独立性丢失。平均仍等于那一个数，其SE为10且过12概率仍为30.12%。",
+      "transfer": {
+        "move": "spread",
+        "changed": "由64个独立等待改为同一个随机等待值的64次复制。",
+        "section": "spread",
+        "quote": "这个相加步骤就要计入协方差。"
+      }
+    },
+    "version": "2e1f50514f1cb883e9d33d2ca272203e9de999e0f4c0275abf0f495d103bc38c"
+  }
+}

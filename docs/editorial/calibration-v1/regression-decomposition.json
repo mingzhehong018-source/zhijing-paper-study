@@ -1,0 +1,269 @@
+{
+  "preparedPlan": {
+    "plan": {
+      "entryKnowledge": "会算平均，能用x代入直线求拟合值；正文解释残差。",
+      "learningOutcome": "从三个纵向位置写出三种平方和，解释单点展开与全样本分解的区别，并说明分解依赖拟合条件。",
+      "openingQuestion": "只报均值的平方误差是14、换直线以后是6，为什么少掉的8仅从拟合值离均值的距离就能求？",
+      "approach": "三点表刻意保留交叉项不为零的两行，先算出正负抵消，再沿均值线到拟合线方向微调以解释一般情形。",
+      "moves": [
+        {
+          "id": "distances",
+          "from": "实际值、均值和拟合值",
+          "to": "三个平方和",
+          "because": "从同一个基准写下三种纵向偏差，逐个平方再相加。",
+          "probe": "SSR 的两端分别是哪两个值？"
+        },
+        {
+          "id": "cross-term",
+          "from": "单点偏差分两段",
+          "to": "平方后多出交叉项",
+          "because": "平方公式有两段相乘的一项，可能正也可能负。",
+          "probe": "第一点为什么算出1而不是5？"
+        },
+        {
+          "id": "fit",
+          "from": "整条线已用最小二乘拟合",
+          "to": "全样本交叉项相消",
+          "because": "沿水平基线向拟合线的方向调整线的幅度仍是合法直线，该方向在最优处的一阶项为零。",
+          "probe": "为什么可以从最小二乘推断交叉项之和为零？"
+        }
+      ]
+    },
+    "source": "Week 10 pp.33,35–37,51–52",
+    "transfer": "保持同一组x,y和同一斜率，把拟合线平移一格，是否还是三个方差平方和直接相加？"
+  },
+  "snapshot": {
+    "version": "236acf8f7fff9c7215d26a3786986f4c65bda60bf193998f3bde7b1bcb25af01",
+    "course": "MTH113",
+    "source": "Week 10 · Week10_Lecture_Notes.pdf",
+    "pageOffset": 0,
+    "title": "Variation Decomposition & R²",
+    "zh": "平方和分解与决定系数",
+    "goal": "比较直线和常均值基线的残差平方和，得到模型解释的样本变异比例。",
+    "prerequisites": [
+      [
+        "stats-regression",
+        "Least-Squares Regression",
+        "最小二乘回归直线",
+        "计算拟合值、残差或误差平方和之前，可回看同一组三个点是怎样拟合的。"
+      ]
+    ],
+    "definition": "For least-squares regression with an intercept, the **coefficient of determination** is $R^2=1-\\mathrm{SSE}/\\mathrm{SST}$ when $\\mathrm{SST}>0$. Here SSE is the residual sum of squares and SST is the total sum of squares about the sample mean. The ratio measures how much observed squared error the fit removes relative to predicting the mean.",
+    "lesson": {
+      "id": "stats-r-squared",
+      "minutes": 10,
+      "lead": "对同一批销量，每周都猜平均值，平方误差加起来是 14。改用回归线以后，只剩 6。少掉的 8 为什么只看拟合值离均值多远，就能重新算出来？",
+      "sections": [
+        {
+          "id": "core",
+          "title": "Three values, three sums",
+          "zh": "先分清每个平方和在比什么",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "对每一周，$y_i$ 是实际销量，$\\hat y_i$ 是用这一周的 $x_i$ 代入回归线得到的拟合值，$\\bar y$ 是全体实际销量的平均。$\\bar y$ 是一条水平的预测基线。只允许每周都报同一个常数时，报 $\\bar y$ 使平方误差总和最小。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Quantity",
+                "Squared differences",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "SST · Total sum of squares",
+                  "$\\sum_i (y_i-\\bar y)^2$",
+                  "实际值减均值。使用均值预测的总平方误差。"
+                ],
+                [
+                  "SSE · Error sum of squares",
+                  "$\\sum_i (y_i-\\hat y_i)^2$",
+                  "实际值减拟合值。换成拟合线后还剩多少平方误差。"
+                ],
+                [
+                  "SSR · Regression sum of squares",
+                  "$\\sum_i (\\hat y_i-\\bar y)^2$",
+                  "拟合值减均值。拟合线把原来统一的均值预测拉开了多少，用平方和衡量。"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "先记住 SSR 比的是拟合值减均值。这一项衡量的是拟合出的趋势本身有多大。接下来要解释，它为什么恰好等于平方误差的减少量。"
+            }
+          ]
+        },
+        {
+          "id": "reasoning",
+          "title": "What happens to the cross term?",
+          "zh": "单点平方多出来的一项",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "对任何一个点，从均值走到实际值，可以拆成两段。设 $D_i=\\hat y_i-\\bar y$ 是从均值到拟合值，$e_i=y_i-\\hat y_i$ 是从拟合值到实际值。于是 $y_i-\\bar y=D_i+e_i$。"
+            },
+            {
+              "type": "math",
+              "tex": "(y_i-\\bar y)^2=D_i^2+e_i^2+2D_i e_i."
+            },
+            {
+              "type": "p",
+              "text": "比如第一周实际是 3，直线报 2，均值报 4。两段是 $D_i=-2$、$e_i=1$，总偏差是 $-1$。平方后得到 $1=4+1-4$。单点的交叉项 $-4$ 真实存在；要等整组相加，它才会和别的交叉项抵消。"
+            }
+          ]
+        },
+        {
+          "id": "proof",
+          "title": "Why least squares makes it cancel",
+          "zh": "把直线往均值线拉一点试试",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "想象把每一个拟合值相对均值的偏离同时乘以 $t$，得到一条新线 $\\bar y+tD_i$。$t=0$ 是水平的均值线，$t=1$ 是我们拟合好的线。$t$ 在 1 附近变化时，只是在调整拟合线偏离均值线的幅度，结果依然是一条允许有截距的直线。"
+            },
+            {
+              "type": "p",
+              "text": "新线的残差是 $y_i-(\\bar y+tD_i)=e_i+(1-t)D_i$。原来的线已经让残差平方和最小，所以平方和对 $t$ 在 $t=1$ 处的导数必须为零。"
+            },
+            {
+              "type": "math",
+              "tex": "\\left.\\frac{\\mathrm d}{\\mathrm dt}\\sum_i[e_i+(1-t)D_i]^2\\right|_{t=1}=-2\\sum_iD_i e_i=0."
+            },
+            {
+              "type": "p",
+              "text": "所以整组相加时，所有交叉项的总和是零。对于带截距的最小二乘拟合，有 $\\mathrm{SST}=\\mathrm{SSR}+\\mathrm{SSE}$，于是 $\\mathrm{SSR}=\\mathrm{SST}-\\mathrm{SSE}$。这就是「拟合值离均值的平方和」恰好等于「使用直线省下的平方误差」的原因。如果只是随便挑一条直线，那个导数可以不为零，三个平方和就不一定能这样拆。"
+            },
+            {
+              "type": "p",
+              "text": "当 $\\mathrm{SST}>0$ 时，再把省下的 $\\mathrm{SSR}$ 除以原来的 $\\mathrm{SST}$，得到 $R^2$。三个平方和有平方单位；$R^2$ 是无单位的比例。"
+            }
+          ]
+        },
+        {
+          "id": "worked-example",
+          "title": "Worked Example · Decompose the sales variation of three observations",
+          "zh": "例题与解法",
+          "summary": "For $x=1,2,3$, observed sales are $3,2,7$. The least-squares line with an intercept is $\\hat y=2x$. Find SST, SSR, SSE, and interpret their relationship.",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "**Solution.** **Read the three sets of differences.** 均值为 4，拟合值是 2、4、6。实际值减均值是 $-1,-2,3$。拟合值减均值是 $-2,0,2$。实际值减拟合值是 $1,-2,1$。"
+            },
+            {
+              "type": "p",
+              "text": "**Square and sum.** $\\mathrm{SST}=1+4+9=14$，$\\mathrm{SSR}=4+0+4=8$，$\\mathrm{SSE}=1+4+1=6$。三点的交叉项分别为 $-4,0,+4$，加起来为零，所以 $14=8+6$。"
+            },
+            {
+              "type": "p",
+              "text": "**Interpret the reduction.** 均值基准有 14 单位的平方误差，直线省下 8，还剩 6。$R^2=8/14\\approx57.1\\%$，表示在这批数据里升级到直线后减少的平方误差比例。"
+            }
+          ]
+        }
+      ],
+      "sourcePages": [
+        35,
+        52
+      ],
+      "sourceRefs": [
+        "Worked Example 为配合本页知识点编写。"
+      ],
+      "takeaways": [
+        "SST 量基准误差，SSE 量剩余误差，SSR 量最小二乘拟合相对均值省下的平方误差。"
+      ],
+      "connections": []
+    }
+  },
+  "review": {
+    "id": "stats-r-squared",
+    "protocol": 2,
+    "source": "MTH113 Week10 Lecture Notes pp.33,35–37,51–52；新编三点例子及微调论证。",
+    "goal": "从三个纵向位置写出三种平方和，解释单点展开与全样本分解的区别，并说明分解依赖拟合条件。",
+    "prerequisites": "会算平均，能用x代入直线求拟合值；正文解释残差。",
+    "reasoning": "三种纵向偏差平方相加。单点展开后有交叉项，沿拟合方向的一阶最优条件消去交叉项的全样本总和。",
+    "examplePurpose": "带正负的交叉项让读者看到全样本相消，核算SST=14、SSR=8、SSE=6。",
+    "plan": {
+      "entryKnowledge": "会算平均，能用x代入直线求拟合值；正文解释残差。",
+      "learningOutcome": "从三个纵向位置写出三种平方和，解释单点展开与全样本分解的区别，并说明分解依赖拟合条件。",
+      "openingQuestion": "只报均值的平方误差是14、换直线以后是6，为什么少掉的8仅从拟合值离均值的距离就能求？",
+      "approach": "三点表刻意保留交叉项不为零的两行，先算出正负抵消，再沿均值线到拟合线方向微调以解释一般情形。",
+      "moves": [
+        {
+          "id": "distances",
+          "from": "实际值、均值和拟合值",
+          "to": "三个平方和",
+          "because": "从同一个基准写下三种纵向偏差，逐个平方再相加。",
+          "probe": "SSR 的两端分别是哪两个值？"
+        },
+        {
+          "id": "cross-term",
+          "from": "单点偏差分两段",
+          "to": "平方后多出交叉项",
+          "because": "平方公式有两段相乘的一项，可能正也可能负。",
+          "probe": "第一点为什么算出1而不是5？"
+        },
+        {
+          "id": "fit",
+          "from": "整条线已用最小二乘拟合",
+          "to": "全样本交叉项相消",
+          "because": "沿水平基线向拟合线的方向调整线的幅度仍是合法直线，该方向在最优处的一阶项为零。",
+          "probe": "为什么可以从最小二乘推断交叉项之和为零？"
+        }
+      ]
+    },
+    "math": {
+      "decision": "pass",
+      "section": "proof",
+      "quote": "在 $t=1$ 处的导数必须为零。",
+      "check": "独立从中心化数据重拟合，逐点计算两种模型的所有平方和及交叉项，并从 t 方向的二次损失导出一阶条件。",
+      "result": "拟合斜率2、截距0。SST=14, SSR=8, SSE=6, 交叉项[-4,0,4]。",
+      "keyAssumption": "带自由截距的最小二乘保证全族 t 的直线都在可选集合，t=1 是最优值。",
+      "boundaryCheck": "改用任意平移线 y=2x+1：SST=14，SSR=11，SSE=9，交叉项和=-6，14=11+9-6。"
+    },
+    "reader": {
+      "decision": "pass",
+      "mode": "editor-simulation",
+      "section": "reasoning",
+      "quote": "单点的交叉项 $-4$ 真实存在",
+      "question": "只报均值的平方误差是14、换直线以后是6，为什么少掉的8仅从拟合值离均值的距离就能求？",
+      "answer": "SSR是拟合值减均值的平方和。通过最小二乘优化，交叉项加总为零，因此SSR同时等于均值基准SST到SSE的误差下降量。",
+      "moves": [
+        {
+          "id": "distances",
+          "section": "core",
+          "quote": "SSR 比的是拟合值减均值。",
+          "explanation": "两端是平线报出的平均与回归线报出的拟合值。"
+        },
+        {
+          "id": "cross-term",
+          "section": "reasoning",
+          "quote": "平方后得到 $1=4+1-4$。",
+          "explanation": "两段一正一负，乘积的两倍是负4，补上才等于1。"
+        },
+        {
+          "id": "fit",
+          "section": "proof",
+          "quote": "在 $t=1$ 处的导数必须为零。",
+          "explanation": "t=1已最低，如果导数非零，可以略微调大或调小t，再减少残差平方和。导数正比于交叉项之和。"
+        }
+      ],
+      "openingAnswer": "择线最小化平方误差恰好令交叉项和为零，留下SST=SSE+SSR。",
+      "openingEvidence": {
+        "section": "proof",
+        "quote": "恰好等于「使用直线省下的平方误差」"
+      },
+      "variation": "换为y=2x+1，三个和能不能按原方式分解？",
+      "variationAnswer": "无法。拟合值3,5,7。SSE=9，SSR=11，SST仍是14，交叉项为-6。",
+      "transfer": {
+        "move": "fit",
+        "changed": "把已经选择的最小二乘线向上平移一格",
+        "section": "proof",
+        "quote": "那个导数可以不为零"
+      }
+    },
+    "version": "236acf8f7fff9c7215d26a3786986f4c65bda60bf193998f3bde7b1bcb25af01"
+  }
+}

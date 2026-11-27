@@ -1,0 +1,288 @@
+{
+  "preparedPlan": {
+    "base": "ac4e6e7",
+    "original": "f8cdaec55eea5013e270b4d72b35d76dfc485f97db4de1ceaec36c8b0aac7371",
+    "plan": {
+      "entryKnowledge": "会从拟合线读点预测，学过单样本的 t 区间。正文补足条件均值、个体波动与拟合误差。",
+      "learningOutcome": "能在同一输入处分辨条件均值与一次新观测，推导两个区间方差差在哪里，并在目标改变为多次新观测平均时迁移。",
+      "openingQuestion": "10 km 线路的平均配送时间和下一单时间，点估计都是32分钟，为什么要报两个不同区间？",
+      "approach": "用同一个x0和拟合值固定对照，从真实均值夹在新观测与估计之间推导变差，不直接从公式开讲。",
+      "moves": [
+        {
+          "id": "target",
+          "from": "一个拟合值",
+          "to": "两个不同的目标",
+          "because": "固定x时真实平均固定，新的Y在它周围波动。",
+          "probe": "即使均值已知32，下一单就能保证用时32吗？"
+        },
+        {
+          "id": "variance",
+          "from": "单次预测误差分作两段",
+          "to": "额外加的是误差方差",
+          "because": "新订单在拟合后独立产生，与估计误差的协方差为零。",
+          "probe": "为什么平方根里面加1，直接相加两个标准差行不行？"
+        },
+        {
+          "id": "leverage",
+          "from": "同一组拟合数据",
+          "to": "离样本中心越远两种区间同时变宽",
+          "because": "均值估计可以写成样本均值和估计斜率的组合，远处更依赖未知斜率。",
+          "probe": "只改变预测距离，让它离训练距离平均值更远，哪个区间变宽？"
+        }
+      ]
+    },
+    "transfer": "保持拟合数据和输入不变，把目标改为四个独立新订单的平均。定位方差中改变的项。"
+  },
+  "snapshot": {
+    "version": "fbc27d4f3d673069e4ed1eed9013cab234d861045bb27862f9ce744ee6ca73f7",
+    "course": "MTH113",
+    "source": "Week 10 · Week10_Lecture_Notes.pdf",
+    "pageOffset": 0,
+    "title": "Statistical Regression Model",
+    "zh": "回归模型与解释边界",
+    "goal": "把条件均值与随机误差分开，区分拟合关系、预测与因果证据。",
+    "prerequisites": [
+      [
+        "stats-residual-diagnostics",
+        "Residuals & Influential Points",
+        "残差诊断与影响点",
+        null
+      ],
+      [
+        "stats-ci-mean",
+        "Confidence Interval for a Mean",
+        "均值的 z 与 t 区间",
+        null
+      ]
+    ],
+    "definition": "The **simple linear regression model** writes $Y_i=\\beta_0+\\beta_1x_i+\\varepsilon_i$. The mean-zero error assumption makes $\\beta_0+\\beta_1x_i$ the mean response at $x_i$. The random error $\\varepsilon_i$ represents variation around that mean.",
+    "lesson": {
+      "id": "stats-regression-model",
+      "minutes": 12,
+      "lead": "同样是送 10 公里，模型给出的点预测都是 32 分钟。你想知道「这条路线长期平均要多久」，可能得到 30–34 分钟。你想知道「下一单会用多久」，却得到约 23–41 分钟。数据和中心都一样，第二个区间宽在哪里？",
+      "sections": [
+        {
+          "id": "definition",
+          "title": "Same fitted value, two targets",
+          "zh": "同一个中心，两种目标",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "固定距离 $x_0=10$ 公里。**Mean response** 是这个距离下同类订单的长期平均时间 $\\mu_0=E[Y\\mid x=x_0]=\\beta_0+\\beta_1x_0$。它是未知但固定的值。用已有订单拟合直线以后，在 10 公里读到的高度记为 $\\hat y_0$，它是对这个平均的估计。换一批历史订单，拟合线可能略变，所以 $\\hat y_0$ 会波动。"
+            },
+            {
+              "type": "p",
+              "text": "**New response** $Y_{\\mathrm{new}}$ 是下一笔 10 公里订单实际用的时间。即使我们知道真实平均恰好是 32 分钟，下一单也可能因等红灯、取件快慢等因素在 32 分钟上下波动。这次单独的偏离记成 $\\varepsilon_{\\mathrm{new}}$。在模型里，它平均为零，方差记为 $\\sigma^2$。所以同一个 $\\hat y_0$ 能用作两个问题的中心，两个问题的误差来源却不同。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Interval",
+                "Target",
+                "What varies?"
+              ],
+              "rows": [
+                [
+                  "Confidence interval for the mean response",
+                  "固定的 $\\mu_0$",
+                  "换一批历史数据，估出来的线会动"
+                ],
+                [
+                  "Prediction interval for a new response",
+                  "下一次的 $Y_{\\mathrm{new}}$",
+                  "拟合线会动，新订单自身也会波动"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reasoning",
+          "title": "Where does the extra 1 come from?",
+          "zh": "为什么根号里多一个 1",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "要预测下一单，可以把总偏差拆成两段。先从拟合值走到真实平均，再从真实平均走到下一单的实际值。"
+            },
+            {
+              "type": "math",
+              "tex": "Y_{\\mathrm{new}}-\\hat y_0=\\underbrace{\\mu_0-\\hat y_0}_{\\text{error in estimating the mean}}+\\underbrace{Y_{\\mathrm{new}}-\\mu_0}_{\\text{new order's error}}"
+            },
+            {
+              "type": "p",
+              "text": "第一段由历史订单决定，第二段来自独立的一笔新订单。因此交叉的协方差为零，可以把两段的**方差**相加，最后再开平方。平均值区间只需要第一段，单次预测区间还要承担第二段的方差 $\\sigma^2$。"
+            },
+            {
+              "type": "p",
+              "text": "把估计平均值的方差写成 $\\sigma^2h_0$，则预测单次结果的误差方差就是 $\\sigma^2(h_0+1)$。这个 1 来自提取公因子 $\\sigma^2$。如果目标换成几笔独立新订单的平均，第二段变成几次独立误差的平均，它的波动就会变小。 如果取 $m$ 笔，先把独立误差相加，方差是 $m\\sigma^2$。再把总和除以 $m$，方差就要除以 $m^2$，所以新平均的额外方差是 $\\sigma^2/m$。"
+            }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Why distance from the centre matters",
+          "zh": "离样本中心越远，越依赖斜率",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "拟合线经过样本均值点 $(\\bar x,\\bar y)$，所以 $\\hat y_0=\\bar y+b_1(x_0-\\bar x)$，其中 $b_1$ 是估出来的斜率。若 $x_0=\\bar x$，斜率变动也不会改变这个点的拟合值，此时它就是样本均值。离 $\\bar x$ 越远，同样大小的斜率误差就会造成更大的竖直误差。"
+            },
+            {
+              "type": "math",
+              "tex": "h_0=\\frac1n+\\frac{(x_0-\\bar x)^2}{S_{xx}},\\qquad S_{xx}=\\sum_{i=1}^n(x_i-\\bar x)^2"
+            },
+            {
+              "type": "p",
+              "text": "这里 $n$ 是历史观测数，$S_{xx}$ 描述历史距离分散得有多开。第一项来自样本平均的波动，第二项来自估计斜率的波动。用中心化后的距离估斜率时，各观测的权重和为零。在独立、同方差的误差模型下，它与样本平均的估计误差协方差为零，因此两项相加。$h_0$ 同时在两个区间里，所以只要把目标距离移得更远离 $\\bar x$，其他条件相同，两种区间都会变宽。"
+            }
+          ]
+        },
+        {
+          "id": "intervals",
+          "title": "Build and read the two intervals",
+          "zh": "怎样构造和读出两个区间",
+          "summary": "",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "经典公式假定条件均值是线性的，误差独立、正态、方差相同，新订单也来自同一模型并独立于历史数据。用 **residual standard error** $s_e=\\sqrt{\\mathrm{SSE}/(n-2)}$ 估计误差标准差 $\\sigma$。$\\mathrm{SSE}$ 是历史残差平方和。拟合用了截距和斜率两个参数，所以剩余自由度为 $n-2$。令 $t^*$ 为该自由度下的双侧 95% 区间临界值。 用这些区间外推到比历史订单远得多的距离时，还需要根据实际情境判断线性模型能否延伸。"
+            },
+            {
+              "type": "math",
+              "tex": "\\begin{aligned}\\text{95\\% CI for the mean response:}\\quad &\\hat y_0\\pm t^*s_e\\sqrt{h_0}\\\\ \\text{95\\% PI for a new response:}\\quad &\\hat y_0\\pm t^*s_e\\sqrt{1+h_0}.\\end{aligned}"
+            },
+            {
+              "type": "p",
+              "text": "在固定的 $x_0$ 下，重复取历史样本并按同一方法构造均值区间，长期约有 95% 的区间盖住固定的真实平均值。对下一单的预测区间，要同时重复取历史样本和独立新订单，长期约有 95% 的预测区间盖住对应那笔新订单的实际值。"
+            }
+          ]
+        },
+        {
+          "id": "worked-example",
+          "title": "Worked Example · The same fitted delivery time, two different intervals",
+          "zh": "例题与解法",
+          "summary": "A least-squares model fitted to 18 past deliveries gives $\\hat y=17+1.5x$, where $x$ is distance in kilometres and $y$ is delivery time in minutes. The average distance was 10 km and the residual standard error was 4 minutes. Assume the classical normal regression model. At 10 km, find a 95% confidence interval for the mean time and a 95% prediction interval for the next delivery.",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "**Solution.** **Find the common centre.** $x_0=\\bar x=10$，所以 $\\hat y_0=32$，$h_0=1/18$。自由度为 16，$t^*\\approx2.120$。"
+            },
+            {
+              "type": "p",
+              "text": "**Mean response.** 标准误为 $4/\\sqrt{18}\\approx0.943$ 分钟，半宽约为 $2.00$ 分钟，得到区间 $[30.00,34.00]$ 分钟。"
+            },
+            {
+              "type": "p",
+              "text": "**One new response.** 标准误为 $4\\sqrt{1+1/18}\\approx4.110$ 分钟，半宽约为 $8.71$ 分钟，得到区间 $[23.29,40.71]$ 分钟。即便下一单实际用了 39 分钟，也完全可以和真实平均在 32 分钟附近同时成立。"
+            }
+          ]
+        }
+      ],
+      "sourcePages": [
+        39,
+        61
+      ],
+      "sourceRefs": [
+        "平均响应与新观测的区间公式用于衔接后续回归推断。",
+        "Worked Example 为配合本页知识点编写。"
+      ],
+      "takeaways": [
+        "在同一个距离，两种区间都担心拟合线估偏。单次预测还要容纳下一笔订单自己的波动。"
+      ],
+      "connections": []
+    }
+  },
+  "review": {
+    "id": "stats-regression-model",
+    "protocol": 2,
+    "source": "MTH113 Week10_Lecture_Notes.pdf pp.45–46、53–54。讲义介绍模型与推断假设，第53页预告预测区间。正式公式查阅 Penn State STAT 462 §4.10–4.11，为延伸内容。",
+    "goal": "能在同一输入处分辨条件均值与一次新观测，推导两个区间方差差在哪里，并在目标改变为多次新观测平均时迁移。",
+    "prerequisites": "会从拟合线读点预测，学过单样本的 t 区间。正文补足条件均值、个体波动与拟合误差。",
+    "reasoning": "固定同一个距离，用条件均值拆开误差，依据独立性加方差，再用估计精度与 t 临界值构造两类区间。",
+    "examplePurpose": "同一训练数据、x0、中心和置信水平，仅改变目标对象，解释宽度差。",
+    "plan": {
+      "entryKnowledge": "会从拟合线读点预测，学过单样本的 t 区间。正文补足条件均值、个体波动与拟合误差。",
+      "learningOutcome": "能在同一输入处分辨条件均值与一次新观测，推导两个区间方差差在哪里，并在目标改变为多次新观测平均时迁移。",
+      "openingQuestion": "10 km 线路的平均配送时间和下一单时间，点估计都是32分钟，为什么要报两个不同区间？",
+      "approach": "用同一个x0和拟合值固定对照，从真实均值夹在新观测与估计之间推导变差，不直接从公式开讲。",
+      "moves": [
+        {
+          "id": "target",
+          "from": "一个拟合值",
+          "to": "两个不同的目标",
+          "because": "固定x时真实平均固定，新的Y在它周围波动。",
+          "probe": "即使均值已知32，下一单就能保证用时32吗？"
+        },
+        {
+          "id": "variance",
+          "from": "单次预测误差分作两段",
+          "to": "额外加的是误差方差",
+          "because": "新订单在拟合后独立产生，与估计误差的协方差为零。",
+          "probe": "为什么平方根里面加1，直接相加两个标准差行不行？"
+        },
+        {
+          "id": "leverage",
+          "from": "同一组拟合数据",
+          "to": "离样本中心越远两种区间同时变宽",
+          "because": "均值估计可以写成样本均值和估计斜率的组合，远处更依赖未知斜率。",
+          "probe": "只改变预测距离，让它离训练距离平均值更远，哪个区间变宽？"
+        }
+      ]
+    },
+    "math": {
+      "decision": "pass",
+      "section": "reasoning",
+      "quote": "可以把两段的**方差**相加，最后再开平方。",
+      "check": "由线性估计的权重重算 h0，使用 scipy t 分位数独立核对两区间及四单平均；复核正态同方差固定设计的适用条件。",
+      "result": "df=16，t*=2.1199053，h0=1/18。均值CI约[30.00,34.00]，单次PI约[23.29,40.71]，四单平均PI约[27.31,36.69]。",
+      "keyAssumption": "未来误差独立于历史数据，用来消去两段误差的协方差；同方差把额外误差方差写成与旧样本相同的σ²。正态误差给出精确t覆盖率。",
+      "boundaryCheck": "当真实均值已知，拟合误差为零；只要 σ²>0，新订单继续波动。若未来误差与历史相关，预测误差方差需计入协方差，不能按本公式相加。"
+    },
+    "reader": {
+      "decision": "pass",
+      "mode": "editor-simulation",
+      "section": "reasoning",
+      "quote": "可以把两段的**方差**相加，最后再开平方。",
+      "question": "10 km 线路的平均配送时间和下一单时间，点估计都是32分钟，为什么要报两个不同区间？",
+      "answer": "长期均值只用管拟合位置有没有估偏，下一单的值还把当次随机误差加在那个真实均值上。",
+      "moves": [
+        {
+          "id": "target",
+          "section": "definition",
+          "quote": "下一单也可能因等红灯、取件快慢等因素在 32 分钟上下波动。",
+          "explanation": "即使均值恰好是32，下一单仍可能更快或者更慢，因此目标不是同一个值。"
+        },
+        {
+          "id": "variance",
+          "section": "reasoning",
+          "quote": "可以把两段的**方差**相加，最后再开平方。",
+          "explanation": "独立的新订单误差不与拟合误差一起涨跌。可加的是方差，标准差需开根号。"
+        },
+        {
+          "id": "leverage",
+          "section": "core",
+          "quote": "同样大小的斜率误差就会造成更大的竖直误差。",
+          "explanation": "两区间都有估计真实均值的误差，目标越远越依赖斜率，所以二者一起加宽。"
+        }
+      ],
+      "openingAnswer": "两种区间围绕同一个拟合值；第二种多了一个独立订单的方差。",
+      "openingEvidence": {
+        "section": "reasoning",
+        "quote": "可以把两段的**方差**相加，最后再开平方。"
+      },
+      "variation": "同一组18单历史数据，目标是接下来4单相互独立的同距离配送的平均时间。根号中哪项变化？",
+      "variationAnswer": "历史拟合没变，h0仍为1/18。四个独立误差取平均额外方差为σ²/4，所以把1换成1/4，得到[27.31,36.69]。",
+      "transfer": {
+        "move": "variance",
+        "changed": "目标由单笔新订单换成 m=4 笔新订单的平均。",
+        "section": "reasoning",
+        "quote": "方差就要除以 $m^2$"
+      }
+    },
+    "version": "fbc27d4f3d673069e4ed1eed9013cab234d861045bb27862f9ce744ee6ca73f7"
+  }
+}
