@@ -1,0 +1,81 @@
+{
+  "id": "stats-standard-normal",
+  "version": "eb95a318f8c2a58d023acc8e00eaae52bf0ad7f6ac36fecc872ea22066826e43",
+  "protocol": 2,
+  "source": "Week7_Lecture_Notes.pdf pp. 36–40、53–55、59。",
+  "goal": "把原值与事件转成标准差单位，正确识别 Φ 和正态条件。",
+  "prerequisites": "会读正态分布的均值和方差。",
+  "examplePurpose": "比较两组正态考试成绩的相对位置。",
+  "reasoning": "减中心并除正标准差 → 除数为正保留方向，正态时才调用 Φ",
+  "plan": {
+    "entryKnowledge": "会读正态分布的均值和方差。",
+    "learningOutcome": "把原值与事件转成标准差单位，正确识别 Φ 和正态条件。",
+    "openingQuestion": "不同试卷上的分数怎样换到一把共同的尺子上？",
+    "approach": "保留 z-score 公式与等价事件说明，用一个非正态反例验证边界。",
+    "moves": [
+      {
+        "id": "units",
+        "from": "两组分数有不同平均和波动尺度",
+        "to": "分数换成相对本组中心的标准差倍数",
+        "because": "减中心并除正标准差",
+        "probe": "为什么知道方差是 16 时分母应写 4？"
+      },
+      {
+        "id": "preserve",
+        "from": "给定原值阈值",
+        "to": "用新阈值表示同一个事件",
+        "because": "除数为正保留方向，正态时才调用 Φ",
+        "probe": "仍可转成 z 但何时不能用标准正态查表？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "换刻度前后的事件相同",
+    "check": "将阈值不等式同减 μ、除 σ，并以正态 CDF 核对例中 2 与 .8 两个右尾。",
+    "result": "转换保留事件方向，正态例给 .0228 与 .2119，两个考试示例 z 为 2 与 1。",
+    "keyAssumption": "要求 σ>0；只有原变量正态时，该仿射变换必给标准正态。",
+    "boundaryCheck": "等概率的 0 或 4 也能标准化，得到 ±1 两点，P(Z≤1)=1。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "conditions",
+    "quote": "标准化分母是 4",
+    "question": "不同试卷上的分数怎样换到一把共同的尺子上？",
+    "answer": "减本组的平均，再除本组的 SD，得到相对位置。例题的原分 78 虽低于 90，却高出本组中心更多个标准差。",
+    "openingAnswer": "减本组的平均，再除本组的 SD，得到相对位置。例题的原分 78 虽低于 90，却高出本组中心更多个标准差。",
+    "openingEvidence": {
+      "section": "conditions",
+      "quote": "标准化分母是 4"
+    },
+    "moves": [
+      {
+        "id": "units",
+        "section": "conditions",
+        "quote": "标准化分母是 4",
+        "explanation": "方差的平方根才是标准差，故应先减 50 再除 4。"
+      },
+      {
+        "id": "preserve",
+        "section": "definition",
+        "quote": "但形状要原来正态才能得到标准正态",
+        "explanation": "均值和 SD 标准化修正中心与尺度，同时保留分布形状；离散分布仍是离散，所以不能调用 Φ。"
+      }
+    ],
+    "transfer": {
+      "move": "preserve",
+      "changed": "把两个正态考试换成两点离散变量。",
+      "section": "definition",
+      "quote": "用任意分布的真实均值和标准差也能做这种刻度转换"
+    },
+    "variation": "X 以相同概率取 0 和 4。标准化后 Z 的两个值是什么？能用 Φ(1) 给出 P(Z≤1) 吗？",
+    "variationAnswer": "μ=2、σ=2，故 Z 以等概率取 −1 和 1。都 ≤1，概率为 1，与 Φ(1) 不同。"
+  },
+  "editorial": {
+    "previousVersion": "eb95a318f8c2a58d023acc8e00eaae52bf0ad7f6ac36fecc872ea22066826e43",
+    "decision": "retained",
+    "change": "计算、原事件等价与非正态边界都有正文依据，保留原稿。"
+  }
+}

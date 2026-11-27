@@ -1,0 +1,81 @@
+{
+  "id": "stats-normal-area",
+  "version": "755acb1ce8fb5480d633affb7aea1f1bda3978a52c40ac2fc99eb3439ed95418",
+  "protocol": 2,
+  "source": "Week7_Lecture_Notes.pdf pp. 39–49、55、59–60。",
+  "goal": "保留实际事件的形状，正确选择 Φ 的补集、差值或分离的两条尾。",
+  "prerequisites": "会计算 z-score，知道连续变量点概率为零。",
+  "examplePurpose": "补上一个不对称区间并同时解释合格率和两端失败率。",
+  "reasoning": "集合差去掉不需要的左侧，补集翻方向 → 分别查两尾再相加，只有对称阈值才可倍乘",
+  "plan": {
+    "entryKnowledge": "会计算 z-score，知道连续变量点概率为零。",
+    "learningOutcome": "保留实际事件的形状，正确选择 Φ 的补集、差值或分离的两条尾。",
+    "openingQuestion": "上下限都可能不合格时，标准化以后到底应该涂哪部分？",
+    "approach": "把 (L,U) 内外概率放入一张表，再在不对称例子试读。",
+    "moves": [
+      {
+        "id": "cdf",
+        "from": "CDF 总是累计左侧区域",
+        "to": "得出中间面积和右尾",
+        "because": "集合差去掉不需要的左侧，补集翻方向",
+        "probe": "事件跨左右范围时怎样用两次 Φ？"
+      },
+      {
+        "id": "two",
+        "from": "有上限和下限",
+        "to": "计算不合格的两个不相交事件",
+        "because": "分别查两尾再相加，只有对称阈值才可倍乘",
+        "probe": "上下限距均值不同，为什么不能乘 2？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "definition",
+    "quote": "两块尾部互不重叠",
+    "check": "使用标准正态 CDF 与 survival function 分别计算中间和不合格区域。",
+    "result": "N(500,2²) 的 497–503 中间约 .8664；改为 498–503 外侧约 .2255。Worked Example 的两个 z 为 −1 与 2，中间约 .8186。",
+    "keyAssumption": "有限区间使用 a<b；连续变量边界质量为零；两尾可互相隔开。",
+    "boundaryCheck": "把下限从 z=−1.5 改到 −1，左尾增大而右尾仍不变，同乘二不再成立。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "只有阈值关于均值对称时",
+    "question": "上下限都可能不合格时，标准化以后到底应该涂哪部分？",
+    "answer": "超出规格即下限左边或上限右边，要着色两尾。两边距均值不同便分别算，再相加。",
+    "openingAnswer": "超出规格即下限左边或上限右边，要着色两尾。两边距均值不同便分别算，再相加。",
+    "openingEvidence": {
+      "section": "reasoning",
+      "quote": "只有阈值关于均值对称时"
+    },
+    "moves": [
+      {
+        "id": "cdf",
+        "section": "definition",
+        "quote": "从较大的左累计扣掉下限左侧",
+        "explanation": "上界左侧含我们要的中间和不需要的左尾。去掉左尾后留下中间。"
+      },
+      {
+        "id": "two",
+        "section": "reasoning",
+        "quote": "只有阈值关于均值对称时",
+        "explanation": "正态关于均值对称，但不对称规格在线的两侧截在不同距离，分别查各自的尾面积。"
+      }
+    ],
+    "transfer": {
+      "move": "two",
+      "changed": "上下界 z 改成 −1 和 2，阈值明显不对称。",
+      "section": "reasoning",
+      "quote": "两块尾面积才相同"
+    },
+    "variation": "X∼N(20,2²)，合格范围 18 到 24，左右各有多少失败？哪一端占主要部分？",
+    "variationAnswer": "左端 Φ(−1)≈.1587，右端 1−Φ(2)≈.0228。左端失败更多，两尾合计约 .1814。"
+  },
+  "editorial": {
+    "previousVersion": "46f5c1ef4ffac87afa9f193b6156a558510346910b37ecef0fd9f846969b641d",
+    "decision": "revised",
+    "change": "增加由事件到 CDF 加减的表，核对 R/Excel 输入的是 SD 和左累计。"
+  }
+}

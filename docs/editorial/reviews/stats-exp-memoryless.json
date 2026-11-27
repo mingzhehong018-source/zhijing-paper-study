@@ -1,0 +1,94 @@
+{
+  "id": "stats-exp-memoryless",
+  "version": "f35ff812d183ed33572f923e877b36cbb0a56e66497b17fe9aafac96e435ecac",
+  "protocol": 2,
+  "source": "Week8_Lecture_Notes.pdf pp. 28–30、44、46、55。均匀反例为编辑补充。",
+  "goal": "把已等待与新增时长拆开，用条件风险解释无记忆性的边界。",
+  "prerequisites": "会用条件概率与指数右尾。",
+  "examplePurpose": "保留不同单位的部件剩余寿命，复核条件概率而非无条件尾。",
+  "reasoning": "分子是已包含条件的 T>s+t，指数相消掉前 s → 条件概率需要除以 S(s)，指数公共因子消失 → 有固定最长等待，剩余支持随已等待长度缩小",
+  "plan": {
+    "entryKnowledge": "会用条件概率与指数右尾。",
+    "learningOutcome": "把已等待与新增时长拆开，用条件风险解释无记忆性的边界。",
+    "openingQuestion": "为什么已经等了一段时间，指数模型还能从现在重新计时？",
+    "approach": "先列嵌套事件再相消，用固定班次的大小相同跨度作反例。",
+    "moves": [
+      {
+        "id": "condition",
+        "from": "知道已存活到 s",
+        "to": "求继续超过 t 的条件概率",
+        "because": "分子是已包含条件的 T>s+t，指数相消掉前 s",
+        "probe": "总计超过 20 与从现在再等 20 分别怎么写？"
+      },
+      {
+        "id": "hazard",
+        "from": "知道已幸存的子集不断变化",
+        "to": "区分个体条件率和原总体密度",
+        "because": "条件概率需要除以 S(s)，指数公共因子消失",
+        "probe": "为什么密度下降而 hazard 可以恒定？"
+      },
+      {
+        "id": "boundary",
+        "from": "知道有有限的固定班次等待",
+        "to": "检查相消是否适用",
+        "because": "有固定最长等待，剩余支持随已等待长度缩小",
+        "probe": "为何固定班次会记住已经等了多久？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "core",
+    "quote": "分子是",
+    "check": "从定义核算两个模型的生存率之比，用密度除以生存率检验瞬时率。",
+    "result": "指数例的率 .1/min、残余 6 分钟概率 e⁻⁰·⁶；U(0,12) 已等 8 时的额外 3 分钟尾为 .25，初次等待尾为 .75。",
+    "keyAssumption": "指数的 S(s)>0 且尾部可乘；Uniform 的条件存在于 s<12。",
+    "boundaryCheck": "固定班次条件截窄了剩余支持集，剩余时间分布取决于已等待多久。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "core",
+    "quote": "它已经包含",
+    "question": "为什么已经等了一段时间，指数模型还能从现在重新计时？",
+    "answer": "在已活到 s 的记录中，继续 t 对应总时长大于 s+t。指数尾的分子分母恰好消去 s，因此可以从现在计算。",
+    "openingAnswer": "在已活到 s 的记录中，继续 t 对应总时长大于 s+t。指数尾的分子分母恰好消去 s，因此可以从现在计算。",
+    "openingEvidence": {
+      "section": "core",
+      "quote": "它已经包含"
+    },
+    "moves": [
+      {
+        "id": "condition",
+        "section": "core",
+        "quote": "它已经包含",
+        "explanation": "从开始算总计 20 分钟，新增阈值是 20−s。从现在再等 20，则总阈值为 s+20，分母都是生存到 s。"
+      },
+      {
+        "id": "hazard",
+        "section": "definition",
+        "quote": "当前幸存设备作分母",
+        "explanation": "单位时间新增故障占原总体的比例随时间变小，但当前幸存者的分母也变小。指数例中的公共比例相消，条件率不变。"
+      },
+      {
+        "id": "boundary",
+        "section": "conditions",
+        "quote": "剩余等待最多 2 分钟",
+        "explanation": "确定的最大等待减去已经度过的时长后，剩余可能值的范围缩小，故不满足相同的剩余分布。"
+      }
+    ],
+    "transfer": {
+      "move": "boundary",
+      "changed": "已等时间改为 8，考察剩余超过 3，使用相同的 12 分钟周期。",
+      "section": "conditions",
+      "quote": "把原均匀区间截为"
+    },
+    "variation": "固定每 12 分钟发车。均匀到站等了 8 分钟仍未发车时，再等超过 3 分钟的概率是多少？从刚到站算又是多少？",
+    "variationAnswer": "截后从 8 到 12 均匀，超过 11 只剩长度 1，概率 1/4。原来从零的超过 3 的长度是 9，概率 3/4。"
+  },
+  "editorial": {
+    "previousVersion": "41b530bbb2f63a7a12295432e0cb365578d1259816cc8d54ce0c78a194f492dc",
+    "decision": "revised",
+    "change": "补上幸存者作分母的直觉和固定班次反例，交互说明按实测的固定额外两分钟编写。"
+  }
+}

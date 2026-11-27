@@ -1,0 +1,94 @@
+{
+  "id": "stats-uniform",
+  "version": "4b6fc748e8abb3d59f6ed76ec545145c7a28b2b04aaac43bd782036180dd2bd7",
+  "protocol": 2,
+  "source": "Week7_Lecture_Notes.pdf pp. 12–22、27–28。相交公式为编辑补充。",
+  "goal": "在支持范围内用长度比，并能处理超界、分位数及密度大于 1。",
+  "prerequisites": "会读密度下的面积和累计分布函数。",
+  "examplePurpose": "以跨越支持范围的区间检验是否只算有效长度。",
+  "reasoning": "区间外密度为零 → 密度的单位是概率每单位长度 → 右移一段距离就增加等比例面积",
+  "plan": {
+    "entryKnowledge": "会读密度下的面积和累计分布函数。",
+    "learningOutcome": "在支持范围内用长度比，并能处理超界、分位数及密度大于 1。",
+    "openingQuestion": "为什么等长的等待窗口机会相同？",
+    "approach": "由均匀相位推出等待均匀，再用矩形和区间交集解释概率。",
+    "moves": [
+      {
+        "id": "clip",
+        "from": "已知平坦密度和请求窗口",
+        "to": "截取窗口与支持集的交",
+        "because": "区间外密度为零",
+        "probe": "窗口超出支持集时为什么不能用整段长度？"
+      },
+      {
+        "id": "height",
+        "from": "知道合法概率总面积为 1",
+        "to": "由有效区间长度推出常数高度",
+        "because": "密度的单位是概率每单位长度",
+        "probe": "密度大于 1 时概率为什么还能合法？"
+      },
+      {
+        "id": "inverse",
+        "from": "知道左累计面积",
+        "to": "反推出分位点",
+        "because": "右移一段距离就增加等比例面积",
+        "probe": "下端点不是零时如何换回原单位？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "definition",
+    "quote": "超出支持范围的部分密度为零",
+    "check": "直接用分段 CDF 在两个端点相减，独立核对交集公式和例题。",
+    "result": "U(2,8) 的 P(0<X<5)=.5，q(.8)=6.8；宽 .2 的密度 5 归一。",
+    "keyAssumption": "随机到站相位均匀，周期恒定；连续密度积分为 1。",
+    "boundaryCheck": "若请求窗口与支持集不相交，截取后长度为零；下端为正时仍从 a 起算。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "definition",
+    "quote": "先取请求窗口与支持范围的交集",
+    "question": "为什么等长的等待窗口机会相同？",
+    "answer": "均匀相位倒转成等待时保留每个窗口的长度，等长有效宽度乘相同密度，得到相同概率。",
+    "openingAnswer": "均匀相位倒转成等待时保留每个窗口的长度，等长有效宽度乘相同密度，得到相同概率。",
+    "openingEvidence": {
+      "section": "definition",
+      "quote": "先取请求窗口与支持范围的交集"
+    },
+    "moves": [
+      {
+        "id": "clip",
+        "section": "definition",
+        "quote": "先取请求窗口与支持范围的交集",
+        "explanation": "支持外没有概率，所以只拿重叠的长度作分子。整个有效区间仍是分母。"
+      },
+      {
+        "id": "height",
+        "section": "definition",
+        "quote": "概率要乘有效长度",
+        "explanation": "高度是每单位时间的面积。区间很窄，密度数值能大于 1，但乘总宽后仍得 1。"
+      },
+      {
+        "id": "inverse",
+        "section": "example",
+        "quote": "再加回起点",
+        "explanation": "分位点左侧已占 p 倍的支持长度，坐标还要从 a 走过去，不能只报一段长度。"
+      }
+    ],
+    "transfer": {
+      "move": "clip",
+      "changed": "改为宽 .25 且下端 10 的均匀分布，请求窗口越过下端。",
+      "section": "definition",
+      "quote": "先取请求窗口与支持范围的交集"
+    },
+    "variation": "若 U(10,10.25)，求落在 9.9 到 10.05 的概率，并检查密度是否有效。",
+    "variationAnswer": "有效部分从 10 到 10.05，长 .05，所以概率 .05/.25=.2。密度 4 乘有效总宽 .25 得 1。"
+  },
+  "editorial": {
+    "previousVersion": "49995a9ca76311a21c09bb769b80c2f81d1b4a0c4dfb81ce41edccbde481711b",
+    "decision": "revised",
+    "change": "补上讲义的高密度示例和支持集裁剪，改用真正跨越支持范围的 Worked Example。"
+  }
+}

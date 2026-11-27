@@ -281,11 +281,11 @@ export const statisticsWorkedExamples: Readonly<Record<string, WorkedExample>> =
 
   // Weeks 7–8
   uniform: {
-    title: "Find a probability and a percentile by length",
-    prompt: "A bus arrives uniformly between 0 and 10 minutes from now. Find the chance that it arrives between minute 2 and minute 5, and the 90th percentile of the wait.",
+    title: "Clip the interval before taking a length ratio",
+    prompt: "A measurement $X$ is uniform between 2 and 8. Find $P(0<X<5)$ and the 80th percentile.",
     steps: [
-      "**Uniform density** 在 10 分钟上等高，因此概率是窗口长度占比。2 至 5 分钟给 $(5-2)/10=0.30$。",
-      "**90th percentile** 左侧要占时间轴有效范围的 90%，故距离 0 为 $0.90(10)=9$ 分钟。",
+      "**Find the overlap.** 只有 2 到 5 这 3 个单位有密度。支持范围长 6，所以概率为 $3/6=0.50$。",
+      "**Start the percentile at the lower endpoint.** 从 2 往右走总长度的 80%，得到 $2+0.8(6)=6.8$。左侧有效长度为 4.8，占总体长度的 80%。",
     ],
   },
   normal: {
@@ -313,27 +313,27 @@ export const statisticsWorkedExamples: Readonly<Record<string, WorkedExample>> =
     ],
   },
   "normal-quantiles": {
-    title: "Compare a one-sided limit with a middle interval",
-    prompt: "Bottle fills follow $N(500,2^2)$ in mL. Find a one-sided upper limit below which 95% of fills fall. Then find the middle 95% interval.",
+    title: "Find a top-decile threshold and a central interval",
+    prompt: "Delivery times are modelled as $N(40,5^2)$ in minutes. Find the threshold for the longest 10% of deliveries. Then find the central 90% interval for one delivery time.",
     steps: [
-      "单侧把剩余 5% 全留给右尾，左累计为 0.95。**Upper limit** 是 $500+2(1.645)\\approx503.29$ mL。",
-      "Middle 95% 把 5% 平分。左、右端分别查累计 0.025 与 0.975，得到 $500\\pm2(1.96)$，即约 $496.08$ 至 $503.92$ mL。右端往右移，因为现在右边只剩 2.5%。",
+      "**Translate the upper tail.** 最长 10% 意味着左累计 .90。用 $z_{.90}\\approx1.28155$ 得阈值 $40+5(1.28155)\\approx46.41$ 分钟。",
+      "**Split the two tails.** 中央 90% 在两侧各留 5%，各用 $z_{.05}$ 与 $z_{.95}$。换回原单位为 $40\\pm5(1.64485)$，约 $[31.78,48.22]$ 分钟。",
     ],
   },
   exponential: {
-    title: "Wait for the first call",
-    prompt: "Calls follow a homogeneous Poisson process at a rate of 0.2 per minute. Find the expected wait for the first call and the chance of waiting more than 3 minutes.",
+    title: "Identify the rate in the time unit of the question",
+    prompt: "Requests follow a homogeneous Poisson process at a rate of 9 per hour. Find the expected wait for the next request in minutes, and the probability of waiting more than 8 minutes.",
     steps: [
-      "等待时间 $T$ 服从 **Exponential distribution**，rate 是每分钟 0.2。平均等待为 $1/0.2=5$ 分钟。",
-      "等超过 3 分钟等价于这 3 分钟里没有来电。计数 mean 为 $0.2(3)=0.6$，零次的概率为 $e^{-0.6}\\approx0.5488$。",
+      "**Convert the rate.** $9/60=0.15$ 每分钟，因此平均等待 $1/0.15\\approx6.67$ 分钟。",
+      "**Translate waiting into a count.** 八分钟仍在等，意味着窗口内零次请求。Poisson 参数为 $0.15(8)=1.2$，所以右尾概率为 $e^{-1.2}\\approx0.3012$。",
     ],
   },
   "exponential-tails": {
-    title: "Set a time that covers 90% of waits",
-    prompt: "Waiting time is exponential with rate 0.2 per minute. Find the time by which 90% of waits have ended.",
+    title: "Use the same survival curve for an interval and a service target",
+    prompt: "Let the waiting time $T$ be exponential with mean 4 minutes. Find $P(1<T\\le3)$ and the shortest time limit for which the probability of still waiting is at most 5%.",
     steps: [
-      "设时限为 $q$。结束比例为 0.90 时，**survival probability** 是 $P(T>q)=0.10$。",
-      "解 $e^{-0.2q}=0.10$，得 $q=-\\log(0.10)/0.2\\approx11.51$ 分钟。把概率倒过来得到的是时间单位的 **quantile**。",
+      "**Convert the mean to a rate.** $\\lambda=1/4$ 每分钟。第一分钟以后尚未结束的等待里，扣掉三分钟以后仍未结束者，得 $e^{-1/4}-e^{-3/4}\\approx0.3064$。",
+      "**Solve the service constraint.** 令 $e^{-t/4}\\le.05$。因左边随时限下降，最短时限在等号处，$t=-4\\ln(.05)\\approx11.98$ 分钟。",
     ],
   },
   "exp-memoryless": {

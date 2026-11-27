@@ -1,0 +1,81 @@
+{
+  "id": "stats-continuous-choice",
+  "version": "792bba09b79cb23e17efe4927a5236fa5e6b969b2e76a3f0979cbb1cdf6ca225",
+  "protocol": 2,
+  "source": "Week8_Lecture_Notes.pdf pp. 31–35、45、52、57–58，正态图形判断见 pp. 14–15。",
+  "goal": "按变量与机制选模型，并解释相同均值不足以确定超时风险。",
+  "prerequisites": "知道三种模型的支持、形状和机制。",
+  "examplePurpose": "解释三个真实生成过程下优先尝试哪种模型。",
+  "reasoning": "均匀相位、对称波动、Poisson 等待各产生不同形状 → 一个有限支持，一个指数尾延伸",
+  "plan": {
+    "entryKnowledge": "知道三种模型的支持、形状和机制。",
+    "learningOutcome": "按变量与机制选模型，并解释相同均值不足以确定超时风险。",
+    "openingQuestion": "平均都等五分钟，固定班次和恒定 Poisson 到达为何长尾风险不同？",
+    "approach": "利用旧稿支持集与机制的对照，从新情境检验模型的边界。",
+    "moves": [
+      {
+        "id": "choose",
+        "from": "知道观测量、物理边界和到达机制",
+        "to": "从机制配上可检验的模型",
+        "because": "均匀相位、对称波动、Poisson 等待各产生不同形状",
+        "probe": "正好规定上限时，什么信息才能支持均匀模型？"
+      },
+      {
+        "id": "tails",
+        "from": "两个等待模型均值相同",
+        "to": "对同一个阈值检验超时风险",
+        "because": "一个有限支持，一个指数尾延伸",
+        "probe": "为什么两个约定平均 5 分钟却不能做同样的超时承诺？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "两者在超过 10 分钟处",
+    "check": "用均匀端点和指数右尾独立复算两个均值 5 的模型。",
+    "result": "q.90 分别为 9 与 11.5129，十分钟右尾分别为 0 和 .135335。",
+    "keyAssumption": "均匀等待依赖均匀到站相位；指数等待依赖齐次 Poisson 到达。",
+    "boundaryCheck": "集中临发车前到站的情形仍有固定上界，但失去了均匀相位。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "均值也是 5",
+    "question": "平均都等五分钟，固定班次和恒定 Poisson 到达为何长尾风险不同？",
+    "answer": "均值相同只对齐平均等待。均匀有等待上限，指数有延伸的右尾，所以超过同一阈值的风险不同。",
+    "openingAnswer": "均值相同只对齐平均等待。均匀有等待上限，指数有延伸的右尾，所以超过同一阈值的风险不同。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "均值也是 5"
+    },
+    "moves": [
+      {
+        "id": "choose",
+        "section": "core",
+        "quote": "等长度是否近似等概率",
+        "explanation": "固定上下限只告诉我概率可能在哪里。只有在支持内任意等长段近似等概率时，才可用均匀密度。"
+      },
+      {
+        "id": "tails",
+        "section": "example",
+        "quote": "均值也是 5",
+        "explanation": "两模型都能满足均值，但均匀等待过十分钟不可能，指数过程仍有 .1353 的超时概率，从支持与机制判断。"
+      }
+    ],
+    "transfer": {
+      "move": "choose",
+      "changed": "保持固定班次，乘客到站时间集中在发车前。",
+      "section": "core",
+      "quote": "等长度是否近似等概率"
+    },
+    "variation": "车每 10 分钟准点发，乘客大多刻意在发车前 1 分钟到。仍能仅凭固定周期用 Uniform(0,10) 吗？",
+    "variationAnswer": "接近发车的等待更集中，固定周期无法推出等长段等概率，需要重新观察到站相位的分布。"
+  },
+  "editorial": {
+    "previousVersion": "792bba09b79cb23e17efe4927a5236fa5e6b969b2e76a3f0979cbb1cdf6ca225",
+    "decision": "retained",
+    "change": "旧稿的支持集、机制和尾部对照足以解释新变式，通过后沿用。"
+  }
+}

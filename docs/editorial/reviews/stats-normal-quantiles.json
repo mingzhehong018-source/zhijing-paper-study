@@ -1,0 +1,81 @@
+{
+  "id": "stats-normal-quantiles",
+  "version": "e91eaeaa3a2890c5d1945893114b799f5fda634d03b01955efb419e2e1108008",
+  "protocol": 2,
+  "source": "Week8_Lecture_Notes.pdf pp. 6–15、36–38、56。分位区间的非唯一性为编辑展开。",
+  "goal": "由题意选左累计 p，区分单侧分位数、中央区间和只要求覆盖率的区间。",
+  "prerequisites": "知道 Φ 给左累计，能将 z-score 换回原单位。",
+  "examplePurpose": "换模型与覆盖率，同时计算最高 10% 门槛和中央 90% 区间。",
+  "reasoning": "中央区间的剩余概率需要按题意分给两端 → 反过来先乘 σ 再加 μ",
+  "plan": {
+    "entryKnowledge": "知道 Φ 给左累计，能将 z-score 换回原单位。",
+    "learningOutcome": "由题意选左累计 p，区分单侧分位数、中央区间和只要求覆盖率的区间。",
+    "openingQuestion": "只知道要覆盖 95% 的产品，能否唯一确定上下限？",
+    "approach": "用同一个正态模型展示上限、中央和不等尾的选择。",
+    "moves": [
+      {
+        "id": "tail",
+        "from": "知道概率却不知道原值边界",
+        "to": "把所给概率转换成正确左累计",
+        "because": "中央区间的剩余概率需要按题意分给两端",
+        "probe": "单侧 95% 上限与中央 95% 右端为什么用不同的概率？"
+      },
+      {
+        "id": "inverse",
+        "from": "知道标准正态的累计概率",
+        "to": "得到原变量的数值边界",
+        "because": "反过来先乘 σ 再加 μ",
+        "probe": "上尾 10% 时怎样得到原来单位下的值？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "左右尾还有其他分法",
+    "check": "独立调用正态逆 CDF 检验两个累计端点之差和换回原单位后的数值。",
+    "result": "覆盖 .95 的非等尾例累计端点 .01 和 .96；Worked Example 门槛 46.41、中央区间 [31.78,48.22]。",
+    "keyAssumption": "使用左累计定义，模型 σ>0 使标准化保持升序。等尾时区间才围绕均值对称。",
+    "boundaryCheck": "同一目标 .95 可取 .04/.99 作累计端点，覆盖相同而端点改变。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "右尾从 5% 改成了 2.5%",
+    "question": "只知道要覆盖 95% 的产品，能否唯一确定上下限？",
+    "answer": "总的外侧面积为 .05，可有多种左右分配。要确定两端需另给规则，例如左右各 .025。",
+    "openingAnswer": "总的外侧面积为 .05，可有多种左右分配。要确定两端需另给规则，例如左右各 .025。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "右尾从 5% 改成了 2.5%"
+    },
+    "moves": [
+      {
+        "id": "tail",
+        "section": "example",
+        "quote": "右尾从 5% 改成了 2.5%",
+        "explanation": "95% 以下的单侧上限右边有 .05，用左累计 .95；中央 95% 右尾只放 .025，用 .975。"
+      },
+      {
+        "id": "inverse",
+        "section": "definition",
+        "quote": "再换回原单位",
+        "explanation": "上尾 10% 则先查左累计 .90 的 z，再乘 σ 并加 μ，得到原单位下的门槛。"
+      }
+    ],
+    "transfer": {
+      "move": "tail",
+      "changed": "尾面积指定为左 4%、右 1%。",
+      "section": "example",
+      "quote": "左右尾还有其他分法"
+    },
+    "variation": "上方须留 1%，下方须留 4%。覆盖仍是 95% 吗？用哪些 Φ 逆函数取上下端？",
+    "variationAnswer": "区间包含 1−.04−.01=.95。下端用 Φ⁻¹(.04)，上端用 Φ⁻¹(.99)，再各自乘尺度加均值。"
+  },
+  "editorial": {
+    "previousVersion": "1080097489223fc004d24cc4228cc30ac4bec017a99786d454624df0786d41f3",
+    "decision": "revised",
+    "change": "补充只给覆盖率时两端不唯一，并用新例比较上尾 10% 与中央 90%。"
+  }
+}

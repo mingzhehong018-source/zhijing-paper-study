@@ -1,0 +1,81 @@
+{
+  "id": "stats-exponential",
+  "version": "3414196077ed8abf091f774728ea8fb9b9d1ed88edb52678afcc9f4d2c40c4de",
+  "protocol": 2,
+  "source": "Week8_Lecture_Notes.pdf pp. 17–23、30、47–49。",
+  "goal": "由零次事件得到等待的生存函数，并能解释 rate 与 scale 的单位。",
+  "prerequisites": "知道 Poisson 零次概率，能读 CDF 和 PDF。",
+  "examplePurpose": "从每小时的率换成分钟后计算等待概率与均值。",
+  "reasoning": "窗口期仍在等即窗口内零次 → λt 是窗口的无量纲平均计数；积分得到均值",
+  "plan": {
+    "entryKnowledge": "知道 Poisson 零次概率，能读 CDF 和 PDF。",
+    "learningOutcome": "由零次事件得到等待的生存函数，并能解释 rate 与 scale 的单位。",
+    "openingQuestion": "从数来电次数怎么转成下一通的等待时间？",
+    "approach": "用同一过程建立 {T>t} 等价事件，再由 F 到 f 和均值。",
+    "moves": [
+      {
+        "id": "zero",
+        "from": "指定窗口的 Poisson 计数",
+        "to": "求下一次等待的右尾",
+        "because": "窗口期仍在等即窗口内零次",
+        "probe": "等待超过 t 对应计数取什么值？"
+      },
+      {
+        "id": "rate",
+        "from": "率每时间单位计数，时间需同一单位",
+        "to": "辨认 λ 与 1/λ、推导概率和均值",
+        "because": "λt 是窗口的无量纲平均计数；积分得到均值",
+        "probe": "率加倍会怎样改变平均等待和固定时限尾概率？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "core",
+    "quote": "它的 Poisson 参数是",
+    "check": "以 Poisson 零次概率验算生存函数，再由密度积分核对均值和题中单位。",
+    "result": "9/h=.15/min，平均 6.6667 分钟，八分钟右尾 .3012；速率为 12/h 与 24/h 时，五分钟右尾分别为 e⁻¹ 与 e⁻²。",
+    "keyAssumption": "齐次 Poisson 到达，计数率和时长用相同单位。Exp 采用 rate 参数。",
+    "boundaryCheck": "如果窗口到达机制变化，计数均值不能继续用同一个 λt；即使平均等待相同也未必支持指数模型。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "core",
+    "quote": "未来 $t$ 分钟零通电话",
+    "question": "从数来电次数怎么转成下一通的等待时间？",
+    "answer": "把时窗内事件数和第一次事件的时间同时记录。等待超过 t 等价于计数为零，直接把泊松的零次概率转成了等待的尾部。",
+    "openingAnswer": "把时窗内事件数和第一次事件的时间同时记录。等待超过 t 等价于计数为零，直接把泊松的零次概率转成了等待的尾部。",
+    "openingEvidence": {
+      "section": "core",
+      "quote": "未来 $t$ 分钟零通电话"
+    },
+    "moves": [
+      {
+        "id": "zero",
+        "section": "core",
+        "quote": "未来 $t$ 分钟零通电话",
+        "explanation": "到 t 仍没接到第一通，等价于在该窗口看到 0 通，再用 Poisson(k=0) 概率。"
+      },
+      {
+        "id": "rate",
+        "section": "conditions",
+        "quote": "右尾概率变成原来的平方",
+        "explanation": "同样时限下指数乘 2，因此 e 的原概率平方；平均等待由 1/λ 决定，所以减半。"
+      }
+    ],
+    "transfer": {
+      "move": "rate",
+      "changed": "率从每小时 12 次加倍到 24 次，仍看 5 分钟。",
+      "section": "conditions",
+      "quote": "右尾概率变成原来的平方"
+    },
+    "variation": "到达率由每小时 12 次变成每小时 24 次。平均等待和超过 5 分钟的概率分别怎么变？",
+    "variationAnswer": "λ=.4/min 后平均 2.5 分钟，五分钟右尾从 e⁻¹ 变 e⁻²，约 13.53%。"
+  },
+  "editorial": {
+    "previousVersion": "8c1b4d4f979a9fea90d8586068a6295ee66924ac11f5cd764978db1dc90e56cf",
+    "decision": "revised",
+    "change": "补计数参数与速率加倍的理由；例题改成先换单位再计算。"
+  }
+}

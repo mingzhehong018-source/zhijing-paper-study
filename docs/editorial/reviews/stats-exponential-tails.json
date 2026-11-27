@@ -1,0 +1,81 @@
+{
+  "id": "stats-exponential-tails",
+  "version": "31bed2aa34e152a86577a5881fd5630a7ac8acc14afb1a17fae72aa777621700",
+  "protocol": 2,
+  "source": "Week8_Lecture_Notes.pdf pp. 24–27、39–43、50–54。",
+  "goal": "在同一生存函数中分辨区间、分位数，以及两种相反方向的上界。",
+  "prerequisites": "知道指数生存函数并能算补集。",
+  "examplePurpose": "算跨两个阈值的概率和一个严格上尾目标的最小时限。",
+  "reasoning": "较晚的存活集合包含在较早的集合中 → F 上升、S 下降，两类目标转成相反的界",
+  "plan": {
+    "entryKnowledge": "知道指数生存函数并能算补集。",
+    "learningOutcome": "在同一生存函数中分辨区间、分位数，以及两种相反方向的上界。",
+    "openingQuestion": "平均等五分钟，若服务目标是九成等待在时限内结束，时限怎么找？",
+    "approach": "先把概率问题翻成事件，再看随 t 单调的方向。",
+    "moves": [
+      {
+        "id": "difference",
+        "from": "知道 t 较大时更难仍在等待",
+        "to": "由两个右尾相减得到区间概率",
+        "because": "较晚的存活集合包含在较早的集合中",
+        "probe": "为何算两个生存概率的差，顺序不能倒置？"
+      },
+      {
+        "id": "cutoff",
+        "from": "知道覆盖比例或容许的早期失败率",
+        "to": "得出需要时限至少或至多的方向",
+        "because": "F 上升、S 下降，两类目标转成相反的界",
+        "probe": "95% 在时限内结束与早期故障不超 5% 分别怎样解？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "因为 $F(t)$ 随 $t$ 增大",
+    "check": "用连续 CDF 作差和指数逆函数复算里程点，在分位数两侧代值检查约束方向。",
+    "result": "平均 4 分钟模型，P(1<T≤3)≈.3064，最小 95% 时限约 11.9829 分钟；平均 5 模型的 q(.20)≈1.1157。",
+    "keyAssumption": "λ>0，F(t) 在 t≥0 上递增，S(t) 对同一个 t 递减。",
+    "boundaryCheck": "若把目标从 F(t)≥p 换为 F(t)≤p，时限由下界变上界。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "方向来自所求事件和不等号",
+    "question": "平均等五分钟，若服务目标是九成等待在时限内结束，时限怎么找？",
+    "answer": "让左累计达到 .90 即右尾剩 .10。由指数尾取对数反解时限；如果只要求至少九成，就取这个时限或更长。",
+    "openingAnswer": "让左累计达到 .90 即右尾剩 .10。由指数尾取对数反解时限；如果只要求至少九成，就取这个时限或更长。",
+    "openingEvidence": {
+      "section": "reasoning",
+      "quote": "方向来自所求事件和不等号"
+    },
+    "moves": [
+      {
+        "id": "difference",
+        "section": "example",
+        "quote": "中需要删掉的一部分",
+        "explanation": "继续等超过 5 是超过 2 的子集。减掉这一块，剩下的就是在 2 以后到 5 为止的等待。"
+      },
+      {
+        "id": "cutoff",
+        "section": "reasoning",
+        "quote": "方向来自所求事件和不等号",
+        "explanation": "F 上升。若至少 95% 已结束便要求 t 至少达到 q(.95)；若至多 5% 失败，则 t 不能超过该失败模型的 q(.05)。"
+      }
+    ],
+    "transfer": {
+      "move": "cutoff",
+      "changed": "用 p=.20，分别考等号与累计率至多条件。",
+      "section": "reasoning",
+      "quote": "时限最多能取"
+    },
+    "variation": "同一 Exp(.2) 模型下，要求 20% 的等待在时限前结束，求分位数；若要求时限内结束率至多 20%，不等号朝哪边？",
+    "variationAnswer": "时限 q=−ln(.8)/.2≈1.1157 分钟。若希望 F(t)≤.20，就要求 0≤t≤q，而非至少等到 q。"
+  },
+  "editorial": {
+    "previousVersion": "b75971f8aef67ac7090c1279166ce756ce353c0f754b55b4dfab444ac33e8cdc",
+    "decision": "revised",
+    "change": "把服务承诺与早期故障上限并列，解释两个时限方向，例题同时检查区间尾差与最小时限。"
+  }
+}

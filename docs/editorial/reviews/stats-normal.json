@@ -1,0 +1,81 @@
+{
+  "id": "stats-normal",
+  "version": "c1b426aa7e26d8e230b37e8210ab1e52f29aef5e6765294bdf729ea7c4f9a22e",
+  "protocol": 2,
+  "source": "Week7_Lecture_Notes.pdf pp. 31–38、47、59。",
+  "goal": "区分改变中心和改变尺度在曲线及概率上的效果。",
+  "prerequisites": "知道均值、标准差和概率面积。",
+  "examplePurpose": "用灌装量平移检查均值变动而离差不变。",
+  "reasoning": "第二项写方差，标准差须开方 → 用标准差作横轴标尺，归一化高度",
+  "plan": {
+    "entryKnowledge": "知道均值、标准差和概率面积。",
+    "learningOutcome": "区分改变中心和改变尺度在曲线及概率上的效果。",
+    "openingQuestion": "同一测量偏差在不同标准差下为什么罕见程度不同？",
+    "approach": "保留密度、峰高和标准差倍数的旧稿，用标准差倍增测试形状理解。",
+    "moves": [
+      {
+        "id": "params",
+        "from": "知道正态记号的两项参数",
+        "to": "分别识别中心和尺度",
+        "because": "第二项写方差，标准差须开方",
+        "probe": "N(30,9) 的中心和尺度各是多少？"
+      },
+      {
+        "id": "scale",
+        "from": "知道密度的面积必须为一",
+        "to": "解释横向拉伸的同时峰高下降",
+        "because": "用标准差作横轴标尺，归一化高度",
+        "probe": "σ 加倍，峰变多高？超过 μ+2 的概率方向如何变？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "definition",
+    "quote": "使总面积仍为 1",
+    "check": "按 x=μ+σz 代入积分，核对 σ 倍伸缩和密度。独立计算 504 mL 的两种尾部概率。",
+    "result": "同为 μ=500，σ=2 时右尾 .0228，σ=5 时 .2119；均值平移时 σ 保持 4。",
+    "keyAssumption": "使用 N(μ,σ²) 记号且 σ>0。正态的对称与尾部概率依赖模型成立。",
+    "boundaryCheck": "偏态或双峰样本也能有均值和标准差；仅凭这两项无法确认正态。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "definition",
+    "quote": "横向摊宽",
+    "question": "同一测量偏差在不同标准差下为什么罕见程度不同？",
+    "answer": "大标准差模型里，相同的毫升偏差只相当于较少个标准差，阈值离中心相对更近，超过它的概率较大。",
+    "openingAnswer": "大标准差模型里，相同的毫升偏差只相当于较少个标准差，阈值离中心相对更近，超过它的概率较大。",
+    "openingEvidence": {
+      "section": "definition",
+      "quote": "横向摊宽"
+    },
+    "moves": [
+      {
+        "id": "params",
+        "section": "core",
+        "quote": "第二项是方差",
+        "explanation": "N(30,9) 以 30 为中心，标准差为 √9=3，第二个数并不是直接的尺度。"
+      },
+      {
+        "id": "scale",
+        "section": "definition",
+        "quote": "横向摊宽",
+        "explanation": "同样的标准化位置在横轴变成两倍偏离，密度高度除以 2。固定 μ+2 变成更接近中心的标准化位置，右尾变大。"
+      }
+    ],
+    "transfer": {
+      "move": "scale",
+      "changed": "以均值为轴将每个偏离放大到原来的两倍。",
+      "section": "definition",
+      "quote": "前面的"
+    },
+    "variation": "N(10,1) 的每次观测变为 Y=10+2(X−10)。分布和峰高怎样变？",
+    "variationAnswer": "新模型 N(10,4)，标准差从 1 变 2，峰高从 1/√(2π) 变成一半。"
+  },
+  "editorial": {
+    "previousVersion": "c1b426aa7e26d8e230b37e8210ab1e52f29aef5e6765294bdf729ea7c4f9a22e",
+    "decision": "retained",
+    "change": "原稿能解释单位、密度拉伸和模型边界，通过新变式后沿用。"
+  }
+}
