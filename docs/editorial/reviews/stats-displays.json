@@ -1,0 +1,81 @@
+{
+  "id": "stats-displays",
+  "version": "40770bea2ef9d22453601879402ea3e2d93df17d9e0ab1712cd5f7d3d640e632",
+  "protocol": 2,
+  "source": "MTH113 Week 1 · Week_1_Lecture_Notes.pdf，PDF 第 13–17、25、39–47 页",
+  "goal": "在不同组宽下区分柱高和频数，按变量选择图。",
+  "prerequisites": "会读数值列并数有多少条。",
+  "examplePurpose": "反算两根不同宽度的柱所代表的频数。",
+  "reasoning": "分箱用互不重叠的端点约定，累计整组相加。 → 频数除宽为密度，乘宽还原权重。",
+  "plan": {
+    "entryKnowledge": "会读数值列并数有多少条。",
+    "learningOutcome": "在不同组宽下区分柱高和频数，按变量选择图。",
+    "openingQuestion": "图能立刻显示记录名单的哪些盲点？",
+    "approach": "用通勤的同一组数据依次保留原值、合箱、改箱宽。",
+    "moves": [
+      {
+        "id": "group",
+        "from": "一个个点",
+        "to": "某组以下的累计数",
+        "because": "分箱用互不重叠的端点约定，累计整组相加。",
+        "probe": "按半开区间，20 落哪组？"
+      },
+      {
+        "id": "area",
+        "from": "箱宽可变",
+        "to": "柱面积恢复频数或比例",
+        "because": "频数除宽为密度，乘宽还原权重。",
+        "probe": "两根同高的密度柱，宽的为何人更多？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "第二根高 3.5 倍、宽 2 倍，面积正好是 7 倍",
+    "check": "逐条分箱得到频数 1,5,2；合并后密度为 1/80、7/160。例题面积 2×5 和 1×10 都为 10。",
+    "result": "相对频率密度乘宽恰好得比例，合并箱应为 7/8。",
+    "keyAssumption": "计算不同图时先确定纵轴是普通频数、频数密度或相对频率密度。",
+    "boundaryCheck": "两根等高且第二根加宽一倍时，密度刻度下第二组频数翻倍。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "左闭右开使 20 分钟只落在最后一组",
+    "question": "图能立刻显示记录名单的哪些盲点？",
+    "answer": "点图保留具体数值。分箱与累计表可以直接回答阈值以下有多少记录，点的聚集处和间隙还能补人数列表漏掉的信息。",
+    "openingAnswer": "点图保留具体数值。分箱与累计表可以直接回答阈值以下有多少记录，点的聚集处和间隙还能补人数列表漏掉的信息。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "左闭右开使 20 分钟只落在最后一组"
+    },
+    "moves": [
+      {
+        "id": "group",
+        "section": "example",
+        "quote": "左闭右开使 20 分钟只落在最后一组",
+        "explanation": "20 是第二组的右端被排除，同时是最后一组的左端被纳入。"
+      },
+      {
+        "id": "area",
+        "section": "reasoning",
+        "quote": "若以相对频率密度做柱高",
+        "explanation": "用可比较的密度图时，由柱高和宽度的乘积来恢复每箱比例。"
+      }
+    ],
+    "transfer": {
+      "move": "area",
+      "changed": "柱高一样，宽度分别为 5 和 10",
+      "section": "reasoning",
+      "quote": "面积正好是 7 倍"
+    },
+    "variation": "密度同为每分钟 2 人，箱宽由 5 变成 10。各有多少人？",
+    "variationAnswer": "频数密度为 2 人/分钟，分别乘以 5 和 10，得到 10 和 20 人。"
+  },
+  "editorial": {
+    "previousVersion": "40770bea2ef9d22453601879402ea3e2d93df17d9e0ab1712cd5f7d3d640e632",
+    "decision": "retained",
+    "change": "频率分箱、密度与可操作点图已解释组宽变化，保留原稿。"
+  }
+}

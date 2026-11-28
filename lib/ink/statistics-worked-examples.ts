@@ -40,10 +40,11 @@ export const statisticsWorkedExamples: Readonly<Record<string, WorkedExample>> =
   },
   "sample-variance": {
     title: "Spread around a three-value mean",
-    prompt: "Find the sample variance and sample standard deviation of 4, 6, and 8 minutes.",
+    prompt: "A random sample has commute times 4, 6, and 8 minutes. Find its sample variance and sample standard deviation. What would the population variance be if these three students were the entire population of interest?",
     steps: [
       "**Sample mean** 为 $\\bar x=6$ 分钟。三个离差是 $-2,0,2$，先平方再相加得 $4+0+4=8$ 分钟²。",
       "本题求 **sample variance**，分母是 $n-1=2$。所以 $s^2=8/2=4$ 分钟²，**sample standard deviation** 为 $s=\\sqrt4=2$ 分钟，与原数据单位一致。",
+      "若这三位就是整个总体，6 分钟就是总体均值。直接将总体的三条平方偏差取平均，得到 **population variance** $8/3$ 分钟²。",
     ],
   },
 
@@ -148,10 +149,11 @@ export const statisticsWorkedExamples: Readonly<Record<string, WorkedExample>> =
   },
   covariance: {
     title: "When two deviations cancel",
-    prompt: "A fair coin selects either $(X,Y)=(2,6)$ or $(6,2)$. Find $\\operatorname{Cov}(X,Y)$ and use it to find $\\operatorname{Var}(X+Y)$.",
+    prompt: "A fair coin selects either $(X,Y)=(2,6)$ or $(6,2)$. Find $\\operatorname{Cov}(X,Y)$ and the variances of $X+Y$ and $X-Y$.",
     steps: [
       "两个变量的 mean 都是 4。两种情形的 centred deviation 分别是 $(-2,2)$ 和 $(2,-2)$，每次乘积都为 $-4$。所以 **covariance** 为 $-4$。",
       "各自方差为 4。代入 $\\operatorname{Var}(X+Y)=4+4+2(-4)=0$。两种情形下总和都等于 8，直接读数据也得到同样结论。",
+      "求差时第二个权重改成 $-1$。两个平方项仍是 4，交叉项变成 $2(1)(-1)(-4)=8$，所以 $\\operatorname{Var}(X-Y)=16$。直接核对，差值等概率取 $-4$ 或 4，均值为零，平方偏差都是 16。",
     ],
   },
 
@@ -165,11 +167,12 @@ export const statisticsWorkedExamples: Readonly<Record<string, WorkedExample>> =
     ],
   },
   "continuous-cdf": {
-    title: "Build the CDF across all thresholds",
-    prompt: "Let $f_X(x)=x/2$ on $[0,2]$ and zero elsewhere. Find the CDF for $t<0$, $0\\le t<2$, and $t\\ge2$. Then find $P(0.5<X\\le1.5)$.",
+    title: "Carry probability across a density change",
+    prompt: "A continuous variable has density $1/8$ on $(0,2)$ and $3/4$ on $(2,3)$, and zero elsewhere. Find the CDF and $P(1<X\\le 2.5)$.",
     steps: [
-      "把 **CDF** 当作向右移动的面积累计器。$t<0$ 时没有经过密度，$F_X(t)=0$。$0\\le t<2$ 时 $F_X(t)=\\int_0^t x/2\\,dx=t^2/4$。$t\\ge2$ 时已累积所有面积，所以为 1。",
-      "在上界 1.5 的累计面积里减去下界 0.5 的累计面积。结果为 $(1.5^2-0.5^2)/4=1/2$。",
+      "第一段的面积为 $2(1/8)=1/4$，第二段的面积为 $1(3/4)=3/4$，合在一起为 1。$t\\le0$ 时，$F_X(t)=0$。$0<t\\le2$ 时，$F_X(t)=t/8$。",
+      "当 $2<t<3$，先保留到 2 为止的 $1/4$，再加随后扫过的面积，得 $F_X(t)=1/4+(3/4)(t-2)$。从 $t=3$ 起累计已满，所以 $F_X(t)=1$。",
+      "上界 2.5 包含整个第一段和第二段的一半，$F_X(2.5)=1/4+3/8=5/8$。减去第一段内的 $F_X(1)=1/8$，留下跨越分界点所求的面积 $5/8-1/8=1/2$。",
     ],
   },
   "distribution-quantiles": {
@@ -189,11 +192,12 @@ export const statisticsWorkedExamples: Readonly<Record<string, WorkedExample>> =
     ],
   },
   transform: {
-    title: "Change minutes into seconds",
-    prompt: "A waiting time $X$ is uniform on 0 to 2 minutes. Let $Y=60X$ be the same wait in seconds. Find the support, CDF on the support, and density of $Y$.",
+    title: "Find the distribution after reversing a scale",
+    prompt: "Let $X$ have density $f_X(x)=x/2$ for $0<x<2$ and zero elsewhere. If $Y=6-3X$, find the support, CDF, and PDF of $Y$. Check $P(Y\\le3)$ using $X$.",
     steps: [
-      "0 到 2 分钟变成 0 到 120 秒。对 $0\\le y\\le120$，事件 $Y\\le y$ 等价于 $X\\le y/60$。因此 $F_Y(y)=F_X(y/60)=y/120$。区间外 CDF 分别为 0 和 1。",
-      "对 CDF 求导得 density 为 $1/120$ 每秒，support 外为 0（端点可任取合适值）。60 秒内的概率为 $60/120=1/2$，与 1 分钟内相同。",
+      "$X$ 从 0 到 2 时，$Y$ 从 6 降到 0，support 为 $[0,6]$。对 $0<y<6$，$Y\\le y$ 等价于 $X\\ge(6-y)/3$，因为除以 $-3$ 时不等号翻向另一边。",
+      "原 CDF 在 0 到 2 之间为 $F_X(x)=\\int_0^x t/2\\,dt=x^2/4$。取右尾，因为端点概率为零，得到 $F_Y(y)=1-F_X((6-y)/3)=1-(6-y)^2/36$。在 $y\\le0$ 累计为 0，在 $y\\ge6$ 为 1。",
+      "在 $0<y<6$ 求导得 $f_Y(y)=(6-y)/18$，区间外可取 0。检查 $F_Y(3)=3/4$，同时 $Y\\le3$ 对应 $X\\ge1$，原分布给 $1-F_X(1)=3/4$。",
     ],
   },
 

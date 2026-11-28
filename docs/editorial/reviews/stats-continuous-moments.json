@@ -1,0 +1,81 @@
+{
+  "id": "stats-continuous-moments",
+  "version": "c5e118e46cf16a8175414298c2f4f7176ccf1bd3cf555f604a8f28442fa14652",
+  "protocol": 2,
+  "source": "MTH113 Week 4 · Week4_Lecture_Notes.pdf，PDF 第 48–55、68–73 页",
+  "goal": "用小段面积作为权重，解释为何同一支持能有不同均值和方差。",
+  "prerequisites": "会由密度积分求概率并计算离散二阶矩。",
+  "examplePurpose": "完整计算另一斜密度的两阶矩与方差。",
+  "reasoning": "段宽乘高度近似权重，乘段内代表值产生平均的贡献。 → 同一密度继续描述各段概率，函数改变每段的贡献。",
+  "plan": {
+    "entryKnowledge": "会由密度积分求概率并计算离散二阶矩。",
+    "learningOutcome": "用小段面积作为权重，解释为何同一支持能有不同均值和方差。",
+    "openingQuestion": "等待时间可连续变化时怎样做加权平均？",
+    "approach": "分小段再合并，对照均匀和右侧较重的密度。",
+    "moves": [
+      {
+        "id": "weights",
+        "from": "每窄段概率",
+        "to": "对 X 或 g(X) 积分",
+        "because": "段宽乘高度近似权重，乘段内代表值产生平均的贡献。",
+        "probe": "为什么均值用 xf(x)，二阶矩用 x²f(x)？"
+      },
+      {
+        "id": "tail",
+        "from": "非线性超时费用",
+        "to": "只累加产生费用的段",
+        "because": "同一密度继续描述各段概率，函数改变每段的贡献。",
+        "probe": "为什么用平均等待代进去会算成零？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "方差 $8-(8/3)^2=8/9$",
+    "check": "分别计算 ∫x²/8=8/3、∫x³/8=8，再求差 8/9；缩为 [0,2] 的例题得 4/3 和 2/9。",
+    "result": "相同支持的均匀模型均值 2、方差 4/3，不同于三角模型。",
+    "keyAssumption": "用有限绝对积分定义平均值，二阶矩有限保证方差有限。",
+    "boundaryCheck": "把等待均值代入非线性超时收费会得 0，但右尾有概率质量。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "core",
+    "quote": "贡献约为 $xf(x)\\Delta x$",
+    "question": "等待时间可连续变化时怎样做加权平均？",
+    "answer": "把时间范围切成很多窄段，概率权重来自每段面积。乘上各段代表值后加起来得到积分。",
+    "openingAnswer": "把时间范围切成很多窄段，概率权重来自每段面积。乘上各段代表值后加起来得到积分。",
+    "openingEvidence": {
+      "section": "core",
+      "quote": "贡献约为 $xf(x)\\Delta x$"
+    },
+    "moves": [
+      {
+        "id": "weights",
+        "section": "core",
+        "quote": "贡献约为 $xf(x)\\Delta x$",
+        "explanation": "先确定一段的概率约为 f(x)Δx，再乘该段代表的等待时长或目标函数。"
+      },
+      {
+        "id": "tail",
+        "section": "conditions",
+        "quote": "用平均 $8/3$ 直接算费用会得 0",
+        "explanation": "平均小于 3，但个别结果超过 3，仍然应给收费按它的概率权重。"
+      }
+    ],
+    "transfer": {
+      "move": "tail",
+      "changed": "只要超过三分钟就固定收 2",
+      "section": "core",
+      "quote": "用 $x^2$ 或费用函数 $g(x)$ 给同样的面积加权"
+    },
+    "variation": "同一个三角等待模型把收费开关改为超过 3 分钟固定收 2 元，求平均费用。",
+    "variationAnswer": "超时区间的密度面积为 1−9/16=7/16。该段费用为 2，其余为零，平均费用 7/8。"
+  },
+  "editorial": {
+    "previousVersion": "c5e118e46cf16a8175414298c2f4f7176ccf1bd3cf555f604a8f28442fa14652",
+    "decision": "retained",
+    "change": "原稿已把随机结果、积分权重和非线性费用分开，保留。"
+  }
+}

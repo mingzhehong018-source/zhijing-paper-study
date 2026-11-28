@@ -1,0 +1,81 @@
+{
+  "id": "stats-pmf",
+  "version": "f82a693d0f42a03f1da73db3cee69e01f922500019cb2143ba89964222fb46f9",
+  "protocol": 2,
+  "source": "MTH113 Week 3 · Week3_Lecture_Notes.pdf，PDF 第 15–27 页",
+  "goal": "构造或检验 PMF，区分等概率原始结果和映射后的数值。",
+  "prerequisites": "会列取值并知道归成一类的路径可相加。",
+  "examplePurpose": "归一化三点权重后计算一个集合的概率。",
+  "reasoning": "每个结果被归到一个取值，权重需非负且总和一。 → 每点等可能时按取值数等分，合并后不保证等概率。",
+  "plan": {
+    "entryKnowledge": "会列取值并知道归成一类的路径可相加。",
+    "learningOutcome": "构造或检验 PMF，区分等概率原始结果和映射后的数值。",
+    "openingQuestion": "为何三种迟到数的概率不是各三分之一？",
+    "approach": "用两条路径归同值，再对照等可能的整数刻度。",
+    "moves": [
+      {
+        "id": "mass",
+        "from": "互斥取值",
+        "to": "各点质量加总",
+        "because": "每个结果被归到一个取值，权重需非负且总和一。",
+        "probe": "若总和为一但一项为负怎么办？"
+      },
+      {
+        "id": "uniform",
+        "from": "连续整数均匀",
+        "to": "点数含首尾",
+        "because": "每点等可能时按取值数等分，合并后不保证等概率。",
+        "probe": "从 3 到 7 共几个整数？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "得 $6c=1$",
+    "check": "正文 0、1、2 的权重和为 6c，归一化后 P≥1 是 5/6。例题 x=1、2、3 同样得 c=1/6、P(X≥2)=5/6。",
+    "result": "全部质量非负且总和为一。3 到 7 等可能则每点质量 1/5。",
+    "keyAssumption": "整数均匀须两端都纳入、各点权重相等。",
+    "boundaryCheck": "公平独立双骰的 2 和 7 分别有 1 和 6 条等可能路径，和的 PMF 不均匀。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "core",
+    "quote": "共 $b-a+1$ 个值",
+    "question": "为何三种迟到数的概率不是各三分之一？",
+    "answer": "迟到数 0、1、2 各收进不同原始路径。两单例的三值质量实际是 .64、.32、.04。",
+    "openingAnswer": "迟到数 0、1、2 各收进不同原始路径。两单例的三值质量实际是 .64、.32、.04。",
+    "openingEvidence": {
+      "section": "core",
+      "quote": "共 $b-a+1$ 个值"
+    },
+    "moves": [
+      {
+        "id": "mass",
+        "section": "definition",
+        "quote": "两两互斥且覆盖了全部结果",
+        "explanation": "互斥让每个值的质量可加，覆盖提供总质量 1；单个负值仍使模型无效。"
+      },
+      {
+        "id": "uniform",
+        "section": "core",
+        "quote": "共 $b-a+1$ 个值",
+        "explanation": "首尾都计，整数点数比端点差多一；映射双骰到和时每个值覆盖路径数不同。"
+      }
+    ],
+    "transfer": {
+      "move": "uniform",
+      "changed": "改为等可能整数 3 到 7，再比较双骰和值",
+      "section": "core",
+      "quote": "6 和 7 加起来占 $2/5$"
+    },
+    "variation": "X 在整数 3 到 7 上离散均匀，求 P(X≥6)；若改成 X 是两颗公平骰子的和，能否按可能和值平均分配？",
+    "variationAnswer": "分给这两个点各 1/5，合计 2/5；双骰和值不同的路径数禁止再按和值的个数平分。"
+  },
+  "editorial": {
+    "previousVersion": "5915234c5e33e11dbf1233c93e2c3be285c84636aebc6a897124cc039bd744f3",
+    "decision": "revised",
+    "change": "补上首尾都包含的整数均匀 PMF 通式和可迁移的小例。"
+  }
+}

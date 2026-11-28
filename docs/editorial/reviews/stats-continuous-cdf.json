@@ -1,0 +1,81 @@
+{
+  "id": "stats-continuous-cdf",
+  "version": "df0ce5a6b69a3b79ca6f05fe3270f022e60dcc540b17b557b002f162cb59ab6e",
+  "protocol": 2,
+  "source": "MTH113 Week 4 · Week4_Lecture_Notes.pdf，PDF 第 33–41、63–71 页",
+  "goal": "从分段密度写完整 CDF，验证接缝与阈值面积一致。",
+  "prerequisites": "会将 PDF 积成区间概率，读懂左侧 CDF。",
+  "examplePurpose": "对两段高不同的密度写完整 CDF，并算跨界事件。",
+  "reasoning": "从上界累计删去下界累计；连续密度下端点概率为零。 → 进入新段后，从起点到接缝的面积不会消失。",
+  "plan": {
+    "entryKnowledge": "会将 PDF 积成区间概率，读懂左侧 CDF。",
+    "learningOutcome": "从分段密度写完整 CDF，验证接缝与阈值面积一致。",
+    "openingQuestion": "承诺从四分钟改到三分钟，概率少了哪一块？",
+    "approach": "把累计面积作为唯一的状态，每段记住上一段总量。",
+    "moves": [
+      {
+        "id": "interval",
+        "from": "左侧累计",
+        "to": "相减留下指定区间",
+        "because": "从上界累计删去下界累计；连续密度下端点概率为零。",
+        "probe": "如何由 F(4) 和 F(3) 求少掉的服务率？"
+      },
+      {
+        "id": "carry",
+        "from": "跨过分段接缝",
+        "to": "上一段面积继续累计",
+        "because": "进入新段后，从起点到接缝的面积不会消失。",
+        "probe": "第二段写成只有 .75(x−1) 会漏什么？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "右半段给 $.5(.75)=.375$",
+    "check": "两段各宽 1，面积 .25 与 .75。跨段 .5 至 1.5 的面积 .125+.375=.5。例题另按 .125+.375 复算。",
+    "result": "三角模型少掉的服务概率 7/16。分段例 F(.5)=.125、F(1.5)=.625。",
+    "keyAssumption": "CDF 积到当前阈值且包括此前所有区间；密度模型无点质量。",
+    "boundaryCheck": "交换两段高度后 F(1.5)=.75+.25(.5)=.875，不等于第二段的 .125。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "就留下 $a$ 到 $b$ 的面积",
+    "question": "承诺从四分钟改到三分钟，概率少了哪一块？",
+    "answer": "四分钟覆盖 1，三分钟覆盖 9/16，少的是 7/16；两者相减刚好留下三到四分钟的面积。",
+    "openingAnswer": "四分钟覆盖 1，三分钟覆盖 9/16，少的是 7/16；两者相减刚好留下三到四分钟的面积。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "就留下 $a$ 到 $b$ 的面积"
+    },
+    "moves": [
+      {
+        "id": "interval",
+        "section": "example",
+        "quote": "就留下 $a$ 到 $b$ 的面积",
+        "explanation": "左边累计 F(4) 包含 F(3) 及 3 到 4 的面积，相减正好留下减少的机会。"
+      },
+      {
+        "id": "carry",
+        "section": "reasoning",
+        "quote": "前面的 $1/4$ 是第一段已累积的概率",
+        "explanation": "从第二段左端继续积分时，之前积到的 .25 必须带进去。"
+      }
+    ],
+    "transfer": {
+      "move": "carry",
+      "changed": "交换两个密度段，第一段现在高 3/4",
+      "section": "reasoning",
+      "quote": "第二段就会漏掉第一块"
+    },
+    "variation": "把同范围的两段密度互换，求 F(1.5)，说明第二段从什么概率开始。",
+    "variationAnswer": "到 1 先积到 3/4，第二段再加其半段面积 1/8，因此 F(1.5)=7/8。"
+  },
+  "editorial": {
+    "previousVersion": "4637569211d3166c65bfc0d6407fa8a8a89f06a096a898a72bfe2ec92cf4dd9d",
+    "decision": "revised",
+    "change": "给两种密度写出包括支持外的完整 CDF，并用跨接缝例题复核累计逻辑。"
+  }
+}

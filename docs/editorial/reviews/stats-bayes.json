@@ -1,0 +1,81 @@
+{
+  "id": "stats-bayes",
+  "version": "aeca2326c6b93e281e51bdbd264525bf1f9606e29d93ef98dba42eb658dca7ee",
+  "protocol": 2,
+  "source": "MTH113 Week 2 · lecture_main.pdf，PDF 第 54–63 页",
+  "goal": "用互斥的来源路径求证据总量，再归一化成反向条件概率。",
+  "prerequisites": "知道条件概率原来要用条件事件作分母。",
+  "examplePurpose": "换两条生产线重新算证据与来源。",
+  "reasoning": "组内率乘组大小，每个亮灯产品属于恰好一组。 → 证据是分母，分子只取目标来源的证据。",
+  "plan": {
+    "entryKnowledge": "知道条件概率原来要用条件事件作分母。",
+    "learningOutcome": "用互斥的来源路径求证据总量，再归一化成反向条件概率。",
+    "openingQuestion": "能找出九成瑕疵，为什么亮灯后有瑕疵不到两成？",
+    "approach": "先把两条路径化成同样基数下的频数，再写公式。",
+    "moves": [
+      {
+        "id": "paths",
+        "from": "检出率与误报率",
+        "to": "求所有亮灯路径",
+        "because": "组内率乘组大小，每个亮灯产品属于恰好一组。",
+        "probe": "495 从哪来，一旦漏掉后验会怎样？"
+      },
+      {
+        "id": "posterior",
+        "from": "所有亮灯产品",
+        "to": "算亮灯当中瑕疵的比例",
+        "because": "证据是分母，分子只取目标来源的证据。",
+        "probe": "把检出率 .90 直接当答案漏了什么？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "总共 585 件亮灯，其中 90 件真有瑕疵",
+    "check": "把真实状态和灯的状态分别列成表：瑕疵亮 90 不亮 10；合格亮 495 不亮 9405。生产线例有 12 与 20 条亮灯。",
+    "result": "90/585=2/13；例题证据概率 32/1000，B 后验 20/32。",
+    "keyAssumption": "以来源构成互斥分组，证据概率大于 0。",
+    "boundaryCheck": "误报率 1% 时合格亮灯 99；若误报降为零且灯有亮的机会，亮灯后验为 1。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "分子是目标路径，分母是所有通向同一证据的路径",
+    "question": "能找出九成瑕疵，为什么亮灯后有瑕疵不到两成？",
+    "answer": "九成说的是 100 件瑕疵品里抓到约 90。合格的 9900 件带来 495 个误报，灯亮后需要在全部 585 个里面再看。",
+    "openingAnswer": "九成说的是 100 件瑕疵品里抓到约 90。合格的 9900 件带来 495 个误报，灯亮后需要在全部 585 个里面再看。",
+    "openingEvidence": {
+      "section": "reasoning",
+      "quote": "分子是目标路径，分母是所有通向同一证据的路径"
+    },
+    "moves": [
+      {
+        "id": "paths",
+        "section": "definition",
+        "quote": "每一件亮灯产品只属于瑕疵或合格其中一组",
+        "explanation": "495 是 9900 件合格产品乘 5% 的结果，和真阳性正好覆盖全部亮灯。"
+      },
+      {
+        "id": "posterior",
+        "section": "reasoning",
+        "quote": "分子是目标路径，分母是所有通向同一证据的路径",
+        "explanation": "两条路径先变为全体比例，再把目标路径除以所有亮灯路径。"
+      }
+    ],
+    "transfer": {
+      "move": "paths",
+      "changed": "把误报率降到 1%，固定基率和检出率",
+      "section": "conditions",
+      "quote": "每万件就有 90 件真阳性和 99 件误报"
+    },
+    "variation": "瑕疵率仍为 1%，检出率仍 90%，误报率由 5% 降到 1%，求亮灯后瑕疵概率。",
+    "variationAnswer": "对应两种来源仍要相加，90/(90+99)=10/21，约 47.6%。"
+  },
+  "editorial": {
+    "previousVersion": "8097708fe1fe00440d4ff5f7449baa7e709a36469d38825ddaf0a429f38bff11",
+    "decision": "revised",
+    "change": "补上为何每条证据只需计算一次、证据必须为正，以及误报率下降的对照。"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "stats-data",
+  "version": "77d76b73655afbc8af3478e7b4f7e684e5ce58e7fb6573bf6c3f3807557d8317",
+  "protocol": 2,
+  "source": "MTH113 Week 1 · Week_1_Lecture_Notes.pdf，PDF 第 8–12、31–38 页",
+  "goal": "从研究问题确定观察单位与总体，辨认样本统计量和抽样偏差。",
+  "prerequisites": "会读一行观测记录和一列数。",
+  "examplePurpose": "用只覆盖一个年级的调查辨认总体与变量。",
+  "reasoning": "行的含义随研究问题变，可为人或人和日期的组合。 → 没有覆盖目标人群时，增加同类样本不补覆盖。",
+  "plan": {
+    "entryKnowledge": "会读一行观测记录和一列数。",
+    "learningOutcome": "从研究问题确定观察单位与总体，辨认样本统计量和抽样偏差。",
+    "openingQuestion": "为什么八条时间都报对了，全校均值仍可能偏？",
+    "approach": "先改变一行代表的东西，再比较样本均值与目标。",
+    "moves": [
+      {
+        "id": "unit",
+        "from": "一行记录",
+        "to": "说明这行代表谁",
+        "because": "行的含义随研究问题变，可为人或人和日期的组合。",
+        "probe": "同一人记录八天，观察单位是什么？"
+      },
+      {
+        "id": "coverage",
+        "from": "样本均值",
+        "to": "只能据抽样机制向外推",
+        "because": "没有覆盖目标人群时，增加同类样本不补覆盖。",
+        "probe": "把访问数加十倍能补齐哪类人？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "这八条记录合计 120 分钟",
+    "check": "从 8 到 22 每次加 2，四对首尾均合计 30。",
+    "result": "合计 120，样本均值 15。若总体还有 8 条均为 35 的记录，总体均值会是 25。",
+    "keyAssumption": "记录对应目标中定义的当日人和旅行。",
+    "boundaryCheck": "额外访问相同类型的人能减掉组内抽样变动，无法得到未覆盖者的数据。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "conditions",
+    "quote": "先用全校学生名册抽人",
+    "question": "为什么八条时间都报对了，全校均值仍可能偏？",
+    "answer": "八条记录全对只能说明已抽到的八人。八点校门口缺少其他时段或未到校的人，这些人的时间会影响全校均值。",
+    "openingAnswer": "八条记录全对只能说明已抽到的八人。八点校门口缺少其他时段或未到校的人，这些人的时间会影响全校均值。",
+    "openingEvidence": {
+      "section": "conditions",
+      "quote": "先用全校学生名册抽人"
+    },
+    "moves": [
+      {
+        "id": "unit",
+        "section": "core",
+        "quote": "一行是人和日期的组合",
+        "explanation": "向同一人问八天，每行是这个人在特定日期的一次记录，不能当成八个人。"
+      },
+      {
+        "id": "coverage",
+        "section": "conditions",
+        "quote": "先用全校学生名册抽人",
+        "explanation": "按名册抽人时，没在八点到校的学生也有机会入样。"
+      }
+    ],
+    "transfer": {
+      "move": "unit",
+      "changed": "研究对象换成按人统计的一周通勤次数",
+      "section": "core",
+      "quote": "这一行所代表的对象"
+    },
+    "variation": "若目标改为全校学生的一周通勤次数，每行需要记录什么，八次都问同一个人够不够？",
+    "variationAnswer": "如果要得出学生间比较，每行是一位学生及其一周合计次数。只观察一人能整理出此人的合计，无法提供其余学生的抽样信息。"
+  },
+  "editorial": {
+    "previousVersion": "33953e9c0dd0c6be232c233ac0972ec53d381c939b994bd6dfda99e1f673e4a3",
+    "decision": "revised",
+    "change": "用名册说明如何覆盖未到校学生，给分层抽样补齐目标范围和加权条件。"
+  }
+}

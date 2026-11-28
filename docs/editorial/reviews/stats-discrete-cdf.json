@@ -1,0 +1,81 @@
+{
+  "id": "stats-discrete-cdf",
+  "version": "442b3532f2049f3eca360997fe877e8cf1d1391897472331f14cc6940898bad4",
+  "protocol": 2,
+  "source": "MTH113 Week 3 · Week3_Lecture_Notes.pdf，PDF 第 28–39 页",
+  "goal": "从阈值包含的取值解释左右极限与严格端点。",
+  "prerequisites": "会读 PMF 的每点质量。",
+  "examplePurpose": "非整数阈值积累，再从台阶回求 PMF。",
+  "reasoning": "收集小于或等于阈值的所有质量。 → 减 F(a) 会连 a 一起去掉，减左极限会保留 a。",
+  "plan": {
+    "entryKnowledge": "会读 PMF 的每点质量。",
+    "learningOutcome": "从阈值包含的取值解释左右极限与严格端点。",
+    "openingQuestion": "派一人够用的概率为什么含 0 和 1 单？",
+    "approach": "台阶与阈值从同一张概率表导出。",
+    "moves": [
+      {
+        "id": "threshold",
+        "from": "一张质量表",
+        "to": "得到任意阈值累计",
+        "because": "收集小于或等于阈值的所有质量。",
+        "probe": "为什么 F(1.5)=F(1)？"
+      },
+      {
+        "id": "endpoint",
+        "from": "两条累计",
+        "to": "要排除哪块端点",
+        "because": "减 F(a) 会连 a 一起去掉，减左极限会保留 a。",
+        "probe": "P(0<X≤1) 和 P(0≤X≤1) 差多少？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "点 $k$ 的跳高可直接写为",
+    "check": "从三点 PMF 累加为 .64、.96、1，逐个相减恢复 .64、.32、.04。例题按 .50、.30、.20 重做。",
+    "result": "正文 P(X>1)=.04 而 P(X≥1)=.36，差点质量 .32。",
+    "keyAssumption": "用 F(t−) 取严格小于；用 F(k−1) 需要中间无质量。",
+    "boundaryCheck": "若 .5、1.2、1.5 各有正质量，F(1.5)−F(.5) 含 1.2，不能当 1.5 的点概率。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "definition",
+    "quote": "阈值 $t$ 可为任何实数",
+    "question": "派一人够用的概率为什么含 0 和 1 单？",
+    "answer": "不超过一单恰好纳入零和一两种情况，累计 .64+.32=.96。",
+    "openingAnswer": "不超过一单恰好纳入零和一两种情况，累计 .64+.32=.96。",
+    "openingEvidence": {
+      "section": "definition",
+      "quote": "阈值 $t$ 可为任何实数"
+    },
+    "moves": [
+      {
+        "id": "threshold",
+        "section": "definition",
+        "quote": "阈值 $t$ 可为任何实数",
+        "explanation": "非整数也能划定左侧的点，1 到 1.5 之间无新质量。"
+      },
+      {
+        "id": "endpoint",
+        "section": "core",
+        "quote": "去掉的改为 $X<a$",
+        "explanation": "端点 a 留不留取决于减掉的是含 a 的 F(a)，还是严格小于 a 的累计。"
+      }
+    ],
+    "transfer": {
+      "move": "endpoint",
+      "changed": "支持平移到 .5、1.5、2.5，质量不变",
+      "section": "reasoning",
+      "quote": "从左边靠近 $t$ 的累计值"
+    },
+    "variation": "把支持 0,1,2 等比例平移到 0.5,1.5,2.5，原三点质量不变，怎样由 CDF 得 P(X=1.5)？",
+    "variationAnswer": "到 1.5 前累计为 .64，达到后为 .96，点概率 .32。"
+  },
+  "editorial": {
+    "previousVersion": "2353242fe792c75e2cd3a7784545ffa1b46790fb421d376b638b4b51ee790dca",
+    "decision": "revised",
+    "change": "说明整数捷径为何能用，并直接指明夹在相邻阈值间其他质量的风险。"
+  }
+}

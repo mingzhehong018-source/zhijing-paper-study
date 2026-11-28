@@ -1,0 +1,81 @@
+{
+  "id": "stats-covariance",
+  "version": "8635a82e4f1ffedacb7f7d35c5090263d2cd62d63de5846f22418e75e0529afd",
+  "protocol": 2,
+  "source": "MTH113 Week 3 · Week3_Lecture_Notes.pdf，PDF 第 62–66；联合分布和一般协方差为编辑补充 页",
+  "goal": "按同向与反向解释协方差，并知道带权和方差什么时候可直接加。",
+  "prerequisites": "会找联合事件，能解释方差为平均平方离差。",
+  "examplePurpose": "同样的两家店，改变合计的权重，让交叉项反号。",
+  "reasoning": "同高或同低乘积为正，反向为负，联合表决定其平均。 → 平方乘积会给 2ab，独立时联合概率拆开，两个中心化期望为零。",
+  "plan": {
+    "entryKnowledge": "会找联合事件，能解释方差为平均平方离差。",
+    "learningOutcome": "按同向与反向解释协方差，并知道带权和方差什么时候可直接加。",
+    "openingQuestion": "两家店各自分布一样，合计波动为什么可能不同？",
+    "approach": "固定边际，改变配对，再求离均乘积和平方展开。",
+    "moves": [
+      {
+        "id": "joint",
+        "from": "相同边际",
+        "to": "配对改变平方和",
+        "because": "同高或同低乘积为正，反向为负，联合表决定其平均。",
+        "probe": "为什么两家单独的概率不足以算合计波动？"
+      },
+      {
+        "id": "weights",
+        "from": "把合计去中心",
+        "to": "找出带权交叉项",
+        "because": "平方乘积会给 2ab，独立时联合概率拆开，两个中心化期望为零。",
+        "probe": "从 X+Y 改成 X−Y，为什么交叉项要反号？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "weighted-sum",
+    "quote": "两个相同的混合项各带一个 $ab$",
+    "check": "配对模型同向时各偏差乘积 1，反向时 −1，独立时平均 0。对可比单位的带权和先去中心再展开平方。",
+    "result": "反向例 X+Y 恒 2，Var=0；X−Y 等概率 ±2，Var=4；例题换为 ±4，Var=16。",
+    "keyAssumption": "有限二阶矩下可逐项展开；联合概率分解使用独立，零协方差已足够让交叉项为零。",
+    "boundaryCheck": "Y=X² 时对称符号会抵消，X 决定 Y 仍得到零协方差。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "definition",
+    "quote": "每一天先用各家销量减去各自均值，再相乘",
+    "question": "两家店各自分布一样，合计波动为什么可能不同？",
+    "answer": "同向波动时两家离均差叠加，反向波动时两家离均差抵消。只保留边际分布看不到配对。",
+    "openingAnswer": "同向波动时两家离均差叠加，反向波动时两家离均差抵消。只保留边际分布看不到配对。",
+    "openingEvidence": {
+      "section": "definition",
+      "quote": "每一天先用各家销量减去各自均值，再相乘"
+    },
+    "moves": [
+      {
+        "id": "joint",
+        "section": "definition",
+        "quote": "每一天先用各家销量减去各自均值，再相乘",
+        "explanation": "单独看每家高低都各半，仍不知道高低是否同一天出现。配对决定符号与平均乘积。"
+      },
+      {
+        "id": "weights",
+        "section": "weighted-sum",
+        "quote": "协方差仍是 −1，交叉项却变为",
+        "explanation": "第二项的权重翻成负，两个单独的平方不变，乘积项的符号先翻转。"
+      }
+    ],
+    "transfer": {
+      "move": "weights",
+      "changed": "反向配对的计划量改成 2X−Y",
+      "section": "weighted-sum",
+      "quote": "分别带 $a^2$ 和 $b^2$"
+    },
+    "variation": "用正文两店的反向配对，把计划量改为 2X−Y，求方差并解释哪一项变号。",
+    "variationAnswer": "两店方差均为 1，协方差 −1。结果 4+1+4=9，直接算计划量取 −2、4，离均值 1 各 3，也给 9。"
+  },
+  "editorial": {
+    "previousVersion": "b7ed87a36029fdc04b400fc16cafc91ff3f240b690ddf7d9c6e6bad9516f5a50",
+    "decision": "revised",
+    "change": "用四对独立销量说明交叉项为什么归零，补带权通式和加减两种例题。"
+  }
+}

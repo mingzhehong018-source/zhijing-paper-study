@@ -1,0 +1,81 @@
+{
+  "id": "stats-probability-rules",
+  "version": "d31284340cd18302cfff16aac3955b0856abd9c87d62f75ba0e87d667eff6bea",
+  "protocol": 2,
+  "source": "MTH113 Week 2 · lecture_main.pdf，PDF 第 23–33 页",
+  "goal": "用互斥分块解释加法与至少一个的补集路线。",
+  "prerequisites": "知道并、交、补分别对应哪些结果。",
+  "examplePurpose": "给定三个人数求至少一个与一个也没有。",
+  "reasoning": "重叠元素原本出现在两个加数里。 → 只有所有选用的基础结果等可能才可直接取计数比。",
+  "plan": {
+    "entryKnowledge": "知道并、交、补分别对应哪些结果。",
+    "learningOutcome": "用互斥分块解释加法与至少一个的补集路线。",
+    "openingQuestion": "为什么两份名单不能直接相加？",
+    "approach": "让两类重叠可被单独摘出，把集合和人数对应。",
+    "moves": [
+      {
+        "id": "overlap",
+        "from": "两份名单",
+        "to": "并集须减重叠一次",
+        "because": "重叠元素原本出现在两个加数里。",
+        "probe": "算恰好一项还要扣什么？"
+      },
+      {
+        "id": "count",
+        "from": "一组可能值",
+        "to": "可否用有利数除以总数",
+        "because": "只有所有选用的基础结果等可能才可直接取计数比。",
+        "probe": "骰子和为什么不取 1/11？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "三类「都不会、恰好一项、两项都会」人数加回 100",
+    "check": "把四块拆为只会拍照 30、只会剪辑 20、都会 20、都不会 30。例题对应 32、18、12、38。",
+    "result": "原两份名单并集 70；例题并集 62，补集 38。",
+    "keyAssumption": "随机均匀抽一个人才能直接把每块人数除以全体人数。",
+    "boundaryCheck": "两骰独立公平时和值 2 只有一条路径，和值 7 有六条，直接除以 11 给错结果。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "将第三块数两次",
+    "question": "为什么两份名单不能直接相加？",
+    "answer": "两份名单都包括重叠的人，直接相加后他们各出现两遍，减交集一次即可。",
+    "openingAnswer": "两份名单都包括重叠的人，直接相加后他们各出现两遍，减交集一次即可。",
+    "openingEvidence": {
+      "section": "reasoning",
+      "quote": "将第三块数两次"
+    },
+    "moves": [
+      {
+        "id": "overlap",
+        "section": "reasoning",
+        "quote": "将第三块数两次",
+        "explanation": "求和后先减一次交集得到至少一项；再减掉剩下那份交集才是恰好一项。"
+      },
+      {
+        "id": "count",
+        "section": "conditions",
+        "quote": "36 个有序点数对等可能",
+        "explanation": "可用计数比的是有序点数对。不同和值聚合的路径数不同。"
+      }
+    ],
+    "transfer": {
+      "move": "overlap",
+      "changed": "两名单各 50 人、40 人且交集为空",
+      "section": "reasoning",
+      "quote": "恰好一个还要再从并集中移走交集"
+    },
+    "variation": "同样任抽 100 人中的 1 人，两名单各 50 人和 40 人而完全不重叠，三类概率如何变？",
+    "variationAnswer": "并集和恰好会一项都为 90%，至少一项的补集 10%，两项都会为 0。"
+  },
+  "editorial": {
+    "previousVersion": "d31284340cd18302cfff16aac3955b0856abd9c87d62f75ba0e87d667eff6bea",
+    "decision": "retained",
+    "change": "保留用三块划分分别解释并集、恰好一项和补事件，并核对等可能的适用范围。"
+  }
+}

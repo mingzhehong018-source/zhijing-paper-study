@@ -1,0 +1,81 @@
+{
+  "id": "stats-counting",
+  "version": "29813d74da131b2210574b34cedc13f67ed430886829eabba756951994e9c94c",
+  "protocol": 2,
+  "source": "MTH113 Week 2 · lecture_main.pdf，PDF 第 35–43 页",
+  "goal": "按顺序、放回与限制判断怎么数，再用同一种结果求比值。",
+  "prerequisites": "会用等可能性将计数转为概率。",
+  "examplePurpose": "把两个位置改为无序组并验证计数。",
+  "reasoning": "有序时交换变结果，去掉顺序每组被数 r! 次。 → 等可能要逐项成立，放回且不记顺序会合并不同数量的路径。",
+  "plan": {
+    "entryKnowledge": "会用等可能性将计数转为概率。",
+    "learningOutcome": "按顺序、放回与限制判断怎么数，再用同一种结果求比值。",
+    "openingQuestion": "代表与有分工的岗位为何答案不同？",
+    "approach": "用交换检验是不是同一结果，再数每一组对应的安排数。",
+    "moves": [
+      {
+        "id": "roles",
+        "from": "交换两人",
+        "to": "辨认角色不同或同一组",
+        "because": "有序时交换变结果，去掉顺序每组被数 r! 次。",
+        "probe": "四人选两人不分工时，怎样从 12 变 6？"
+      },
+      {
+        "id": "weights",
+        "from": "同一套结果",
+        "to": "判断能否直接取计数比",
+        "because": "等可能要逐项成立，放回且不记顺序会合并不同数量的路径。",
+        "probe": "AA 和 AB 有同样多有序路径吗？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "conditions",
+    "quote": "异色组可以来自 AB 或 BA",
+    "check": "枚举 AA、AB、BA、BB。例题用 6·5 个有序安排，每两个同一组，得 15 组。",
+    "result": "等可能的有序抽法下异色概率 2/4；三种无序类别权重为 1/4、1/2、1/4。",
+    "keyAssumption": "有放回且每次均匀独立，四条有序路径才等可能。",
+    "boundaryCheck": "如果第一抽后不放回且只有两张卡，异色概率变成 1。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "一般每个 $r$ 人小组被数 $r!$ 次",
+    "question": "代表与有分工的岗位为何答案不同？",
+    "answer": "换组员的列出顺序不改变代表组；换主持和签到会改变被指派的人。",
+    "openingAnswer": "换组员的列出顺序不改变代表组；换主持和签到会改变被指派的人。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "一般每个 $r$ 人小组被数 $r!$ 次"
+    },
+    "moves": [
+      {
+        "id": "roles",
+        "section": "example",
+        "quote": "一般每个 $r$ 人小组被数 $r!$ 次",
+        "explanation": "每个二人小组两种顺序，所以 4×3 个有序选择要除以 2。"
+      },
+      {
+        "id": "weights",
+        "section": "conditions",
+        "quote": "先保留有序路径的权重再合并",
+        "explanation": "AA 只分到一条路径，AB 和 BA 都分进同个异色组。"
+      }
+    ],
+    "transfer": {
+      "move": "weights",
+      "changed": "两张卡均匀放回抽两次，再忽略顺序",
+      "section": "conditions",
+      "quote": "两组分别有 $1/4$ 和 $2/4$ 的概率"
+    },
+    "variation": "两张不同卡片独立均匀放回抽两次，忽略顺序，同色与异色的无序结果有三个，求异色概率。",
+    "variationAnswer": "各有序路径概率 1/4，异色有两条，占 1/2。无序组的数目 3 没有给出等可能性。"
+  },
+  "editorial": {
+    "previousVersion": "87d193df0608c5ea255fb2cc8bd854c5225b81061c28cca5e98c0626b1244011",
+    "decision": "revised",
+    "change": "为放回且无序补出可以逐条核对的等可能路径，避免直接平均分给无序结果。"
+  }
+}

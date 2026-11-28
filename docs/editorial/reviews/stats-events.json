@@ -1,0 +1,81 @@
+{
+  "id": "stats-events",
+  "version": "3596f83fa2533f73f34432a4566e93c9be0b2263742c526e46778702e6df9934",
+  "protocol": 2,
+  "source": "MTH113 Week 2 · lecture_main.pdf，PDF 第 6–23 页",
+  "goal": "区分事件和结果，并将组合语言译为样本空间里的集合。",
+  "prerequisites": "能辨认一次试验的两次结果是否保留次序。",
+  "examplePurpose": "两次抛币区别 exactly one 与 complement。",
+  "reasoning": "顺序决定是否可回答哪个先发生。 → 取反看哪些结果让原句为假。",
+  "plan": {
+    "entryKnowledge": "能辨认一次试验的两次结果是否保留次序。",
+    "learningOutcome": "区分事件和结果，并将组合语言译为样本空间里的集合。",
+    "openingQuestion": "“至少一次”包含两次都发生吗？",
+    "approach": "对同一四点空间用包含和取反检查译法。",
+    "moves": [
+      {
+        "id": "outcomes",
+        "from": "两次记录",
+        "to": "列有序样本空间",
+        "because": "顺序决定是否可回答哪个先发生。",
+        "probe": "为什么 LO 和 OL 都要写？"
+      },
+      {
+        "id": "negation",
+        "from": "至少一个 / 两个都",
+        "to": "得到各自补集",
+        "because": "取反看哪些结果让原句为假。",
+        "probe": "not both 指不指恰好一个？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "**Mutually exclusive** 指同时发生的结果为空",
+    "check": "枚举 A={LL,LO}，B={LL,OL}，交为 LL，并去掉交即 LO 和 OL；其余为 OO。",
+    "result": "逐项取反得到两个 De Morgan 等式，抛币例题同构。",
+    "keyAssumption": "所有补集相对同一个样本空间。",
+    "boundaryCheck": "按不公平独立概率 .8，四条权重 .64,.16,.16,.04，清单不必等可能。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "「两个都发生」只要有一方缺席就失败",
+    "question": "“至少一次”包含两次都发生吗？",
+    "answer": "至少一次包含两次都发生，因为 LL 也让 A 或 B 成立。",
+    "openingAnswer": "至少一次包含两次都发生，因为 LL 也让 A 或 B 成立。",
+    "openingEvidence": {
+      "section": "reasoning",
+      "quote": "「两个都发生」只要有一方缺席就失败"
+    },
+    "moves": [
+      {
+        "id": "outcomes",
+        "section": "core",
+        "quote": "用有顺序的 $LL,LO,OL,OO$ 足够",
+        "explanation": "LO 和 OL 虽各有一单迟到，但第一次是否迟到这个事件只收其中一条。"
+      },
+      {
+        "id": "negation",
+        "section": "reasoning",
+        "quote": "「两个都发生」只要有一方缺席就失败",
+        "explanation": "not both 可包含没有迟到的 OO，也包含恰好一个迟到。"
+      }
+    ],
+    "transfer": {
+      "move": "negation",
+      "changed": "换成两次并非都迟到",
+      "section": "reasoning",
+      "quote": "只要有一方缺席就失败"
+    },
+    "variation": "把至少一次换成“两次并非都迟到”，仅举出两句归类不同的结果。",
+    "variationAnswer": "LL 属于至少一次迟到，却不满足并非都迟到；OO 的归类正好相反。"
+  },
+  "editorial": {
+    "previousVersion": "3596f83fa2533f73f34432a4566e93c9be0b2263742c526e46778702e6df9934",
+    "decision": "retained",
+    "change": "原稿能分开有序结果、两种否定和等可能性，保留。"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "stats-conditional",
+  "version": "d2ca2519b2438cee60d082aebc4e70f9684f68b2b666715f91a011421485d288",
+  "protocol": 2,
+  "source": "MTH113 Week 2 · lecture_main.pdf，PDF 第 44–48 页",
+  "goal": "解释条件换分母、联合把组内比例折回全体。",
+  "prerequisites": "知道交集选择两个条件都满足的人。",
+  "examplePurpose": "换一张人数表验证逆向条件概率。",
+  "reasoning": "给定事件后只在它圈出的范围中比较。 → P(A|B) 的分母为 P(B)，乘回得到交集。",
+  "plan": {
+    "entryKnowledge": "知道交集选择两个条件都满足的人。",
+    "learningOutcome": "解释条件换分母、联合把组内比例折回全体。",
+    "openingQuestion": "为什么相同 10 人可以给 25% 或 62.5%？",
+    "approach": "在同一张表中固定交集，改变已知人群。",
+    "moves": [
+      {
+        "id": "denom",
+        "from": "一个重叠格",
+        "to": "选择条件人群作分母",
+        "because": "给定事件后只在它圈出的范围中比较。",
+        "probe": "为什么 40 与 16 都可以当分母？"
+      },
+      {
+        "id": "tree",
+        "from": "组内比例",
+        "to": "乘入该组占比得到联合",
+        "because": "P(A|B) 的分母为 P(B)，乘回得到交集。",
+        "probe": "整班的公交且迟到概率应怎样找？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "随机抽到「公交且迟到」则相对于全班",
+    "check": "公交格合计 10+30=40；迟到列 10+6=16。例题独立检查 9/20 及 9/15。",
+    "result": "原方向概率为 .25 和 .625，联合为 .10。",
+    "keyAssumption": "条件事件概率必须大于零，比值才定义。",
+    "boundaryCheck": "准时者条件下，另取交集 30 与分母 84。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "已知公交，分母 40",
+    "question": "为什么相同 10 人可以给 25% 或 62.5%？",
+    "answer": "这 10 人在公交乘客里是 25%，在迟到者里是 62.5%，两问从不同人群里选。",
+    "openingAnswer": "这 10 人在公交乘客里是 25%，在迟到者里是 62.5%，两问从不同人群里选。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "已知公交，分母 40"
+    },
+    "moves": [
+      {
+        "id": "denom",
+        "section": "example",
+        "quote": "已知公交，分母 40",
+        "explanation": "竖线右边改变比较人群。相交的 10 人没变，分母可由 40 换成 16。"
+      },
+      {
+        "id": "tree",
+        "section": "reasoning",
+        "quote": "回到全班尺度",
+        "explanation": "组内迟到比例乘公交组占比还原全班上的联合概率。"
+      }
+    ],
+    "transfer": {
+      "move": "denom",
+      "changed": "在原表给定准时而非迟到",
+      "section": "definition",
+      "quote": "就把 $B$ 内全部权重缩放成 1"
+    },
+    "variation": "在原表中换成已知准时，求公交概率与全班公交且准时的概率。",
+    "variationAnswer": "准时人数 84，公交且准时 30，所以组内概率 30/84=5/14。相对全班联合事件为 30/100。"
+  },
+  "editorial": {
+    "previousVersion": "d2ca2519b2438cee60d082aebc4e70f9684f68b2b666715f91a011421485d288",
+    "decision": "retained",
+    "change": "原有两向表、条件重归一化和树相乘已连续呈现，保留。"
+  }
+}

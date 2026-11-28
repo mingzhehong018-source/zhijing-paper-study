@@ -1,0 +1,81 @@
+{
+  "id": "stats-discrete-variance",
+  "version": "5eff4a3952978cb699ab640ef93f43ae047dfaced9049336ce3271baa8af5cab",
+  "protocol": 2,
+  "source": "MTH113 Week 3 · Week3_Lecture_Notes.pdf，PDF 第 53–61、65–66 页",
+  "goal": "解释方差、标准差、二阶矩测量的对象及有限性条件。",
+  "prerequisites": "会从离散概率表求期望并应用线性性。",
+  "examplePurpose": "同样均值、不同波动的两个收益模型。",
+  "reasoning": "两侧偏差不会在平方后抵消。 → 展开以后交叉项减去两份均值平方，常数项补回一份。",
+  "plan": {
+    "entryKnowledge": "会从离散概率表求期望并应用线性性。",
+    "learningOutcome": "解释方差、标准差、二阶矩测量的对象及有限性条件。",
+    "openingQuestion": "两个平均相同的方案，怎样比较波动？",
+    "approach": "用固定值与对称两点对比，把二阶矩和偏离自己的均值分开。",
+    "moves": [
+      {
+        "id": "centre",
+        "from": "横跨均值的偏差",
+        "to": "得到平方距离的加权值",
+        "because": "两侧偏差不会在平方后抵消。",
+        "probe": "固定拿 1 与 0 或 2 的方差为何不同？"
+      },
+      {
+        "id": "moment",
+        "from": "相对零点的平方平均",
+        "to": "换成相对均值的平方平均",
+        "because": "展开以后交叉项减去两份均值平方，常数项补回一份。",
+        "probe": "所有奖金加 3，什么改变什么不变？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "量的是离零点的平方平均",
+    "check": "等概率 0、2 的平方平均为 2，均值为 1，离均平方平均为 1。例题 1、5 离均 ±2，各平方 4。",
+    "result": "二阶矩和方差分别测相对零点和相对均值。",
+    "keyAssumption": "有限方差快捷式使用有限二阶矩；有限支持自动满足。",
+    "boundaryCheck": "令 p(k) 正比于 1/k³，均值和收敛，二阶矩与调和级数同样发散。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "core",
+    "quote": "固定方案的平方偏差始终为 0",
+    "question": "两个平均相同的方案，怎样比较波动？",
+    "answer": "先用各自均值作中心，再给每次偏离的平方加权。固定拿 1 的方差为 0，等概率 0 或 2 的方差为 1。",
+    "openingAnswer": "先用各自均值作中心，再给每次偏离的平方加权。固定拿 1 的方差为 0，等概率 0 或 2 的方差为 1。",
+    "openingEvidence": {
+      "section": "core",
+      "quote": "固定方案的平方偏差始终为 0"
+    },
+    "moves": [
+      {
+        "id": "centre",
+        "section": "core",
+        "quote": "固定方案的平方偏差始终为 0",
+        "explanation": "两个方案均值一样，固定方案每次偏离为零，另一方案每次偏离 1。"
+      },
+      {
+        "id": "moment",
+        "section": "reasoning",
+        "quote": "所以方差乘 $a^2$",
+        "explanation": "均值跟着平移，离均差不受固定加数影响；缩放让所有离差乘 a，再平方。"
+      }
+    ],
+    "transfer": {
+      "move": "moment",
+      "changed": "先加 3 元，再把结果乘 2",
+      "section": "reasoning",
+      "quote": "固定加价 $b$ 不改变离散程度"
+    },
+    "variation": "如果每次收益都加 3 元，再将调整后的收益全部乘 2，均值和方差分别如何变？",
+    "variationAnswer": "新收益为 2X+6，均值从 1 变成 8，波动幅度翻倍，方差从 1 变为 4。"
+  },
+  "editorial": {
+    "previousVersion": "3376173c8678764936491408cae5ba56857e3cb957683e57b2348e61a12e721f",
+    "decision": "revised",
+    "change": "保留有限二阶矩的尾部解释，改正源课件归因，明确它是额外示例。"
+  }
+}

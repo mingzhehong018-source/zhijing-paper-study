@@ -1,0 +1,81 @@
+{
+  "id": "stats-quantiles",
+  "version": "0e958f8bb3a191c35bca859f05b9d7ecafed5a6f6bc537d82059c21046028a01",
+  "protocol": 2,
+  "source": "MTH113 Week 1 · Week_1_Lecture_Notes.pdf，PDF 第 24、51–53 页",
+  "goal": "计算箱体跨度并区分围栏、须和被标出来的点。",
+  "prerequisites": "会排序并在一组数中找中位数。",
+  "examplePurpose": "按指定算法找四分位数、围栏与上须。",
+  "reasoning": "两侧分位阈值可以离中位数远近不同。 → 围栏是阈值，须只到仍位于围栏内的实际观测。",
+  "plan": {
+    "entryKnowledge": "会排序并在一组数中找中位数。",
+    "learningOutcome": "计算箱体跨度并区分围栏、须和被标出来的点。",
+    "openingQuestion": "两个班中位数相同，还能用什么比较分散？",
+    "approach": "用同一组数改最远的尾值，比较范围、IQR 和围栏。",
+    "moves": [
+      {
+        "id": "spread",
+        "from": "中央位置相同",
+        "to": "用 Q3-Q1 检查中央跨度",
+        "because": "两侧分位阈值可以离中位数远近不同。",
+        "probe": "Q1 上升但 Q3 不变，箱子会怎么变？"
+      },
+      {
+        "id": "fence",
+        "from": "算出围栏",
+        "to": "用数据内的极端点画须",
+        "because": "围栏是阈值，须只到仍位于围栏内的实际观测。",
+        "probe": "为什么上围栏 31 而上须在 20？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "上须是数据中的值 20",
+    "check": "半组中心得 11、19，IQR 8，围栏 −1、31。62 超上界，20 为最大未被标出的点。例题围栏 −7、25。",
+    "result": "原 range 14，变为 54 后中央 IQR 仍 8。",
+    "keyAssumption": "按课件示例的 median-of-halves，且 whisker 用围栏内最远的观察值。",
+    "boundaryCheck": "把最大值变为 30 时，Q3 用到 18、20，两者未变；30 留在围栏内。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "把中间一半的跨度单独留下",
+    "question": "两个班中位数相同，还能用什么比较分散？",
+    "answer": "看 Q3−Q1。两组中间位置一样，四分位数之间的宽度仍可以不同。",
+    "openingAnswer": "看 Q3−Q1。两组中间位置一样，四分位数之间的宽度仍可以不同。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "把中间一半的跨度单独留下"
+    },
+    "moves": [
+      {
+        "id": "spread",
+        "section": "example",
+        "quote": "把中间一半的跨度单独留下",
+        "explanation": "上下四分位数间的距离回答中间一半有多分散，能比较相同中位数的组。"
+      },
+      {
+        "id": "fence",
+        "section": "definition",
+        "quote": "须伸到围栏内实际观测中最远的点",
+        "explanation": "围栏可以是未观测到的数，须要选择观测值。"
+      }
+    ],
+    "transfer": {
+      "move": "fence",
+      "changed": "把最大值从 22 调至 30",
+      "section": "reasoning",
+      "quote": "围栏是规则给的阈值 31"
+    },
+    "variation": "同一数据把最大值 22 改成 30，此值和箱子的变化分别是什么？",
+    "variationAnswer": "30 在围栏内，上须改到 30，箱子的三个分位位置保持原值。"
+  },
+  "editorial": {
+    "previousVersion": "9e5f9bc3adaf92844a032a57e27626d3d233a1467b638acb7506a0912a65d89d",
+    "decision": "revised",
+    "change": "补上 range 与 IQR 的对照，并修清百分位阈值的读法。"
+  }
+}

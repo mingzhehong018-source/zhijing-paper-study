@@ -1,0 +1,81 @@
+{
+  "id": "stats-indicators",
+  "version": "4156ae22848ed733d16efc4a11f142389dc457045b3a4b7072b2098149da9e83",
+  "protocol": 2,
+  "source": "MTH113 Week 3 · Week3_Lecture_Notes.pdf，PDF 第 49–52 页",
+  "goal": "用各事件的概率求发生数的平均，并区别同时发生的概率。",
+  "prerequisites": "了解 expectation 是概率加权平均且有线性性。",
+  "examplePurpose": "即使设备不独立，只凭边际率求平均台数。",
+  "reasoning": "每个发生事件贡献一个 1。 → 单个 indicator 的平均等于该事件的概率，线性性不要求独立。",
+  "plan": {
+    "entryKnowledge": "了解 expectation 是概率加权平均且有线性性。",
+    "learningOutcome": "用各事件的概率求发生数的平均，并区别同时发生的概率。",
+    "openingQuestion": "迟到和准时为何能用 0 与 1 相加？",
+    "approach": "先把一行 0/1 解释成可累加的单次贡献，再算加权平均。",
+    "moves": [
+      {
+        "id": "code",
+        "from": "事件有没有发生",
+        "to": "写 0/1 并求总数",
+        "because": "每个发生事件贡献一个 1。",
+        "probe": "I₂ 中下标 2 和值 1 各指什么？"
+      },
+      {
+        "id": "countmean",
+        "from": "每单概率",
+        "to": "求合计期望",
+        "because": "单个 indicator 的平均等于该事件的概率，线性性不要求独立。",
+        "probe": "仅知道单项率能否求平均数和都发生概率？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "I_A]=1p+0(1-p)=p",
+    "check": "由两值 PMF 重算每个指示项。例题 A、B 可能相依，将 0.8 和 0.6 的期望相加得 1.4。",
+    "result": "平均数只需两个边际概率；同时发生概率还需两事件怎么配对。",
+    "keyAssumption": "每个指示变量的取值为 0、1，总量为这些变量的和。",
+    "boundaryCheck": "完全同迟或同准时给同时迟到 .2，独立时给 .04，两者平均同为 .4。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "definition",
+    "quote": "数字 2 标的是订单序号",
+    "question": "迟到和准时为何能用 0 与 1 相加？",
+    "answer": "写成 0/1 后，每次符合条件贡献 1，所以把记录相加就数出了实际发生几次。",
+    "openingAnswer": "写成 0/1 后，每次符合条件贡献 1，所以把记录相加就数出了实际发生几次。",
+    "openingEvidence": {
+      "section": "definition",
+      "quote": "数字 2 标的是订单序号"
+    },
+    "moves": [
+      {
+        "id": "code",
+        "section": "definition",
+        "quote": "数字 2 标的是订单序号",
+        "explanation": "值 1 表示对应事件发生，与第几个事件无关。"
+      },
+      {
+        "id": "countmean",
+        "section": "example",
+        "quote": "这些期望对同向迟到的订单仍成立",
+        "explanation": "用线性逐项加各自迟到概率，无须先知道合计的整个分布。"
+      }
+    ],
+    "transfer": {
+      "move": "countmean",
+      "changed": "两单均为 0.2，设置为总是一起发生",
+      "section": "conditions",
+      "quote": "若两单总一起迟到，概率是 .2"
+    },
+    "variation": "两单迟到率均 0.2，若两单一定一起迟到或一起准时，计算平均与两单同时迟到概率。",
+    "variationAnswer": "每单期望 .2，合计 .4 单。两单总同迟的机制让同时发生与一单迟到是同一个事件，概率 .2。"
+  },
+  "editorial": {
+    "previousVersion": "5b18578f1a54654ee6698c0edbe96d0db018564515d3320ee0700d8ec41ca881",
+    "decision": "revised",
+    "change": "把英文小节标题的来电改为迟到订单，与正文对象统一。"
+  }
+}

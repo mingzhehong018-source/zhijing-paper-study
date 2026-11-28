@@ -1,0 +1,81 @@
+{
+  "id": "stats-centre",
+  "version": "bb4728a249ed15afdec2ac6e5c4519b0f65e3e890c36912cc9fd82561f8b838c",
+  "protocol": 2,
+  "source": "MTH113 Week 1 · Week_1_Lecture_Notes.pdf，PDF 第 18–20、48–50 页",
+  "goal": "区分求中心时保留的总量和次序条件。",
+  "prerequisites": "会从小到大排列表。",
+  "examplePurpose": "加进一条极端值，另验人数变动也改变中间位置。",
+  "reasoning": "均值按总量分给 n 个观察。 → 最大值不越过中间项时，两项数值原封不动。",
+  "plan": {
+    "entryKnowledge": "会从小到大排列表。",
+    "learningOutcome": "区分求中心时保留的总量和次序条件。",
+    "openingQuestion": "为什么一次晚到能改均值却不改中位数？",
+    "approach": "固定人数与末项排名，只改末项数值。",
+    "moves": [
+      {
+        "id": "total",
+        "from": "某人增加 d",
+        "to": "均值升 d/n",
+        "because": "均值按总量分给 n 个观察。",
+        "probe": "最大的人多 40 分钟，其他值照旧，均值怎样？"
+      },
+      {
+        "id": "positions",
+        "from": "排序",
+        "to": "中位数由中间项决定",
+        "because": "最大值不越过中间项时，两项数值原封不动。",
+        "probe": "若更改的恰是中间值，中位数是不是仍稳？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "两次排序后第四、第五项都是 14 和 16",
+    "check": "原总时间 120，替换成 62 后为 160。独立核对例题四条总 44，新增后 90；中间值从 11 变 12。",
+    "result": "正文两次的均值 15、20，中位数均为 15。",
+    "keyAssumption": "例题新增了一条，数据量和中间项位置同时变。",
+    "boundaryCheck": "若把 22 改为 6，新第四与第五项为 12 和 14，中位数变成 13。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "两次排序后第四、第五项都是 14 和 16",
+    "question": "为什么一次晚到能改均值却不改中位数？",
+    "answer": "末项增了 40 分钟，总量立即变；排序后中间 14 和 16 仍占第四和第五。",
+    "openingAnswer": "末项增了 40 分钟，总量立即变；排序后中间 14 和 16 仍占第四和第五。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "两次排序后第四、第五项都是 14 和 16"
+    },
+    "moves": [
+      {
+        "id": "total",
+        "section": "reasoning",
+        "quote": "一条记录增加 $d$，均值增加 $d/n$",
+        "explanation": "总和上升 40，记录数为 8，每人平均增加 5。"
+      },
+      {
+        "id": "positions",
+        "section": "example",
+        "quote": "两次排序后第四、第五项都是 14 和 16",
+        "explanation": "最大值变大未穿过中间两项，因此这两项原样进入中位数计算。"
+      }
+    ],
+    "transfer": {
+      "move": "positions",
+      "changed": "把最大值 22 分别改为 30 和 6",
+      "section": "definition",
+      "quote": "偶数个平均中间两项"
+    },
+    "variation": "把 22 改为 30 或改为 6，哪一种更动了中位数？",
+    "variationAnswer": "换成 30，中间仍为 14 与 16；换成 6，排序为 6、8、10、12、14、16、18、20，中位数变 13。"
+  },
+  "editorial": {
+    "previousVersion": "bb4728a249ed15afdec2ac6e5c4519b0f65e3e890c36912cc9fd82561f8b838c",
+    "decision": "retained",
+    "change": "原稿已分开固定样本量与新增记录的情形，保留。"
+  }
+}

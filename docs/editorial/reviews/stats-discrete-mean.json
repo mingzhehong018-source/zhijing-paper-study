@@ -1,0 +1,81 @@
+{
+  "id": "stats-discrete-mean",
+  "version": "faccecdb8a43b53717c90263adc81a29d33866fb9eef7dbd611e20616cae8fcf",
+  "protocol": 2,
+  "source": "MTH113 Week 3 · Week3_Lecture_Notes.pdf，PDF 第 40–48、67–70 页",
+  "goal": "给任意固定损益规则求期望，分清可拆线性和不可提前平均的收费。",
+  "prerequisites": "会对点赋概率并用互斥事件相加。",
+  "examplePurpose": "用额外收费验证直接逐项和分开求和。",
+  "reasoning": "重复机制产生的频率趋于各自概率。 → 同一情形发生概率没变，成本变了才重算。",
+  "plan": {
+    "entryKnowledge": "会对点赋概率并用互斥事件相加。",
+    "learningOutcome": "给任意固定损益规则求期望，分清可拆线性和不可提前平均的收费。",
+    "openingQuestion": "每次赚 5 元或亏 1 元，平均 0.5 元究竟表示什么？",
+    "approach": "追踪长期账单与每个旧取值上的新收费。",
+    "moves": [
+      {
+        "id": "weighted",
+        "from": "取值与频率",
+        "to": "得到概率加权中心",
+        "because": "重复机制产生的频率趋于各自概率。",
+        "probe": "为什么平均可以不是可能值？"
+      },
+      {
+        "id": "nonlinear",
+        "from": "规则 g",
+        "to": "沿用旧概率先换数值",
+        "because": "同一情形发生概率没变，成本变了才重算。",
+        "probe": "加上只在两次都迟到时的附加费怎么处理？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "预期费用是 $0(.64)+10(.32)+25(.04)=4.2$ 元",
+    "check": "按件赔 10，平均 .4×10=4；两件额外 5，期望 .04×5=.2。例题另按 .5×10+.1×20 重算。",
+    "result": "合计分别为 4.2 和 7。",
+    "keyAssumption": "期望相加用线性；换非线性收费后对原结果逐个加权。",
+    "boundaryCheck": "两种迟到情况赔同额 20，合并其权重 .36 后期望 7.2。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "实际一百张的结果会波动",
+    "question": "每次赚 5 元或亏 1 元，平均 0.5 元究竟表示什么？",
+    "answer": "换算为长期每四张约三张亏一、一张赚五，合计期望两元，摊回每张 0.5。",
+    "openingAnswer": "换算为长期每四张约三张亏一、一张赚五，合计期望两元，摊回每张 0.5。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "实际一百张的结果会波动"
+    },
+    "moves": [
+      {
+        "id": "weighted",
+        "section": "example",
+        "quote": "实际一百张的结果会波动",
+        "explanation": "概率给长期比例，一张券的可能收益并不包括 0.5 元。"
+      },
+      {
+        "id": "nonlinear",
+        "section": "reasoning",
+        "quote": "若两个不同的 $x$ 对应同一收费，各自情形仍要计入",
+        "explanation": "规则改的是每个取值要算入的费用，旧概率仍随原情形保留。"
+      }
+    ],
+    "transfer": {
+      "move": "nonlinear",
+      "changed": "迟到至少一单固定赔 20",
+      "section": "reasoning",
+      "quote": "两项合计 $20(.32+.04)=7.2$ 元"
+    },
+    "variation": "若迟到至少一单才固定补偿 20 元，两单概率表不变，平均补偿多少？",
+    "variationAnswer": "原来每次成本数值变成 0、20、20，平均 7.2。把 .4 直接扔进至少一单的规则会丢掉概率分布。"
+  },
+  "editorial": {
+    "previousVersion": "d0746da39d486a9f471c96325d71a4369c613a4c048ce79644f93600bac647e5",
+    "decision": "revised",
+    "change": "补出 E[g(X)] 一般规则，用两个取值合到同一笔赔款测非线性变换。"
+  }
+}

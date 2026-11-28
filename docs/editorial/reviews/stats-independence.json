@@ -1,0 +1,81 @@
+{
+  "id": "stats-independence",
+  "version": "a36e9f75ce2b78dcc8c8138899da1b14555002b0d5f9b55b0f24d25c04d2cada",
+  "protocol": 2,
+  "source": "MTH113 Week 2 · lecture_main.pdf，PDF 第 49–53 页",
+  "goal": "从给定信息是否改变概率判断独立，并区分互斥。",
+  "prerequisites": "会读条件概率、联合概率和两向表。",
+  "examplePurpose": "同一枚骰子内同时检验独立和互斥。",
+  "reasoning": "放回且混匀恢复原分布，不放回要用剩余的牌。 → 两边都有正概率则联合零不能等于乘积。",
+  "plan": {
+    "entryKnowledge": "会读条件概率、联合概率和两向表。",
+    "learningOutcome": "从给定信息是否改变概率判断独立，并区分互斥。",
+    "openingQuestion": "四次正面以后为何不提高反面概率？",
+    "approach": "用同一个抽红问题比较抽样机制，再测试零概率边界。",
+    "moves": [
+      {
+        "id": "mechanism",
+        "from": "先见到第一次结果",
+        "to": "比较第二次事件的概率",
+        "because": "放回且混匀恢复原分布，不放回要用剩余的牌。",
+        "probe": "第一次红后还剩多少红？"
+      },
+      {
+        "id": "exclusive",
+        "from": "交集为零",
+        "to": "根据边际概率判断独立",
+        "because": "两边都有正概率则联合零不能等于乘积。",
+        "probe": "若一边零概率，乘积判据怎样？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "core",
+    "quote": "若 $P(B)=0$，这个条件概率的比值失去定义",
+    "check": "独立抽币显式列前四正面概率 1/16，五次前四正面且第五反面概率 1/32。骰子例题重算交集 1/6 和 0。",
+    "result": "条件概率为 1/2；零概率事件与任意事件交集概率为 0，乘积判据成立。",
+    "keyAssumption": "同机制独立与公平各解释不同部分；独立保证不更新，公平给 1/2。",
+    "boundaryCheck": "不放回的第二次概率条件下分别为 1/4 与 1/2，边际仍为 2/5。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "放回并重新混匀",
+    "question": "四次正面以后为何不提高反面概率？",
+    "answer": "每次独立，之前四次结果不给第五次增加任何一种结果的权重，仍各占一半。",
+    "openingAnswer": "每次独立，之前四次结果不给第五次增加任何一种结果的权重，仍各占一半。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "放回并重新混匀"
+    },
+    "moves": [
+      {
+        "id": "mechanism",
+        "section": "example",
+        "quote": "放回并重新混匀",
+        "explanation": "放回后盒子恢复两红三非红，已经抽到红也无须改第二次概率。"
+      },
+      {
+        "id": "exclusive",
+        "section": "definition",
+        "quote": "互斥时联合概率为 0，边际概率的乘积大于 0",
+        "explanation": "两个正概率事件若互斥，就无法满足独立的乘积公式。"
+      }
+    ],
+    "transfer": {
+      "move": "mechanism",
+      "changed": "不放回并给定第一张非红",
+      "section": "example",
+      "quote": "仍有两张红、两张非红"
+    },
+    "variation": "五张卡两张红，不放回抽两次；若已知第一次抽的是非红，第二次抽红概率多少？",
+    "variationAnswer": "第二次在剩下 4 张中均匀抽取，得到 2/4，比抽前的边际 2/5 大。"
+  },
+  "editorial": {
+    "previousVersion": "8bc3b14d197f1642a5726448921eeb8037531d1a872e6bd78b85795e31c9a2ac",
+    "decision": "revised",
+    "change": "给条件式补上正概率，直接回答硬币开篇，并校核抽到非红时的更新。"
+  }
+}

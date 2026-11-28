@@ -1,0 +1,81 @@
+{
+  "id": "stats-distribution-quantiles",
+  "version": "68b6918f5d425c77e057a75d727f1e8ae7a46f310a8b781e27111fe0b102a345",
+  "protocol": 2,
+  "source": "MTH113 Week 4 · Week4_Lecture_Notes.pdf，PDF 第 42–46、71 页",
+  "goal": "把服务水平译成累计目标，能反查跳点或平段的第一个阈值。",
+  "prerequisites": "知道 CDF 把阈值映成左侧概率。",
+  "examplePurpose": "换一个有闭式逆函数的密度求百分位。",
+  "reasoning": "在连续上升段用 F(q)=p，选出所在区间的根。 → 一般定义用达到或超过，允许不存在恰好等于 p 的点。",
+  "plan": {
+    "entryKnowledge": "知道 CDF 把阈值映成左侧概率。",
+    "learningOutcome": "把服务水平译成累计目标，能反查跳点或平段的第一个阈值。",
+    "openingQuestion": "希望七成准时，该承诺几分钟？",
+    "approach": "反向查 CDF，先处理概率方向再看图能否一一反解。",
+    "moves": [
+      {
+        "id": "inverse",
+        "from": "目标左尾比例",
+        "to": "解阈值方程并检验支持",
+        "because": "在连续上升段用 F(q)=p，选出所在区间的根。",
+        "probe": "目标若给出右尾 .10，方程右边填多少？"
+      },
+      {
+        "id": "first",
+        "from": "跳过或卡住目标",
+        "to": "取最左满足门槛的位置",
+        "because": "一般定义用达到或超过，允许不存在恰好等于 p 的点。",
+        "probe": "为什么 .70 离散分位数可以等于 1？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "只取正根，因为阈值位于 0 到 4",
+    "check": "F(q)=q²/16。用 q=4√.7 反代得 .7，数值 3.34664，处在 3 与 4 之间。例题 q=1 给 F=.25。",
+    "result": "在连续严格上升段，求出的阈值确实达到目标；离散跳点可越过目标。",
+    "keyAssumption": "普通逆函数用到连续严格上升；通用定义取最左达到门槛的位置。",
+    "boundaryCheck": "若 F(0)=.4 且直到 3 才再跳，则 .4 在 0 第一次达到，.41 在 3 才超过。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "解 $q^2/16=.70$",
+    "question": "希望七成准时，该承诺几分钟？",
+    "answer": "在三角等待模型中，达到七成需要 4√.7 分钟，约 3.347 分钟。",
+    "openingAnswer": "在三角等待模型中，达到七成需要 4√.7 分钟，约 3.347 分钟。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "解 $q^2/16=.70$"
+    },
+    "moves": [
+      {
+        "id": "inverse",
+        "section": "example",
+        "quote": "解 $q^2/16=.70$",
+        "explanation": "目标是左侧面积 .70。若目标为右尾 .10，先写左侧 .90，再解阈值。"
+      },
+      {
+        "id": "first",
+        "section": "definition",
+        "quote": "累计第一次达到或越过目标的位置",
+        "explanation": "门槛若被跳过，无须做 F(q)=p 的等式，直接找跳过的位置。"
+      }
+    ],
+    "transfer": {
+      "move": "first",
+      "changed": "质量 .4 放到 0，质量 .6 放到 3",
+      "section": "definition",
+      "quote": "此约定取最左的达到值"
+    },
+    "variation": "若 P(X=0)=0.4，P(X=3)=0.6，找到 40% 与 41% 的左分位数。",
+    "variationAnswer": "F 到 0 达到 .4，所以 40th percentile 为 0；F 直到 3 才超过 .41，所以 41st percentile 为 3。"
+  },
+  "editorial": {
+    "previousVersion": "3a657ddd0a3d06a309cf25f368339e1414f8f7aa264196d2a4ba484bf25dc825",
+    "decision": "revised",
+    "change": "把开篇的时间目标和正文等待模型统一，保留跳跃和平段的通用定义。"
+  }
+}

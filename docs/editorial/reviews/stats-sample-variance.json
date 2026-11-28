@@ -1,0 +1,81 @@
+{
+  "id": "stats-sample-variance",
+  "version": "06d68a514f03c9e95b11228df753518e71fbb3803b6963e7d1b49fa0a46f72ae",
+  "protocol": 2,
+  "source": "MTH113 Week 1 · Week_1_Lecture_Notes.pdf，PDF 第 21–23、54–57 页",
+  "goal": "用平方偏差衡量分散，解释 n 与 n−1 所对应的两个问题。",
+  "prerequisites": "会平均、平方和开平方；期望推导给可跳过的延伸。",
+  "examplePurpose": "同一组三个时间分别描述总体与估计更大总体。",
+  "reasoning": "离差相加为零，平方给两端正贡献，开方恢复单位。 → 相对样本中心减少的平方和平均为一份总体方差。",
+  "plan": {
+    "entryKnowledge": "会平均、平方和开平方；期望推导给可跳过的延伸。",
+    "learningOutcome": "用平方偏差衡量分散，解释 n 与 n−1 所对应的两个问题。",
+    "openingQuestion": "同样平均 15 分钟，为什么有时需要更大缓冲？",
+    "approach": "从离差相消到平方和，再由固定样本均值说明约束，并复算长期校正。",
+    "moves": [
+      {
+        "id": "scale",
+        "from": "离均差的正负",
+        "to": "平方平均后再回到原单位",
+        "because": "离差相加为零，平方给两端正贡献，开方恢复单位。",
+        "probe": "同样远的快和慢怎样计入？"
+      },
+      {
+        "id": "denominator",
+        "from": "用样本自己的中心",
+        "to": "说明为什么 n−1 校正",
+        "because": "相对样本中心减少的平方和平均为一份总体方差。",
+        "probe": "两个偏差确定时第三个是什么？为什么不是仅凭这点就推得无偏？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "余下平方和平均为 $(n-1)",
+    "check": "展开 X_i−μ 为 (X_i−X̄)+(X̄−μ)，交叉项求和为零。独立时 Var(X̄)=σ²/n，故中心拟合减少的平方和平均为 σ²。",
+    "result": "n=8 的离差平方和 168；样本方差 24，总体描述 21。更大末项使样本方差 304。",
+    "keyAssumption": "无偏推导用独立同分布、n>1 与有限总体方差；数值可算和无偏结论条件不同。",
+    "boundaryCheck": "二点总体 4、8，各一半。独立抽两次的样本方差可能为 0 或 8，各一半，平均 4；同一人抄两遍只得 0。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "core",
+    "quote": "把偏差平方后，两端各贡献 49",
+    "question": "同样平均 15 分钟，为什么有时需要更大缓冲？",
+    "answer": "均值只报告中心。较慢的日子会产生很大的离均差；方差和标准差反映这种波动，实际缓冲分钟数还要看尾部。",
+    "openingAnswer": "均值只报告中心。较慢的日子会产生很大的离均差；方差和标准差反映这种波动，实际缓冲分钟数还要看尾部。",
+    "openingEvidence": {
+      "section": "core",
+      "quote": "把偏差平方后，两端各贡献 49"
+    },
+    "moves": [
+      {
+        "id": "scale",
+        "section": "core",
+        "quote": "把偏差平方后，两端各贡献 49",
+        "explanation": "同样离均值 7 分钟的快慢两人，贡献都为正。标准差开方恢复分钟。"
+      },
+      {
+        "id": "denominator",
+        "section": "reasoning",
+        "quote": "除以 $n-1$ 就在长期平均上对准",
+        "explanation": "比围绕真正均值少的平方和是 n(X̄−μ)²；独立抽样时它的平均是 σ²。这样才解释除以 n−1 为什么长期对准。"
+      }
+    ],
+    "transfer": {
+      "move": "denominator",
+      "changed": "从独立抽两次改为两次记录同一个人",
+      "section": "reasoning",
+      "quote": "两数恒相等，样本方差恒为零"
+    },
+    "variation": "若每次都从总体抽到同一个人两遍，短公式仍能算，长期能否正确估计总体方差？",
+    "variationAnswer": "计算式仍然返回 0，因为两项都等于本组均值。只要人群间有差异，它就无法对准总体方差。"
+  },
+  "editorial": {
+    "previousVersion": "054b06baed64227a75017d0b3cdd15b31ee5d4db7fb32743e4d6fc7b3c3f3199",
+    "decision": "revised",
+    "change": "把自由度解释和无偏推导分开，补齐独立性、样本均值平方误差和完全相依的反例。例题加上总体方差的计算。"
+  }
+}

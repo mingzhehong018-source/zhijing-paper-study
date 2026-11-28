@@ -1,0 +1,81 @@
+{
+  "id": "stats-rv",
+  "version": "651cb9b55c375907102ac750dcc9f4700925c41375758fb10355be42ae9fcb4a",
+  "protocol": 2,
+  "source": "MTH113 Week 3 · Week3_Lecture_Notes.pdf，PDF 第 7–14 页",
+  "goal": "把同一结果空间映射到所需数字，区分 support 和 distribution。",
+  "prerequisites": "会列有序样本空间并算互斥路径。",
+  "examplePurpose": "从四个硬币结果映射到三种计数。",
+  "reasoning": "X=1 指全部被同一规则映为 1 的结果。 → 有预先写出的值，若路径总概率为零就不在离散 support。",
+  "plan": {
+    "entryKnowledge": "会列有序样本空间并算互斥路径。",
+    "learningOutcome": "把同一结果空间映射到所需数字，区分 support 和 distribution。",
+    "openingQuestion": "两份日志为何可以把不同结果合进同一个数？",
+    "approach": "明确大写变量为规则，逐条保留或丢弃信息。",
+    "moves": [
+      {
+        "id": "mapping",
+        "from": "原始结果",
+        "to": "按数值聚合互斥路径",
+        "because": "X=1 指全部被同一规则映为 1 的结果。",
+        "probe": "LO 和 OL 同样为 1，是否只算一次概率？"
+      },
+      {
+        "id": "support",
+        "from": "映射和概率机制",
+        "to": "正概率值决定 support",
+        "because": "有预先写出的值，若路径总概率为零就不在离散 support。",
+        "probe": "总是一起迟到时会少掉哪一项？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "事件 $X=1$ 包含这两条互斥路径",
+    "check": "独立时 P(LO)=P(OL)=.16，P(X=1)=.32；同迟时概率降为 0。例题公平币有 1/4、1/2、1/4。",
+    "result": "X=1 是两个原始结果组成的事件，合起来的概率为 .32。",
+    "keyAssumption": "相乘使用独立；将不同原始结果的概率相加使用互斥。",
+    "boundaryCheck": "LO 或 OL 任何一个贡献为正，1 就属于离散 support。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "definition",
+    "quote": "$X=1$ 则表示一个事件",
+    "question": "两份日志为何可以把不同结果合进同一个数？",
+    "answer": "计数只保留迟到几单。迟到的顺序不同但计数相同，会被同一规则归进一个事件。",
+    "openingAnswer": "计数只保留迟到几单。迟到的顺序不同但计数相同，会被同一规则归进一个事件。",
+    "openingEvidence": {
+      "section": "definition",
+      "quote": "$X=1$ 则表示一个事件"
+    },
+    "moves": [
+      {
+        "id": "mapping",
+        "section": "definition",
+        "quote": "$X=1$ 则表示一个事件",
+        "explanation": "先把两个不同输入映射到同一个值，求概率时两个原始结果都要计算。"
+      },
+      {
+        "id": "support",
+        "section": "reasoning",
+        "quote": "拥有正概率的取值集合",
+        "explanation": "即使计数规则能写出 1，总是同迟或同准时导致两条路径概率都为零，support 没有 1。"
+      }
+    ],
+    "transfer": {
+      "move": "support",
+      "changed": "最多只有一单迟到，其余三条路径均为正",
+      "section": "reasoning",
+      "quote": "中间值 1 消失，说明抽样机制会改变分布"
+    },
+    "variation": "改为最多一单迟到，而且三条其余路径都有正概率，写出 support 与 P(X=1) 的表达。",
+    "variationAnswer": "2 的权重为零，support 是 {0,1}；P(X=1)=P(LO)+P(OL)。"
+  },
+  "editorial": {
+    "previousVersion": "651cb9b55c375907102ac750dcc9f4700925c41375758fb10355be42ae9fcb4a",
+    "decision": "retained",
+    "change": "保留从原始结果到计数值的多对一映射，及独立性改变支持的对照。"
+  }
+}

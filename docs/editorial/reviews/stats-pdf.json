@@ -1,0 +1,81 @@
+{
+  "id": "stats-pdf",
+  "version": "5e7c6dedc714e5d1b0de978ae493ced6fc2e973f9d8b6be01451e3d8bbe038e3",
+  "protocol": 2,
+  "source": "MTH113 Week 4 · Week4_Lecture_Notes.pdf，PDF 第 6–32 页",
+  "goal": "把密度高度读为单位取值区间的浓度，用总面积与区间面积检验概率。",
+  "prerequisites": "会读区间面积的直方图，知道连续时长的记录可以任意细。",
+  "examplePurpose": "归一化斜密度再用限制范围求区间面积。",
+  "reasoning": "小段近似面积相加，单点无宽度。 → 支持范围之外没有面积，密度可大于 1，总面积仍为 1。",
+  "plan": {
+    "entryKnowledge": "会读区间面积的直方图，知道连续时长的记录可以任意细。",
+    "learningOutcome": "把密度高度读为单位取值区间的浓度，用总面积与区间面积检验概率。",
+    "openingQuestion": "等车概率为什么落在一段时间上？",
+    "approach": "从高乘宽到积分并用一点没有宽度解释端点。",
+    "moves": [
+      {
+        "id": "area",
+        "from": "窄区间的长与高",
+        "to": "积分得概率",
+        "because": "小段近似面积相加，单点无宽度。",
+        "probe": "密度在 x=2 的高度代表准点等待时间概率吗？"
+      },
+      {
+        "id": "where",
+        "from": "区间跨出支持范围",
+        "to": "只积实际密度非零处",
+        "because": "支持范围之外没有面积，密度可大于 1，总面积仍为 1。",
+        "probe": "为什么积分上限可以从 5 降到 4？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "密度恒为 4 也合法",
+    "check": "三角 PDF 总面积 1；截到 2 为 1/4。例题 x/2 截至 2 的面积 1，1 到 2 面积 3/4。",
+    "result": "单点概率 0；PDF 高度可大于 1。",
+    "keyAssumption": "假设分布具备密度，点的概率可从零宽积分推出。",
+    "boundaryCheck": "均匀高 4 且宽 .25 时整面积 1。区间跨出 support 时，外侧积分贡献 0。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "definition",
+    "quote": "单点没有宽度，概率是 0",
+    "question": "等车概率为什么落在一段时间上？",
+    "answer": "等车问题的事件是一段时间；将窄小面积加起来是概率，正好两分钟单点为零。",
+    "openingAnswer": "等车问题的事件是一段时间；将窄小面积加起来是概率，正好两分钟单点为零。",
+    "openingEvidence": {
+      "section": "definition",
+      "quote": "单点没有宽度，概率是 0"
+    },
+    "moves": [
+      {
+        "id": "area",
+        "section": "definition",
+        "quote": "单点没有宽度，概率是 0",
+        "explanation": "高度描述附近单位长度的机会浓度，面积才表示特定时间窗的概率。"
+      },
+      {
+        "id": "where",
+        "section": "conditions",
+        "quote": "只积 $3$ 到 $4$",
+        "explanation": "密度支持止于 4，从 4 到 5 高度为零。"
+      }
+    ],
+    "transfer": {
+      "move": "where",
+      "changed": "密度改为 [0,.25] 上的常数 4",
+      "section": "reasoning",
+      "quote": "面积 $4(.25)=1$"
+    },
+    "variation": "把均匀密度设置为在 [0,0.25] 上高为 4，求 P(X>0.20) 和 P(X=0.20)。",
+    "variationAnswer": "P(X>.20)=4(.25−.20)=.20；P(X=.20) 没有宽度，为零。"
+  },
+  "editorial": {
+    "previousVersion": "fa5a6b4e03e9e2b1868650c8e8daaa860aee1b03ccc85cabdfd05508393b8d62",
+    "decision": "revised",
+    "change": "让开头时限与正文三角面积接上，写清高度乘小段宽再加总的过程。"
+  }
+}

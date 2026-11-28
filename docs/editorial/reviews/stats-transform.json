@@ -1,0 +1,81 @@
+{
+  "id": "stats-transform",
+  "version": "8eab2b97cd4f7890da758e5b8d379431fac391ceb871beaae863550de9f9f826",
+  "protocol": 2,
+  "source": "MTH113 Week 4 · Week4_Lecture_Notes.pdf，PDF 第 56–64 页",
+  "goal": "逐步把新变量的事件翻回原坐标，处理负比例及尺度对密度的作用。",
+  "prerequisites": "知道 CDF 给阈值左侧概率，variance 对缩放取平方。",
+  "examplePurpose": "负比例变换同时检查支持、CDF 和密度。",
+  "reasoning": "除以负数翻向右尾，连续型端点不改变面积。 → 对应区间概率相同；负 a 时右尾的负号与导数的负号抵消。",
+  "plan": {
+    "entryKnowledge": "知道 CDF 给阈值左侧概率，variance 对缩放取平方。",
+    "learningOutcome": "逐步把新变量的事件翻回原坐标，处理负比例及尺度对密度的作用。",
+    "openingQuestion": "分钟变秒，为什么密度变而等同时间范围的概率不变？",
+    "approach": "固定事件，跟踪不等号、端点、链式法则与横轴。",
+    "moves": [
+      {
+        "id": "inverse",
+        "from": "新尺度的不等式",
+        "to": "正确翻转成原事件",
+        "because": "除以负数翻向右尾，连续型端点不改变面积。",
+        "probe": "Y=4−X 时 Y≤1 表示哪段原 X？"
+      },
+      {
+        "id": "height",
+        "from": "横轴拉伸或翻转",
+        "to": "由导数推出密度除以 |a|",
+        "because": "对应区间概率相同；负 a 时右尾的负号与导数的负号抵消。",
+        "probe": "缩小时曲线可能变得更高吗？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "密度在对应位置减半",
+    "check": "由 Y=6−3X 解 X≥(6−y)/3；用 1−F 再求导，得 (6−y)/18，总面积为 1。",
+    "result": "P(Y≤3)=3/4，与原变量 P(X≥1) 一致。正文 60 倍缩放的方差变为 3200。",
+    "keyAssumption": "负比例不等式反向，舍去端点质量用到原分布有密度。",
+    "boundaryCheck": "a=0 压至一个点，无普通密度；非单调变换时可能有两段原变量都符合。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "求导时，右尾给一个负号",
+    "question": "分钟变秒，为什么密度变而等同时间范围的概率不变？",
+    "answer": "分钟换秒后，同一等待事件映到 60 倍宽的区间，密度变为原高度的 1/60，面积不变。",
+    "openingAnswer": "分钟换秒后，同一等待事件映到 60 倍宽的区间，密度变为原高度的 1/60，面积不变。",
+    "openingEvidence": {
+      "section": "reasoning",
+      "quote": "求导时，右尾给一个负号"
+    },
+    "moves": [
+      {
+        "id": "inverse",
+        "section": "reasoning",
+        "quote": "因为单点的概率为零",
+        "explanation": "转回 X 时先按负系数翻向，连续密度允许以原 CDF 的补集直接取右尾。"
+      },
+      {
+        "id": "height",
+        "section": "reasoning",
+        "quote": "求导时，右尾给一个负号",
+        "explanation": "内层负系数的倒数和补集的负号相消。绝对比例决定横轴尺度，面积守恒要求高度按相反倍数调。"
+      }
+    ],
+    "transfer": {
+      "move": "inverse",
+      "changed": "把变换换成 Y=8−2X，门槛取 2",
+      "section": "reasoning",
+      "quote": "对应 $X\\ge3$"
+    },
+    "variation": "同一三角密度若 Y=8−2X，求 P(Y≤2)，说出支持和密度高度改变的倍数。",
+    "variationAnswer": "Y 的支持是 [0,8]，2 对应 X 为 3。新左尾即旧右尾 7/16，密度在对应位置减半。"
+  },
+  "editorial": {
+    "previousVersion": "2b49046f5141bfdd4c480a4ac8a65ffb84ed84fa2c988823cf60c37200b0f6ef",
+    "decision": "revised",
+    "change": "写清负比例为右尾、负号如何抵消；用负比例例题同时复核等价事件、CDF 和密度。"
+  }
+}
