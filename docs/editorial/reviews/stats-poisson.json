@@ -1,0 +1,81 @@
+{
+  "id": "stats-poisson",
+  "version": "7593390b179f67ae1f651f92f38c4c6edc96cbeed5fb30d7ee5272d42555380a",
+  "protocol": 2,
+  "source": "Week6_Lecture_Notes-1.pdf pp. 8–19、41–42。",
+  "goal": "用率和观察窗口确定参数，并说明均值等于方差的来源。",
+  "prerequisites": "会读 PMF 与离散补集。",
+  "examplePurpose": "用不同的时窗和同一个率验证模型。",
+  "reasoning": "窗口长度乘率 → 乘 k 后阶乘约分并改写和",
+  "plan": {
+    "entryKnowledge": "会读 PMF 与离散补集。",
+    "learningOutcome": "用率和观察窗口确定参数，并说明均值等于方差的来源。",
+    "openingQuestion": "已知每小时平均几通，怎么得到十五分钟的计数概率？",
+    "approach": "以单位换算、零次概率和阶乘矩推导连接式子。",
+    "moves": [
+      {
+        "id": "window",
+        "from": "已知单位事件率",
+        "to": "算所问窗口的均值",
+        "because": "窗口长度乘率",
+        "probe": "单位从小时换分钟如何做？"
+      },
+      {
+        "id": "moment",
+        "from": "知道泊松 PMF",
+        "to": "得到 mean 与 variance",
+        "because": "乘 k 后阶乘约分并改写和",
+        "probe": "方差为何与均值相同？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "definition",
+    "quote": "二阶矩",
+    "check": "用 k/k! 消去一项重编指标，再计算阶乘二阶矩与普通二阶矩。独立计算参数为 3 的质量。",
+    "result": "E[X]=λ，E[X²]=λ²+λ，Var=λ；正好两次约 .2240，至少两次约 .8009。",
+    "keyAssumption": "在齐次过程下窗口参数为同单位的 rt；阶乘公式从非负整数求和。",
+    "boundaryCheck": "率为零时质量全集在零；强度若按时间变化，用固定 r 乘长度会丢失窗口差异。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "core",
+    "quote": "窗口长为 $t$",
+    "question": "已知每小时平均几通，怎么得到十五分钟的计数概率？",
+    "answer": "问题先指定观察窗。把十五分钟改成四分之一小时，再乘每小时率，最后用这个参数读 PMF。",
+    "openingAnswer": "问题先指定观察窗。把十五分钟改成四分之一小时，再乘每小时率，最后用这个参数读 PMF。",
+    "openingEvidence": {
+      "section": "core",
+      "quote": "窗口长为 $t$"
+    },
+    "moves": [
+      {
+        "id": "window",
+        "section": "core",
+        "quote": "窗口长为 $t$",
+        "explanation": "每小时 12 次乘以 .25 小时得到窗口均值 3，单位消成次数。均匀空间强度也可乘面积。"
+      },
+      {
+        "id": "moment",
+        "section": "definition",
+        "quote": "重新编号得",
+        "explanation": "将 k 乘进概率项后约成 (k−1)! 并取出 λ；二阶阶乘矩同理得到 λ²，普通二阶矩加回 λ，再减去 λ²。"
+      }
+    ],
+    "transfer": {
+      "move": "window",
+      "changed": "换为每分钟 .4 计 30 分钟，再把单位换为均匀空间。",
+      "section": "core",
+      "quote": "每单位面积的率乘面积"
+    },
+    "variation": "模型每分钟 .4 次。半小时的零次概率是多少？同一均匀空间模型下 0.4 次/平方米、30 平方米又如何？",
+    "variationAnswer": "两者参数均为 .4×30=12，因此零次均为 e⁻¹²≈0.000006144。"
+  },
+  "editorial": {
+    "previousVersion": "bc85db49b85e3bbc7770987f6a80bf42acdb6ba09bac1ffc07ccda6eeed39958",
+    "decision": "revised",
+    "change": "显式把单位率 r、窗口长度与整段参数 λ 拆开，补空间计数和零率边界。"
+  }
+}

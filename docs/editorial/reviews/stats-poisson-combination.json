@@ -1,0 +1,94 @@
+{
+  "id": "stats-poisson-combination",
+  "version": "92862a3209ff79390e9ee14de18cc4111ace3d99b3d380dd0d3ad70a0b28a177",
+  "protocol": 2,
+  "source": "Week6_Lecture_Notes-1.pdf pp. 43–46。分流联合概率及共同标签反例为编辑补充。",
+  "goal": "区分独立叠加、逐次独立分流和固定总数下的依赖。",
+  "prerequisites": "知道泊松 PMF、独立与二项分类。",
+  "examplePurpose": "计算总量、两类分布并对照两种条件概率。",
+  "reasoning": "按总数拆路径再做二项展开 → 联合 PMF 化成两个边缘 PMF 的乘积 → 另一类等于同一个总数减第一类",
+  "plan": {
+    "entryKnowledge": "知道泊松 PMF、独立与二项分类。",
+    "learningOutcome": "区分独立叠加、逐次独立分流和固定总数下的依赖。",
+    "openingQuestion": "同一堆电话分到两类，为什么有时独立，有时彼此约束？",
+    "approach": "显式展开联合 PMF，让阶乘与指数项的拆解可见。",
+    "moves": [
+      {
+        "id": "sum",
+        "from": "各源独立且统一时窗",
+        "to": "加出总量的泊松参数",
+        "because": "按总数拆路径再做二项展开",
+        "probe": "为什么均值加得出来仍不足以判断分布？"
+      },
+      {
+        "id": "split",
+        "from": "总数随机，每通独立贴标签",
+        "to": "判断两类独立",
+        "because": "联合 PMF 化成两个边缘 PMF 的乘积",
+        "probe": "两个阶乘是如何出现的？"
+      },
+      {
+        "id": "condition",
+        "from": "固定窗口总数",
+        "to": "看到两类数互相约束",
+        "because": "另一类等于同一个总数减第一类",
+        "probe": "给定总数是否还能说两类独立？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "split",
+    "quote": "留下两个分母",
+    "check": "按总概率乘独立二项标签项，再按各类参数分解指数与幂，枚举 u,v 验证联合质量乘积分解。",
+    "result": "半小时 λ=4、U∼Pois(1)、V∼Pois(3)。P(U=0|V=3)=e⁻¹；P(U=0|N=3)=.421875。",
+    "keyAssumption": "叠加用计数独立；分流用逐通独立标签且其机制独立于到达。",
+    "boundaryCheck": "同窗统一标签时两类可各自为正，却不能同时为正，联合概率不能分解。给定正总数时亦有约束。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "condition",
+    "quote": "知道 $V$ 就确定了 $U$",
+    "question": "同一堆电话分到两类，为什么有时独立，有时彼此约束？",
+    "answer": "未固定总数时，两类数联合质量能拆开，知道一类有三通不改变另一类。固定总数为三后，另一类随这三通的标签改变。",
+    "openingAnswer": "未固定总数时，两类数联合质量能拆开，知道一类有三通不改变另一类。固定总数为三后，另一类随这三通的标签改变。",
+    "openingEvidence": {
+      "section": "condition",
+      "quote": "知道 $V$ 就确定了 $U$"
+    },
+    "moves": [
+      {
+        "id": "sum",
+        "section": "merge",
+        "quote": "实际总数只能取偶数",
+        "explanation": "期望的线性性本来就允许加，但分布看全部质量。完全重复的计数让奇数概率变零。"
+      },
+      {
+        "id": "split",
+        "section": "split",
+        "quote": "组合数的分子 $(u+v)!$ 与总数概率的分母约掉",
+        "explanation": "先有 u+v 通，再数放置 u 个 A 的方式，(u+v)! 消去后留下两个泊松的阶乘分母；指数也按两个参数分开。"
+      },
+      {
+        "id": "condition",
+        "section": "condition",
+        "quote": "知道 $V$ 就确定了 $U$",
+        "explanation": "固定总数时，第一类取值决定第二类。仅知道 V 时总数仍可变，原先独立的 U 不受限制。"
+      }
+    ],
+    "transfer": {
+      "move": "split",
+      "changed": "把逐通独立标签换成每窗同一枚公平硬币。",
+      "section": "data",
+      "quote": "分类若不是逐通独立"
+    },
+    "variation": "如果每个时窗只掷一次硬币，窗口内所有电话一起分到同一边，两类计数还独立吗？用一个事件说明。",
+    "variationAnswer": "只要窗口内有电话，两者的个别正概率都为 (1−e^−λ)/2，但同为正的概率为零，故不独立。"
+  },
+  "editorial": {
+    "previousVersion": "6970f4ca658e74904b07d278a6dda2ecb464b259664724655330257434db2a77",
+    "decision": "revised",
+    "change": "逐步补全阶乘消去、联合概率分解与固定总数的条件差别。"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "stats-binomial",
+  "version": "ef4fcdb2963e29ca27d5fb0224252f18833a062dc2adfc9faeee75f52dbefffc",
+  "protocol": 2,
+  "source": "Week5_Lecture_Notes.pdf pp. 21–27、41–42。",
+  "goal": "能从路径概率与位置数推导 PMF，逐项核对假设。",
+  "prerequisites": "认识 Bernoulli、独立性和组合数。",
+  "examplePurpose": "用四件独立测试核对恰好通过三件。",
+  "reasoning": "路径等概率且互斥 → 独立支持乘积，相同 p 支持等权",
+  "plan": {
+    "entryKnowledge": "认识 Bernoulli、独立性和组合数。",
+    "learningOutcome": "能从路径概率与位置数推导 PMF，逐项核对假设。",
+    "openingQuestion": "恰好两件坏为何不同于指定前两件坏？",
+    "approach": "沿用路径分解，测试不等概率时为什么不能直接乘组合数。",
+    "moves": [
+      {
+        "id": "paths",
+        "from": "固定次数且同概率独立",
+        "to": "从单条路径推到所有顺序",
+        "because": "路径等概率且互斥",
+        "probe": "二项式前的组合数在数什么？"
+      },
+      {
+        "id": "assumption",
+        "from": "不同位置的成功率可能不同",
+        "to": "知道等权步骤失效",
+        "because": "独立支持乘积，相同 p 支持等权",
+        "probe": "独立但 p 不同时哪步还能用？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "每一种顺序都是互斥结果",
+    "check": "枚举一次失败可出现的四个位置，每条按独立相乘。另枚举两件有不同失败率的情形。",
+    "result": "四件恰好通过三件为 4×.8³×.2=.4096；不等概率例恰好一件坏为 .34。",
+    "keyAssumption": "同 p 让同一成功数的路径等权，独立才可用因子乘积。",
+    "boundaryCheck": "不同 p 但独立时仍可逐条乘概率，必须用各条真正的权重。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "成功可落在五个位置中的任意两个",
+    "question": "恰好两件坏为何不同于指定前两件坏？",
+    "answer": "指定前两件坏只取一个顺序。恰好两件坏让这两件出现在任意位置，需要把十个等概率结果加起来。",
+    "openingAnswer": "指定前两件坏只取一个顺序。恰好两件坏让这两件出现在任意位置，需要把十个等概率结果加起来。",
+    "openingEvidence": {
+      "section": "reasoning",
+      "quote": "成功可落在五个位置中的任意两个"
+    },
+    "moves": [
+      {
+        "id": "paths",
+        "section": "reasoning",
+        "quote": "成功可落在五个位置中的任意两个",
+        "explanation": "指定一个顺序只计算一种结果；组合数数出所有互斥且等权的成功位置。"
+      },
+      {
+        "id": "assumption",
+        "section": "conditions",
+        "quote": "成功落在不同位置可能改变路径权重",
+        "explanation": "独立仍允许乘各次，但成功落在哪次决定因子不同，不能乘同一个路径概率。"
+      }
+    ],
+    "transfer": {
+      "move": "assumption",
+      "changed": "保持独立，把两件的成功概率改成不同。",
+      "section": "conditions",
+      "quote": "成功落在不同位置可能改变路径权重"
+    },
+    "variation": "两件独立零件的缺陷率分别是 .1 和 .3，恰好一件缺陷的概率是多少？",
+    "variationAnswer": "第一件坏第二件好为 .1×.7=.07，反向为 .9×.3=.27；互斥相加得 .34。"
+  },
+  "editorial": {
+    "previousVersion": "ef4fcdb2963e29ca27d5fb0224252f18833a062dc2adfc9faeee75f52dbefffc",
+    "decision": "retained",
+    "change": "原稿的逐路径推导及条件反例可支持后续内容，沿用。"
+  }
+}

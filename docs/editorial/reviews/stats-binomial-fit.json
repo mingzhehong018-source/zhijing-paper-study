@@ -1,0 +1,81 @@
+{
+  "id": "stats-binomial-fit",
+  "version": "679b2cbf9018c59bdb448103742984764ee4bc910c2646e69db74fb2915b413a",
+  "protocol": 2,
+  "source": "Week5_Lecture_Notes.pdf pp. 43–46、58–60；有限批次公式为编辑补充。",
+  "goal": "能解释发现概率的条件，并比较独立抽样与不放回。",
+  "prerequisites": "会用全失败的补集。",
+  "examplePurpose": "对照两种设计的最小整数。",
+  "reasoning": "乘独立失败的概率，除负对数翻不等号 → 全合格只从 N−D 件里挑",
+  "plan": {
+    "entryKnowledge": "会用全失败的补集。",
+    "learningOutcome": "能解释发现概率的条件，并比较独立抽样与不放回。",
+    "openingQuestion": "同一句抓到至少一件，为什么两种抽样设计答案不同？",
+    "approach": "把全合格的概率写成连续比例或组合比。",
+    "moves": [
+      {
+        "id": "design",
+        "from": "目标为至少发现一次",
+        "to": "先计算漏检并解不等式",
+        "because": "乘独立失败的概率，除负对数翻不等号",
+        "probe": "为什么最后要查 n−1？"
+      },
+      {
+        "id": "finite",
+        "from": "不放回时库存组成不断变",
+        "to": "从同样大小的等可能子集计算",
+        "because": "全合格只从 N−D 件里挑",
+        "probe": "零缺陷概率何时根本为零？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "definition",
+    "quote": "第二次抽到好件的概率改为",
+    "check": "分别解独立重复漏检和无放回组合比，检查 58/59、28/29 与 15/16 的临界两侧。",
+    "result": "p=.05 时最少 59；p=.10 时独立抽最少 29；固定 20 件含 2 坏件时不放回最少 16。",
+    "keyAssumption": "有限批次的组合公式使用等可能不放回；独立模型用共同且固定的边缘缺陷率。",
+    "boundaryCheck": "当抽样量超过好件数，全合格不再可能；样本占比大时不能把分母视为恒定。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "definition",
+    "quote": "这是同一个组合比按抽取顺序计算的结果",
+    "question": "同一句抓到至少一件，为什么两种抽样设计答案不同？",
+    "answer": "发现事件是同一个补集，独立模型漏检每次乘相同概率，无放回则每次合格品率会随已经抽出的好件变化。",
+    "openingAnswer": "发现事件是同一个补集，独立模型漏检每次乘相同概率，无放回则每次合格品率会随已经抽出的好件变化。",
+    "openingEvidence": {
+      "section": "definition",
+      "quote": "这是同一个组合比按抽取顺序计算的结果"
+    },
+    "moves": [
+      {
+        "id": "design",
+        "section": "example",
+        "quote": "除以负数",
+        "explanation": "想找到最低合格的整数，要由全好概率守住上限；除负的 ln(1−p) 得 n 的下界。再查前一个整数未过线。"
+      },
+      {
+        "id": "finite",
+        "section": "definition",
+        "quote": "这是同一个组合比按抽取顺序计算的结果",
+        "explanation": "已知抽中好件后，库存里少一个好件，条件比例变。抽样量超过 N−D 时，不能从好件集合抽出完整样本。"
+      }
+    ],
+    "transfer": {
+      "move": "finite",
+      "changed": "固定 12 件有 3 坏且取走好件后不补回。",
+      "section": "definition",
+      "quote": "第二次抽到好件的概率改为"
+    },
+    "variation": "固定 12 件中 3 件坏，随机不放回抽 4 件，漏检概率是多少？为什么不是 .75⁴？",
+    "variationAnswer": "按顺序是 9/12×8/11×7/10×6/9=14/55，与 C(9,4)/C(12,4) 相同；每次好件条件概率不同。"
+  },
+  "editorial": {
+    "previousVersion": "b5436bd6911dd7d8151502fb54c34fa9cac7d8f48ca84fbe5ac6ff7153f1b222",
+    "decision": "revised",
+    "change": "把抽取顺序的条件概率接回组合比，说明为什么无放回不能照搬二项。"
+  }
+}

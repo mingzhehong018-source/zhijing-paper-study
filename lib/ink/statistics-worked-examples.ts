@@ -223,11 +223,11 @@ export const statisticsWorkedExamples: Readonly<Record<string, WorkedExample>> =
     ],
   },
   "binomial-moments": {
-    title: "Find the usual scale of a defect count",
-    prompt: "Each of 100 items is independently defective with probability 0.04. Find the mean, variance, and standard deviation of the number $X$ of defective items.",
+    title: "Compare equally centred demand counts",
+    prompt: "One count is $X\\sim\\operatorname{Bin}(40,0.10)$ and another is $Y\\sim\\operatorname{Bin}(8,0.50)$. Compare their means and standard deviations. Which has a higher chance of exceeding 6?",
     steps: [
-      "把每件是否 defective 视为一个 indicator。每项 mean 是 0.04，加 100 项得到 $\\mathbb E[X]=4$。",
-      "每项 **variance** 是 $0.04(0.96)$。独立性允许把 100 项的方差相加，得 3.84。**standard deviation** 为 $\\sqrt{3.84}\\approx1.96$ 件。",
+      "**Compare the centres.** 两者都满足 $np=4$。方差分别为 $4(.90)=3.6$ 和 $4(.50)=2$，故标准差约为 1.90 和 1.41。",
+      "**Use the two full distributions for the tail.** 都计算 $1-P(\\text{count}\\le6)$。精确二项尾分别约为 9.95% 和 3.52%。这里平均需求相同，但把库存设为 6，短缺概率不同。",
     ],
   },
   "binomial-fit": {
@@ -255,11 +255,12 @@ export const statisticsWorkedExamples: Readonly<Record<string, WorkedExample>> =
     ],
   },
   "poisson-combination": {
-    title: "Combine two queues and split off urgent calls",
-    prompt: "Two independent Poisson streams average 3 and 5 calls per hour. After they are combined, each call is independently labelled urgent with probability 0.25. Find the distributions of total, urgent, and other hourly calls.",
+    title: "Condition on one category or on the total",
+    prompt: "Two independent homogeneous Poisson streams average 3 and 5 calls per hour. Calls are independently labelled urgent with probability 0.25, independently of arrivals. In a half-hour, find the distributions of the total $N$, urgent $U$, and other calls $V$. Compare $P(U=0\\mid V=3)$ and $P(U=0\\mid N=3)$.",
     steps: [
-      "两条计数相互独立，应用 **Poisson superposition**，每小时总数为 $\\operatorname{Pois}(3+5)=\\operatorname{Pois}(8)$。",
-      "对合并后的每次来电独立打标签，应用 **Poisson splitting**。Urgent 与 other 分别服从 $\\operatorname{Pois}(2)$ 与 $\\operatorname{Pois}(6)$，两个未给定总数的计数相互独立。",
+      "**Match the time window.** 半小时两路均值是 1.5 和 2.5，所以总数 $N\\sim\\operatorname{Pois}(4)$。两类参数为 $4(.25)=1$ 和 $4(.75)=3$。",
+      "**Condition on a category.** 未固定总数，$U$ 与 $V$ 独立，所以 $P(U=0\\mid V=3)=P(U=0)=e^{-1}\\approx.3679$。",
+      "**Condition on the total.** 给定全部只有三通，再把这三通逐一分类。都不是 urgent 的概率是 $.75^3=.421875$。条件改变了可用的分布。",
     ],
   },
   geometric: {

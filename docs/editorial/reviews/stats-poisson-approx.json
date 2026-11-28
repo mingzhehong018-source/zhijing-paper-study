@@ -1,0 +1,81 @@
+{
+  "id": "stats-poisson-approx",
+  "version": "e03071cf384f146b24647195c466ee9e54cf7ce51323ec7db1010ff23ca207c6",
+  "protocol": 2,
+  "source": "Week6_Lecture_Notes-1.pdf pp. 20–22。",
+  "goal": "能说明为什么保留 np，判断近似是否可能改变决定。",
+  "prerequisites": "懂 Binomial 与 Poisson PMF。",
+  "examplePurpose": "独立核对近似与精确至少一次概率。",
+  "reasoning": "固定 k 后组合项与全失败项分别取极限 → 近似的误差可能横跨判定线",
+  "plan": {
+    "entryKnowledge": "懂 Binomial 与 Poisson PMF。",
+    "learningOutcome": "能说明为什么保留 np，判断近似是否可能改变决定。",
+    "openingQuestion": "为什么均值相同有时能近似，有时误差明显？",
+    "approach": "对照固定 np 的极限，测试接近的比较阈值。",
+    "moves": [
+      {
+        "id": "limit",
+        "from": "n 增大时令 p=λ/n",
+        "to": "推出泊松 PMF",
+        "because": "固定 k 后组合项与全失败项分别取极限",
+        "probe": "n 增大而 p 固定适用这个推导吗？"
+      },
+      {
+        "id": "decision",
+        "from": "精确值与近似很接近",
+        "to": "知道过线问题必须复核",
+        "because": "近似的误差可能横跨判定线",
+        "probe": "两种值在目标两边时选哪个？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "留下",
+    "check": "把 n 的下降阶乘除以 n^k，再计算 (1−λ/n)^(n−k) 的极限，使用精确 CDF 核对两组至少一次概率。",
+    "result": "n=1000、p=.002 时 .8649355 对 .8646647；n=200、p=.01 时 .8660203 对 .8646647。",
+    "keyAssumption": "极限结论对固定 λ、固定 k 且独立的 Bernoulli 序列；接近判定线须核算精确值。",
+    "boundaryCheck": "n=100、p=.02 的精确值约 .86738，高于 .866；近似 .86466，低于门槛。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "令 $p=\\lambda/n$",
+    "question": "为什么均值相同有时能近似，有时误差明显？",
+    "answer": "固定平均 λ 时，机会数多、单次几率小使二项式的主要概率逐项接近泊松。若 p 不小，方差差异依然明显，相同均值不能拿来直接代换。",
+    "openingAnswer": "固定平均 λ 时，机会数多、单次几率小使二项式的主要概率逐项接近泊松。若 p 不小，方差差异依然明显，相同均值不能拿来直接代换。",
+    "openingEvidence": {
+      "section": "reasoning",
+      "quote": "令 $p=\\lambda/n$"
+    },
+    "moves": [
+      {
+        "id": "limit",
+        "section": "reasoning",
+        "quote": "令 $p=\\lambda/n$",
+        "explanation": "固定 np 才有固定参数 λ，固定 p 时 np 随 n 走，不能直接用这段固定参数证明。"
+      },
+      {
+        "id": "decision",
+        "section": "conditions",
+        "quote": "需以精确值判定",
+        "explanation": "若近似误差跨过目标，准确的二项值能确定是否过线。"
+      }
+    ],
+    "transfer": {
+      "move": "decision",
+      "changed": "把 n、p 和判定目标换成 100、.02、.866。",
+      "section": "conditions",
+      "quote": "目标若在两者之间"
+    },
+    "variation": "在 Bin(100,.02) 下，发现至少一次的目标是 .866；Poisson 近似与精确概率是否给出同一个判定？",
+    "variationAnswer": "精确值 1−.98^100≈.86738，通过。近似值 1−e⁻²≈.86466，不通过。近似误差虽小却改变了决定。"
+  },
+  "editorial": {
+    "previousVersion": "9dcc0f287f561051da4999f78e25a2c37cd824e6b774dff1958af308db3f9d46",
+    "decision": "revised",
+    "change": "保留极限推导，补齐近似结果可能跨过数值门槛的判断。"
+  }
+}

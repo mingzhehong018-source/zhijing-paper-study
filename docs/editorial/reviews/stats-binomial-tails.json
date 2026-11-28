@@ -1,0 +1,81 @@
+{
+  "id": "stats-binomial-tails",
+  "version": "a3c4f15c607d0d23f99faf727badd7c817858721102a4696ceb2e12df3a54adf",
+  "protocol": 2,
+  "source": "Week5_Lecture_Notes.pdf pp. 28–31、39–40、53–57。",
+  "goal": "能准确翻译整数端点并找最小累计达标阈值。",
+  "prerequisites": "会认离散 PMF 和 CDF。",
+  "examplePurpose": "核对分位数满足目标且前一个整数失败。",
+  "reasoning": "F(k) 包含 k → 第一次达到或超过目标",
+  "plan": {
+    "entryKnowledge": "会认离散 PMF 和 CDF。",
+    "learningOutcome": "能准确翻译整数端点并找最小累计达标阈值。",
+    "openingQuestion": "至少一件与至多一件为何都包括一件？",
+    "approach": "用统一的 F(k) 比较相近问法。",
+    "moves": [
+      {
+        "id": "edge",
+        "from": "读到至少、至多、超过",
+        "to": "写补集及 CDF 下标",
+        "because": "F(k) 包含 k",
+        "probe": "怎样用 F 写至少 k 和超过 k？"
+      },
+      {
+        "id": "quantile",
+        "from": "给定最低覆盖率",
+        "to": "在离散台阶找第一个达标整数",
+        "because": "第一次达到或超过目标",
+        "probe": "如果不能刚好等于目标怎么办？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "它包含 $k$",
+    "check": "对 Bin(4,.5) 枚举 16 个等可能样本，核对两个上尾与相邻累计值。",
+    "result": "至少 3 为 5/16，超过 3 为 1/16；F(3)=15/16<.94，F(4)=1。",
+    "keyAssumption": "F(k) 定义为不超过 k，k 在整数格点上。",
+    "boundaryCheck": "离散分位数只要求累计达标；若台阶跳过目标，取跳上去后的最小整数。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "example",
+    "quote": "补集的最后一个整数",
+    "question": "至少一件与至多一件为何都包括一件？",
+    "answer": "至少一件包含一件以及更多，至多一件包含零件和一件，因此两者交于恰好一件。超过一件与至多一件才互补。",
+    "openingAnswer": "至少一件包含一件以及更多，至多一件包含零件和一件，因此两者交于恰好一件。超过一件与至多一件才互补。",
+    "openingEvidence": {
+      "section": "example",
+      "quote": "补集的最后一个整数"
+    },
+    "moves": [
+      {
+        "id": "edge",
+        "section": "example",
+        "quote": "补集的最后一个整数",
+        "explanation": "至少 k 从 k 起算，补集到 k−1；超过 k 从 k+1 起算，补集到 k。"
+      },
+      {
+        "id": "quantile",
+        "section": "definition",
+        "quote": "前一个整数还没达标",
+        "explanation": "CDF 可能跳过目标，找第一个不小于目标的点；当前满足且前一个不满足。"
+      }
+    ],
+    "transfer": {
+      "move": "edge",
+      "changed": "将问题边界改为三件，累计目标换成 94%。",
+      "section": "example",
+      "quote": "它包含 $k$"
+    },
+    "variation": "对于 Bin(4,.5)，比较至少三件和超过三件；要求覆盖至少 94% 时最小阈值多少？",
+    "variationAnswer": "至少 3 由 F(2) 取补，得 5/16；大于 3 由 F(3) 取补，得 1/16。累计在 3 仅 .9375，故最小阈值为 4。"
+  },
+  "editorial": {
+    "previousVersion": "4ff764160324b32ee9649974c0289be66fd0d7eead9d66d4a08fee21ca707bda",
+    "decision": "revised",
+    "change": "补通用 CDF 端点规则和离散分位数的最小性自检。"
+  }
+}

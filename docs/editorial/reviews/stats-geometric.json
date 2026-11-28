@@ -1,0 +1,81 @@
+{
+  "id": "stats-geometric",
+  "version": "ca09221434f9932e644cdaa3bd894d391f882cc662d64331db298e9c64fa0954",
+  "protocol": 2,
+  "source": "Week6_Lecture_Notes-1.pdf pp. 25–38。",
+  "goal": "认识停止规则并区分试验数与失败次数。",
+  "prerequisites": "会写独立 Bernoulli 试验的路径。",
+  "examplePurpose": "计算首次成功的概率与平均序号。",
+  "reasoning": "前 k−1 个位置全失败，只有最后一位成功 → T 包括末次成功，K=T−1",
+  "plan": {
+    "entryKnowledge": "会写独立 Bernoulli 试验的路径。",
+    "learningOutcome": "认识停止规则并区分试验数与失败次数。",
+    "openingQuestion": "为什么第 k 次才首次成功的公式没有组合因子？",
+    "approach": "保留单条路径与公式，用两个变量的端点检查。",
+    "moves": [
+      {
+        "id": "path",
+        "from": "停在第一次成功",
+        "to": "写唯一的失败到成功路径",
+        "because": "前 k−1 个位置全失败，只有最后一位成功",
+        "probe": "为何不用组合数？"
+      },
+      {
+        "id": "offset",
+        "from": "两本书使用两个计数约定",
+        "to": "把同一事件写成 T 和 K",
+        "because": "T 包括末次成功，K=T−1",
+        "probe": "K 的 0 代表什么？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "definition",
+    "quote": "只有一条路径",
+    "check": "用相互独立路径重算首次成功质量和前 k 次都失败的概率，另核对失败数的起点。",
+    "result": "p=.3 时 P(T=4)=.1029，E(T)=10/3；P(T≥5)=.2401；K=T−1。",
+    "keyAssumption": "固定共同成功概率 p，独立时路径因子可乘，p>0 保证最终成功的概率为 1。",
+    "boundaryCheck": "p=1 时 T 恒为 1；p=0 时无有限的首次成功序号。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "definition",
+    "quote": "成功所在的位置没有可以重新排列的空间",
+    "question": "为什么第 k 次才首次成功的公式没有组合因子？",
+    "answer": "固定的是首次成功的终点。第 k 次成功要求前 k−1 次全失败，只有一种顺序，因此直接相乘。",
+    "openingAnswer": "固定的是首次成功的终点。第 k 次成功要求前 k−1 次全失败，只有一种顺序，因此直接相乘。",
+    "openingEvidence": {
+      "section": "definition",
+      "quote": "成功所在的位置没有可以重新排列的空间"
+    },
+    "moves": [
+      {
+        "id": "path",
+        "section": "definition",
+        "quote": "成功所在的位置没有可以重新排列的空间",
+        "explanation": "第一次成功的时点固定，前面必须全失败。其他位置成功会提前停止，不是同一事件。"
+      },
+      {
+        "id": "offset",
+        "section": "conditions",
+        "quote": "其起点为 0",
+        "explanation": "K=0 表示遇到的第一项试验就成功，T=1。写题时先判断是否包含最后一次。"
+      }
+    ],
+    "transfer": {
+      "move": "offset",
+      "changed": "把目标写成第五次或更晚，再换成失败次数记法。",
+      "section": "conditions",
+      "quote": "失败次数 $K=T-1$"
+    },
+    "variation": "若 p=.3，第一次成功在第五次或更晚。用 T 和 K 表示并算概率。",
+    "variationAnswer": "T≥5 等价于 K≥4，前四次都失败，概率 .7⁴=.2401。"
+  },
+  "editorial": {
+    "previousVersion": "1669ca02ad95c49f1a5d3bf6d31d0a4e5de8bc84c45943cd5bbe8ddb36d5c876",
+    "decision": "revised",
+    "change": "补上组合因子消失的理由及 p=0 的定义边界。"
+  }
+}

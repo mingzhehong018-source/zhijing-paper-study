@@ -1,0 +1,81 @@
+{
+  "id": "stats-geometric-tail",
+  "version": "eed458ef6c610c82dcea8cf7986d16266477a92f650e3222c96773d9523cc61c",
+  "protocol": 2,
+  "source": "Week6_Lecture_Notes-1.pdf pp. 29–33、47–50。",
+  "goal": "从尾概率推出条件剩余次数，并区别首次成功的两个阈值。",
+  "prerequisites": "会写几何失败路径和条件概率。",
+  "examplePurpose": "核对剩余超过三次的条件概率。",
+  "reasoning": "是否允许第 k 次成功决定须失败多少次 → 同一失败率的幂在条件比值中消去",
+  "plan": {
+    "entryKnowledge": "会写几何失败路径和条件概率。",
+    "learningOutcome": "从尾概率推出条件剩余次数，并区别首次成功的两个阈值。",
+    "openingQuestion": "前五次都失败，为什么有时能从现在重来？",
+    "approach": "用嵌套事件比值，再改变未来成功率检查边界。",
+    "moves": [
+      {
+        "id": "tail",
+        "from": "知道 T 从 1 开始",
+        "to": "分清 >k、≥k、≤k",
+        "because": "是否允许第 k 次成功决定须失败多少次",
+        "probe": "at least k 与 more than k 为什么差一次？"
+      },
+      {
+        "id": "memory",
+        "from": "已知前 m 次全失败",
+        "to": "判断未来尾概率是否与起点相同",
+        "because": "同一失败率的幂在条件比值中消去",
+        "probe": "未来成功率改了之后还能沿用原几何模型吗？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "相除需要条件事件的概率大于零",
+    "check": "从条件概率直接除去过去失败的因子，核对相邻整数的分位数和未来改变概率的例子。",
+    "result": "p=.2 时多等超过三次为 .512，90% 最小截止次数 11，中位数 4；未来 p=.4 时对应为 .216。",
+    "keyAssumption": "同 p 且独立才给同一个剩余几何尾；已失败条件需有正概率。",
+    "boundaryCheck": "p=1 时已失败一次的事件为零概率。未来 p 变化仍可算独立路径，却不能沿用原有的剩余分布。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "conditions",
+    "quote": "用的是将来的机会",
+    "question": "前五次都失败，为什么有时能从现在重来？",
+    "answer": "已失败的信息在所问未来尾事件中已包含，相除时抵消过去；将来的失败概率若仍是同一 p，就得到和初次启动时一样的尾部。",
+    "openingAnswer": "已失败的信息在所问未来尾事件中已包含，相除时抵消过去；将来的失败概率若仍是同一 p，就得到和初次启动时一样的尾部。",
+    "openingEvidence": {
+      "section": "conditions",
+      "quote": "用的是将来的机会"
+    },
+    "moves": [
+      {
+        "id": "tail",
+        "section": "core",
+        "quote": "还允许第 $k$ 次成功",
+        "explanation": "T≥k 只规定前 k−1 次失败，T>k 则连第 k 次也失败。"
+      },
+      {
+        "id": "memory",
+        "section": "conditions",
+        "quote": "用的是将来的机会",
+        "explanation": "过去的失败因子会在分子分母中抵消；未来如改了成功率，要用新的失败概率连乘。"
+      }
+    ],
+    "transfer": {
+      "move": "memory",
+      "changed": "前五次条件相同，将未来成功率改为 .4。",
+      "section": "conditions",
+      "quote": "已失败的概率可消去"
+    },
+    "variation": "前五次用成功率 .2，之后独立用 .4。已知前五次全失败，仍需超过三次的概率是多少？",
+    "variationAnswer": "超过三次即未来三次全部失败。旧因子 .8⁵ 消去，留下 .6³=.216。"
+  },
+  "editorial": {
+    "previousVersion": "b31b0cbbc5063ea07abaf2fe2ae06d6ccda3a9debb1a29d1e7b5894cfdb07a0f",
+    "decision": "revised",
+    "change": "补上零概率条件和成功率前后改变的对照。"
+  }
+}

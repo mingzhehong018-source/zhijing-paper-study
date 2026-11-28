@@ -1,0 +1,81 @@
+{
+  "id": "stats-binomial-moments",
+  "version": "6cfad027d12d3853cccb7864c9b954a1bb6512bc9cdc442f4de7ea97e0384457",
+  "protocol": 2,
+  "source": "Week5_Lecture_Notes.pdf pp. 32–36、47–55。",
+  "goal": "分清均值、标准差和众数，并说明独立性在哪一步起作用。",
+  "prerequisites": "能把计数写为指示变量和。",
+  "examplePurpose": "同样的均值对比两组精确尾概率。",
+  "reasoning": "期望线性，方差需消掉协方差 → 相邻比值跨 1 时概率从增转减",
+  "plan": {
+    "entryKnowledge": "能把计数写为指示变量和。",
+    "learningOutcome": "分清均值、标准差和众数，并说明独立性在哪一步起作用。",
+    "openingQuestion": "平均坏十件为什么不能直接说明库存风险？",
+    "approach": "用等均值的两组比较尾风险，再推相邻概率变向。",
+    "moves": [
+      {
+        "id": "moments",
+        "from": "把计数拆成 Bernoulli 指示变量",
+        "to": "分开推期望和方差",
+        "because": "期望线性，方差需消掉协方差",
+        "probe": "相关时哪项结论仍成立？"
+      },
+      {
+        "id": "peak",
+        "from": "比较相邻概率",
+        "to": "识别单峰与并列峰",
+        "because": "相邻比值跨 1 时概率从增转减",
+        "probe": "为什么平均值可以不是峰所在的整数？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "reasoning",
+    "quote": "$(n+1)p$ 是整数",
+    "check": "独立计算 Bin(7,.25) 前四个 PMF 与相邻比，复算正文和例题的库存右尾。",
+    "result": "均值 1.75，方差 1.3125，峰在 1 与 2；两组新例的缺货概率分别约 9.95% 和 3.52%。",
+    "keyAssumption": "相邻概率比证明以 0<p<1 为前提，方差加法使用独立。",
+    "boundaryCheck": "p=0 或 1 时只有一柱；有正协方差时，均值仍可用线性性，方差多交叉项。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "core",
+    "quote": "期望加法来自线性性",
+    "question": "平均坏十件为什么不能直接说明库存风险？",
+    "answer": "坏十件只说明平均水平。独立计数的方差还含 1−p，同均值的两组分布不同，应按各自的右尾核算短缺风险。",
+    "openingAnswer": "坏十件只说明平均水平。独立计数的方差还含 1−p，同均值的两组分布不同，应按各自的右尾核算短缺风险。",
+    "openingEvidence": {
+      "section": "core",
+      "quote": "期望加法来自线性性"
+    },
+    "moves": [
+      {
+        "id": "moments",
+        "section": "core",
+        "quote": "期望加法来自线性性",
+        "explanation": "每项同均值即可相加，无须独立。若指标相关，方差不能丢掉 covariance。"
+      },
+      {
+        "id": "peak",
+        "section": "reasoning",
+        "quote": "比值等于 1 的那两柱并列",
+        "explanation": "均值是加权坐标，可不在整数格上。PMF 的峰只能在可取的柱，改变相邻比值决定柱高如何变。"
+      }
+    ],
+    "transfer": {
+      "move": "peak",
+      "changed": "将参数设为 n=7、p=.25，使峰值条件落在整数。",
+      "section": "reasoning",
+      "quote": "该整数和前一格"
+    },
+    "variation": "对 Bin(7,.25) 找均值、方差和最可能的计数，指出有没有并列峰。",
+    "variationAnswer": "(7+1)×.25=2，因此峰在 1 和 2。E=7×.25=1.75，Var=7×.25×.75=1.3125。"
+  },
+  "editorial": {
+    "previousVersion": "99d0392c402276273379750df586f7d8a455dac3029f73bb19201c0a19e9d065",
+    "decision": "revised",
+    "change": "写出相邻比值决定峰的等式，给同均值的两组一组完整的尾概率对照。"
+  }
+}

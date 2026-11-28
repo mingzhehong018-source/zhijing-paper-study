@@ -1,0 +1,81 @@
+{
+  "id": "stats-bernoulli",
+  "version": "a39b4b64e3157a651e1a791dafa003943c57accbf74346f1642f12a4209bddcd",
+  "protocol": 2,
+  "source": "Week5_Lecture_Notes.pdf pp. 8–18。",
+  "goal": "从二值标签解释均值、方差与单次模型的边界。",
+  "prerequisites": "认识指示变量和方差。",
+  "examplePurpose": "验证写 PMF 后由 X²=X 推出方差。",
+  "reasoning": "success 由建模者指定 → 平方不改变二值变量，互换使 p 变为 1−p",
+  "plan": {
+    "entryKnowledge": "认识指示变量和方差。",
+    "learningOutcome": "从二值标签解释均值、方差与单次模型的边界。",
+    "openingQuestion": "为什么 success 可以指一件不希望发生的事？",
+    "approach": "沿用质检案例，再测试交换标签。",
+    "moves": [
+      {
+        "id": "label",
+        "from": "记录一次试验",
+        "to": "用 0/1 表示指定事件",
+        "because": "success 由建模者指定",
+        "probe": "是否可以把缺陷叫 success？"
+      },
+      {
+        "id": "variance",
+        "from": "只有 0 与 1",
+        "to": "用 p(1−p) 解释标签互换",
+        "because": "平方不改变二值变量，互换使 p 变为 1−p",
+        "probe": "最难预测时 p 是多少？为何互换标签不改方差？"
+      }
+    ]
+  },
+  "math": {
+    "decision": "pass",
+    "section": "example",
+    "quote": "二阶矩也是",
+    "check": "枚举迟到与准时两个质量并重算一阶、二阶矩，以配方核对方差最大点。",
+    "result": "p=.15 时 E=.15、Var=.1275；反向编码时 E=.85、Var=.1275。",
+    "keyAssumption": "各点互补且 p 在 [0,1]，平方不改变 0 与 1。",
+    "boundaryCheck": "p=0 或 1 时总取固定值，方差为零；相同边缘率不蕴含多次独立。"
+  },
+  "reader": {
+    "mode": "editor-simulation",
+    "decision": "pass",
+    "section": "core",
+    "quote": "只写「发生」或「未发生」",
+    "question": "为什么 success 可以指一件不希望发生的事？",
+    "answer": "success 是变量记作 1 的事件标签。质检把瑕疵记为 1，正好能把这些指标相加得到瑕疵数。",
+    "openingAnswer": "success 是变量记作 1 的事件标签。质检把瑕疵记为 1，正好能把这些指标相加得到瑕疵数。",
+    "openingEvidence": {
+      "section": "core",
+      "quote": "只写「发生」或「未发生」"
+    },
+    "moves": [
+      {
+        "id": "label",
+        "section": "core",
+        "quote": "只写「发生」或「未发生」",
+        "explanation": "先指定关心的事件，与希望它发生与否无关；发生编码为 1。"
+      },
+      {
+        "id": "variance",
+        "section": "reasoning",
+        "quote": "交换 0 和 1",
+        "explanation": "交换把 p 改成 1−p，方差乘积的因子互换。p=.5 使平方扣除项为零，方差最高。"
+      }
+    ],
+    "transfer": {
+      "move": "variance",
+      "changed": "把迟到事件的 1 编码换成准时。",
+      "section": "reasoning",
+      "quote": "交换 0 和 1"
+    },
+    "variation": "把迟到 15% 的一次记录重新定义为准时记 1。PMF、均值和方差怎样变？",
+    "variationAnswer": "新 PMF 在 1 处为 .85、0 处为 .15。新均值 .85，方差 .85×.15=.1275。"
+  },
+  "editorial": {
+    "previousVersion": "a39b4b64e3157a651e1a791dafa003943c57accbf74346f1642f12a4209bddcd",
+    "decision": "retained",
+    "change": "原稿足以解释标签、二阶矩和方差；复算后沿用。"
+  }
+}
