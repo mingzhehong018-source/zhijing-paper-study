@@ -1,6 +1,15 @@
 /* The map is the room; a selected concept opens a small sheet within it. */
 :root{--ink:#29332d;--sage:#52664f;--hairline:#a79c8357}
 .ink-studio:before{opacity:.035}
+@media (pointer:coarse), (max-width:720px) {
+ .ink-studio:before {
+  background-image: radial-gradient(circle at 1px 1px, #4b4334 0.45px, transparent 0.65px);
+  background-size: 4px 4px;
+  mix-blend-mode: normal;
+ }
+ .map-stage .selected-wash,
+ .map-stage .knowledge-node.selected .node-mark {filter:none}
+}
 .site-header{height:78px}
 .primary-button{background:#52664f;color:#faf5eb;letter-spacing:.8px;border-radius:2px}
 .primary-button:hover{background:#3e543d}

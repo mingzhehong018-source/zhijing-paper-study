@@ -1,7 +1,7 @@
 import {deepLessonGroups,type LessonGroup} from './lesson-index';
 import type {DeepLesson} from './lesson-types';
 
-// Keep article data out of the reader entry chunk; each collection loads once.
+// The study route loads one collection on the server and sends only the requested lesson.
 const loaders:Record<LessonGroup,()=>Promise<DeepLesson[]>>={
  statistics:()=>import("./lessons-mth113").then(m=>m.statisticsLessons),
  linearSamples:()=>import('./lessons-mth107').then(m=>m.linearLessons),

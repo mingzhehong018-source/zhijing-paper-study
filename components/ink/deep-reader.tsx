@@ -1,6 +1,5 @@
 "use client";
-import {useEffect,useState} from "react";
-import {loadDeepLesson} from "@/lib/ink/lesson-loader";
+import {useEffect} from "react";
 import {hasDeepLesson} from "@/lib/ink/lesson-index";
 import {findKnowledge,prerequisitesOf,courseFor} from "@/lib/ink/content";
 import type {DeepLesson,LessonBlock} from "@/lib/ink/lesson-types";
@@ -14,17 +13,12 @@ import {statisticsDefinitions} from "@/lib/ink/statistics-definitions";
 import {statisticsPrerequisiteNotes} from "@/lib/ink/statistics-reading";
 import ReadingHelp from "./reading-help";
 import {learningTrailFor,trailMapHref,trailStudyHref} from "@/lib/ink/learning-trails";
-export default function DeepReader({selected,fromTrail=false}:{selected:string;fromTrail?:boolean}){
- const [loaded,setLoaded]=useState<{id:string;lesson?:DeepLesson;error?:boolean}>();
- useEffect(()=>{let active=true;loadDeepLesson(selected).then(lesson=>{if(active)setLoaded({id:selected,lesson})},()=>{if(active)setLoaded({id:selected,error:true})});return()=>{active=false}},[selected]);
- const lesson=loaded?.id===selected?loaded.lesson:undefined,n=findKnowledge(selected),parent=findKnowledge(n.parent),before=prerequisitesOf(selected);
+export default function DeepReader({lesson,fromTrail=false}:{lesson:DeepLesson;fromTrail?:boolean}){
+ const selected=lesson.id,n=findKnowledge(selected),parent=findKnowledge(n.parent),before=prerequisitesOf(selected);
  useEffect(()=>{
-  const section=lesson?.sections.find(item=>window.location.hash===`#${encodeURIComponent(item.id)}`);
+  const section=lesson.sections.find(item=>window.location.hash===`#${encodeURIComponent(item.id)}`);
   if(section)document.getElementById(section.id)?.scrollIntoView();
  },[lesson]);
- if(!loaded||loaded.id!==selected)return <main className="paper-page" aria-busy="true"><p role="status">正在展开讲解…</p></main>;
- if(loaded.error)return <main className="paper-page"><p role="alert">这一页暂时未能展开，请重新加载。</p><button className="primary-button" onClick={()=>window.location.reload()}>重新加载</button><a href={`/?concept=${selected}`}>返回图谱</a></main>;
- if(!lesson)return <main className="paper-page"><p>这篇讲解正在整理。</p><a href={`/?concept=${selected}`}>返回图谱</a></main>;
  const firstWeekKeys = ["data","displays","centre","quantiles","sample-variance"] as const;
  const lens = firstWeekKeys.find(key => selected === "stats-" + key);
  const [start,end]=lesson.sourcePages,meta=courseFor(selected),offset=meta.pdfOffset;

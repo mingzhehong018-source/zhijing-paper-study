@@ -1,6 +1,6 @@
 "use client";
 import {lazy,Suspense,useEffect,useState} from "react";
-import {hasDeepLesson} from "@/lib/ink/lesson-index";
+import type {DeepLesson} from "@/lib/ink/lesson-types";
 const ProbabilityPractice=lazy(()=>import("./probability-practice"));
 const DeepReader=lazy(()=>import("./deep-reader"));
 import {chapterFor,findKnowledge,childrenOf,readingCoverage,courseFor,sourceLabel,readingStatus,prerequisitesOf,nextUsesOf,relatedTo,relationNames,materialLabel} from "@/lib/ink/content";
@@ -10,8 +10,8 @@ import {MathText} from "./math-text";
 import StatisticsStudyIndex from "./statistics-study-index";
 import ReadingNavigation from "./reading-navigation";
 export function IntervalSketch(){return <svg className="interval-sketch" viewBox="0 0 300 110" role="img" aria-label="开区间 A=(0,1) 的上确界为1"><path d="M10 56 H285 m-6-4 6 4-6 4" fill="none" stroke="#7a8072" strokeWidth=".8"/><path d="M63 56 H204" stroke="#a1ad96" strokeWidth="9" opacity=".5"/><circle cx="63" cy="56" r="4" fill="#f6efe1" stroke="#7e8d71"/><circle cx="204" cy="56" r="4" fill="#f6efe1" stroke="#52634c" strokeWidth="1.5"/><text x="221" y="25" className="sketch-label">sup A = 1</text><path d="M225 29 Q214 35 207 47 m-1-4 1 4 4-1" fill="none" stroke="#8b7155" strokeWidth=".8"/><text x="124" y="89" className="sketch-label">A = (0, 1)</text></svg>}
-export function StudyPage({selected,fromTrail=false}:{selected:string;fromTrail?:boolean}){
- if(hasDeepLesson(selected))return <Suspense fallback={<main className="paper-page"><p>正在展开讲解…</p></main>}><DeepReader key={selected} selected={selected} fromTrail={fromTrail}/></Suspense>;
+export function StudyPage({selected,fromTrail=false,lesson}:{selected:string;fromTrail?:boolean;lesson?:DeepLesson}){
+ if(lesson)return <Suspense fallback={<main className="paper-page"><p>正在展开讲解…</p></main>}><DeepReader key={lesson.id} lesson={lesson} fromTrail={fromTrail}/></Suspense>;
  const n=findKnowledge(selected),parent=findKnowledge(n.parent),children=childrenOf(selected),siblings=childrenOf(n.parent),index=siblings.findIndex(c=>c.id===selected),previous=siblings[index-1],next=siblings[index+1];
  if(courseFor(selected).code==="MTH113" && ["course","chapter","group"].includes(n.kind)) return <StatisticsStudyIndex selected={selected}/>;
  const before=prerequisitesOf(selected),after=nextUsesOf(selected),related=relatedTo(selected),coverage=readingCoverage(selected),structural=["course","chapter","group"].includes(n.kind);

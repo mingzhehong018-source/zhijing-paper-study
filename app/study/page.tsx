@@ -1,2 +1,20 @@
 import InkStudio from "@/components/ink/ink-studio";
-export default async function Study({searchParams}:{searchParams:Promise<{concept?:string;route?:string}>}) {const params=await searchParams;return <InkStudio initialView="study" initialConcept={params.concept} initialRoute={params.route==="1"}/>;}
+import { findKnowledge } from "@/lib/ink/content";
+import { loadDeepLesson } from "@/lib/ink/lesson-loader";
+
+export default async function Study({ searchParams }: {
+  searchParams: Promise<{ concept?: string; route?: string }>;
+}) {
+  const { concept, route } = await searchParams;
+  const selected = findKnowledge(concept ?? "course").id;
+  const lesson = await loadDeepLesson(selected);
+
+  return (
+    <InkStudio
+      initialView="study"
+      initialConcept={selected}
+      initialRoute={route === "1"}
+      studyLesson={lesson}
+    />
+  );
+}

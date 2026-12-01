@@ -1,6 +1,6 @@
 "use client";
-import {useEffect,useLayoutEffect,useRef,useState} from "react";
-import {childrenOf,findKnowledge,knowledge,courseFor} from "@/lib/ink/content";
+import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from "react";
+import {childrenOf,findKnowledge,courseFor} from "@/lib/ink/content";
 import Glyph from "./glyph";
 import {dotPath,labelLines,mapLayout,nodeRadius,nodeSeed,shortTitles as short,scopeTransition,type MapSnapshot,type MapView} from "./map-layout";
 import ScopeMotion from "./scope-motion";
@@ -14,15 +14,63 @@ export default function InkMap({selected,scope,onSelect,onScope,onAnchorChange}:
  const svg=useRef<SVGSVGElement>(null),offsetRef=useRef<Record<string,number>>({}),drag=useRef<{x:number;y:number;ox:number;oy:number}|null>(null);
  const root=findKnowledge(scope),children=childrenOf(scope),global=root.kind==="course";
  const split=(s:string)=>labelLines(s,mobile);
- const {nodes,center}=mapLayout(scope,mobile);
+ const {nodes,center}=useMemo(()=>mapLayout(scope,mobile),[scope,mobile]);
  useEffect(()=>{const q=matchMedia("(max-width: 720px)");const update=()=>setMobile(q.matches);update();q.addEventListener("change",update);return()=>q.removeEventListener("change",update)},[]);
  useEffect(()=>{const q=matchMedia("(prefers-reduced-motion: reduce)");const f=()=>setReduced(q.matches);f();q.addEventListener("change",f);return()=>q.removeEventListener("change",f)},[]);
  useEffect(()=>{setView({scope,...(scopeViews.current[scope]??{x:0,y:0,zoom:1})})},[scope]);
  useLayoutEffect(()=>{const current={scope,mobile,view,selected},old=previous.current;if(old.scope!==scope){drag.current=null;setDragging(false);if(old.mobile===mobile&&!reduced&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&scopeTransition(old.scope,scope)){setProgress(0);setMotion({from:old,to:current,key:++motionKey.current})}else{setMotion(null);if(keyboardNavigation.current){svg.current?.querySelector<SVGGElement>(`[data-node="${scope}"]`)?.focus({preventScroll:true});keyboardNavigation.current=false}}}else if(old.mobile!==mobile)setMotion(null);previous.current=current;scopeViews.current[scope]={x:view.x,y:view.y,zoom:view.zoom}});
  useEffect(()=>{if(!motion)return;if(reduced){setMotion(null);return}let frame=0;const start=performance.now();const tick=(now:number)=>{const p=Math.max(0,Math.min(1,(now-start)/520));setProgress(p);if(p<1)frame=requestAnimationFrame(tick);else setMotion(null)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[motion?.key,reduced]);
  useLayoutEffect(()=>{if(!motion&&keyboardNavigation.current){svg.current?.querySelector<SVGGElement>(`[data-node="${scope}"]`)?.focus({preventScroll:true});keyboardNavigation.current=false}},[motion?.key]);
- useEffect(()=>{let frame=0;const start=performance.now(),from={...offsetRef.current};const tick=(t:number)=>{const p=reduced?1:Math.max(0,Math.min(1,(t-start)/260)),ease=1-(1-p)**3,next:Record<string,number>={};for(const n of knowledge){const goal=n.id===selected?12:0;next[n.id]=(from[n.id]||0)+(goal-(from[n.id]||0))*ease;}offsetRef.current=next;setOffsets(next);if(p<1)frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[selected,reduced]);
- useEffect(()=>{const measure=()=>{const element=svg.current?.querySelector(`[data-node="${selected}"] .node-mark`),area=svg.current?.closest(".atlas-area");if(motion||!element||!area){onAnchorChange(null);return}const dot=element.getBoundingClientRect(),box=area.getBoundingClientRect();onAnchorChange({x:dot.left+dot.width/2-box.left,y:dot.top+dot.height/2-box.top,width:box.width,height:box.height})};measure();const observer=new ResizeObserver(measure);if(svg.current)observer.observe(svg.current);return()=>observer.disconnect()},[selected,scope,view,offsets,mobile,onAnchorChange,motion]);
+ useEffect(()=>{
+  const from=offsetRef.current;
+  const rest={ [selected]:12 };
+  if(reduced){
+   offsetRef.current=rest;
+   setOffsets(rest);
+   return;
+  }
+
+  // Only nodes still lifting or settling need a position update.
+  const moving=new Set([...Object.keys(from),selected]);
+  const start=performance.now();
+  let frame=0;
+  const tick=(now:number)=>{
+   const progress=Math.max(0,Math.min(1,(now-start)/260));
+   const ease=1-(1-progress)**3;
+   const next:Record<string,number>=progress===1?rest:{};
+   if(progress<1){
+    for(const id of moving){
+     const initial=from[id]??0;
+     const target=id===selected?12:0;
+     next[id]=initial+(target-initial)*ease;
+    }
+    frame=requestAnimationFrame(tick);
+   }
+   offsetRef.current=next;
+   setOffsets(next);
+  };
+  frame=requestAnimationFrame(tick);
+  return()=>cancelAnimationFrame(frame);
+ },[selected,reduced]);
+ const measureAnchor=useCallback(()=>{
+  const map=svg.current;
+  const mark=map?.querySelector(".knowledge-node.selected .node-mark");
+  const area=map?.closest(".atlas-area");
+  if(!mark||!area||map?.getAttribute("aria-busy")==="true"){
+   onAnchorChange(null);
+   return;
+  }
+  const dot=mark.getBoundingClientRect();
+  const box=area.getBoundingClientRect();
+  onAnchorChange({x:dot.left+dot.width/2-box.left,y:dot.top+dot.height/2-box.top,width:box.width,height:box.height});
+ },[onAnchorChange]);
+ useEffect(()=>{
+  if(!svg.current||typeof ResizeObserver==="undefined")return;
+  const observer=new ResizeObserver(measureAnchor);
+  observer.observe(svg.current);
+  return()=>observer.disconnect();
+ },[measureAnchor]);
+ useEffect(measureAnchor,[measureAnchor,selected,scope,view,offsets,mobile,motion]);
  const zoom=(factor:number)=>{setMotion(null);setView({...view,zoom:Math.max(.7,Math.min(2,view.zoom*factor))})};
  const point=(n:typeof nodes[number])=>({...n,y:n.y-(offsets[n.id]||0)});
  return <div className={`map-surface expanded-map ${dragging?"is-dragging":""} ${nodes.some(n=>n.id===selected)?"has-selection":""}`}>
