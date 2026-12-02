@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { examMethods, examWeeks } from "@/lib/ink/mth113-exam";
+import { examMethods, examWeeks, examQuestionId } from "@/lib/ink/mth113-exam";
 import { MathText } from "./math-text";
 import ExamReview from "./exam-review";
 import "./probability-practice.css";
@@ -11,7 +11,7 @@ const practiceWeeks = examWeeks.map(({ week, title, questions }) => ({
   title,
   questions: questions.map((question, index) => ({
     ...question,
-    id: "w" + week + "-q" + (index + 1),
+    id: examQuestionId(week, index + 1),
     number: index + 1,
     label: "W" + week + " Q" + (index + 1),
   })),

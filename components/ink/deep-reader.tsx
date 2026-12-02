@@ -12,8 +12,9 @@ import StatisticsAdvance from "./statistics-advance";
 import {statisticsDefinitions} from "@/lib/ink/statistics-definitions";
 import {statisticsPrerequisiteNotes} from "@/lib/ink/statistics-reading";
 import ReadingHelp from "./reading-help";
+import LessonShare from "./lesson-share";
 import {learningTrailFor,trailMapHref,trailStudyHref} from "@/lib/ink/learning-trails";
-export default function DeepReader({lesson,fromTrail=false}:{lesson:DeepLesson;fromTrail?:boolean}){
+export default function DeepReader({lesson,fromTrail=false,practiceHref}:{lesson:DeepLesson;fromTrail?:boolean;practiceHref?:string}){
  const selected=lesson.id,n=findKnowledge(selected),parent=findKnowledge(n.parent),before=prerequisitesOf(selected);
  useEffect(()=>{
   const section=lesson.sections.find(item=>window.location.hash===`#${encodeURIComponent(item.id)}`);
@@ -28,7 +29,7 @@ export default function DeepReader({lesson,fromTrail=false}:{lesson:DeepLesson;f
  const isStatistics = meta.code==="MTH113";
  const definition = isStatistics ? statisticsDefinitions[selected.slice("stats-".length)] : undefined;
  const nextTrailStep=trailIndex>=0?steps[trailIndex+1]:undefined;
- return <main className="paper-page deep-study-page"><div className="paper-topline"><a className="back-link" href={`/?concept=${selected}`}><Glyph name="back" size={16}/>返回图谱</a><a href={`/study?concept=${n.parent}`}>{meta.code} / {isStatistics ? parent.title : parent.zh}</a>{trailIndex>=0&&<a className="reader-trail-return" href={trailMapHref(selected)}>{isStatistics?"专题案例":"学习路线"} · {trailIndex+1} / {steps.length}</a>}</div>
+ return <main className="paper-page deep-study-page"><div className="paper-topline"><a className="back-link" href={`/?concept=${selected}`}><Glyph name="back" size={16}/>返回图谱</a><a href={`/study?concept=${n.parent}`}>{meta.code} / {isStatistics ? parent.title : parent.zh}</a>{trailIndex>=0&&<a className="reader-trail-return" href={trailMapHref(selected)}>{isStatistics?"专题案例":"学习路线"} · {trailIndex+1} / {steps.length}</a>}<LessonShare concept={selected}/></div>
  <article className="deep-article" aria-labelledby="lesson-title"><header className="deep-heading"><h1 id="lesson-title">{n.title}</h1><p className="deep-chinese-title">{n.zh}</p><p className="deep-lead"><MathText text={lesson.lead}/></p><p className="deep-meta">约 {lesson.minutes} 分钟阅读</p></header>
  {definition && <section className="stats-definition" aria-labelledby="stats-definition-title"><h2 id="stats-definition-title">Definition</h2><p lang="en"><MathText text={definition}/></p><a className="stats-example-link" href="#worked-example">Worked Example</a></section>}
  {lens && <CommuteFigure key={lens} lens={lens}/>}
@@ -38,7 +39,7 @@ export default function DeepReader({lesson,fromTrail=false}:{lesson:DeepLesson;f
  {lesson.sections.map(s=><section className="deep-section" id={s.id} key={s.id}><header><h2>{s.title}</h2><p className="deep-section-zh">{s.zh}</p></header>{s.summary&&<p className="section-opening"><MathText text={s.summary}/></p>}{s.blocks.length>0&&<div className="deep-section-body">{s.blocks.map((b,i)=><Block block={b} key={i}/>)}</div>}</section>)}
  <section className="lesson-takeaways"><h2>What to carry forward<span>带走的理解</span></h2><ul>{lesson.takeaways.map(t=><li key={t}><MathText text={t}/></li>)}</ul></section>
  {meta.code==="MTH113"&&lesson.connections.length>0&&<section className="lesson-takeaways"><h2>Further Connection<span>跨课联系</span></h2><ul>{lesson.connections.map(link=><li key={link.id}><a href={"/study?concept="+link.id}>{courseFor(link.id).code} · {findKnowledge(link.id).title}</a><p>{link.reason}</p></li>)}</ul></section>}
- {isStatistics&&trailIndex<0&&<StatisticsAdvance selected={selected}/>}
+ {isStatistics&&trailIndex<0&&<StatisticsAdvance selected={selected} practiceHref={practiceHref}/>}
  <details className="lesson-source"><summary>Source & scope <span>讲义出处与拓展范围</span></summary><p>{meta.noteTitle}。{offset!==0&&<>印刷页 {start}{end!==start?`–${end}`:""}，</>}PDF 页 {start+offset}{end!==start?`–${end+offset}`:""}。</p>{lesson.sourceRefs.length>0&&<ul>{lesson.sourceRefs.map(r=><li key={r}>{r}</li>)}</ul>}<p>定义与课程定理依讲义范围整理；中文动机、示意、辨析与部分补充证明为教学展开。</p></details>
  {(!isStatistics||trailIndex>=0)&&<footer className={trailIndex>=0?"deep-footer trail-article-footer":"deep-footer"}>{trailIndex>=0?<><a className="primary-button" href={nextTrailStep?trailStudyHref(nextTrailStep.id):trailMapHref(selected)}>{nextTrailStep?`路线下一站：${nextTrailStep.label}`:(isStatistics?"回到专题案例":"回到学习路线")}<Glyph name="arrow" size={18}/></a>{nextTrailStep&&<a className="reader-trail-next" href={trailMapHref(selected)}>{isStatistics?"回到专题案例":"回到学习路线"}</a>}</>:<a className="primary-button" href={`/?concept=${selected}`}>回到知识图谱<Glyph name="arrow" size={18}/></a>}</footer>}{!isStatistics&&trailIndex<0&&<ReadingNavigation selected={selected}/>}</article>
 </main>;

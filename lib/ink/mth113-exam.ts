@@ -683,3 +683,16 @@ export const examMethods: Record<string, ExamMethod> = {
     "Identify $\\mathrm{SST}=S_{yy}$ and distinguish it from $\\mathrm{SSE}$.",
     "Compute correlation with $S_{xy}/\\sqrt{S_{xx}S_{yy}}$ and the explained fraction with $1-\\mathrm{SSE}/\\mathrm{SST}$.", "For simple regression with an intercept, calculate $\\sqrt{\\mathrm{SSE}/(n-2)}$. The residual standard error has the same units as the response."),
 };
+
+export function examQuestionId(week: number, number: number) {
+  return `w${week}-q${number}`;
+}
+
+export function practiceLinkFor(concept: string) {
+  for (const { week, questions } of examWeeks) {
+    const index = questions.findIndex(question => examMethods[question.type].concept === concept);
+    if (index !== -1) {
+      return `/practice?concept=${encodeURIComponent(concept)}#${examQuestionId(week, index + 1)}`;
+    }
+  }
+}

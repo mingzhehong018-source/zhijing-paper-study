@@ -156,3 +156,45 @@
 .learning-visual .visual-prompt{font-size:.88rem;line-height:1.85;margin:.7rem 0 1rem;color:#595d4c}
 .learning-visual .visual-switch button:focus-visible,.learning-visual input:focus-visible{outline:2px solid #697b5b;outline-offset:4px}
 @media(max-width:480px){.learning-visual svg text{font-size:17px}.learning-visual .visual-range{gap:10px}.learning-visual .visual-range input{flex:1 1 100%;min-height:24px}.learning-visual .visual-scope{font-size:.8rem}}
+
+.lesson-share {
+ position:relative;
+ margin-left:auto;
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+.deep-study-page .paper-topline:has(.lesson-share) {flex-wrap:wrap;column-gap:16px;row-gap:2px}
+.lesson-share button {color:#52664f;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.lesson-share input {
+ position:absolute;
+ z-index:4;
+ top:100%;
+ right:0;
+ width:min(25rem,78vw);
+ padding:10px 12px;
+ border:1px solid #a79c83;
+ background:var(--paper-light);
+ color:var(--ink);
+}
+
+@media (min-width:721px) and (max-width:1100px) and (orientation:portrait) {
+ .atlas-area[data-note-open="true"] .expanded-map {bottom:300px}
+ .atlas-area[data-note-open="true"] > .knowledge-float {
+  inset:auto 0 28px !important;
+  width:min(100%,480px);
+  margin-inline:auto;
+  max-height:256px;
+  backdrop-filter:none;
+ }
+}
+
+@media (min-width:721px) and (max-width:1280px) and (min-height:600px) and (orientation:landscape) {
+ .atlas-area[data-note-open="true"] .expanded-map {right:min(36%,355px)}
+ .atlas-area[data-note-open="true"] > .knowledge-float {
+  inset:153px 0 auto auto !important;
+  width:min(32%,330px);
+  max-height:min(510px,calc(100dvh - 260px));
+  backdrop-filter:none;
+ }
+}
