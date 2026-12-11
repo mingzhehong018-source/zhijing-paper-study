@@ -11,9 +11,18 @@ export const nodeSeed=(id:string)=>Array.from(id).reduce((n,c)=>n+c.charCodeAt(0
 export function labelLines(text:string,mobile:boolean){const out:string[]=[];for(const word of text.split(" ")){if(!out.length||out[out.length-1].length+word.length>(mobile?19:26))out.push(word);else out[out.length-1]+=" "+word;}return out;}
 export function nodeRadius(n:Knowledge,root=false){const count=childrenOf(n.id).length;return root?(n.kind==="course"?21:16):n.kind==="chapter"?12+Math.sqrt(count)*1.8:n.kind==="group"?8+Math.sqrt(count)*1.5:6.5;}
 export function mapLayout(scope:string,mobile:boolean){
- const global=findKnowledge(scope).kind==="course",children=childrenOf(scope),center={x:mobile?330:560,y:mobile&&global?44:330};
- const nodes:MapNode[]=children.map((n,i)=>{const a=(-90+i*360/children.length)*Math.PI/180,half=Math.ceil(children.length/2),j=i%half;return {...n,x:mobile?(global?110+(i%3)*220:i<half?145:515):(global?560+390*Math.cos(a):i<half?245:875),y:mobile?(global?180+Math.floor(i/3)*190:half===1?340:100+j*500/(half-1)):(global?330+240*Math.sin(a):half===1?330:95+j*460/(half-1))};});
- return {root:{...findKnowledge(scope),...center},nodes:nodes.map(n=>({...n,x:coordinate(n.x),y:coordinate(n.y)})),center};
+ const global=findKnowledge(scope).kind==="course",children=childrenOf(scope);
+ // Use the tablet's spatial layout on both devices. Only project coordinates
+ // into the narrower/taller phone canvas; never replace the atlas with rows.
+ const sx=mobile?660/1120:1,sy=mobile?760/700:1;
+ const center={x:coordinate(560*sx),y:coordinate(330*sy)};
+ const nodes:MapNode[]=children.map((n,i)=>{
+  const a=(-90+i*360/children.length)*Math.PI/180,half=Math.ceil(children.length/2),j=i%half;
+  const x=global?560+390*Math.cos(a):i<half?245:875;
+  const y=global?330+240*Math.sin(a):half===1?330:95+j*460/(half-1);
+  return {...n,x:coordinate(x*sx),y:coordinate(y*sy)};
+ });
+ return {root:{...findKnowledge(scope),...center},nodes,center};
 }
 export type ScopeTransition={kind:"in"|"out"|"across";fromPivot:string;toPivot:string};
 export function scopeTransition(from:string,to:string):ScopeTransition|null{
