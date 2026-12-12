@@ -1,0 +1,5 @@
+.artifacts/
+.model-b-next/
+.env
+.env.*
+!.env.example

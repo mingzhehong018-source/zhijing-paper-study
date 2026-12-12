@@ -1,0 +1,17 @@
+{
+  "name": "zhijing-scientific-learning-intelligence-engine",
+  "version": "0.1.2",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./index.mjs",
+    "./activity": "./activity.mjs",
+    "./experience": "./experience.mjs"
+  },
+  "scripts": {
+    "verify": "node verify.mjs"
+  }
+}
