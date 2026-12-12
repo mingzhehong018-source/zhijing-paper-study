@@ -4,12 +4,12 @@ export function readerSections(article, bridge) {
   return article.sections.map(section => ({
     id: section.id,
     title: section.title,
-    blocks: [
-      ...section.blocks.map(({id,type,text}) => ({id,type,text})),
-      ...(bridge?.sectionId === section.id ? [
-        {id:'integration-before',type:'p',text:bridge.before}, {id:'integration-after',type:'p',text:bridge.after}
-      ] : [])
-    ]
+    blocks: section.blocks.flatMap(({id,type,text}) => {
+      const block = {id,type,text};
+      if (bridge?.sectionId !== section.id || bridge.blockId !== id) return [block];
+      return [block, {id:'integration-before',type:'p',text:bridge.before},
+        {id:'integration-after',type:'p',text:bridge.after}];
+    })
   }));
 }
 

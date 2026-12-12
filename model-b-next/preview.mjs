@@ -41,13 +41,13 @@ function lab(run, block) {
       experiment.status!=='interactive_preview') return '';
   return `<aside class="lab" data-experiment>
     <script type="application/json">${data(experiment.scienceModel)}</script>
-    <div class="lab-title"><h3>交互实验</h3><span>研发预览</span></div>
+    <div class="lab-title"><h3>交互实验</h3><span>${run.replay==='source-guided' ? '给定方程的数值复测' : '研发预览'}</span></div>
     <p>${inline(bridge.before)}</p>
     <div class="controls"></div><div class="readings"></div>
     <p class="experiment-error" role="status"></p>
     <div class="lab-actions"><button type="button" data-play hidden>播放</button><button type="button" data-reset>重置</button></div>
     <p>${inline(bridge.after)}</p>
-    <details><summary>模型边界</summary><p>${inline(experiment.scienceModel.boundary)}</p></details>
+    <details><summary>模型边界</summary><p>${inline(run.reviewerBoundary ?? experiment.scienceModel.boundary)}</p></details>
   </aside>`;
 }
 

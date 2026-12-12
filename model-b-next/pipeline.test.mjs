@@ -8,13 +8,15 @@ import { runLesson } from './pipeline.mjs';
 import { judge } from './quality.mjs';
 import { renderPreview } from './preview.mjs';
 import { digest,readJson,withRun } from './store.mjs';
+import { compileFormula } from './formula.mjs';
+import { runScienceState } from './vendor/zslie/science-state.mjs';
 
 const record={id:'source',title:'受控材料',locator:'第 1 段',excerpt:'An ideal resistor at constant temperature obeys V = IR.'};
 const paragraph={id:'principle',type:'p',text:'对于理想电阻，保持电阻恒定时，把电流加倍会使电压也加倍。',sourceIds:['source']};
 const article={title:'欧姆定律',lead:'同一个电阻，两种电流。',takeaways:[],
   sections:[{id:'relationship',title:'固定电阻后改变电流',blocks:[paragraph]}],experimentSectionId:'relationship'};
-const outcome={id:'predict',text:'在电阻固定时预言电压的变化',sourceIds:['source']};
-const probe={id:'change',outcomeIds:['predict'],question:'只提高电流会怎样？',criterion:'用恒定电阻与乘积说明方向。'};
+const outcome={id:'outcome-1',text:'在电阻固定时预言电压的变化',sourceIds:['source']};
+const probe={id:'change',outcomeIds:[outcome.id],question:'只提高电流会怎样？',criterion:'用恒定电阻与乘积说明方向。'};
 const answer={id:probe.id,answer:'电阻固定，电流加倍，所以电压加倍。',blockId:paragraph.id,quote:paragraph.text,blockage:''};
 const check={id:outcome.id,decision:'pass',blockId:paragraph.id,quote:paragraph.text,reason:'电压与电流的比例由电阻给定。'};
 const model={kind:'quantitative',boundary:'理想电阻，温度保持恒定。',controls:[
@@ -29,7 +31,7 @@ function mockGateway({badExperiment=false}={}) {
       const data=JSON.parse(input);
       calls.push({stage,data});
       const responses={
-        research:{title:article.title,goal:outcome.text,method:'保持一个量不变，推理另一个量。',reasoning:['电阻固定'],outcomes:[outcome],gaps:[],
+        research:{title:article.title,goal:outcome.text,method:'保持一个量不变，推理另一个量。',reasoning:['电阻固定'],outcomes:[{text:outcome.text,sourceIds:outcome.sourceIds}],gaps:[],
           experiment:{bottleneck:'比例',prediction:'加倍',variable:'电流',observable:'电压',inference:'正比例',boundary:'恒温'}},
         lock:{[outcome.id]:{question:probe.question,criterion:probe.criterion}},
         write:article,
@@ -76,6 +78,8 @@ test('full pipeline runs the upstream engine, isolates scoring, and resumes',asy
   assert.equal(output.experiment.samples.observations.at(-1).state.quantities.voltage.value,16);
   const write=gateway.calls.find(c=>c.stage==='write');
   const reader=gateway.calls.find(c=>c.stage==='reader');
+  const review=gateway.calls.find(c=>c.stage==='zslie.review');
+  assert.equal(review.data.hostReadouts.initial.quantities.voltage.value,8);
   assert.ok(!JSON.stringify(write).includes(probe.criterion));
   assert.ok(!JSON.stringify(reader).includes(probe.criterion));
   assert.match(renderPreview([output]),/data-experiment/);
@@ -120,4 +124,13 @@ test('non-finite interaction corners and concurrent writers surface as errors',a
     await assert.rejects(withRun(dir,'same',()=>{}),/run_locked/);
   });
   await assert.rejects(withRun(dir,'different',()=>{}),/run_fingerprint_changed/);
+});
+
+test('bounded formula input compiles without executing model text',()=>{
+  const exponential={...model,quantities:[{...model.quantities[0],
+    expression:compileFormula('2 + exp(-0.5*current) + 10/(1+current)^2')}]};
+  const expected=2+Math.exp(-1)+10/9;
+  assert.equal(runScienceState(exponential).quantities.voltage.value,expected);
+  assert.throws(()=>compileFormula('process.exit(1)'),/invalid_formula/);
+  assert.throws(()=>compileFormula('fetch(current)'),/invalid_formula_function/);
 });

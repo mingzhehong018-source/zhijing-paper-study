@@ -14,11 +14,17 @@ for (const root of document.querySelectorAll('[data-experiment]')) {
     for (const [id, slider] of sliders) slider.nextElementSibling.textContent = Number(slider.value).toLocaleString('zh-CN',{maximumFractionDigits:4});
     try {
       const state = runScienceState(model,values);
+      const scales = new Map(extrema);
+      const signedUnits = new Map(units);
+      for (const {value,unit} of Object.values(state.quantities)) {
+        scales.set(unit,Math.max(scales.get(unit),Math.abs(value)));
+        if (value<0) signedUnits.set(unit,true);
+      }
       for (const [id, {value,unit}] of Object.entries(state.quantities)) {
         const {field, bar} = readings.get(id);
         field.textContent = Number(value.toPrecision(5)).toLocaleString('zh-CN',{maximumSignificantDigits:5}) + (unit ? ' ' + unit : '');
-        const scale = Math.max(extrema.get(unit),Math.abs(value)) || 1;
-        const signed = units.get(unit);
+        const scale = scales.get(unit) || 1;
+        const signed = signedUnits.get(unit);
         const width = 100 * Math.abs(value) / scale * (signed ? 0.5 : 1);
         bar.style.width = width + '%';
         bar.style.left = (signed ? (value < 0 ? 50 - width : 50) : 0) + '%';

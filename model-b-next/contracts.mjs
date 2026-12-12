@@ -83,16 +83,17 @@ export function validateResearch(value, records) {
     .filter(filled).join('\n') : value.method;
   ensure(filled(value.title) && filled(value.goal) && filled(method) &&
     list(value.reasoning) && value.reasoning.every(filled) && list(value.outcomes) &&
-    value.outcomes.length <= 10 && uniqueIds(value.outcomes) &&
+    value.outcomes.length <= 10 &&
     Array.isArray(value.gaps) && value.gaps.every(g => filled(g?.text) && typeof g.blocking === 'boolean') &&
-    value.outcomes.every(o => filled(o.text) && list(o.sourceIds)), 'research_contract');
+    value.outcomes.every(o => filled(o?.text) && list(o.sourceIds)), 'research_contract');
   ensure(value.outcomes.every(o => o.sourceIds.every(id => records.some(record => record.id === id))),
     'research_source_id');
   const experiment = value.experiment;
   ensure(experiment === null || experiment && ['bottleneck','prediction','variable','observable','inference','boundary']
     .every(key => filled(experiment[key]) || list(experiment[key]) && experiment[key].every(filled)),
   'research_experiment_contract');
-  return {...value,method,experiment:experiment && Object.fromEntries(Object.entries(experiment)
+  const outcomes = value.outcomes.map(({text,sourceIds},index) => ({id:'outcome-'+(index+1),text,sourceIds}));
+  return {...value,method,outcomes,experiment:experiment && Object.fromEntries(Object.entries(experiment)
     .map(([key,item])=>[key,Array.isArray(item) ? item.join('，') : item]))};
 }
 

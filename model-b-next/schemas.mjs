@@ -10,9 +10,13 @@ const either=(...variants)=>({anyOf:variants});
 export function stageSchema(stage, payload) {
   const sourceIds=payload.allowedSourceIds ?? payload.records?.map(r=>r.id) ?? [];
   const source=array(sourceIds.length ? choice(...sourceIds) : string);
-  const outcome=object({id:string,text:string,sourceIds:source});
+  const outcome=object({text:string,sourceIds:source});
   const experiment=object({bottleneck:string,prediction:string,variable:string,observable:string,inference:string,boundary:string});
-  const factCheck=object({id:string,decision:choice('pass','revise'),blockId:string,quote:string,reason:string});
+  const blockIds=payload.sections?.flatMap(section=>section.blocks.map(block=>block.id)) ?? [];
+  const blockId=blockIds.length ? choice('',...blockIds) : string;
+  const outcomes=payload.outcomes?.map(item=>item.id) ?? [];
+  const factCheck=object({id:outcomes.length ? choice(...outcomes) : string,
+    decision:choice('pass','revise'),blockId,quote:string,reason:string});
   switch(stage) {
     case 'research': return object({
       title:string,goal:string,method:string,reasoning:array(string),outcomes:array(outcome),
@@ -27,15 +31,16 @@ export function stageSchema(stage, payload) {
     case 'integrate': return either(object({before:string,after:string,blockId:string,quote:string}),object({rejection:string}));
     case 'fact': return object({version:choice(payload.version),issues:array(string),checks:array(factCheck)});
     case 'reader': return object({version:choice(payload.version),answers:array(object({
-      id:choice(...payload.questions.map(q=>q.id)),answer:string,blockId:string,quote:string,blockage:string
+      id:choice(...payload.questions.map(q=>q.id)),answer:string,blockId,quote:string,blockage:string
     }))});
     case 'grade': return object({version:choice(payload.version),checks:array(object({
       id:choice(...payload.probes.map(p=>p.id)),decision:choice('pass','revise'),reason:string
     }))});
     case 'zslie.review': return object({findings:array(object({
-      category:choice('scientific','visual','education','engineering'),location:string,claim:string,evidence:string,
+      category:choice('scientific','visual','education','engineering'),
+      location:{...string,minLength:1},claim:{...string,minLength:1},evidence:{...string,minLength:1},
       confirmed:boolean,blocking:boolean
-    })),protectedContent:array(string),verdict:choice('keep','revise')});
+    })),protectedContent:array({...string,minLength:1}),verdict:choice('keep','revise')});
     case 'zslie.create':
     case 'zslie.repair': {
       const expression=either(number,{type:'object'});
@@ -58,5 +63,13 @@ export function zslieSchema(stage,input) {
     nodeId:context?.currentNodeId ? choice(context.currentNodeId) : string,
     quote:quotes.length ? choice(...quotes) : string
   });
+  const properties=schema.properties;
+  // Host supplies the empty HTML shell. The model supplies the scientific state only.
+  properties.html=nil;
+  const quantities=properties.scienceModel.anyOf[0].properties.quantities;
+  quantities.items.properties.expression=either(number,{...string,minLength:1,maxLength:500});
+  const nonempty={...string,minLength:1};
+  Object.assign(properties,{bottleneck:nonempty,explanation:nonempty,
+    evidence:{...array(nonempty),minItems:1},assumptions:array(nonempty)});
   return schema;
 }

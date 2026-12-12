@@ -95,9 +95,13 @@ export async function runLesson(raw, {dir, gateway, search = searchSources, chec
         id:'probe-'+(index+1),outcomeIds:[o.id],question:value[o.id]?.question,criterion:value[o.id]?.criterion
       }))},outcomes),'lock-coverage',{instructions:probeInstruction,schema:probeSchema});
       let feedback=[];
+      let previousArticle;
       const history=[];
       for (let attempt=1;attempt<=2;attempt++) {
-        const article = await ask('write', {learner,records,research,feedback}, value=>validateArticle(value,records), 'write-'+attempt);
+        const article = await ask('write', {learner,records,research,feedback,
+          ...(previousArticle ? {previousArticle} : {})},
+        value=>validateArticle(value,records), 'write-'+attempt);
+        previousArticle = article;
         lastPreview={article,version:digest({article}),sources:records,attempt};
         await publish('under_review',lastPreview);
         let experimentResearch=research;
@@ -114,9 +118,10 @@ export async function runLesson(raw, {dir, gateway, search = searchSources, chec
             experimentArticle={...article,experimentSectionId:decision.sectionId};
           }
         }
-        const experiment = await store.step('experiment-'+attempt, {article:experimentArticle,research:experimentResearch,learner,adapter:3}, async () => {
+        const experiment = await store.step('experiment-'+attempt, {article:experimentArticle,research:experimentResearch,learner,adapter:6}, async () => {
           notify('experiment-'+attempt);
           return developExperiment({article:experimentArticle,research:experimentResearch,input:learner,source:gateway.source,checkReference,
+            recordCandidate:(stage,candidate)=>store.save('zslie-'+attempt+'-'+stage+'.json',candidate),
             complete:async request=> {
               const result=await gateway.complete({...request, schema:zslieSchema(request.stage,request.input),
                 signal:signal ? AbortSignal.any([signal,request.signal]) : request.signal});
