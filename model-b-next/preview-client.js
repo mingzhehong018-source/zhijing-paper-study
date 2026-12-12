@@ -39,7 +39,7 @@ for (const root of document.querySelectorAll('[data-experiment]')) {
     const name = document.createElement('span');
     name.textContent = control.label;
     const slider = document.createElement('input');
-    Object.assign(slider,{type:'range',min:control.min,max:control.max,value:control.initial,step:'any'});
+    Object.assign(slider,{type:'range',min:control.min,max:control.max,step:'any',value:control.initial});
     slider.dataset.control=control.id;
     slider.addEventListener('input',update);
     label.append(name,slider,document.createElement('output'));
