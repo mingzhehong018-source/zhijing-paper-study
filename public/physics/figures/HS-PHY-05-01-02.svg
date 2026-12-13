@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90" color="#39443c"><circle cx="36" cy="45" r="17" fill="#b87865"/><circle cx="124" cy="45" r="17" fill="#698ba7"/><text x="36" y="52" text-anchor="middle" font-size="21" fill="white">+</text><text x="124" y="52" text-anchor="middle" font-size="21" fill="white">−</text><path d="M56 45 H75 M75 45 L67 39 M75 45 L67 51 M104 45 H85 M85 45 L93 39 M85 45 L93 51" stroke="#82917e" stroke-width="2" fill="none"/></svg>

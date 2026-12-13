@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 110" color="#39443c"><path d="M25 85 Q100 85 100 10" fill="none" stroke="#7596a5" stroke-width="1.7" stroke-dasharray="4 3"/><circle cx="62" cy="77" r="6.5" fill="#7f969f"/><path d="M62 77 L114 52 l-10 1 m10 -1 l-7 8" fill="none" stroke="#7596a5" stroke-width="2.2"/><path d="M62 77 L36 25 l0 10 m0 -10 l8 7" fill="none" stroke="#b57463" stroke-width="2.2"/><text x="118" y="50" font-size="12" fill="#7596a5">v</text><text x="25" y="23" font-size="12" fill="#b57463">F</text></svg>

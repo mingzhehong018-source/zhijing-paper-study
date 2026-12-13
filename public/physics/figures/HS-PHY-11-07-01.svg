@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 88" color="#39443c"><circle cx="131" cy="43" r="26" fill="#b98464"/><circle cx="169" cy="43" r="26" fill="#829a9b"/><text x="124" y="50" font-size="21" fill="white" text-anchor="middle">+</text><text x="176" y="50" font-size="18" fill="white" text-anchor="middle">0</text><path d="M203 43H217Q223 32 229 43T241 43T253 43T265 43" fill="none" stroke="#c79a60" stroke-width="1.8"/><text x="240" y="25" text-anchor="middle" font-size="10" fill="#b98464">能量释放</text></svg>

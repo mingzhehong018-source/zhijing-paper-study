@@ -10,10 +10,57 @@ export const dotPath=(r:number,seed:number)=>Array.from({length:64},(_,i)=>{cons
 export const nodeSeed=(id:string)=>Array.from(id).reduce((n,c)=>n+c.charCodeAt(0),0)%97;
 export function labelLines(text:string,mobile:boolean){const out:string[]=[];for(const word of text.split(" ")){if(!out.length||out[out.length-1].length+word.length>(mobile?19:26))out.push(word);else out[out.length-1]+=" "+word;}return out;}
 export function nodeRadius(n:Knowledge,root=false){const count=childrenOf(n.id).length;return root?(n.kind==="course"?21:16):n.kind==="chapter"?12+Math.sqrt(count)*1.8:n.kind==="group"?8+Math.sqrt(count)*1.5:6.5;}
+export const narrowMapWidth=400;
+export const narrowMapFocusHeight=270;
+
+export function narrowCaption(node:Knowledge){
+ const title=Array.from(node.zh);
+ return {
+  primary:title.length<=9?[node.zh]:[title.slice(0,7).join(""),title.slice(7).join("")],
+  secondary:labelLines(shortTitles[node.id]??node.title,true),
+ };
+}
+
 export function mapLayout(scope:string,mobile:boolean){
- const global=findKnowledge(scope).kind==="course",children=childrenOf(scope),center={x:mobile?330:560,y:mobile&&global?44:330};
- const nodes:MapNode[]=children.map((n,i)=>{const a=(-90+i*360/children.length)*Math.PI/180,half=Math.ceil(children.length/2),j=i%half;return {...n,x:mobile?(global?110+(i%3)*220:i<half?145:515):(global?560+390*Math.cos(a):i<half?245:875),y:mobile?(global?180+Math.floor(i/3)*190:half===1?340:100+j*500/(half-1)):(global?330+240*Math.sin(a):half===1?330:95+j*460/(half-1))};});
- return {root:{...findKnowledge(scope),...center},nodes:nodes.map(n=>({...n,x:coordinate(n.x),y:coordinate(n.y)})),center};
+ const root=findKnowledge(scope),children=childrenOf(scope),global=root.kind==="course";
+ if(mobile&&!global){
+  const center={x:narrowMapWidth/2,y:35};
+  const gap=96;
+  const nodes=children.map((node,index)=>({
+   ...node,
+   x:index%2?226:174,
+   y:105+Math.floor(index/2)*gap+(index%2?24:0),
+  }));
+  const height=Math.max(285,...nodes.map(node=>node.y+105));
+  return {root:{...root,...center},nodes,center,width:narrowMapWidth,height};
+ }
+ if(mobile){
+  const hasTopNode=children.length%2===1;
+  const pairs=Math.floor(children.length/2);
+  const top=pairs===1?157:hasTopNode?118:62;
+  const gap=94;
+  const height=Math.max(310,top+Math.max(0,pairs-1)*gap+103);
+  const center={x:narrowMapWidth/2,y:pairs?top+((pairs-1)*gap)/2-(pairs===1?34:8):178};
+  const nodes=children.map((node,index)=>{
+   if(hasTopNode&&index===0)return {...node,x:center.x,y:33};
+   const branch=index-Number(hasTopNode);
+   const right=branch<pairs;
+   const row=right?branch:2*pairs-1-branch;
+   const spread=88+20*Math.sin(((row+1)/(pairs+1))*Math.PI);
+   return {...node,x:coordinate(center.x+(right?spread:-spread)),y:top+row*gap+(right?-8:8)};
+  });
+  return {root:{...root,...center},nodes,center,width:narrowMapWidth,height};
+ }
+ const center={x:560,y:330},half=Math.ceil(children.length/2);
+ const nodes=children.map((node,index)=>{
+  const angle=(-90+index*360/children.length)*Math.PI/180;
+  const physicsOverview=scope==="hs-physics";
+  // Twelve physics branches need more vertical separation than the nine-theme ellipse.
+  const x=global&&!physicsOverview?center.x+390*Math.cos(angle):index<half?245:875;
+  const y=global&&!physicsOverview?center.y+240*Math.sin(angle):half===1?330:physicsOverview?65+(index%half)*560/(half-1):95+(index%half)*460/(half-1);
+  return {...node,x:coordinate(x),y:coordinate(y)};
+ });
+ return {root:{...root,...center},nodes,center,width:1120,height:700};
 }
 export type ScopeTransition={kind:"in"|"out"|"across";fromPivot:string;toPivot:string};
 export function scopeTransition(from:string,to:string):ScopeTransition|null{

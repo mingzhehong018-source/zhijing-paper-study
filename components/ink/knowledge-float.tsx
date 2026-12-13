@@ -17,7 +17,7 @@ export default function KnowledgeFloat({selected,position,onClose,onSelect}:{sel
  {after.length>0&&<section><h3>接着会用到</h3>{after.map(n=><button className="float-relation" key={n.id} onClick={()=>onSelect(n.id)}><span>{n.zh}<small>{n.title}</small></span><Glyph name="arrow" size={13}/></button>)}</section>}
  {relations.map(r=><section key={r.node.id}><h3>{relationNames[r.type]}</h3><button className="float-relation" onClick={()=>onSelect(r.node.id)}>{r.node.zh}<Glyph name="arrow" size={13}/></button><p>{r.reason}</p></section>)}
  {!before.length&&!after.length&&!relations.length&&<p>这是基础概念，可从正文中的定义与例子开始理解。</p>}
- </>:<><p className="float-source">{courseFor(selected).noteTitle}</p><p>{sourceLabel(node)}</p><p>定义、定理与证明依课程讲义整理；补充例子与拓展论证在文章末尾标注。</p></>}
+ </>:<><p className="float-source">{courseFor(selected).noteTitle}</p><p>{sourceLabel(node)}</p><p>{courseFor(selected).code==="HS-PHY"?"内容依据课程蓝图与已交付稿整理，独立学科审阅仍在持续。":"定义、定理与证明依课程讲义整理；补充例子与拓展论证在文章末尾标注。"}</p></>}
  </div><footer><a className="primary-button" href={`/study?concept=${selected}`}>{readingStatus(node).startsWith("深度")?"阅读讲解":"阅读概览"}<Glyph name="arrow" size={16}/></a></footer>
  </aside>
 }

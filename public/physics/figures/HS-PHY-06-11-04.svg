@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" color="#39443c"><circle cx="80" cy="79" r="52" fill="none" stroke="#a77950" stroke-width="4"/><path d="M70 27 H91 L84 21 M91 27 L84 33" stroke="#a77950" stroke-width="2" fill="none"/><circle cx="80" cy="79" r="15" stroke="#b48042" stroke-width="1.8" fill="#b48042" fill-opacity=".12"/><path d="M73 72 L87 86 M87 72 L73 86" stroke="#b48042" stroke-width="2"/><text x="80" y="154" text-anchor="middle" font-size="11" fill="currentColor">顺时针电流</text></svg>

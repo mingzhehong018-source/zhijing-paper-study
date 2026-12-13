@@ -14,6 +14,7 @@ export default async function Study({ searchParams }: {
     <InkStudio
       initialView="study"
       initialConcept={selected}
+      initialLanding={!concept}
       initialRoute={route === "1"}
       studyLesson={lesson}
       practiceHref={selected.startsWith("stats-") && lesson ? practiceLinkFor(selected) : undefined}

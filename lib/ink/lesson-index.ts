@@ -1,3 +1,5 @@
+import {hasFreshmanArticle} from "./freshman-curriculum";
+import {hasPhysicsArticle} from "./physics-curriculum";
 import {statisticsLessonIds} from "./mth113-curriculum";
 
 export const deepLessonGroups={
@@ -259,4 +261,4 @@ export const deepLessonGroups={
 } as const;
 export type LessonGroup=keyof typeof deepLessonGroups;
 export const deepLessonIds=Object.values(deepLessonGroups).flat();
-export const hasDeepLesson=(id:string)=>deepLessonIds.some(value=>value===id);
+export const hasDeepLesson=(id:string)=>hasFreshmanArticle(id)||hasPhysicsArticle(id)||deepLessonIds.some(value=>value===id);

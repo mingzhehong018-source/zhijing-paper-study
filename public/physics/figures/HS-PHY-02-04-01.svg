@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 26" color="#39443c"><path d="M240 0 V9" stroke="#b77945" stroke-width="1.5"/><text x="240" y="22" text-anchor="middle" font-size="10" fill="#b77945">上限 40 N</text><text x="0" y="14" font-size="10" fill="currentColor">0</text><text x="300" y="14" text-anchor="end" font-size="10" fill="currentColor">50 N</text></svg>

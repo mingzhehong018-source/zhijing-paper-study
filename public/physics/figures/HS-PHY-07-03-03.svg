@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 200" color="#39443c"><circle cx="170" cy="101" r="24" fill="#c3a57c" stroke="#977750" stroke-width="1.5"/><path d="M170 77V24M162 35L170 24L178 35" stroke="#477a82" stroke-width="3" fill="none"/><path d="M170 125V178M162 167L170 178L178 167" stroke="#b27e46" stroke-width="3" fill="none"/><text x="190" y="40" font-size="12" fill="currentColor">F：手对球的力</text><text x="190" y="166" font-size="12" fill="currentColor">G = mg：重力</text></svg>

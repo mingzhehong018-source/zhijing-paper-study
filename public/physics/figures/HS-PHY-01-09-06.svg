@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 74" color="#39443c"><path d="M12 7 V63 H104" stroke="currentColor" fill="none"/><path d="M12 56 L95 13" stroke="#598476" stroke-width="2" fill="none"/><path d="M32 45.64 H79 V21.29" stroke="#B77952" fill="none" stroke-dasharray="3 3"/><text x="52" y="57" font-size="9" fill="currentColor">Δt</text><text x="83" y="36" font-size="9" fill="currentColor">Δv</text></svg>

@@ -1,0 +1,33 @@
+/* Retain the existing paper reader, with scoped styling for imported physics articles. */
+.physics-study-page .deep-article{min-width:0}
+.physics-study-page .deep-heading{margin-bottom:2rem}
+.physics-study-page .deep-meta{margin-top:.9rem}
+.physics-prerequisites{border-top:1px solid var(--ink-line,#c9c5ba);border-bottom:1px solid var(--ink-line,#c9c5ba);padding:1rem 0;margin-bottom:2rem}
+.physics-prerequisites summary{cursor:pointer;font-size:.9rem}
+.physics-prerequisites p{font-size:1rem;line-height:1.8;padding-top:.75rem}
+.physics-article-content{font-size:1rem;line-height:1.95;overflow-wrap:break-word;min-width:0;max-width:100%}
+.physics-article-content p{margin:0 0 1.05em}
+.physics-article-content>p:first-child{font-size:1.1em;margin-bottom:1.7em}
+.physics-article-content h2{font-family:inherit;font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.35;font-weight:550;margin:2.4em 0 .85em;padding-top:1.2em;border-top:1px solid var(--ink-line,#c9c5ba)}
+.physics-article-content h3,.physics-article-content h4{font-size:1.14em;line-height:1.4;margin:1.6em 0 .65em;font-weight:600}
+.physics-article-content strong{font-weight:650}
+.physics-article-content ul,.physics-article-content ol{margin:1.1em 0;padding-left:1.55em}
+.physics-article-content li{margin:.35em 0}
+.physics-article-content blockquote{margin:1.4em 0;padding:.2em 1em;border-left:3px solid #84917e;background:#8a998007}
+.physics-article-content .physics-equation{max-width:100%;overflow-x:auto;padding:.7rem 0;margin:.5rem 0 1.4rem}
+.physics-article-content .katex-display{margin:0}
+.physics-article-content .katex{font-size:1.04em}
+.physics-article-content .lesson-table-scroll{overflow-x:auto;margin:1.5em 0}
+.physics-article-content table{border-collapse:collapse;min-width:100%;text-align:left;font-size:.9em;line-height:1.5}
+.physics-article-content th,.physics-article-content td{padding:.7em .8em;border-bottom:1px solid var(--ink-line,#c9c5ba);vertical-align:top;white-space:normal}
+.physics-article-content th{font-weight:600;background:#82917a0b}
+.physics-article-content .physics-figure{display:block;max-width:100%;width:min(100%,660px);height:auto;object-fit:contain;margin:1.7em auto .7em}
+.physics-article-content .physics-interaction{margin:1.5em 0;border:1px solid var(--ink-line,#c9c5ba);border-radius:6px;padding:.7em}
+.physics-interaction summary{cursor:pointer;font-weight:500}
+.physics-interaction iframe{display:block;width:100%;height:min(820px,80vh);border:0;margin:1em 0}
+.physics-interaction a{font-size:.88em;text-decoration:underline}
+.physics-load{padding:2em 0;color:#6d756b}
+.physics-index .article-children{margin-top:1.7em}
+.physics-article-content a{text-decoration:underline;text-underline-offset:3px}
+.physics-article-content pre{overflow-x:auto;white-space:pre-wrap}
+@media(max-width:720px){.physics-article-content{font-size:1rem;line-height:1.86}.physics-article-content .katex{font-size:1em}.physics-article-content th,.physics-article-content td{min-width:6em;padding:.65em}.physics-study-page .paper-topline{flex-wrap:wrap;gap:.7em}.physics-article-content .physics-equation{margin:0 0 1em}}

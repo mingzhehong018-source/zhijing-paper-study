@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 106" color="#39443c"><rect x="30" y="29" width="90" height="50" rx="7" stroke="#929d87" fill="#929d87" fill-opacity=".1"/><rect x="120" y="44" width="7" height="20" rx="2" fill="#929d87"/><text x="41" y="46" font-size="13" fill="currentColor">−</text><text x="108" y="46" font-size="13" fill="currentColor">+</text><text x="75" y="62" font-size="22" text-anchor="middle" fill="#929d87">1.5 V</text></svg>

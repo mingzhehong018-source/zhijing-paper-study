@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 115" color="#39443c"><defs><radialGradient id="drop-sphere" cx="35%" cy="28%" r="75%"><stop offset="0%" stop-color="#c6dbe4"/><stop offset="100%" stop-color="#799eaf"/></radialGradient></defs><circle cx="75" cy="59" r="49" fill="url(#drop-sphere)" fill-opacity=".8" stroke="#879fab"/><ellipse cx="58" cy="37" rx="12" ry="6" transform="rotate(-30 58 37)" fill="#ffffff" opacity=".5"/></svg>
